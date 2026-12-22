@@ -4,7 +4,7 @@
 #   (thủ công tốn công · báo cáo trễ · dễ sai/nhiều phiên bản · một người gánh = bus factor)
 #   → đó là lúc cần cấu trúc & tư duy data. BẮC CẦU: Sheets vẫn tuyệt, ĐỪNG phủ định khán giả cũ.
 # Nguồn: blog vs-google-sheets + google-sheets-dashboard. NDA: không nêu tên công ty thật.
-#   "context" dịch = "ngữ cảnh"; "Semantix" giữ nguyên. Brand-light: tối đa 1 beat chạm sản phẩm.
+#   "context" dịch = "ngữ cảnh"; "Semanio" giữ nguyên. Brand-light: tối đa 1 beat chạm sản phẩm.
 # "\n" = nhịp ngắt nghỉ dramatic. Short = beat "00" (hook) + beat "03" (4 cái trần) + "short-outro".
 
 ORDER = ["00", "01", "02", "03", "04", "05", "06"]
@@ -42,7 +42,7 @@ BEATS = {
 "[thoughtful] Cái thiếu không phải một công thức xịn hơn. Cái thiếu là cấu trúc. Là cách tư duy về dữ liệu.",
 
 "05":
-"Mình đang xây một thứ tên là Semantix, đi đúng từ chỗ đau này.\n"
+"Mình đang xây một thứ tên là Semanio, đi đúng từ chỗ đau này.\n"
 "Nó không bắt bạn bỏ Google Sheets. Sheets vẫn là cánh cửa vào, không phải cái trần.\n"
 "Ý tưởng gọn thôi: định nghĩa doanh thu đúng một lần, ở một chỗ. Rồi bạn, kế toán, sếp, ai hỏi cũng ra cùng một con số.\n"
 "Nhưng đó là chuyện của mấy video sau. Hôm nay mình chỉ muốn bạn nhìn ra bốn cái trần kia trước đã.",
@@ -61,7 +61,7 @@ BEATS = {
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng), caption giữ CHÍNH TẢ GỐC.
 # Các mục dưới là PHỎNG ĐOÁN — đọc to bản TTS, nghe chỗ nào lạ thì sửa lại (xem BLOG-TO-VIDEO.md §B3.6).
 PRON = {
-    "Semantix": "Sơ-men-tích",        # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
+    "Semanio": "Xê-ma-ni-ô",        # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
     "Google Sheets": "Gu-gồ Sít",     # tránh đánh vần rời S-h-e-e-t-s
     "TikTok Shop": "Tích-tóc Sốp",
     "Shopee": "Sốp-pi",

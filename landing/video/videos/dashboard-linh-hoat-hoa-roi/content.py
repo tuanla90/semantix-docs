@@ -4,7 +4,7 @@
 #   Dim1/Dim2/metric1/metric2/rate — chạy được, nhưng đa số user thấy KHÓ HIỂU; drill-down phải setup lại.
 #   Bài học: "linh hoạt quá hoá rối" → tư duy/NGỮ CẢNH quan trọng hơn tính năng → động lực làm tính năng AI.
 # Vai trò: CHỐT Chặng 1 (gặp lại trên sân nhà → lộ trần). Nguồn nền: blog self-service-analytics.
-# RÀNG: không bịa traction/khách/team. NDA: không nêu tên công ty. "context"→"ngữ cảnh". "Semantix" giữ nguyên.
+# RÀNG: không bịa traction/khách/team. NDA: không nêu tên công ty. "context"→"ngữ cảnh". "Semanio" giữ nguyên.
 # "\n" = nhịp ngắt nghỉ dramatic. Short = beat "00" + "short-outro".
 
 ORDER = ["00", "01", "02", "03", "04", "05", "07"]
@@ -43,7 +43,7 @@ BEATS = {
 "05":
 "Looker Studio không có lỗi gì hết. Dashboard cũng vậy, vẫn tuyệt cho thứ mình theo dõi đều đặn.\n"
 "Cái trần nó đụng phải nằm ở chỗ khác: thêm bao nhiêu nút bấm, thêm bao nhiêu tính năng... cũng không thay được cái tư duy nằm phía sau câu hỏi.\n"
-"Và đó đúng là thứ mình đang nung nấu khi xây Semantix: để người ta hỏi thẳng bằng tiếng Việt, còn ngữ cảnh thì cài sẵn bên dưới, một lần.\n"
+"Và đó đúng là thứ mình đang nung nấu khi xây Semanio: để người ta hỏi thẳng bằng tiếng Việt, còn ngữ cảnh thì cài sẵn bên dưới, một lần.\n"
 "[excited] Tính năng thì ai cũng cộng thêm được. Thứ khó cộng, là tư duy.",
 
 "07":
@@ -60,7 +60,7 @@ BEATS = {
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng), caption giữ CHÍNH TẢ GỐC.
 # Các mục dưới là PHỎNG ĐOÁN — đọc to bản TTS, nghe chỗ nào lạ thì sửa lại (xem BLOG-TO-VIDEO.md §B3.6).
 PRON = {
-    "Semantix": "Sơ-men-tích",       # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
+    "Semanio": "Xê-ma-ni-ô",       # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
     "Looker Studio": "Lúc-cơ x-tu-đi-ô",  # tránh TTS đọc "Looker" thành "lóoc-cơ"/đánh vần
     # "dashboard": "đát-bo",         # bật nếu TTS đọc "dashboard" sượng; nhiều giọng VN đọc OK
 }
@@ -72,7 +72,7 @@ TONE = {
 "02": "Chùng xuống, vỡ lẽ; 'không biết cắm vào ổ nào' hơi tự trào; 'đó đâu phải việc của họ' đọc chậm, thành thật; 'rồi thôi' buông lửng.",
 "03": "Hơi bức xúc thay người dùng; liệt kê 'chọn lại, lọc kia, đổi nọ' đọc mệt mỏi; 'Linh hoạt quá... hoá rối' = câu thần chú, ngắt rõ trước 'hoá rối', đóng đinh.",
 "04": "Trầm, thấm thía, tự nhận lỗi; 'quên mất phải đưa cái tư duy' đọc chậm; 'Họ thiếu NGỮ CẢNH' nhấn mạnh chữ cuối, dứt khoát.",
-"05": "Bắc cầu, công bằng (đừng phủ định Looker); 'Semantix' nhắc nhẹ một nhịp; 'Thứ khó cộng, là tư duy' chốt chắc, phấn chấn.",
+"05": "Bắc cầu, công bằng (đừng phủ định Looker); 'Semanio' nhắc nhẹ một nhịp; 'Thứ khó cộng, là tư duy' chốt chắc, phấn chấn.",
 "07": "Thân mật, như khuyên đàn em ở quán cafe; 'khoan đã' đọc thân tình; câu nhá tập sau gợi tò mò, mời gọi.",
 "short-outro": "Gọn, dứt khoát, hơi tâm sự; 'linh hoạt quá hoá rối' và 'ngữ cảnh' nhấn.",
 }

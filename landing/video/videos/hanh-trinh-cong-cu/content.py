@@ -1,12 +1,12 @@
 # Canonical voiceover per beat — video E2 "Hành trình công cụ" (cầu nối · gắn kết).
 # Slug: hanh-trinh-cong-cu. Tông: "tâm sự lão làng ở quán cafe" (xem STYLE.md §TÔNG GIỌNG).
-# Port & rút từ series blog 4 phần "Từ Excel đến Semantix":
+# Port & rút từ series blog 4 phần "Từ Excel đến Semanio":
 #   hanh-trinh-thoi-excel / hanh-trinh-power-bi-data-studio /
 #   hanh-trinh-superset-metabase / hanh-trinh-tu-xay-semantix.
 # VAI TRÒ (PLAN-VIDEO-CAU-NOI E2): GẮN KẾT lại sub cũ thời Google Sheets.
 #   Tôn vinh TỪNG công cụ — KHÔNG phủ định; mỗi cái có một cái "trần".
-#   Cái chung nằm TRÊN mọi công cụ = tư duy / ngữ cảnh. Brand-light: tối đa 1 beat chạm Semantix.
-# "context" -> "ngữ cảnh"; "Semantix" giữ nguyên. Mọi con số minh hoạ đều nói rõ là VÍ DỤ.
+#   Cái chung nằm TRÊN mọi công cụ = tư duy / ngữ cảnh. Brand-light: tối đa 1 beat chạm Semanio.
+# "context" -> "ngữ cảnh"; "Semanio" giữ nguyên. Mọi con số minh hoạ đều nói rõ là VÍ DỤ.
 # "\n" = nhịp ngắt nghỉ dramatic. Short = beat "00" (hook punchy) + "short-outro".
 
 ORDER = ["00", "01", "02", "03", "04", "05", "06", "07"]
@@ -54,9 +54,9 @@ BEATS = {
 "Cái chúng thiếu nằm cao hơn mọi công cụ: bạn đang đo cái gì, và đo trong ngữ cảnh nào.\n"
 "Doanh thu của bạn là chốt đơn, hay đã thu tiền về? Có gồm phí ship chưa? Cái đó... không nằm trong phần mềm. Nó nằm trong đầu người hiểu nghề.",
 
-# --- BRAND-LIGHT: 1 beat chạm Semantix, soft, định vị bằng hội tụ ---
+# --- BRAND-LIGHT: 1 beat chạm Semanio, soft, định vị bằng hội tụ ---
 "06":
-"Hiểu ra điều đó, mình ngồi xuống tự xây thứ mình đang làm, Semantix.\n"
+"Hiểu ra điều đó, mình ngồi xuống tự xây thứ mình đang làm, Semanio.\n"
 "Không phải để chê công cụ cũ. Mà để đứng trên vai chúng: giữ sự tự do hỏi của Excel, kỷ luật mô hình hoá của Power BI, quyền làm chủ dữ liệu của Superset.\n"
 "Rồi đặt lên trên một tầng ngữ cảnh, để câu hỏi tiếng Việt không bị trả về một con số sai mà trông rất tròn.\n"
 "Nhưng đây không phải video bán hàng. Mình kể chuyện này vì sợi chỉ đỏ ở dưới mới là thứ đáng mang về.",
@@ -77,7 +77,7 @@ BEATS = {
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng), caption giữ CHÍNH TẢ GỐC.
 # Các mục dưới là PHỎNG ĐOÁN — đọc to bản TTS, nghe chỗ nào lạ thì sửa lại (xem BLOG-TO-VIDEO.md §B3.6).
 PRON = {
-    "Semantix": "Sơ-men-tích",     # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
+    "Semanio": "Xê-ma-ni-ô",     # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
     "Excel": "Ếch-xeo",            # tránh đọc "ếch-xồ" / đánh vần
     "Google Sheets": "Gu-gồ Síts",
     "Power BI": "Pao-ơ Bi-Ai",

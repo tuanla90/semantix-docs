@@ -1,6 +1,6 @@
 # Canonical voiceover per beat - video vkt-031 (blog kt-031 "Phần trăm vs điểm phần trăm").
 # Nguồn: landing/src/content/blog/phan-tram-vs-diem-phan-tram.md - Series Thống kê mô tả, Phần 4.
-# Tông: dân anh sư phạm gỡ rối cho đàn em ở quán cà phê. Bối cảnh Hà Nội. Brand-light (1 beat chạm Semantix).
+# Tông: dân anh sư phạm gỡ rối cho đàn em ở quán cà phê. Bối cảnh Hà Nội. Brand-light (1 beat chạm Semanio).
 # "\n" = nhịp ngắt nghỉ. [tag] = delivery cue ElevenLabs v3, đặt ngay trước câu cần đổi giọng (gen_audio strip trước caption; xem BLOG-TO-VIDEO.md §B4).
 # TRẠNG THÁI: chưa render, chưa gen audio.
 # (refined) Thêm beat KINETIC "giảm 50% rồi tăng 50%" (bẫy punchy nhất blog) để cắt Short; hook neo cảnh phòng họp.
@@ -52,7 +52,7 @@ BEATS = {
 }
 
 PRON = {
-"Semantix": "Xê-man-tít",
+"Semanio": "Xê-ma-ni-ô",
 "Shopee": "Sốp-pi",
 "TikTok Shop": "Tíc-tóc Sốp",
 "Zalo": "Za-lô",

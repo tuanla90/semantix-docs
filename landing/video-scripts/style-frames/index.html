@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Semanio video — style frames "chat-first"</title>
+<style>
+  :root{
+    --bg:#FAFAF9; --bg2:#F4F3F1; --card:#FFFFFF; --line:#E7E5E4; --ink:#0C0A09; --ink2:#57534E; --ink3:#A8A29E;
+    --acc:#783ABF; --acc-soft:#F1EAFB; --acc-ink:#5B2A94; --ok:#059669; --warn:#D97706; --bad:#DC2626;
+    --r:22px; --shadow:0 1px 2px rgba(12,10,9,.04),0 12px 40px -12px rgba(12,10,9,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#d6d3d1;font-family:Inter,"DejaVu Sans",system-ui,sans-serif;color:var(--ink);padding:40px;display:flex;flex-direction:column;gap:40px;align-items:center}
+  .label{font:600 15px Inter;color:#44403c;letter-spacing:.04em;text-transform:uppercase;align-self:flex-start;margin-left:calc(50% - 960px)}
+  .frame{width:1920px;height:1080px;background:var(--bg);position:relative;overflow:hidden;flex:none}
+  .frame.v{width:1080px;height:1920px}
+  .grain{position:absolute;inset:0;background:radial-gradient(1200px 700px at 70% -10%,#EFE7FA 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#F3EEE6 0%,transparent 60%)}
+  .wm{position:absolute;left:64px;top:52px;font:700 26px Inter;letter-spacing:-.01em;display:flex;gap:12px;align-items:center;color:var(--ink)}
+  .wm i{width:30px;height:30px;border-radius:9px;background:var(--acc);display:inline-block;position:relative}
+  .wm i:after{content:"";position:absolute;inset:8px;border-radius:50%;border:3px solid #fff;border-right-color:transparent}
+  .tag{position:absolute;right:64px;top:56px;font:500 20px Inter;color:var(--ink3)}
+  .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;font:500 34px Inter;color:var(--ink2);background:rgba(255,255,255,.85);padding:14px 28px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+  .cap b{color:var(--ink);font-weight:700}
+
+  /* chat window */
+  .win{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden}
+  .bar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 24px;color:var(--ink3);font:500 18px Inter}
+  .dot{width:13px;height:13px;border-radius:50%;background:#E7E5E4}
+  .bar span{margin-left:16px}
+  .msgs{padding:40px 56px;display:flex;flex-direction:column;gap:28px}
+  .u{align-self:flex-end;background:var(--bg2);border-radius:24px 24px 6px 24px;padding:20px 28px;font:500 30px/1.4 Inter;max-width:78%}
+  .a{display:flex;gap:20px;font:400 30px/1.5 Inter;color:var(--ink)}
+  .av{width:44px;height:44px;border-radius:12px;background:var(--acc);flex:none;margin-top:4px;position:relative}
+  .av:after{content:"";position:absolute;inset:12px;border-radius:50%;border:3px solid #fff;border-right-color:transparent}
+  mark{background:var(--acc-soft);color:var(--acc-ink);padding:0 8px;border-radius:8px;font-weight:600}
+  .caret{display:inline-block;width:3px;height:1.05em;background:var(--acc);vertical-align:-.15em;margin-left:4px}
+  .input{position:absolute;left:0;right:0;bottom:0;margin:28px 40px;border:1.5px solid var(--line);border-radius:22px;padding:22px 28px;font:400 30px Inter;color:var(--ink);display:flex;align-items:center;gap:14px;background:#fff}
+  .send{margin-left:auto;width:52px;height:52px;border-radius:14px;background:var(--ink);display:grid;place-items:center;color:#fff;font:700 26px Inter}
+  .chip{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font:500 22px Inter;color:var(--ink2)}
+  .chip i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+  .cursor{position:absolute;width:34px;height:34px}
+  .ring{position:absolute;width:86px;height:86px;border-radius:50%;border:3px solid var(--acc);opacity:.35}
+
+  /* chart card */
+  .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 30px}
+  .bars{display:flex;align-items:flex-end;gap:26px;height:230px;margin-top:18px;border-bottom:1.5px solid var(--line)}
+  .bars div{flex:1;border-radius:10px 10px 0 0;background:#E9E3F3;position:relative}
+  .bars div.hi{background:var(--acc)}
+  .bars div span{position:absolute;top:-36px;left:0;right:0;text-align:center;font:600 22px Inter;color:var(--ink2)}
+  .axis{display:flex;gap:26px;margin-top:10px}
+  .axis span{flex:1;text-align:center;font:500 20px Inter;color:var(--ink3)}
+  .sql{font:400 21px/1.55 "DejaVu Sans Mono",monospace;background:#1C1917;color:#E7E5E4;border-radius:16px;padding:20px 24px}
+  .sql b{color:#C4A5F0;font-weight:400}
+  .big{font:800 132px/1 "Inter Display",Inter;letter-spacing:-.04em}
+  .h1{font:700 76px/1.12 "Inter Display",Inter;letter-spacing:-.025em}
+  .muted{color:var(--ink3)}
+</style>
+</head>
+<body>
+
+<!-- F1 HOOK: câu hỏi gõ vào ô chat -->
+<div class="label">F1 · Hook: câu hỏi gõ vào ô chat, chưa trả lời (mọi tầng)</div>
+<div class="frame" id="f1">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Tuấn LA Lab · Data mỗi tuần</div>
+  <div style="position:absolute;left:50%;top:300px;transform:translateX(-50%);text-align:center;width:1300px">
+    <div class="chip" style="margin-bottom:34px"><i></i>Câu sếp hỏi lúc 9 giờ sáng thứ Hai</div>
+    <div class="h1" style="font-size:84px">“Doanh thu tháng này<br>là bao nhiêu?”</div>
+  </div>
+  <div class="win" style="left:50%;transform:translateX(-50%);top:640px;width:1180px;height:130px;border-radius:26px">
+    <div class="input" style="margin:0;border:none;height:100%;border-radius:26px">
+      <span>Doanh thu tháng 11 theo kênh bán<span class="caret"></span></span><div class="send">↑</div>
+    </div>
+  </div>
+  <div class="cap">Ba phòng, <b>ba con số</b>. Con số nào đúng?</div>
+</div>
+
+<!-- F2 STREAMING: trả lời chảy ra từng chữ -->
+<div class="label">F2 · Giải thích: câu trả lời chảy ra từng chữ, từ khoá tô tím (T1 kiến thức)</div>
+<div class="frame" id="f2">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Phân Tích Dữ Liệu</div>
+  <div class="win" style="left:260px;top:150px;width:1400px;height:800px">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Trung bình nói dối thế nào?</span></div>
+    <div class="msgs">
+      <div class="u">Lương trung bình phòng mình 35 triệu, sao ai cũng kêu thấp?</div>
+      <div class="a"><div class="av"></div><div>
+        Vì <mark>trung bình</mark> bị kéo bởi một hai người lương rất cao.<br>
+        9 người nhận 15 triệu, 1 người nhận 215 triệu: trung bình ra <b>35 triệu</b>,<br>
+        nhưng <mark>trung vị</mark> chỉ <b>15 triệu</b>. Đó mới là con số đa số cảm thấy<span class="caret"></span>
+      </div></div>
+    </div>
+  </div>
+  <div class="cap">Hỏi <b>trung bình</b> thì nhớ hỏi thêm <b>trung vị</b></div>
+</div>
+
+<!-- F3 ARTIFACT: câu trả lời sinh chart + định nghĩa metric -->
+<div class="label">F3 · Beat sản phẩm: trả lời kèm chart + định nghĩa metric dùng chung (T2/T3)</div>
+<div class="frame" id="f3">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Demo thật · dữ liệu minh hoạ</div>
+  <div class="win" style="left:120px;top:140px;width:1680px;height:820px">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>semanio · Workspace Bán hàng</span></div>
+    <div class="msgs" style="padding-top:30px">
+      <div class="u">Doanh thu tháng 11 theo kênh bán</div>
+      <div class="a"><div class="av"></div><div style="flex:1">
+        <div style="margin-bottom:18px">Tháng 11 doanh thu thuần đạt <b>4,82 tỷ</b>, kênh TikTok Shop dẫn đầu.</div>
+        <div style="display:flex;gap:26px">
+          <div class="card" style="flex:1.35">
+            <div style="font:600 24px Inter">Doanh thu thuần theo kênh · T11</div>
+            <div class="bars"><div class="hi" style="height:88%"><span>1,9 tỷ</span></div><div style="height:62%"><span>1,3 tỷ</span></div><div style="height:46%"><span>0,96 tỷ</span></div><div style="height:30%"><span>0,63 tỷ</span></div></div>
+            <div class="axis"><span>TikTok Shop</span><span>Shopee</span><span>Cửa hàng</span><span>Website</span></div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:18px">
+            <div class="card" style="border-color:#D9C8F2;background:#FBF8FF">
+              <div style="font:600 22px Inter;color:var(--acc-ink);margin-bottom:8px">◆ Định nghĩa đang dùng: Doanh thu thuần</div>
+              <div style="font:400 22px/1.5 Inter;color:var(--ink2)">Đơn đã giao · trừ hoàn/huỷ · trừ voucher sàn · không gồm phí ship</div>
+            </div>
+            <div class="sql"><b>SELECT</b> channel, <b>SUM</b>(net_revenue)<br><b>FROM</b> orders_delivered<br><b>WHERE</b> month = '2026-11'<br><b>GROUP BY</b> channel</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <svg class="cursor" style="left:1690px;top:500px" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#0C0A09" stroke="#fff" stroke-width="1.5"/></svg>
+  <div class="ring" style="left:1664px;top:474px"></div>
+</div>
+
+<!-- F4 CON SỐ LỚN: nhịp nhấn giữa các đoạn chat -->
+<div class="label">F4 · Nhịp nhấn: một con số / một câu, nền sạch (thay kinetic dày đặc cũ)</div>
+<div class="frame" id="f4">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Kiến Thức Nền Tảng</div>
+  <div style="position:absolute;left:200px;top:300px">
+    <div class="chip" style="margin-bottom:36px"><i></i>18% → 22%</div>
+    <div class="big">+4 điểm %</div>
+    <div class="h1" style="font-size:64px;margin-top:26px;color:var(--ink2)">chứ không phải <span style="color:var(--acc);text-decoration:line-through;text-decoration-thickness:6px">tăng 4%</span></div>
+  </div>
+  <div class="card" style="position:absolute;right:200px;top:330px;width:560px;padding:34px">
+    <div style="font:500 24px Inter;color:var(--ink3);margin-bottom:12px">Tăng tương đối</div>
+    <div style="font:700 72px Inter;color:var(--ink)">+22%</div>
+    <div style="height:1px;background:var(--line);margin:24px 0"></div>
+    <div style="font:500 24px Inter;color:var(--ink3);margin-bottom:12px">Tăng tuyệt đối</div>
+    <div style="font:700 72px Inter;color:var(--acc)">+4 điểm</div>
+  </div>
+  <div class="cap">Hai cách nói, <b>hai câu chuyện khác nhau</b></div>
+</div>
+
+<!-- F5 SHORT 9:16 -->
+<div class="label">F5 · Short 9:16: cùng ô chat, xếp dọc, phụ đề to</div>
+<div class="frame v" id="f5">
+  <div class="grain"></div>
+  <div class="wm" style="left:60px;top:70px"><i></i>Semanio</div>
+  <div style="position:absolute;left:60px;right:60px;top:220px" class="h1">AI viết SQL<br>mà <span style="color:var(--acc)">bịa cả cột</span>?</div>
+  <div class="win" style="left:60px;right:60px;top:560px;height:560px">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <div class="msgs" style="padding:34px 36px">
+      <div class="u" style="max-width:90%">Top 5 khách VIP quý này</div>
+      <div class="a"><div class="av"></div><div style="flex:1">
+        <div class="sql" style="font-size:24px"><b>SELECT</b> name, <b>SUM</b>(amount)<br><b>FROM</b> customers<br><b>WHERE</b> <span style="background:#7F1D1D;color:#FECACA;padding:0 6px;border-radius:6px">is_vip = 1</span><br><b>LIMIT</b> 5</div>
+        <div style="margin-top:20px;font:500 28px/1.45 Inter;color:var(--bad)">Cột <b>is_vip</b> không tồn tại trong dữ liệu của bạn.</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="cap" style="bottom:560px;font-size:40px;white-space:normal;width:900px;text-align:center">AI không biết <b>“VIP” của bạn</b> nghĩa là gì</div>
+</div>
+
+</body>
+</html>

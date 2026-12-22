@@ -104,3 +104,48 @@ Khi đủ throughput (≥1 render/tuần ổn định) thì mở tiếp kho 30 s
 - **Show tính năng chưa có:** mất niềm tin nhanh hơn mọi thứ. Chỉ quay cái đang chạy.
 - **Throughput render:** chỉ máy anh render được. Nếu quá một buổi/video thì ưu tiên Short trước long-form.
 - **Credit voice:** sửa script sau khi đã voice nghĩa là phải re-voice. Chốt script (bước 3) xong mới voice.
+
+---
+
+## 8. Style video mới: "chat-first" giống các tool chatbot (chốt hướng 2026-12-22)
+
+**Khung hình mẫu:** `style-frames/index.html` + `f1.png`…`f5.png` (thư mục cạnh file này).
+
+### Các tool chatbot làm video thế nào (điểm chung, không chép riêng hãng nào)
+- Nền sáng, trung tính, nhiều khoảng trắng. Một màu nhấn duy nhất.
+- **Ô chat là nhân vật chính:** câu hỏi gõ từng chữ có con trỏ → câu trả lời chảy ra từng chữ → sinh ra "sản phẩm" (chart, bảng, code).
+- Giao diện thật hoặc bám sát giao diện thật, cửa sổ bo góc + bóng mềm, camera zoom/pan chậm vào chỗ cần xem.
+- Chữ trên màn hình ít, phông sans hiện đại, motion tiết chế. Kết bằng tên sản phẩm/logo.
+- Theo khảo sát 86 explainer AI năm 2026 (ADVIDS): 70/86 mở bằng một dòng chữ hoặc một cảnh chứ không mở thẳng vào UI, và 65/86 kết bằng tên sản phẩm.
+
+### Áp vào kênh: đổi gì so với kit hiện tại
+| | Kit cũ | Style mới |
+|---|---|---|
+| Nền | Tối `#0A0A0A`, lưới dashboard | Sáng `#FAFAF9` + vầng tím rất nhạt (light mode của app) |
+| Thiết bị kể chính | Kinetic typography dày, icon Lottie | **Ô chat**: hỏi → trả lời chảy chữ → chart/định nghĩa/SQL |
+| Màu nhấn | Xanh `#227FE1` + nhiều màu chart | Tím brand `#783ABF` duy nhất; đỏ chỉ cho "sai" |
+| Phông | | Inter / Inter Display, số to đậm |
+| Motion | Fade-up, glow, nhiều hiệu ứng | Gõ chữ, stream chữ, zoom camera, con trỏ click. Ít hiệu ứng |
+| Phụ đề | | Viên thuốc trắng ở đáy, 1 cụm in đậm |
+
+Vì sao hợp mục tiêu bán hàng: khi mọi video, kể cả video kiến thức T1, đều kể bằng ô chat thì người xem quen mặt giao diện Semanio từ trước khi tới video demo. Niềm tin và nhu cầu dồn vào cùng một hình ảnh.
+
+### 5 loại cảnh (thay bộ scene cũ)
+| Mã | Cảnh | Dùng ở | File mẫu |
+|---|---|---|---|
+| F1 | **Hook**: câu hỏi lớn + ô nhập đang gõ | Mở mọi video | f1.png |
+| F2 | **Giải thích**: hội thoại, trả lời stream, từ khoá tô tím | T1 | f2.png |
+| F3 | **Beat sản phẩm**: trả lời kèm chart + thẻ "Định nghĩa đang dùng" + SQL, con trỏ click | T2/T3 | f3.png |
+| F4 | **Nhịp nhấn**: một con số / một so sánh, nền sạch | Chuyển đoạn | f4.png |
+| F5 | **Short 9:16**: cùng ô chat xếp dọc, tiêu đề to phía trên | Short | f5.png |
+
+### Luật riêng
+- Không dùng logo, hình "orb", ngôi sao hay màu đặc trưng của hãng khác. Chỉ mượn **ngữ pháp** chung của thể loại.
+- Cảnh F3 phải bám giao diện **thật** của app Semanio. Nếu app khác mockup thì sửa mockup, không sửa app trong video. Số liệu ghi "dữ liệu minh hoạ".
+- Kit cũ (dark + kinetic) giữ cho 2 video đã render. Video mới dùng style mới. Không trộn hai style trong một video.
+
+### Việc kỹ thuật (làm trong engine `blog2video`, máy local)
+1. Thêm theme `light-chat` vào `video.config.json` (token màu + phông như trên).
+2. Thêm component kit: `ChatWindow`, `PromptTyping` (gõ theo timings), `StreamAnswer` (chảy chữ theo word timings đã có từ `align`), `ArtifactChart`, `MetricDefCard`, `SqlBlock`, `CameraZoom`, `Cursor`.
+3. Thêm loại cảnh F1–F5 vào schema `scenes.json`. Viết lại scenes cho video đầu tiên (`google-sheets-dung-tran`) làm mẫu, duyệt Studio rồi mới nhân rộng.
+4. Thumbnail: thêm layout `chat` (câu hỏi lớn + ô chat) bên cạnh `mockup`.

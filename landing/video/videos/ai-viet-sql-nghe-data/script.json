@@ -23,7 +23,7 @@
     },
     {
       "id": "05",
-      "text": "Mình loay hoay với chuyện này lâu lắm rồi, suốt cả loạt bài blog vừa qua, rồi thành ý tưởng cho thứ mình đang xây, Semantix.\nNhưng cái lõi không nằm ở công cụ. Nó nằm ở tư duy: dạy AI ngữ cảnh trước, để nó hết chỗ mà bịa.\nVà đó đúng là thứ kênh này sắp làm. Mỗi tuần, mình gỡ một khái niệm data, gọn trong vài phút. Toàn chuyện công sở Việt mình gặp thật.\nSợi chỉ đỏ chỉ có một: ngữ cảnh là vua."
+      "text": "Mình loay hoay với chuyện này lâu lắm rồi, suốt cả loạt bài blog vừa qua, rồi thành ý tưởng cho thứ mình đang xây, Semanio.\nNhưng cái lõi không nằm ở công cụ. Nó nằm ở tư duy: dạy AI ngữ cảnh trước, để nó hết chỗ mà bịa.\nVà đó đúng là thứ kênh này sắp làm. Mỗi tuần, mình gỡ một khái niệm data, gọn trong vài phút. Toàn chuyện công sở Việt mình gặp thật.\nSợi chỉ đỏ chỉ có một: ngữ cảnh là vua."
     },
     {
       "id": "07",
@@ -33,8 +33,8 @@
   "shortOutro": "Tóm lại: AI viết SQL nhanh hơn bạn, đúng. Nhưng nó không biết doanh thu công ty bạn tính kiểu gì, còn bịa ra cột không tồn tại.\nNghề data đang dịch từ viết query sang định nghĩa ngữ cảnh. Xem đầy đủ trên YouTube, theo dõi để không bỏ lỡ nhé.",
   "pron": [
     {
-      "word": "Semantix",
-      "say": "Sơ-men-tích"
+      "word": "Semanio",
+      "say": "Xê-ma-ni-ô"
     },
     {
       "word": "SQL",

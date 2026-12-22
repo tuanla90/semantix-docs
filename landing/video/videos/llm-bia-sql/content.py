@@ -3,8 +3,8 @@
 # Tông: "đàn anh sư phạm giảng cho đàn em ở quán cà phê" — mộc, thẳng, hơi tự trào (xem STYLE.md §TÔNG GIỌNG).
 #   Thesis: ảo giác không phải lỗi model dở, mà là bản chất LLM đoán token. Cách chặn không phải tìm AI
 #   thông minh hơn, mà THU HẸP không gian để AI hết chỗ bịa. Bối cảnh ví dụ dùng Hà Nội, KHÔNG nêu tên
-#   công ty thật (dùng "một ngân hàng"). Brand-light: chỉ 1 beat chạm Semantix, định vị bằng phủ định.
-# "context"/định nghĩa nghiệp vụ là lõi. "Semantix" giữ nguyên chính tả trên màn hình.
+#   công ty thật (dùng "một ngân hàng"). Brand-light: chỉ 1 beat chạm Semanio, định vị bằng phủ định.
+# "context"/định nghĩa nghiệp vụ là lõi. "Semanio" giữ nguyên chính tả trên màn hình.
 # "\n" = nhịp ngắt nghỉ. [tag] = delivery cue ElevenLabs v3, đặt ngay trước câu cần đổi giọng (gen_audio strip trước caption; xem BLOG-TO-VIDEO.md §B4).
 # Short = beat "00" (hook "AI bịa cả cột") + "short-outro".
 # TRẠNG THÁI: chưa render, chưa gen audio — chỉ script voiceover để duyệt trong Studio trước.
@@ -56,7 +56,7 @@ BEATS = {
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng), caption giữ CHÍNH TẢ GỐC.
 # Các mục dưới là PHỎNG ĐOÁN — đọc to bản TTS, nghe chỗ nào lạ thì sửa lại (xem BLOG-TO-VIDEO.md §B3.6).
 PRON = {
-    "Semantix": "Sơ-men-tích",   # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
+    "Semanio": "Xê-ma-ni-ô",   # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
     "SQL": "ét-quèo",            # tránh TTS đánh vần S-Q-L rời rạc; tắt nếu nghe đã ổn
     "LLM": "eo-eo-em",           # tránh đánh vần rời; chỉnh nếu nghe lạ
     "VIP": "víp",                # đọc liền, tránh đánh vần V-I-P

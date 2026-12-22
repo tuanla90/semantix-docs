@@ -3,8 +3,8 @@
 # Đây là VIDEO CÁ NHÂN (không port từ blog): kể THẬT 3 lý do nghỉ hơn 1 năm + cú pivot công cụ→tư duy.
 #   Fact đã chốt với user (2026-06-29): (1) đón em bé, quay video sợ làm bé thức → chuyển sang VIẾT BLOG;
 #   (2) AI đổi quá nhanh, vẫn cập nhật đều nhưng cần thời gian thử & tiêu hoá; (3) bí chỗ đứng nghề DA/BI
-#   khi AI viết SQL giỏi, đến khi nhận ra lời giải = NGỮ CẢNH (context) → ý tưởng Semantix → đổi hướng kênh.
-#   "context" dịch = "ngữ cảnh"; "Semantix" giữ nguyên. Slogan kết: "ngữ cảnh là vua".
+#   khi AI viết SQL giỏi, đến khi nhận ra lời giải = NGỮ CẢNH (context) → ý tưởng Semanio → đổi hướng kênh.
+#   "context" dịch = "ngữ cảnh"; "Semanio" giữ nguyên. Slogan kết: "ngữ cảnh là vua".
 # "\n" = nhịp ngắt nghỉ dramatic. Short = beat "00" + "short-outro".
 
 ORDER = ["00", "01", "02", "03", "04", "05", "07"]
@@ -37,7 +37,7 @@ BEATS = {
 "04":
 "Cho tới khi mình chạm vào một thứ mà AI không tự làm được: ngữ cảnh. Cái bối cảnh nghiệp vụ của riêng bạn.\n"
 "AI viết được câu query. Nhưng nó không biết doanh thu công ty bạn tính gồm ship hay chưa, là chốt đơn hay đã thu tiền về.\n"
-"Cái đó, chỉ người hiểu nghề mới cấp được. Và đó cũng là điều mình nung nấu suốt loạt bài blog vừa rồi, rồi thành ý tưởng cho thứ mình đang xây, Semantix.\n"
+"Cái đó, chỉ người hiểu nghề mới cấp được. Và đó cũng là điều mình nung nấu suốt loạt bài blog vừa rồi, rồi thành ý tưởng cho thứ mình đang xây, Semanio.\n"
 "[excited] Hiểu ra điều đó, mình biết: kênh này phải đổi hướng.",
 
 "05":
@@ -60,7 +60,7 @@ BEATS = {
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng), caption giữ CHÍNH TẢ GỐC.
 # Các mục dưới là PHỎNG ĐOÁN — đọc to bản TTS, nghe chỗ nào lạ thì sửa lại (xem BLOG-TO-VIDEO.md §B3.6).
 PRON = {
-    "Semantix": "Sơ-men-tích",   # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
+    "Semanio": "Xê-ma-ni-ô",   # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
     # "SQL": "ét-quèo",          # bật nếu TTS đánh vần S-Q-L rời rạc
 }
 

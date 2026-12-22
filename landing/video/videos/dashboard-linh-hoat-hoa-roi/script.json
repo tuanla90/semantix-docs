@@ -23,7 +23,7 @@
     },
     {
       "id": "05",
-      "text": "Looker Studio không có lỗi gì hết. Dashboard cũng vậy, vẫn tuyệt cho thứ mình theo dõi đều đặn.\nCái trần nó đụng phải nằm ở chỗ khác: thêm bao nhiêu nút bấm, thêm bao nhiêu tính năng... cũng không thay được cái tư duy nằm phía sau câu hỏi.\nVà đó đúng là thứ mình đang nung nấu khi xây Semantix: để người ta hỏi thẳng bằng tiếng Việt, còn ngữ cảnh thì cài sẵn bên dưới, một lần.\n[excited] Tính năng thì ai cũng cộng thêm được. Thứ khó cộng, là tư duy."
+      "text": "Looker Studio không có lỗi gì hết. Dashboard cũng vậy, vẫn tuyệt cho thứ mình theo dõi đều đặn.\nCái trần nó đụng phải nằm ở chỗ khác: thêm bao nhiêu nút bấm, thêm bao nhiêu tính năng... cũng không thay được cái tư duy nằm phía sau câu hỏi.\nVà đó đúng là thứ mình đang nung nấu khi xây Semanio: để người ta hỏi thẳng bằng tiếng Việt, còn ngữ cảnh thì cài sẵn bên dưới, một lần.\n[excited] Tính năng thì ai cũng cộng thêm được. Thứ khó cộng, là tư duy."
     },
     {
       "id": "07",
@@ -33,8 +33,8 @@
   "shortOutro": "Mình từng tự hào vì cái dashboard cho chọn mọi thứ. Rồi user mở lên, ngơ ngác, dùng một lần rồi bỏ.\nBài học: linh hoạt quá hoá rối. Cái họ thiếu không phải nút bấm, mà là ngữ cảnh. Bản đầy đủ trên YouTube nhé.",
   "pron": [
     {
-      "word": "Semantix",
-      "say": "Sơ-men-tích"
+      "word": "Semanio",
+      "say": "Xê-ma-ni-ô"
     },
     {
       "word": "Looker Studio",

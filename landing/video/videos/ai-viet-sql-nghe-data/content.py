@@ -6,7 +6,7 @@
 #   Lời giải = NGỮ CẢNH (context) → đây chính là thứ series "mỗi tuần một khái niệm" sẽ dạy → hiệu triệu.
 #   Nguồn: blog chuyen-nghe-data-analyst, llm-bia-sql, semantic-layer.
 # Giọng ĐIỀM ĐẠM, mở ra cơ hội — KHÔNG hù doạ kiểu "AI cướp việc".
-# "context" dịch = "ngữ cảnh"; "Semantix" giữ nguyên. Slogan kết: "ngữ cảnh là vua".
+# "context" dịch = "ngữ cảnh"; "Semanio" giữ nguyên. Slogan kết: "ngữ cảnh là vua".
 # "\n" = nhịp ngắt nghỉ dramatic. Short = beat "02" (đoạn "AI thay thế DA?") + "short-outro".
 
 ORDER = ["00", "01", "02", "03", "04", "05", "07"]
@@ -43,7 +43,7 @@ BEATS = {
 "Còn bạn? Bạn lo phần ý nghĩa. Đo cái gì, trong bối cảnh nào, để ra quyết định gì.",
 
 "05":
-"Mình loay hoay với chuyện này lâu lắm rồi, suốt cả loạt bài blog vừa qua, rồi thành ý tưởng cho thứ mình đang xây, Semantix.\n"
+"Mình loay hoay với chuyện này lâu lắm rồi, suốt cả loạt bài blog vừa qua, rồi thành ý tưởng cho thứ mình đang xây, Semanio.\n"
 "Nhưng cái lõi không nằm ở công cụ. Nó nằm ở tư duy: dạy AI ngữ cảnh trước, để nó hết chỗ mà bịa.\n"
 "Và đó đúng là thứ kênh này sắp làm. Mỗi tuần, mình gỡ một khái niệm data, gọn trong vài phút. Toàn chuyện công sở Việt mình gặp thật.\n"
 "Sợi chỉ đỏ chỉ có một: ngữ cảnh là vua.",
@@ -62,7 +62,7 @@ BEATS = {
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng), caption giữ CHÍNH TẢ GỐC.
 # Các mục dưới là PHỎNG ĐOÁN — đọc to bản TTS, nghe chỗ nào lạ thì sửa lại (xem BLOG-TO-VIDEO.md §B3.6).
 PRON = {
-    "Semantix": "Sơ-men-tích",   # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
+    "Semanio": "Xê-ma-ni-ô",   # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
     "SQL": "ét-quèo",            # tránh TTS đánh vần S-Q-L rời rạc; tắt nếu nghe đã ổn
     "VIP": "víp",                # đọc liền, tránh đánh vần V-I-P
     # "database": "đây-ta-bây",  # bật nếu TTS đọc kiểu Anh nặng
@@ -75,7 +75,7 @@ TONE = {
 "02": "Bắt đầu lật ngược; 'Nhưng khoan' nhấn; 'cột đó không hề tồn tại. Nó tự bịa ra' đọc chắc, hơi ngỡ ngàng; câu chốt điềm tĩnh. [BEAT SHORT-ABLE — hook 'AI thay thế DA?']",
 "03": "Điềm đạm, sáng dần; loạt câu hỏi 'trừ chiết khấu chưa?...' đọc dồn nhịp; 'Đó là phần của bạn' chắc nịch, trao quyền.",
 "04": "Nhẹ nhõm, mở ra cơ hội; 'Nghề data không chết. Nó đang dịch chuyển' đọc rõ, lạc quan; ấm.",
-"05": "Quyết đoán, ấm, truyền cảm hứng; chạm Semantix nhẹ (brand-light), không brochure; 'ngữ cảnh là vua' đọc chậm, đóng đinh.",
+"05": "Quyết đoán, ấm, truyền cảm hứng; chạm Semanio nhẹ (brand-light), không brochure; 'ngữ cảnh là vua' đọc chậm, đóng đinh.",
 "07": "Ấm áp, hiệu triệu, mời gọi vào series; 'thứ AI không lấy được của bạn' nhấn; câu hỏi mở đọc thân mật.",
 "short-outro": "Gọn, dứt khoát; 'bịa ra cột không tồn tại' nhấn nhẹ; 'ngữ cảnh' đóng đinh.",
 }

@@ -19,7 +19,7 @@
     },
     {
       "id": "04",
-      "text": "Cho tới khi mình chạm vào một thứ mà AI không tự làm được: ngữ cảnh. Cái bối cảnh nghiệp vụ của riêng bạn.\nAI viết được câu query. Nhưng nó không biết doanh thu công ty bạn tính gồm ship hay chưa, là chốt đơn hay đã thu tiền về.\nCái đó, chỉ người hiểu nghề mới cấp được. Và đó cũng là điều mình nung nấu suốt loạt bài blog vừa rồi, rồi thành ý tưởng cho thứ mình đang xây, Semantix.\n[excited] Hiểu ra điều đó, mình biết: kênh này phải đổi hướng."
+      "text": "Cho tới khi mình chạm vào một thứ mà AI không tự làm được: ngữ cảnh. Cái bối cảnh nghiệp vụ của riêng bạn.\nAI viết được câu query. Nhưng nó không biết doanh thu công ty bạn tính gồm ship hay chưa, là chốt đơn hay đã thu tiền về.\nCái đó, chỉ người hiểu nghề mới cấp được. Và đó cũng là điều mình nung nấu suốt loạt bài blog vừa rồi, rồi thành ý tưởng cho thứ mình đang xây, Semanio.\n[excited] Hiểu ra điều đó, mình biết: kênh này phải đổi hướng."
     },
     {
       "id": "05",
@@ -33,8 +33,8 @@
   "shortOutro": "Mình nghỉ quay hơn một năm: vì con nhỏ, vì AI đổi nhanh quá phải thử cho kịp, và vì đi tìm lại chỗ đứng cho nghề data.\nCâu trả lời gói gọn trong một từ: ngữ cảnh. Xem đầy đủ trên YouTube, theo dõi để không bỏ lỡ nhé.",
   "pron": [
     {
-      "word": "Semantix",
-      "say": "Sơ-men-tích"
+      "word": "Semanio",
+      "say": "Xê-ma-ni-ô"
     }
   ]
 }

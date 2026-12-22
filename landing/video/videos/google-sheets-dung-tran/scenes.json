@@ -449,7 +449,7 @@
     ]
   },
   "05": {
-    "bg": "SEMANTIX",
+    "bg": "SEMANIO",
     "holdSec": 1.0,
     "moments": [
       {
@@ -467,7 +467,7 @@
           {
             "el": "text",
             "size": 5,
-            "value": "Mình đang xây một thứ tên[br][purple:Semantix], đi đúng từ chỗ đau này."
+            "value": "Mình đang xây một thứ tên[br][purple:Semanio], đi đúng từ chỗ đau này."
           }
         ]
       },

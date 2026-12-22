@@ -597,7 +597,7 @@
     ]
   },
   "06": {
-    "bg": "SEMANTIX · ĐỨNG TRÊN VAI",
+    "bg": "SEMANIO · ĐỨNG TRÊN VAI",
     "holdSec": 1.5,
     "moments": [
       {
@@ -614,7 +614,7 @@
           },
           {
             "el": "text",
-            "value": "Hiểu ra điều đó, mình ngồi xuống[br]tự xây [accent:Semantix].",
+            "value": "Hiểu ra điều đó, mình ngồi xuống[br]tự xây [accent:Semanio].",
             "size": 5
           }
         ]

@@ -43,7 +43,7 @@ BEATS = {
 }
 
 PRON = {
-"Semantix": "Xê-man-tít",
+"Semanio": "Xê-ma-ni-ô",
 "dashboard": "đát-bo",
 "sale": "xây",
 }

@@ -2,7 +2,7 @@
 
 > **Mục tiêu đã chốt (user, 2026-12-22):** video chia sẻ kiến thức data → khán giả **tin** Tuấn hiểu nghề → nhận ra **nhu cầu** → tìm tới sản phẩm **Semanio**. **Remotion là định dạng chính.** Deck facecam (`content-deck`) chỉ là phương án phụ, không vào lịch.
 > File này thay cho cách đọc rời `VIDEO_PLAN.md`, `PLAN-VIDEO-CAU-NOI.md` và `SHIP-ORDER.md`. Ba file đó giữ làm tư liệu kỹ thuật và lịch sử.
-> ⚠️ **Tên sản phẩm:** repo, script và voice đều đang ghi **"Semantix"** (đọc "Sơ-men-tích"). Nếu tên chính thức là **Semanio** thì phải chạy việc đổi tên ở mục 6.1 trước khi render.
+> ✅ **Tên sản phẩm đã chốt: Semanio** (user xác nhận 2026-12-22, repo sản phẩm chính cũng đã đổi tên). Repo này còn ghi "Semantix" ở 408 file (146 bài blog), 8 script video và voice ("Sơ-men-tích"). Việc đổi tên ở mục 6.1 phải xong trước khi render.
 
 ---
 
@@ -90,7 +90,7 @@ Khi đủ throughput (≥1 render/tuần ổn định) thì mở tiếp kho 30 s
 
 ## 6. Việc cần làm ngay
 
-1. **Chốt tên sản phẩm.** Nếu là Semanio: sửa 28 chỗ trong 8 `content.py`, `STYLE.md`, `.PUBLISH.md` và từ điển phát âm `PRON`, rồi **re-voice đúng các beat đó** (`gen_audio.py <slug> <beat>`, ước tính vài nghìn credit). Làm **trước** khi render.
+1. **Đổi tên sang Semanio (đã chốt).** Phạm vi video: sửa 28 chỗ trong 8 `content.py`, `STYLE.md`, `.PUBLISH.md` và từ điển phát âm `PRON`, rồi **re-voice đúng các beat đó** (`gen_audio.py <slug> <beat>`, ước tính vài nghìn credit). Làm **trước** khi render. Cần chốt cách đọc cho `PRON`. Đổi tên trên toàn site (blog, landing, docs) là việc riêng, không nằm trong plan này.
 2. **Bổ sung khâu dựng scenes vào `video-pipeline`:** thêm phase "Scenes" để Claude tạo scenes.json từ content.py theo kit, giúp gỡ nút thắt cho 30 slug.
 3. **Sửa STYLE.md §4** theo mục 3 (ba tầng, luật beat sản phẩm), sửa `content-writer` cho script ghi tầng, beat sản phẩm và CTA.
 4. **Đưa 30 content.py batch 1–4 vào repo** (file nhẹ) để không mất. Voice/mp3 vẫn để local.

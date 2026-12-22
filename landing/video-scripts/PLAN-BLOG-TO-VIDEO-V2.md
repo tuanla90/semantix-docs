@@ -138,6 +138,16 @@ Vì sao hợp mục tiêu bán hàng: khi mọi video, kể cả video kiến th
 | F3 | **Beat sản phẩm**: trả lời kèm chart + thẻ "Định nghĩa đang dùng" + SQL, con trỏ click | T2/T3 | f3.png |
 | F4 | **Nhịp nhấn**: một con số / một so sánh, nền sạch | Chuyển đoạn | f4.png |
 | F5 | **Short 9:16**: cùng ô chat xếp dọc, tiêu đề to phía trên | Short | f5.png |
+| F6 | **So sánh 2 câu trả lời**: cùng câu hỏi, AI thiếu ngữ cảnh vs Semanio có định nghĩa | T2 (beat lật) | f6.png |
+| F7 | **AI hỏi lại**: câu hỏi mơ hồ → hỏi lại kèm lựa chọn, con trỏ chọn | T1/T2 | f7.png |
+| F8 | **Đang xử lý**: các bước hiện lần lượt (hiểu câu hỏi → dùng định nghĩa → chọn bảng → chạy) | T2/T3 | f8.png |
+| F9 | **Ba con số vênh**: ba phòng ba thẻ số, cùng một câu hỏi | Mở đầu T2 | f9.png |
+| F10 | **Bảng kết quả + gợi ý hỏi tiếp** | Demo T3 | f10.png |
+| F11 | **Sơ đồ khái niệm 3 tầng**: câu hỏi → lớp định nghĩa → nguồn dữ liệu | T1 | f11.png |
+| F12 | **Lời kể người thật**: ảnh Tuấn + 1 câu chuyện nghề THẬT (lấy từ author bible) | Mọi tầng, tạo niềm tin | f12.png |
+| F13 | **Outro + CTA**: logo, ô hỏi trống, một lời mời duy nhất | Cuối mọi video | f13.png |
+
+**Tần suất gợi ý trong một video 5–7 phút:** F1 ×1 mở · F2/F7 là thân bài (60–70% thời lượng) · F4 xen 2–3 lần làm nhịp · F9 hoặc F6 ×1 cho video T2 · F3/F8/F10 ×1 cho beat sản phẩm · F12 ×1 (≤ 1 lần) · F13 ×1 kết.
 
 ### Luật riêng
 - Không dùng logo, hình "orb", ngôi sao hay màu đặc trưng của hãng khác. Chỉ mượn **ngữ pháp** chung của thể loại.

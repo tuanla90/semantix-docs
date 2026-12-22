@@ -54,6 +54,27 @@
   .big{font:800 132px/1 "Inter Display",Inter;letter-spacing:-.04em}
   .h1{font:700 76px/1.12 "Inter Display",Inter;letter-spacing:-.025em}
   .muted{color:var(--ink3)}
+
+  /* --- bổ sung F6-F13 --- */
+  .col{display:flex;flex-direction:column;gap:22px}
+  .pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 24px;font:600 24px Inter;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .pill.on{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
+  .bad-tag{display:inline-block;font:600 20px Inter;color:var(--bad);background:#FEF2F2;border:1px solid #FECACA;border-radius:999px;padding:6px 16px}
+  .ok-tag{display:inline-block;font:600 20px Inter;color:var(--ok);background:#ECFDF5;border:1px solid #A7F3D0;border-radius:999px;padding:6px 16px}
+  .step{display:flex;align-items:center;gap:20px;font:500 30px Inter;color:var(--ink2)}
+  .step .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 22px Inter;flex:none}
+  .step.done .ic{background:#ECFDF5;color:var(--ok)}
+  .step.run .ic{border:4px solid var(--acc-soft);border-top-color:var(--acc)}
+  .step.wait{color:var(--ink3)} .step.wait .ic{border:3px dashed var(--line)}
+  .step.run{color:var(--ink)}
+  table.t{border-collapse:collapse;width:100%;font:400 26px Inter}
+  table.t th{font:600 21px Inter;color:var(--ink3);text-align:left;padding:14px 20px;border-bottom:1.5px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+  table.t td{padding:18px 20px;border-bottom:1px solid var(--line)}
+  table.t td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  table.t tr.hl td{background:var(--acc-soft)}
+  .node{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px 28px;font:600 28px Inter;text-align:center;box-shadow:var(--shadow)}
+  .node small{display:block;font:400 21px Inter;color:var(--ink3);margin-top:6px}
+  .node.core{border-color:var(--acc);background:var(--acc-soft);color:var(--acc-ink)}
 </style>
 </head>
 <body>
@@ -163,6 +184,181 @@
     </div>
   </div>
   <div class="cap" style="bottom:560px;font-size:40px;white-space:normal;width:900px;text-align:center">AI không biết <b>“VIP” của bạn</b> nghĩa là gì</div>
+</div>
+
+<!-- F6 SO SÁNH 2 CÂU TRẢ LỜI -->
+<div class="label">F6 · So sánh: cùng một câu hỏi, AI thiếu ngữ cảnh vs có ngữ cảnh (T2)</div>
+<div class="frame" id="f6">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Cùng một câu hỏi</div>
+  <div style="position:absolute;left:50%;transform:translateX(-50%);top:180px"><div class="u" style="max-width:none;font-size:34px">Tháng 11 khách mới tăng bao nhiêu?</div></div>
+  <div class="win" style="left:120px;top:330px;width:820px;height:500px">
+    <div class="bar"><span style="margin:0">AI chỉ thấy bảng dữ liệu</span></div>
+    <div class="msgs" style="padding:36px 40px"><div class="a"><div class="av" style="background:#A8A29E"></div><div>
+      Khách mới tháng 11 tăng <b>38%</b> so với tháng 10.<br><br>
+      <span style="color:var(--ink3);font-size:26px">Đếm mọi tài khoản tạo mới trong tháng.</span><br><br>
+      <span class="bad-tag">✕ Gồm cả 1.200 tài khoản tặng voucher, chưa mua gì</span>
+    </div></div></div>
+  </div>
+  <div class="win" style="left:980px;top:330px;width:820px;height:500px;border-color:#D9C8F2">
+    <div class="bar"><span style="margin:0;color:var(--acc-ink)">Semanio · có định nghĩa của công ty</span></div>
+    <div class="msgs" style="padding:36px 40px"><div class="a"><div class="av"></div><div>
+      Khách mới tháng 11 tăng <b>9%</b> so với tháng 10.<br><br>
+      <span style="color:var(--ink3);font-size:26px">“Khách mới” = có <b>đơn đầu tiên đã giao</b> trong tháng.</span><br><br>
+      <span class="ok-tag">✓ Đúng con số phòng kinh doanh đang báo cáo</span>
+    </div></div></div>
+  </div>
+  <div class="cap">Câu hỏi giống nhau. <b>Định nghĩa</b> khác nhau.</div>
+</div>
+
+<!-- F7 AI HỎI LẠI -->
+<div class="label">F7 · AI hỏi lại: câu hỏi mơ hồ thì hỏi lại kèm lựa chọn (T1/T2)</div>
+<div class="frame" id="f7">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Hỏi lại trước khi trả lời</div>
+  <div class="win" style="left:260px;top:190px;width:1400px;height:600px">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Workspace Bán hàng</span></div>
+    <div class="msgs">
+      <div class="u">Doanh thu tuần này so với tuần trước thế nào?</div>
+      <div class="a"><div class="av"></div><div>
+        Trước khi tính, mình hỏi lại một chút: <mark>“doanh thu”</mark> ở đây bạn muốn hiểu là gì?
+        <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:28px">
+          <span class="pill">Tổng tiền đơn đặt</span>
+          <span class="pill on">✓ Doanh thu thuần (đã giao, trừ hoàn)</span>
+          <span class="pill">Tiền đã về tài khoản</span>
+        </div>
+        <div style="margin-top:26px;font:400 24px Inter;color:var(--ink3)">Vào tuần sale, ba cách tính này có thể lệch nhau rất xa.</div>
+      </div></div>
+    </div>
+  </div>
+  <svg class="cursor" style="left:1010px;top:500px" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#0C0A09" stroke="#fff" stroke-width="1.5"/></svg>
+  <div class="ring" style="left:984px;top:474px"></div>
+  <div class="cap">Câu hỏi mơ hồ thì <b>hỏi lại</b>, đừng đoán</div>
+</div>
+
+<!-- F8 ĐANG XỬ LÝ -->
+<div class="label">F8 · Đang xử lý: các bước AI làm hiện lần lượt (show quy trình, tạo tin tưởng)</div>
+<div class="frame" id="f8">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Bên dưới một câu trả lời</div>
+  <div class="win" style="left:360px;top:200px;width:1200px;height:640px">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Workspace Bán hàng</span></div>
+    <div class="msgs">
+      <div class="u">Biên lợi nhuận gộp quý 3 theo ngành hàng</div>
+      <div class="a"><div class="av"></div><div class="col" style="gap:26px;margin-top:4px">
+        <div class="step done"><span class="ic">✓</span>Hiểu câu hỏi: biên lợi nhuận gộp · Q3/2026 · theo ngành hàng</div>
+        <div class="step done"><span class="ic">✓</span>Dùng định nghĩa <mark>Biên LN gộp</mark> đã duyệt (phòng Tài chính)</div>
+        <div class="step done"><span class="ic">✓</span>Chọn bảng: đơn đã giao, giá vốn theo lô</div>
+        <div class="step run"><span class="ic"></span>Đang chạy truy vấn trên 182.340 dòng…</div>
+        <div class="step wait"><span class="ic"></span>Vẽ biểu đồ và tóm tắt</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="cap">Thấy <b>từng bước</b> thì mới dám tin con số</div>
+</div>
+
+<!-- F9 BA CON SỐ VÊNH -->
+<div class="label">F9 · Nỗi đau: ba phòng, ba con số (mở đầu T2)</div>
+<div class="frame" id="f9">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Cuộc họp 9 giờ sáng thứ Hai</div>
+  <div style="position:absolute;left:0;right:0;top:170px;text-align:center" class="h1">Doanh thu tháng 11?</div>
+  <div style="position:absolute;left:150px;right:150px;top:390px;display:flex;gap:40px">
+    <div class="card" style="flex:1;padding:40px;transform:rotate(-1.5deg);box-shadow:var(--shadow)">
+      <div class="chip" style="margin-bottom:26px"><i style="background:#0EA5E9"></i>Kinh doanh</div>
+      <div style="font:800 86px Inter;letter-spacing:-.03em">5,61 tỷ</div>
+      <div style="font:400 24px Inter;color:var(--ink3);margin-top:14px">Tổng giá trị đơn đặt</div>
+    </div>
+    <div class="card" style="flex:1;padding:40px;margin-top:40px;box-shadow:var(--shadow)">
+      <div class="chip" style="margin-bottom:26px"><i style="background:#F59E0B"></i>Kế toán</div>
+      <div style="font:800 86px Inter;letter-spacing:-.03em">4,37 tỷ</div>
+      <div style="font:400 24px Inter;color:var(--ink3);margin-top:14px">Đã xuất hoá đơn</div>
+    </div>
+    <div class="card" style="flex:1;padding:40px;transform:rotate(1.5deg);box-shadow:var(--shadow)">
+      <div class="chip" style="margin-bottom:26px"><i style="background:#10B981"></i>Marketing</div>
+      <div style="font:800 86px Inter;letter-spacing:-.03em">4,82 tỷ</div>
+      <div style="font:400 24px Inter;color:var(--ink3);margin-top:14px">Đơn đã giao, trừ hoàn</div>
+    </div>
+  </div>
+  <div class="cap">Không ai tính sai. Mỗi người <b>một định nghĩa</b>.</div>
+</div>
+
+<!-- F10 BẢNG KẾT QUẢ + HỎI TIẾP -->
+<div class="label">F10 · Kết quả dạng bảng + gợi ý hỏi tiếp (demo T3)</div>
+<div class="frame" id="f10">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Demo thật · dữ liệu minh hoạ</div>
+  <div class="win" style="left:220px;top:140px;width:1480px;height:830px">
+    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Workspace Bán hàng</span></div>
+    <div class="msgs" style="padding-top:30px;gap:22px">
+      <div class="u">Sản phẩm nào bị hoàn nhiều nhất tháng này?</div>
+      <div class="a"><div class="av"></div><div style="flex:1">
+        <div style="margin-bottom:16px">Áo khoác gió nam bị hoàn nhiều nhất, <b>gần gấp đôi</b> mẫu đứng thứ hai.</div>
+        <div class="card" style="padding:8px 10px">
+        <table class="t">
+          <tr><th>Sản phẩm</th><th style="text-align:right">Đơn hoàn</th><th style="text-align:right">Tỉ lệ hoàn</th><th>Lý do chính</th></tr>
+          <tr class="hl"><td>Áo khoác gió nam</td><td class="n">412</td><td class="n" style="color:var(--bad)">18,4%</td><td>Sai size</td></tr>
+          <tr><td>Quần jean ống suông</td><td class="n">236</td><td class="n">9,1%</td><td>Sai size</td></tr>
+          <tr><td>Giày thể thao trắng</td><td class="n">198</td><td class="n">7,6%</td><td>Lỗi đường may</td></tr>
+          <tr><td>Túi đeo chéo da</td><td class="n">131</td><td class="n">5,2%</td><td>Khác ảnh</td></tr>
+        </table></div>
+      </div></div>
+    </div>
+    <div style="position:absolute;left:96px;bottom:34px;display:flex;gap:14px">
+      <span class="chip">↳ Bảng size áo khoác đang ghi gì?</span><span class="chip">↳ So với tháng trước</span><span class="chip">↳ Theo kênh bán</span>
+    </div>
+  </div>
+</div>
+
+<!-- F11 SƠ ĐỒ KHÁI NIỆM -->
+<div class="label">F11 · Sơ đồ khái niệm: giải thích cơ chế bằng 3 tầng, không chữ thừa (T1)</div>
+<div class="frame" id="f11">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Semantic layer là gì?</div>
+  <div style="position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;gap:40px">
+    <div class="u" style="max-width:none">Doanh thu thuần tháng 11?</div><div class="u" style="max-width:none">Khách mới theo kênh?</div><div class="u" style="max-width:none">Tỉ lệ hoàn tuần này?</div>
+  </div>
+  <svg style="position:absolute;left:0;top:0" width="1920" height="1080"><g stroke="#C4B5FD" stroke-width="3" fill="none" stroke-dasharray="8 8">
+    <path d="M610 250 C610 330 960 330 960 400"/><path d="M960 250 L960 400"/><path d="M1310 250 C1310 330 960 330 960 400"/>
+    <path d="M960 560 C960 640 520 640 520 720"/><path d="M960 560 L960 720"/><path d="M960 560 C960 640 1400 640 1400 720"/></g></svg>
+  <div class="node core" style="position:absolute;left:560px;width:800px;top:400px;padding:34px">Lớp định nghĩa chung<small style="color:var(--acc-ink)">Viết một lần, ai hỏi cũng dùng chung</small></div>
+  <div class="node" style="position:absolute;left:360px;width:320px;top:720px">Đơn hàng<small>Sàn TMĐT · POS</small></div>
+  <div class="node" style="position:absolute;left:800px;width:320px;top:720px">Kế toán<small>Hoá đơn · công nợ</small></div>
+  <div class="node" style="position:absolute;left:1240px;width:320px;top:720px">CRM<small>Khách hàng · kênh</small></div>
+  <div class="cap">Hỏi ở trên, <b>định nghĩa ở giữa</b>, dữ liệu ở dưới</div>
+</div>
+
+<!-- F12 LỜI KỂ CỦA TUẤN -->
+<div class="label">F12 · Lời kể người thật: ảnh + câu chuyện nghề (tạo niềm tin, mọi tầng)</div>
+<div class="frame" id="f12">
+  <div class="grain"></div>
+  <div class="wm"><i></i>Semanio</div><div class="tag">Chuyện nghề</div>
+  <div style="position:absolute;left:200px;top:250px;width:440px;height:560px;border-radius:32px;overflow:hidden;background:var(--acc-soft);box-shadow:var(--shadow)">
+    <img src="../../video/public/thumb/tuan-crop.png" style="width:100%;height:100%;object-fit:cover;object-position:top">
+  </div>
+  <div style="position:absolute;left:740px;right:200px;top:270px">
+    <div style="font:700 140px/0.6 'Inter Display';color:var(--acc)">“</div>
+    <div style="font:600 52px/1.3 'Inter Display';color:var(--ink2);letter-spacing:-.02em;margin-top:10px">[Chỗ đặt câu chuyện nghề THẬT của anh, 1–2 câu, lấy từ author bible. Đây chỉ là bố cục.]</div>
+    <div style="margin-top:44px;font:600 30px Inter">Lê Anh Tuấn</div>
+    <div style="font:400 26px Inter;color:var(--ink3);margin-top:6px">10+ năm làm dữ liệu · người xây Semanio</div>
+  </div>
+</div>
+
+<!-- F13 OUTRO / CTA -->
+<div class="label">F13 · Outro + CTA: logo, ô hỏi, một lời mời duy nhất (cuối mọi video)</div>
+<div class="frame" id="f13">
+  <div class="grain"></div>
+  <div style="position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:30px">
+    <div style="display:flex;align-items:center;gap:22px;font:800 96px 'Inter Display';letter-spacing:-.03em"><span class="av" style="width:96px;height:96px;border-radius:26px;margin:0"></span>Semanio</div>
+    <div style="font:500 38px Inter;color:var(--ink2)">Hỏi dữ liệu công ty bằng tiếng Việt. Con số khớp với cả phòng.</div>
+  </div>
+  <div class="win" style="left:50%;transform:translateX(-50%);top:560px;width:1100px;height:120px;border-radius:26px">
+    <div class="input" style="margin:0;border:none;height:100%;border-radius:26px;color:var(--ink3)">Hỏi bất cứ điều gì về dữ liệu của bạn…<div class="send" style="background:var(--acc)">↑</div></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:760px;display:flex;justify-content:center;gap:24px">
+    <span class="pill on" style="font-size:30px;padding:18px 34px">Dùng thử miễn phí · link ở mô tả</span>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font:500 24px Inter;color:var(--ink3)">Tuấn LA Lab · mỗi tuần một khái niệm data</div>
 </div>
 
 </body>

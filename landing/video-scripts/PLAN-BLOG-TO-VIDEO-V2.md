@@ -1,108 +1,106 @@
-# PLAN v2 — Chuyển blog thành video (làm lại, 2026-12-22)
+# PLAN v2 — Blog → video Remotion để tạo niềm tin và nhu cầu cho sản phẩm (2026-12-22)
 
-> Thay cho cách đọc rời `VIDEO_PLAN.md` + `PLAN-VIDEO-CAU-NOI.md` + `SHIP-ORDER.md`. Ba file đó giữ làm tư liệu; file này là bản điều phối hiện hành.
-> Lý do làm lại: dây chuyền render Remotion đã tốn ~93k credit voice từ tháng 7 mà mới ra **2 video mp4**. Tháng 8 đã rẽ sang deck tự bấm + facecam nhưng chưa có plan nối hai đường.
-
----
-
-## 1. Kho skill dựng video hiện có
-
-### Trong repo (`.claude/`)
-| Skill / workflow | Làm gì | Đầu ra | Ghi chú |
-|---|---|---|---|
-| `content-writer` | Blog → script văn nói theo giọng Tuấn | `video/videos/<slug>/content.py` + `<slug>.PUBLISH.md` | Đọc STYLE.md + BLOG-TO-VIDEO.md |
-| `video-pipeline` (workflow) | Batch slug → script → thumb.json → tự soát giọng (≤2 vòng) | content.py + thumb.json, điểm giọng | **Không** dựng scenes.json, không voice, không render |
-| `content-deck` | Blog đã chốt → deck HTML tự bấm + kịch bản nói (quay OBS, facecam) | `video-decks/<slug>/deck.html` + `kich-ban-noi.md` | Hướng mới nhất (08/2026); mẫu: `llm-bia-sql` |
-| `content-check` | QA giọng / NDA / SEO / build | Verdict | Dùng cho cả script |
-| `content-publish` | Gói đăng YouTube, thumbnail, checklist | `.PUBLISH.md` | Upload API `publishAt` **chưa dựng** |
-| `content-plan` | Rà tiến độ, gợi ý batch | Cập nhật plan | |
-| `stop-slop` | Gỡ văn AI | | Bắt buộc trước khi giao |
-
-### Engine `blog2video` (repo riêng, ngoài repo này)
-`landing/video/package.json` trỏ `"blog2video": "file:../../../blog2video"` = **bản local trên máy anh**. Lệnh: `scaffold · audio (ElevenLabs v3) · align · registry · studio · edit · thumb · build`.
-⚠️ Phiên cloud này **không thấy** repo engine (không có trên GitHub mà session truy cập được) → mọi bước render/voice chỉ chạy được trên máy anh.
-
-### Bên ngoài: Topview (MCP đã kết nối)
-Đã tra catalog 173 skill. Liên quan:
-- `blog-clip-talking-video-toolkit`: chuẩn hình cho clip nói trích từ blog dài.
-- `explainer-video-maker`: thư viện 16 style explainer (có style dựng data 3D).
-- `shorts-effects-maker-kinetic-type-style`: đắp hiệu ứng kinetic lên video **đã quay sẵn**, giữ lời và timing.
-- Canvas "article → video" + `topview_avatar_video` (avatar từ ảnh).
-
-**Đánh giá:** không thay được lõi. Tốn credit cho mỗi lần sinh, khó giữ giọng Việt và brand tím, còn avatar AI đi ngược quyết định "không uncanny" (VIDEO_PLAN §L). Chỉ đáng thử ở **một chỗ**: đắp kinetic cho Short cắt từ bản facecam (mục 4, bước 6), thử 1 clip trước khi dùng đều.
+> **Mục tiêu đã chốt (user, 2026-12-22):** video chia sẻ kiến thức data → khán giả **tin** Tuấn hiểu nghề → nhận ra **nhu cầu** → tìm tới sản phẩm **Semanio**. **Remotion là định dạng chính.** Deck facecam (`content-deck`) chỉ là phương án phụ, không vào lịch.
+> File này thay cho cách đọc rời `VIDEO_PLAN.md`, `PLAN-VIDEO-CAU-NOI.md` và `SHIP-ORDER.md`. Ba file đó giữ làm tư liệu kỹ thuật và lịch sử.
+> ⚠️ **Tên sản phẩm:** repo, script và voice đều đang ghi **"Semantix"** (đọc "Sơ-men-tích"). Nếu tên chính thức là **Semanio** thì phải chạy việc đổi tên ở mục 6.1 trước khi render.
 
 ---
 
-## 2. Tồn kho thật (quét repo 2026-12-22)
+## 1. Kho skill dựng video
 
-| Hạng mục | Số lượng | Ở đâu |
+| Khâu | Công cụ | Trạng thái |
 |---|---|---|
-| Blog live | 152 bài | `src/content/blog/` |
-| Slug có đủ content.py + scenes.json + thumb.json | 14 | `video/videos/` (đã commit) |
-| Có voice ElevenLabs | 44 (14 cũ + 30 batch 1–4) | `public/audio/` **trên máy anh**, không vào git |
-| content.py của 30 batch mới | 30 | **Không có trong repo**: cần anh xác nhận còn ở máy local |
-| Đã render mp4 | 2 (`metric-dimension-kpi`, `mot-nguon-su-that`) | `video/out/` local |
-| Gói `.PUBLISH.md` | 7 | `video-scripts/` |
-| Deck facecam | 2 (`llm-bia-sql`, `tro-lai`) | `video-decks/` |
-| Đã lên YouTube | 0 (theo plan) | |
+| Lên lịch | skill `content-plan` | Cần trỏ sang file này |
+| Blog → script | skill `content-writer`, workflow `video-pipeline` (batch: script, thumb.json, soát giọng) | Chạy tốt, điểm giọng 42–45/50 |
+| Script → voice | `blog2video audio` (ElevenLabs v3, voice clone, 0,5 credit/ký tự) | Chạy tốt, có retry |
+| Voice → timing | `blog2video align` | Chạy tốt |
+| Dựng cảnh | `blog2video scaffold` + `edit` (scenes.json, kit icon/chart/lottie) | **Nút thắt:** workflow không làm bước này |
+| Render 16:9 + 9:16 | `blog2video build` / `studio` | Chạy tốt, mới dùng cho 2 video |
+| Thumbnail | `blog2video thumb` (9 layout, có `mockup` giả lập màn sản phẩm) | Chạy tốt |
+| QA | skill `content-check`, `stop-slop` | |
+| Đóng gói + đăng | skill `content-publish` | Chưa có API upload |
+| Bên ngoài | Topview MCP (`explainer-video-maker`, `kinetic-type`, avatar) | **Không dùng cho lõi** (tốn credit, khó giữ giọng/brand). Có thể thử làm B-roll lẻ |
 
-**Nút thắt:** khâu viết đã chạy trước khâu ra lò quá xa. 44 video có voice mà mới 2 file mp4 và chưa video nào lên sóng.
+**Hạ tầng:** engine `blog2video` chỉ có bản local trên máy anh (`file:../../../blog2video`). Voice (`public/audio/`) và mp4 (`out/`) cũng nằm ở local. Phiên cloud chỉ viết được script, scenes.json, thumb.json, gói đăng và skill; **voice và render phải chạy trên máy anh.**
+
+## 2. Tồn kho (quét 2026-12-22)
+
+- 152 bài blog live.
+- 14 slug có đủ script, scenes.json, thumb.json và voice trong `video/videos/`. 2 slug đã render (`metric-dimension-kpi`, `mot-nguon-su-that`).
+- 30 slug batch 1–4 đã có voice (theo SHIP-ORDER), nhưng **content.py không nằm trong repo** và chưa có scenes.json.
+- 8/14 script đang có beat nhắc Semantix (tổng 28 lần): ai-viet-sql-nghe-data, dashboard-linh-hoat-hoa-roi, google-sheets-dung-tran, hanh-trinh-cong-cu, llm-bia-sql, phan-tram-vs-diem-phan-tram, tin-hieu-vs-nhieu, tu-cong-cu-den-tu-duy.
+- Chưa video nào lên YouTube.
+
+**Nút thắt:** khâu dựng cảnh và render. Script và voice đã đi trước khoảng 40 video.
 
 ---
 
-## 3. Quyết định đề xuất: hai làn, một lịch
+## 3. Đổi chiến lược nội dung: từ "brand-light" sang "phễu niềm tin"
 
-| | Làn A, **Facecam deck** (chính) | Làn B, **Remotion render** (phụ) |
-|---|---|---|
-| Dùng cho | Long-form hằng tuần | Short 9:16 + vét tồn kho đã có voice |
-| Vì sao | Mặt thật, giọng thật: hợp "dàn anh quán cafe" và kênh hồi sinh cần gặp lại người quen. Không tốn credit. Một tập ≈ 1 buổi quay. | Đã trả tiền voice rồi; kinetic cắt Short tốt |
-| Skill | content-deck → content-check → content-publish | engine blog2video (máy anh) → content-publish |
-| Không làm | Không render, không TTS | **Không gen voice mới** cho tới khi có ≥3 video render lên sóng và có số giữ chân |
+STYLE.md §4 đang quy định *"kênh là tài sản giáo dục, KHÔNG phải kênh bán hàng, phần lớn clip 0% sản phẩm"*. Mục tiêu mới cần sửa quy định này, nhưng **giữ luật trung thực**: không bịa khách, số liệu hay testimonial.
 
-Lý do chọn A làm chính: hai deck đã có, chi phí gần 0, và làn B đã chứng minh là chậm (từ tháng 7 tới giờ ra 2 mp4).
+### Ba tầng video
+
+| Tầng | Tỉ lệ | Vai trò | Sản phẩm xuất hiện thế nào | Ví dụ slug |
+|---|---|---|---|---|
+| **T1: Kiến thức** (niềm tin) | ~60% | Chứng minh Tuấn hiểu nghề, giải một hiểu lầm data | 1 beat cuối: *"phần ngữ cảnh này chính là thứ Semanio giữ hộ bạn"*. CTA: blog | 4-loai-thang-do-du-lieu, trung-binh-noi-doi, phan-tram-vs-diem-phan-tram, tin-hieu-vs-nhieu |
+| **T2: Nỗi đau** (nhu cầu) | ~30% | Dựng lại cảnh quen của SME: 3 con số doanh thu, sếp hỏi lại, Excel vỡ, AI bịa SQL | Beat "cách giải" có **screencast hoặc mockup** sản phẩm 20–40s. CTA: dùng thử hoặc đặt lịch | mot-nguon-su-that, google-sheets-dung-tran, dashboard-linh-hoat-hoa-roi, llm-bia-sql, ai-viet-sql-nghe-data |
+| **T3: Sản phẩm** (chuyển đổi) | ~10% | Demo một tác vụ thật từ đầu tới cuối: hỏi tiếng Việt → ra số → ra chart | Toàn video | (chưa có, cần viết) |
+
+### Luật cho beat sản phẩm
+- Nêu nỗi đau trước, sản phẩm sau. Sản phẩm luôn là **một** cách giải, không phải "cách duy nhất".
+- Định vị bằng so sánh với cái khán giả đang dùng: *"Sheets vẫn tốt, chỗ nó đụng trần là…"*. Không chê công cụ cũ.
+- Chỉ show tính năng **đang chạy thật**. Hình phải lấy từ app thật (quay màn hình hoặc mockup bám đúng UI).
+- Một video, một CTA, ghi rõ trong `.PUBLISH.md` và outro.
 
 ---
 
-## 4. Quy trình một tập (làn A)
+## 4. Quy trình một video (Remotion)
 
-1. **Chọn slug** theo lịch ở mục 5 (`content-plan`).
-2. **Rà bài blog**: bài cũ chưa qua merge AG thì chạy `content-check` trên bài trước. Sửa bài trước, dựng deck sau.
-3. **`/content-deck <slug>`** → deck.html + kich-ban-noi.md (6–9 beat, ~5–6 phút). Nếu slug đã có `content.py`, lấy BEATS làm xương thay vì bẻ lại từ đầu.
-4. **Duyệt**: anh mở `/admin` → 🖥 Slide, bấm thử, đọc kịch bản thành tiếng một lượt. Claude sửa theo góp ý.
-5. **Quay** OBS (webcam góc dưới-phải, `G` để canh ô). Cắt thô đầu/cuối.
-6. **Short**: chọn 1 beat punchy trong kịch bản (đánh dấu ✂️ ngay ở bước 3), cắt dọc từ bản quay. Muốn thêm chữ chạy thì chọn một trong hai: (a) làn B render kinetic cho đúng beat đó nếu slug có scenes, hoặc (b) thử Topview `kinetic-type` trên clip đã quay (hỏi giá trước).
-7. **`/content-publish <slug>`** → `.PUBLISH.md` (3 tiêu đề, mô tả, chapters theo slide, comment ghim) + thumbnail `blog2video thumb`.
-8. Anh upload và hẹn giờ tay trên YouTube Studio. API upload để sau 8 tập.
-9. Gắn link video vào bài blog (callout 🎬) và cập nhật bảng ở mục 5.
-
-## 5. Lịch 8 tuần đầu (burst rồi giảm)
-
-| Tuần | Long-form (làn A) | Short | Ghi chú |
+| # | Bước | Ai / ở đâu | Đầu ra |
 |---|---|---|---|
-| 1 | `tro-lai` (deck có sẵn) + `metric-dimension-kpi` (mp4 có sẵn) | 1 từ metric-dimension-kpi (đã render) | Burst: kênh sống lại |
-| 1 | `llm-bia-sql` (deck có sẵn) | | 3 video tuần đầu |
-| 2 | `mot-nguon-su-that` (mp4 có sẵn, thiếu PUBLISH.md) | 1 | |
-| 3 | `google-sheets-dung-tran` (bridge) | 1 | content.py có sẵn → deck |
-| 4 | `4-loai-thang-do-du-lieu` | 1 | |
-| 5 | `phan-tram-vs-diem-phan-tram` | 1 | |
-| 6 | `trung-binh-noi-doi` | 1 | |
-| 7 | `dashboard-linh-hoat-hoa-roi` | 1 | |
-| 8 | **Đo**: CTR, % giữ chân 30s/50%, sub mới. Quyết định giữ làn A, nâng làn B, hay trộn | | |
+| 1 | Chọn slug + tầng (T1/T2/T3) | `content-plan`, cloud | Dòng trong bảng mục 5 |
+| 2 | Script | `content-writer` / `video-pipeline`, cloud | `content.py` có ghi tầng, beat sản phẩm, beat ✂️ Short |
+| 3 | QA script | `content-check` + duyệt tai của anh, cloud | ≥ 40/50, không overclaim |
+| 4 | **Dựng scenes.json** | Claude (mới, mục 6.2), cloud | `scenes.json` đủ visual cho mọi cảnh |
+| 5 | Quay screencast sản phẩm (chỉ T2/T3) | Anh, máy local | `video/assets/screencast/<slug>-*.mp4` |
+| 6 | Voice + align | `blog2video audio` + `align`, máy local | mp3 + timings |
+| 7 | Duyệt Studio | `blog2video studio`, máy local | Ghi chú sửa |
+| 8 | Render long 16:9 + Short 9:16 | `blog2video build`, máy local | `out/<slug>/` |
+| 9 | Thumbnail + gói đăng | `blog2video thumb` + `content-publish` | thumb.png + `.PUBLISH.md` (CTA, chapters) |
+| 10 | Upload + hẹn giờ, gắn link vào blog | Anh (tay) | Link YouTube |
 
-Song song (làn B, khi anh rảnh máy): render 12 slug còn lại trong `video/videos/` theo thứ tự lịch, ưu tiên bản **Short** trước.
+## 5. Lịch 10 tuần (burst rồi giảm)
 
-## 6. Việc cần làm ngay (theo thứ tự)
+| Tuần | Long-form | Tầng | Short | Việc trước khi lên |
+|---|---|---|---|---|
+| 1 | `metric-dimension-kpi` | T1 | ✂️ đã render | Có sẵn, thêm CTA vào gói đăng |
+| 1 | `mot-nguon-su-that` | T2 | ✂️ đã render | Viết `.PUBLISH.md` |
+| 2 | `google-sheets-dung-tran` | T2 | 1 | Render (scenes có sẵn) |
+| 3 | `4-loai-thang-do-du-lieu` | T1 | 1 | Render |
+| 4 | `llm-bia-sql` | T2 | 1 | Thêm beat screencast, render |
+| 5 | `trung-binh-noi-doi` | T1 | 1 | Render |
+| 6 | `dashboard-linh-hoat-hoa-roi` | T2 | 1 | Thêm beat screencast, render |
+| 7 | **Demo T3 đầu tiên** | T3 | 1 | Viết mới + quay |
+| 8 | `phan-tram-vs-diem-phan-tram` | T1 | 1 | Render |
+| 9 | `ai-viet-sql-nghe-data` | T2 | 1 | Render |
+| 10 | **Đo:** CTR, giữ chân 30s/50%, click CTA, lượt dùng thử. Chỉnh tỉ lệ tầng | | | |
 
-1. **Anh xác nhận**: thư mục `blog2video` + `public/audio` + content.py của 30 batch mới còn trên máy không? Nên commit content.py/thumb.json của 30 slug đó vào `video/videos/` (file nhẹ) để không mất.
-2. Viết `mot-nguon-su-that.PUBLISH.md` (Claude làm được ngay ở đây).
-3. Rà 2 deck có sẵn bằng `content-check` + chụp screenshot duyệt.
-4. Dựng deck tuần 3–4 (`google-sheets-dung-tran`, `4-loai-thang-do-du-lieu`) từ content.py có sẵn.
-5. Sửa `content-deck` SKILL: thêm bước "slug đã có content.py thì dùng BEATS làm xương" và "đánh dấu ✂️ beat cắt Short".
-6. Sửa `content-plan` SKILL: đọc file này thay vì PLAN-VIDEO-CAU-NOI.md.
+Khi đủ throughput (≥1 render/tuần ổn định) thì mở tiếp kho 30 slug batch 1–4.
+
+## 6. Việc cần làm ngay
+
+1. **Chốt tên sản phẩm.** Nếu là Semanio: sửa 28 chỗ trong 8 `content.py`, `STYLE.md`, `.PUBLISH.md` và từ điển phát âm `PRON`, rồi **re-voice đúng các beat đó** (`gen_audio.py <slug> <beat>`, ước tính vài nghìn credit). Làm **trước** khi render.
+2. **Bổ sung khâu dựng scenes vào `video-pipeline`:** thêm phase "Scenes" để Claude tạo scenes.json từ content.py theo kit, giúp gỡ nút thắt cho 30 slug.
+3. **Sửa STYLE.md §4** theo mục 3 (ba tầng, luật beat sản phẩm), sửa `content-writer` cho script ghi tầng, beat sản phẩm và CTA.
+4. **Đưa 30 content.py batch 1–4 vào repo** (file nhẹ) để không mất. Voice/mp3 vẫn để local.
+5. Viết `mot-nguon-su-that.PUBLISH.md` có CTA.
+6. Chốt **đích CTA**: trang landing sản phẩm hay form dùng thử. Lưu ý `/docs/vi/free-trial/` đang là link chết.
+7. Đẩy engine `blog2video` lên GitHub private để phiên cloud dùng được và không phụ thuộc một máy.
 
 ## 7. Rủi ro
 
-- **Engine chỉ ở local**: mất máy là mất dây chuyền render. Nên đẩy `blog2video` lên GitHub (private).
-- **Kịch bản deck dài như bài viết**: giữ 6–9 slide, slide là điểm neo, lời nói mới là nội dung.
-- **Bài blog cũ xưng "tôi"**: đổi sang "mình" khi nói, không sửa bài gốc.
-- **Burst rồi tắt**: tuần 1 dùng toàn hàng có sẵn để dồn sức quay cho tuần 3 trở đi.
+- **Bán lộ quá sớm:** kênh ~1,6k sub cũ đến vì mẹo Sheets. 2–3 tuần đầu giữ T1/T2, demo T3 để tuần 7.
+- **Show tính năng chưa có:** mất niềm tin nhanh hơn mọi thứ. Chỉ quay cái đang chạy.
+- **Throughput render:** chỉ máy anh render được. Nếu quá một buổi/video thì ưu tiên Short trước long-form.
+- **Credit voice:** sửa script sau khi đã voice nghĩa là phải re-voice. Chốt script (bước 3) xong mới voice.

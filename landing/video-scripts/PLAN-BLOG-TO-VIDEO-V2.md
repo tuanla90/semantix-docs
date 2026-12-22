@@ -90,7 +90,7 @@ Khi đủ throughput (≥1 render/tuần ổn định) thì mở tiếp kho 30 s
 
 ## 6. Việc cần làm ngay
 
-1. **Đổi tên sang Semanio (đã chốt).** Phạm vi video: sửa 28 chỗ trong 8 `content.py`, `STYLE.md`, `.PUBLISH.md` và từ điển phát âm `PRON`, rồi **re-voice đúng các beat đó** (`gen_audio.py <slug> <beat>`, ước tính vài nghìn credit). Làm **trước** khi render. Cần chốt cách đọc cho `PRON`. Đổi tên trên toàn site (blog, landing, docs) là việc riêng, không nằm trong plan này.
+1. **Đổi tên sang Semanio (đã chốt).** Phạm vi video: sửa 28 chỗ trong 8 `content.py`, `STYLE.md`, `.PUBLISH.md` và từ điển phát âm `PRON`, rồi **re-voice đúng các beat đó** (`gen_audio.py <slug> <beat>`, ước tính vài nghìn credit). Làm **trước** khi render. ✅ Đã sửa text + `PRON` ("Xê-ma-ni-ô"); còn re-voice 5 beat: ai-viet-sql-nghe-data/05, dashboard-linh-hoat-hoa-roi/05, google-sheets-dung-tran/05, hanh-trinh-cong-cu/06, tu-cong-cu-den-tu-duy/04. Đổi tên trên toàn site (blog, landing, docs) là việc riêng, không nằm trong plan này.
 2. **Bổ sung khâu dựng scenes vào `video-pipeline`:** thêm phase "Scenes" để Claude tạo scenes.json từ content.py theo kit, giúp gỡ nút thắt cho 30 slug.
 3. **Sửa STYLE.md §4** theo mục 3 (ba tầng, luật beat sản phẩm), sửa `content-writer` cho script ghi tầng, beat sản phẩm và CTA.
 4. **Đưa 30 content.py batch 1–4 vào repo** (file nhẹ) để không mất. Voice/mp3 vẫn để local.

@@ -14,10 +14,14 @@ export const DISPLAY = "'Inter Display', Inter, sans-serif";
 const SHADOW = "0 1px 2px rgba(12,10,9,.04), 0 12px 40px -12px rgba(12,10,9,.14)";
 
 /* ---------- thời gian ---------- */
+/** "soft" = nhịp v1 (~1s mỗi hiệu ứng). "snap" = nhịp v2 (~0,35s, hơi nảy). */
+export const Motion = React.createContext<"soft" | "snap">("soft");
 export const useSpring = (delay = 0, damping = 200) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  return spring({ frame: f - delay, fps, config: { damping } });
+  const mode = React.useContext(Motion);
+  const config = mode === "snap" ? { damping: 20, stiffness: 240, mass: 0.6 } : { damping };
+  return spring({ frame: f - delay, fps, config });
 };
 export const fadeUp = (p: number, dist = 24): React.CSSProperties => ({
   opacity: p, transform: `translateY(${(1 - p) * dist}px)`,
@@ -37,14 +41,19 @@ export const useStreamWords = (start: number, wps = 7) => {
 };
 
 /* ---------- nền & khung ---------- */
-export const Backdrop: React.FC<{ tag?: string; children: React.ReactNode }> = ({ tag, children }) => (
+export const Backdrop: React.FC<{ tag?: string; children: React.ReactNode }> = ({ tag, children }) => {
+  const f = useCurrentFrame();
+  const drift = React.useContext(Motion) === "snap" ? f : 0; // v2: nền trôi chậm, không frame nào chết
+  const gx = 70 + Math.sin(drift / 90) * 12, gy = -10 + Math.cos(drift / 110) * 8;
+  return (
   <div style={{ position: "absolute", inset: 0, background: C.bg, fontFamily: FONT, color: C.ink, overflow: "hidden" }}>
-    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(1200px 700px at 70% -10%,#EFE7FA 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#F3EEE6 0%,transparent 60%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: `radial-gradient(1200px 700px at ${gx}% ${gy}%,#EFE7FA 0%,transparent 60%),radial-gradient(900px 600px at ${-10 + Math.sin(drift / 70) * 8}% 110%,#F3EEE6 0%,transparent 60%)` }} />
     <Wordmark />
     {tag && <div style={{ position: "absolute", right: 64, top: 56, font: `500 20px ${FONT}`, color: C.ink3 }}>{tag}</div>}
     {children}
   </div>
-);
+  );
+};
 export const LogoMark: React.FC<{ size?: number }> = ({ size = 30 }) => (
   <span style={{ width: size, height: size, borderRadius: size * 0.3, background: C.acc, display: "inline-block", position: "relative", flex: "none" }}>
     <span style={{ position: "absolute", inset: size * 0.27, borderRadius: "50%", border: `${Math.max(2, size * 0.1)}px solid #fff`, borderRightColor: "transparent" }} />

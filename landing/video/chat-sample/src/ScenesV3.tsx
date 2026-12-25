@@ -10,18 +10,18 @@ import {
    - Chỉ gõ từng ký tự ở câu hỏi đầu (45 cps); bong bóng sau bung nguyên trong ~250ms. AI chảy chữ 12 từ/giây.
    - Camera trôi/pan 3–5% suốt lúc giữ để không có frame chết. Mốc thời gian bám lưới 120 BPM (15 frame = 1 nhịp).
    Số liệu đều là VÍ DỤ minh hoạ. */
-const BEAT = 15;
+export const BEAT = 15;
 
-const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
+export const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 const ease = Easing.bezier(0.2, 0.8, 0.2, 1);
-const lerp = (f: number, a: number, b: number, from: number, to: number) => interpolate(f, [a, b], [from, to], { ...clamp, easing: ease });
+export const lerp = (f: number, a: number, b: number, from: number, to: number) => interpolate(f, [a, b], [from, to], { ...clamp, easing: ease });
 
 /** camera trôi nhẹ suốt cảnh + đẩy vào điểm cần xem */
-const Drift: React.FC<{ dur: number; push?: { at: number; to: number; scale: number; x: number; y: number; back?: number }; children: React.ReactNode }> = ({ dur, push, children }) => {
+export const Drift: React.FC<{ dur: number; amp?: number; push?: { at: number; to: number; scale: number; x: number; y: number; back?: number }; children: React.ReactNode }> = ({ dur, push, amp = 20, children }) => {
   const f = useCurrentFrame();
   // pan ~2% khung mỗi đoạn ~3,3s (≈0,4px/frame; 5% làm static_pct tụt 5%, quá chóng mặt), đổi chiều mềm mỗi 100 frame
   const seg = Math.floor(f / 100), t = (f % 100) / 100;
-  const tri = (seg % 2 === 0 ? -1 + 2 * t : 1 - 2 * t) * 20;
+  const tri = (seg % 2 === 0 ? -1 + 2 * t : 1 - 2 * t) * amp;
   const pan = tri;
   let s = 1.02 + 0.006 * Math.sin(f / 60);
   let ox = 960, oy = 540;
@@ -37,7 +37,7 @@ const Drift: React.FC<{ dur: number; push?: { at: number; to: number; scale: num
 };
 
 /** chuyển cảnh: vào thì thu từ 1.08 về 1, ra thì phóng 1→1.12 + mờ + nhoè (chồng 8 frame với cảnh sau) */
-const ZoomCut: React.FC<{ dur: number; first?: boolean; last?: boolean; children: React.ReactNode }> = ({ dur, first, last, children }) => {
+export const ZoomCut: React.FC<{ dur: number; first?: boolean; last?: boolean; children: React.ReactNode }> = ({ dur, first, last, children }) => {
   const f = useCurrentFrame();
   const inP = first ? 1 : lerp(f, 0, 9, 0, 1);
   const outP = last ? 0 : interpolate(f, [dur - 9, dur], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
@@ -70,7 +70,7 @@ const A: React.FC = () => {
     </Backdrop>
   );
 };
-const NumCard: React.FC<{ team: string; dot: string; v: number; note: string; rot: number; dy: number; delay: number }> = (c) => {
+export const NumCard: React.FC<{ team: string; dot: string; v: number; note: string; rot: number; dy: number; delay: number }> = (c) => {
   const p = useSpring(c.delay);
   return (
     <Card style={{ flex: 1, padding: 40, marginTop: c.dy, opacity: Math.min(1, p * 2), transform: `rotate(${c.rot * p}deg) translateY(${(1 - p) * 120}px) scale(${0.9 + 0.1 * p})`, boxShadow: "0 12px 40px -12px rgba(12,10,9,.18)" }}>
@@ -273,7 +273,7 @@ const Cc: React.FC = () => {
 };
 
 /* ---------- D. Chữ đập từng từ ---------- */
-const Word: React.FC<{ w: string; delay: number; hl?: boolean }> = ({ w, delay, hl }) => {
+export const Word: React.FC<{ w: string; delay: number; hl?: boolean }> = ({ w, delay, hl }) => {
   const p = useSpring(delay);
   return <span style={{ display: "inline-block", marginRight: 30, opacity: Math.min(1, p * 2), transform: `translateY(${(1 - p) * 50}px) scale(${1.25 - 0.25 * p})`, color: hl ? C.acc : C.ink }}>{w}</span>;
 };

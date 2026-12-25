@@ -128,7 +128,14 @@ Khi đủ throughput (≥1 render/tuần ổn định) thì mở tiếp kho 30 s
 | Motion | Fade-up, glow, nhiều hiệu ứng | Gõ chữ, stream chữ, zoom camera, con trỏ click. Ít hiệu ứng |
 | Phụ đề | | Viên thuốc trắng ở đáy, 1 cụm in đậm |
 
-Vì sao hợp mục tiêu bán hàng: khi mọi video, kể cả video kiến thức T1, đều kể bằng ô chat thì người xem quen mặt giao diện Semanio từ trước khi tới video demo. Niềm tin và nhu cầu dồn vào cùng một hình ảnh.
+~~Vì sao hợp mục tiêu bán hàng: khi mọi video, kể cả video kiến thức T1, đều kể bằng ô chat…~~ **Bỏ (2026-12-25).** Kể mọi thứ bằng ô chat Semanio biến video kiến thức thành quảng cáo (bản v3 có ~80% thời lượng là sản phẩm). Sửa thành:
+
+### Luật "kiến thức trước, Semanio sau" (chốt 2026-12-25, mẫu: `landing/video/chat-sample` v4)
+- **~75% kiến thức trung tính**: nỗi đau → giải phẫu vì sao → cách sửa ai cũng làm được (kể cả chỉ với Google Sheets) → câu chốt. Phần này mang dấu kênh **Tuấn LA Lab**, không logo sản phẩm, không ô chat Semanio. Hình kể bằng biểu đồ, bảng, thẻ định nghĩa trung tính.
+- **~15% beat Semanio, đúng 1 lần, ở cuối**: mở bằng câu "Ở Semanio, tụi mình làm sẵn bước này", ô chat cho thấy đúng thứ người xem vừa học (ví dụ thẻ định nghĩa vừa dựng ở phần cách sửa).
+- **Outro ~10%**: kênh là chính, sản phẩm chỉ một dòng nhỏ "Thử Semanio miễn phí · link ở mô tả".
+- Ô chat (F1, F3, F7, F8, F10) chỉ dùng ở beat Semanio và ở video T3 demo. Video T1/T2 dùng F4, F6, F9, F11 và cảnh waterfall/đặt tên/thẻ định nghĩa của v4.
+- Video T3 (demo) mới được kể bằng ô chat từ đầu đến cuối.
 
 ### 5 loại cảnh (thay bộ scene cũ)
 | Mã | Cảnh | Dùng ở | File mẫu |

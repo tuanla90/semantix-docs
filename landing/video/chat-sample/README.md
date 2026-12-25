@@ -10,6 +10,7 @@ npm run studio   # xem/chỉnh trong Remotion Studio
 npm run render   # v1 -> out/chat-sample.mp4
 npm run render:v2  # v2 (bị chê "tua nhanh") -> out/chat-sample-v2.mp4
 npm run render:v3  # v3 nhịp hai pha theo benchmark -> out/chat-sample-v3.mp4
+npm run render:v4  # v4 kiến thức trước, Semanio sau -> out/chat-sample-v4.mp4
 ```
 
 Trên Windows: sửa `remotion.config.ts` trỏ tới Chrome cài sẵn (như `landing/video/remotion.config.ts`).
@@ -51,3 +52,20 @@ v2 bị chê "chỉ là tua nhanh, không kịp đọc". Benchmark 15 video hãn
 | Gõ (ký tự/giây) | | 34 | 45 | 47 | |
 
 Đã thử pan 5% như video Claude: static_pct tụt còn 5,2% (lệch hẳn mọi mốc, nhìn chóng mặt) nên hạ xuống 2%.
+
+## v4: kiến thức trước, Semanio sau (`src/ScenesV4.tsx`, 40,4s)
+
+v3 bị nhận xét "quảng cáo quá": ~80% thời lượng là ô chat Semanio, logo ở mọi frame. v4 giữ nhịp v3 nhưng đảo cấu trúc:
+
+| Cảnh | Nội dung | Thời lượng | Thương hiệu |
+|---|---|---|---|
+| 1. Nỗi đau | Ba phòng, ba con số. "Ai đúng?" | 4s | Tuấn LA Lab |
+| 2. Giải phẫu | Waterfall: 5,61 − huỷ − hoàn = 4,82 − chưa xuất HĐ = 4,37. Mỗi phòng dừng ở một bước | 9s | Tuấn LA Lab |
+| 3a. Cách sửa 1 | "Ba con số đều đúng. Chỉ thiếu ba cái tên": GMV / Doanh thu thuần / Doanh thu đã xuất HĐ | 6,5s | Tuấn LA Lab |
+| 3b. Cách sửa 2 | Thẻ định nghĩa: công thức, nguồn, không gồm, người chốt. "Một trang Google Sheets cũng làm được" | 8s | Tuấn LA Lab |
+| 4. Chốt | "Một con số. Một cái tên. Một định nghĩa." | 3s | Tuấn LA Lab |
+| 5. Ở Semanio | Một câu hỏi, trả lời 4,82 tỷ kèm thẻ định nghĩa đã chốt | 7s | Semanio |
+| 6. Outro | Tuấn LA Lab + một dòng "Thử Semanio miễn phí" | 4s | Kênh |
+
+Tỉ lệ: kiến thức ~73%, sản phẩm ~17%, outro ~10%. Số đo: static_pct 46,4% (giữa AI 36% và SaaS 57%), đứng yên lâu nhất 2,3s.
+Camera trôi 15px/đoạn: 10px làm static_pct vọt lên 69% (ngưỡng phát hiện), 20px tụt còn 13% vì cảnh chữ to có nhiều cạnh.

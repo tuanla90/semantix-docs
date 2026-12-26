@@ -1,8 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Backdrop, Card, Chip, LogoMark, Motion, useSpring } from "./kit";
-import { lerp, ZoomCut } from "./ScenesV3";
+import { lerp } from "./ScenesV3";
 import { BRAND } from "./brand";
+import { Person } from "./illus";
 
 /* Bộ khung dùng chung cho mọi BẢN DÀI dựng theo voice thật (timings.json + beats.json của slug).
    Style: kiến thức trước (dấu kênh), sản phẩm một beat; nhịp hai pha; camera chỉ zoom chậm, không trôi ngang. */
@@ -11,21 +12,24 @@ export type Wd = { w: string; s: number; e: number };
 export type Sent = { text: string; start: number; end: number; words: Wd[] };
 export const FPS = 30;
 export const SKY = "#0EA5E9", EMERALD = "#10B981", AMBER = "#F59E0B", ROSE = "#F43F5E", SLATE = "#64748B";
-/** camera: chỉ zoom vào rất chậm một chiều (1 → 1,02 suốt beat). Không trôi ngang: bản trước trôi qua lại 15px làm chữ "lắc". */
-export const Drift: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+/** sân khấu đứng yên (không zoom, không trôi). Thu 96% về phía trên để chừa chỗ cho phụ đề */
+export const Drift: React.FC<{ dur?: number; children: React.ReactNode }> = ({ children }) => <AbsoluteFill style={{ transform: "scale(.96)", transformOrigin: "50% 0" }}>{children}</AbsoluteFill>;
+/** chuyển beat: màn tím nhạt khép lại thành vòng tròn rồi mở ra ở beat sau (thay cho zoom) */
+export const Iris: React.FC<{ dur: number; first: boolean; last: boolean; children: React.ReactNode }> = ({ dur, first, last, children }) => {
   const f = useCurrentFrame();
-  const sc = 1 + 0.02 * Math.min(1, f / dur);
-  return <AbsoluteFill style={{ transform: `scale(${sc})` }}>{children}</AbsoluteFill>;
+  const k = Math.min(first ? 1 : lerp(f, 0, 12, 0, 1), last ? 1 : lerp(f, dur - 9, dur, 1, 0));
+  const R = 1120 * k * k;
+  return <AbsoluteFill>{children}{k < 1 && <div style={{ position: "absolute", left: 960 - R, top: 500 - R, width: 2 * R, height: 2 * R, borderRadius: "50%", boxShadow: `0 0 0 ${10 + 14 * (1 - k)}px ${C.acc}, 0 0 0 2600px ${C.accSoft}` }} />}</AbsoluteFill>;
 };
 
 /* ---------- khung chung ---------- */
 /** một pha: bung vào ở from, mờ ra ở to */
 export const Phase: React.FC<{ from: number; to?: number; children: React.ReactNode }> = ({ from, to, children }) => {
   const f = useCurrentFrame();
-  const p = useSpring(from);
+  const p = lerp(f, from - 1, from + 5, 0, 1);
   const out = to === undefined ? 0 : lerp(f, to - 8, to, 0, 1);
   if (f < from - 1 || (to !== undefined && f > to)) return null;
-  return <AbsoluteFill style={{ opacity: Math.min(1, p * 1.6) * (1 - out), transform: `translateY(${(1 - Math.min(1, p)) * 16 - out * 12}px)` }}>{children}</AbsoluteFill>;
+  return <AbsoluteFill style={{ opacity: p * (1 - out) }}>{children}</AbsoluteFill>;
 };
 /* ---------- chữ hiện theo từng từ ---------- */
 /** độ hiện của một từ: bật lên từ dưới, hơi nảy */
@@ -60,13 +64,45 @@ export const Swap: React.FC<{ at: number; base?: React.ReactNode; steps: [number
   return <Words key={hit ? hit[0] : "base"} at={hit ? Math.max(at, hit[0]) : at}>{hit ? hit[1] : base}</Words>;
 };
 const isHeadline = (st: React.CSSProperties | undefined, ch: React.ReactNode) => st?.left === 0 && st?.right === 0 && st?.textAlign === "center" && !st?.display && React.Children.toArray(ch).some((x) => typeof x === "string" && x.trim());
-export const Pop: React.FC<{ at: number; style?: React.CSSProperties; children: React.ReactNode; dist?: number }> = ({ at, style, children, dist = 26 }) => {
-  const p = useSpring(at);
-  if (isHeadline(style, children)) return <div style={{ position: "absolute", ...style }}><Words at={at}>{children}</Words></div>;
-  return <div style={{ position: "absolute", ...style, opacity: Math.min(1, p * 1.6), transform: `${style?.transform ?? ""} translateY(${(1 - p) * dist}px) scale(${0.92 + 0.08 * p})` }}>{children}</div>;
+/** đung đưa: lò xo ít cản, dùng cho bảng treo, kim đồng hồ, vật rơi */
+export const swing = (f: number, at: number, damping = 9, stiffness = 130) => (f < at ? 0 : spring({ frame: f - at, fps: FPS, config: { damping, stiffness, mass: 0.7 } }));
+/** rơi tự do rồi nảy hai nhịp: trả về phần độ cao còn lại, 1 → 0 */
+export const nay = (f: number, at: number, d = 12) => {
+  const x = (f - at) / d;
+  if (x <= 0) return 1;
+  if (x < 1) return 1 - x * x;
+  if (x < 1.7) { const u = (x - 1.35) / 0.35; return 0.13 * (1 - u * u); }
+  if (x < 2.1) { const u = (x - 1.9) / 0.2; return 0.035 * (1 - u * u); }
+  return 0;
+};
+/** kiểu hiện: treo = bảng lật xuống rồi đung đưa · moc = mọc lên từ chân · cuon = mở cuộn từ trên · quet = chữ được quét ra · xoay = quay mặt lại · roi = rơi xuống rồi nảy */
+export type Kieu = "treo" | "moc" | "cuon" | "quet" | "xoay" | "roi";
+const kieuOf = (ch: React.ReactNode, st?: React.CSSProperties): Kieu => {
+  const xs = React.Children.toArray(ch), x = xs[0];
+  if (React.isValidElement(x)) {
+    if (x.type === Card) return "treo";
+    if (x.type === Person) return "moc";
+    if (x.type === AppWindow) return "cuon";
+    if (x.type === Tag) return "quet";
+  }
+  return st?.font && !st.display && xs.every((c) => typeof c === "string" || typeof c === "number" || (React.isValidElement(c) && [Acc, "br", "span", "b"].includes(c.type as never))) ? "quet" : "xoay";
+};
+export const Pop: React.FC<{ at: number; style?: React.CSSProperties; children: React.ReactNode; kieu?: Kieu; dist?: number }> = ({ at, style, children, kieu, dist }) => {
+  const f = useCurrentFrame();
+  if (isHeadline(style, children)) return <div style={{ position: "absolute", zIndex: 5, ...style }}><Words at={at}>{children}</Words></div>;
+  const k = kieu ?? (dist !== undefined ? "roi" : kieuOf(children, style)), q = lerp(f, at, at + 10, 0, 1), base = style?.transform ?? "";
+  const hien = Math.min(1, lerp(f, at - 1, at + 3, 0, 1));
+  let more: React.CSSProperties;
+  if (k === "treo") more = { transform: `${base} perspective(1500px) rotateX(${(1 - swing(f, at)) * -80}deg)`, transformOrigin: "50% 0", opacity: hien };
+  else if (k === "moc") { const p = swing(f, at, 10, 190); more = { transform: `${base} scale(${1 + (1 - p) * 0.22}, ${Math.max(0, p)})`, transformOrigin: "50% 100%", opacity: hien }; }
+  else if (k === "cuon") more = { clipPath: q < 1 ? `inset(-60px -60px ${100 - q * 100}% -60px)` : undefined, opacity: hien };
+  else if (k === "quet") more = { clipPath: q < 1 ? (style?.textAlign === "center" ? `inset(-30px ${50 - q * 54}% -30px ${50 - q * 54}%)` : `inset(-30px ${100 - q * 104}% -30px -30px)`) : undefined, opacity: hien };
+  else if (k === "roi") more = { transform: `${base} translateY(${-nay(f, at) * 520}px)`, opacity: hien };
+  else more = { transform: `${base} perspective(1500px) rotateY(${(1 - swing(f, at, 12, 150)) * 75}deg)`, opacity: hien };
+  return <div style={{ position: "absolute", ...style, ...more }}>{children}</div>;
 };
 export const Title: React.FC<{ at?: number; top?: number; size?: number; children: React.ReactNode }> = ({ at = 0, top = 150, size = 64, children }) => (
-  <div style={{ position: "absolute", left: 120, right: 120, top, textAlign: "center", font: `700 ${size}px/1.15 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}><Words at={at}>{children}</Words></div>
+  <div style={{ zIndex: 5, position: "absolute", left: 120, right: 120, top, textAlign: "center", font: `700 ${size}px/1.15 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}><Words at={at}>{children}</Words></div>
 );
 export const Acc: React.FC<{ children: React.ReactNode; c?: string }> = ({ children, c = C.acc }) => <span style={{ color: c }}>{children}</span>;
 export const Tag: React.FC<{ color?: string; bg?: string; children: React.ReactNode; size?: number }> = ({ color = C.accInk, bg = C.accSoft, children, size = 28 }) => (
@@ -116,7 +152,7 @@ export const Subtitle: React.FC<{ sents: Sent[]; fix?: Record<string, string> }>
   const from = (li ? line[0].s - 0.08 : sents[si].start - 0.05) * FPS;
   const p = rise(f, from);
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, bottom: 92, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 126, display: "flex", justifyContent: "center" }}>
       <div style={{ font: `600 44px/1.3 ${FONT}`, letterSpacing: "-.01em", wordSpacing: ".1em", whiteSpace: "nowrap", background: "rgba(255,255,255,.94)", border: `1.5px solid ${C.line}`, borderRadius: 22, padding: "9px 24px", boxShadow: "0 14px 36px -16px rgba(12,10,9,.28)", opacity: Math.min(1, 0.35 + p), transform: `translateY(${(1 - p) * 14}px) scale(${0.97 + 0.03 * p})` }}>
         {line.map((w, i) => {
           const end = line[i + 1]?.s ?? w.e + 0.1;
@@ -176,10 +212,10 @@ export const Arrow: React.FC<{ at: number; x: number; y: number; w: number; colo
 
 /** chữ to / chữ vừa căn giữa, và ghi chú nhỏ "số minh hoạ" góc dưới */
 export const Big: React.FC<{ at: number; top: number; size?: number; color?: string; children: React.ReactNode }> = ({ at, top, size = 72, color = C.ink, children }) => (
-  <div style={{ position: "absolute", left: 120, right: 120, top, textAlign: "center", font: `800 ${size}px/1.2 ${DISPLAY}`, letterSpacing: "-.03em", color }}><Words at={at}>{children}</Words></div>
+  <div style={{ zIndex: 5, position: "absolute", left: 120, right: 120, top, textAlign: "center", font: `800 ${size}px/1.2 ${DISPLAY}`, letterSpacing: "-.03em", color }}><Words at={at}>{children}</Words></div>
 );
 export const Mid: React.FC<{ at: number; top: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, top, children, size = 40, color = C.ink }) => (
-  <div style={{ position: "absolute", left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}><Words at={at}>{children}</Words></div>
+  <div style={{ zIndex: 5, position: "absolute", left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}><Words at={at}>{children}</Words></div>
 );
 export const Note: React.FC<{ at?: number; left?: number; top?: number; children?: React.ReactNode }> = ({ at = 0, left = 160, top = 860, children = "tình huống & số minh hoạ" }) => (
   <Pop at={at} style={{ left, top, font: `500 26px ${FONT}`, color: "#8A837D" }}>{children}</Pop>
@@ -262,12 +298,12 @@ export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCE
     const f = useCurrentFrame();
     const sc = SCENES[id];
     return (
-      <ZoomCut dur={dur} first={first} last={last}>
+      <Iris dur={dur} first={first} last={last}>
         <Backdrop brand={sc.brand ? sc.brand(f) : "lab"} tag={sc.tag}>
           <Drift dur={dur}><sc.S /></Drift>
           <Subtitle sents={TM[id]} fix={allFix} />
         </Backdrop>
-      </ZoomCut>
+      </Iris>
     );
   };
   const total = BEATS.reduce((a, x) => a + x.durationInFrames, 0);

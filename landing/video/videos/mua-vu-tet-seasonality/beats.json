@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/mua-vu-tet-seasonality/beat-00.mp3",
+    "durationSec": 17.13,
+    "durationInFrames": 514,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/mua-vu-tet-seasonality/beat-01.mp3",
+    "durationSec": 19.77,
+    "durationInFrames": 593,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/mua-vu-tet-seasonality/beat-02.mp3",
+    "durationSec": 20.97,
+    "durationInFrames": 629,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/mua-vu-tet-seasonality/beat-03.mp3",
+    "durationSec": 27.9,
+    "durationInFrames": 837,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/mua-vu-tet-seasonality/beat-04.mp3",
+    "durationSec": 25.77,
+    "durationInFrames": 773,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/mua-vu-tet-seasonality/beat-04b.mp3",
+    "durationSec": 19.27,
+    "durationInFrames": 578,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/mua-vu-tet-seasonality/beat-05.mp3",
+    "durationSec": 13.07,
+    "durationInFrames": 392,
+    "estimated": true
+  }
+]

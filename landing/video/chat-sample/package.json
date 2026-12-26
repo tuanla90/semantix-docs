@@ -59,7 +59,8 @@
     "render:hinhdang": "remotion render src/index.ts LongHinhDang out/doc-hinh-dang-phan-phoi.mp4",
     "render:conroi": "remotion render src/index.ts LongConRoi out/tuong-quan-nhan-qua.mp4",
     "render:denpin": "remotion render src/index.ts LongDenPin out/thien-kien-trong-doc-so.mp4",
-    "render:doinon": "remotion render src/index.ts LongDoiNon out/de-dup-khach-hang-truoc-khi-tinh-ltv.mp4"
+    "render:doinon": "remotion render src/index.ts LongDoiNon out/de-dup-khach-hang-truoc-khi-tinh-ltv.mp4",
+    "render:condoc": "remotion render src/index.ts LongConDoc out/mua-vu-tet-seasonality.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

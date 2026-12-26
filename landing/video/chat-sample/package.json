@@ -39,7 +39,10 @@
     "render:hoilai": "remotion render src/index.ts LongHoiLai out/ai-biet-hoi-lai.mp4",
     "render:churn": "remotion render src/index.ts LongChurn out/churn-prediction.mp4",
     "render:chuoi": "remotion render src/index.ts LongChuoi out/time-series-forecast.mp4",
-    "render:camxuc": "remotion render src/index.ts LongCamXuc out/sentiment-analysis.mp4"
+    "render:camxuc": "remotion render src/index.ts LongCamXuc out/sentiment-analysis.mp4",
+    "render:bay": "remotion render src/index.ts LongBay out/sai-lam-khi-phan-tich-du-lieu.mp4",
+    "render:hippo": "remotion render src/index.ts LongHippo out/hippo-vs-thu-nghiem.mp4",
+    "render:giohang": "remotion render src/index.ts LongGioHang out/market-basket-ban-kem.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

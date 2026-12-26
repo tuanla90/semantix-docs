@@ -52,6 +52,11 @@ def one(comp, tmp):
     src = open(f"{R}/src/{comp}.tsx").read()
     slug = re.search(r"videos/([\w-]+)/beats\.json", src).group(1)
     beats = json.load(open(f"{R}/../videos/{slug}/beats.json"))
+    # beat sản phẩm thêm sau nằm trong src/est, chèn như loadSlug làm (thiếu bước này thì mọi beat phía sau bị lệch khung)
+    est = dict(re.findall(r'import (\w+) from "\./est/([\w.-]+\.json)"', src))
+    for ten, sau in re.findall(r'\{ est: (\w+) as Est, after: "(\w+)" \}', src):
+        e = json.load(open(f"{R}/src/est/{est[ten]}"))
+        if not any(x["id"] == e["id"] for x in beats): beats.insert([x["id"] for x in beats].index(sau) + 1, e)
     trong, ngoai = frames(f"{d}/trong", 10), frames(f"{d}/ngoai", 30)
     ph = [l.split("|")[1:] for l in open(f"{d}/phases.txt").read().split("\n") if l]
     res, log, at = {}, [], 0

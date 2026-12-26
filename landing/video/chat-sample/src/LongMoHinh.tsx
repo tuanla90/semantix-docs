@@ -18,7 +18,7 @@ const { TM, BEATS, s, w } = loadSlug(TJ, BJ, "du-lieu-ban-giet-model");
 
 type RM = "ok" | "sad" | "blank";
 /** cái máy học: màn hình có mặt, hai ăng-ten */
-const May: React.FC<{ size?: number; mood?: RM; c?: string; big?: boolean }> = ({ size = 300, mood = "ok", c = C.acc, big }) => (
+export const May: React.FC<{ size?: number; mood?: RM; c?: string; big?: boolean }> = ({ size = 300, mood = "ok", c = C.acc, big }) => (
   <svg width={size} height={size} viewBox="0 0 200 200">
     <path d="M100 40 V20" stroke="#57534E" strokeWidth={6} strokeLinecap="round" /><circle cx={100} cy={15} r={9} fill={mood === "ok" ? EMERALD : mood === "sad" ? ROSE : "#A8A29E"} />
     {big && <><path d="M56 42 L44 24 M144 42 L156 24" stroke="#57534E" strokeWidth={6} strokeLinecap="round" /><circle cx={42} cy={20} r={7} fill={AMBER} /><circle cx={158} cy={20} r={7} fill={AMBER} /></>}
@@ -29,7 +29,7 @@ const May: React.FC<{ size?: number; mood?: RM; c?: string; big?: boolean }> = (
     <rect x={64} y={152} width={72} height={16} fill="#78716C" /><rect x={44} y={166} width={112} height={20} rx={10} fill="#57534E" />
   </svg>
 );
-const Noi: React.FC<{ children: React.ReactNode; c?: string; size?: number }> = ({ children, c = C.ink, size = 50 }) => <div style={{ display: "inline-block", background: "#fff", border: `4px solid ${c}`, borderRadius: 30, padding: "18px 34px", font: `800 ${size}px ${DISPLAY}`, color: c, whiteSpace: "nowrap" }}>{children}</div>;
+export const Noi: React.FC<{ children: React.ReactNode; c?: string; size?: number }> = ({ children, c = C.ink, size = 50 }) => <div style={{ display: "inline-block", background: "#fff", border: `4px solid ${c}`, borderRadius: 30, padding: "18px 34px", font: `800 ${size}px ${DISPLAY}`, color: c, whiteSpace: "nowrap" }}>{children}</div>;
 /** sách giải: 4 câu, hai câu in sai; fix = frame sửa */
 const Sach: React.FC<{ hot: number; fix?: number; w?: number }> = ({ hot, fix = 1e9, w: W = 640 }) => {
   const f = useCurrentFrame();

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/dual-agent-debate/beat-00.mp3",
+    "durationSec": 21.5,
+    "durationInFrames": 645,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/dual-agent-debate/beat-01.mp3",
+    "durationSec": 26.9,
+    "durationInFrames": 807,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/dual-agent-debate/beat-02.mp3",
+    "durationSec": 33.97,
+    "durationInFrames": 1019,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/dual-agent-debate/beat-03.mp3",
+    "durationSec": 21.67,
+    "durationInFrames": 650,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/dual-agent-debate/beat-04.mp3",
+    "durationSec": 28.2,
+    "durationInFrames": 846,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/dual-agent-debate/beat-04b.mp3",
+    "durationSec": 20.87,
+    "durationInFrames": 626,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/dual-agent-debate/beat-05.mp3",
+    "durationSec": 13.57,
+    "durationInFrames": 407,
+    "estimated": true
+  }
+]

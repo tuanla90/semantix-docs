@@ -4,7 +4,7 @@
 # CHỈ script voiceover — CHƯA render, CHƯA gen audio.
 # "\n" = nhịp ngắt nghỉ. [tag] = delivery cue ElevenLabs v3, đặt ngay trước câu cần đổi giọng (gen_audio strip trước caption; xem BLOG-TO-VIDEO.md §B4).
 
-ORDER = ["00", "01", "02", "03", "04", "05"]
+ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 
 BEATS = {
 "00":
@@ -46,7 +46,16 @@ BEATS = {
 
 # Phát âm cho TTS: gen_audio THAY các từ này trong text gửi TTS (đọc đúng),
 # caption/màn hình vẫn giữ CHÍNH TẢ GỐC. Chỉ khai tên riêng/thuật ngữ ngoại AI hay đọc sai.
+# 04b: beat sản phẩm (thêm 2026-12-26, chưa thu voice), đặt trước phần chốt 05. Claim dựa vi/studio/data-models.md
+# (mỗi bảng = một Data Model) + vi/studio/relations.md (khai báo JOIN, AI tự nối bảng).
+BEATS["04b"] = (
+"[warm] Ở Semanio, bộ bảng hình ngôi sao này là thứ bạn khai báo một lần.\n"
+"Mỗi bảng là một Data Model: bảng đơn hàng ở giữa, khách hàng, sản phẩm, kênh bán xung quanh. Cách nối giữa chúng khai trong phần quan hệ, bằng đúng cái khoá chung đó.\n"
+"Rồi khi sếp hỏi doanh thu áo khoác, bán qua TikTok Shop, khách Hà Nội, tháng Ba, AI tự đi qua các bảng mà không phải đoán cách nối."
+)
+
 PRON = {
+"Semanio": "Xê-ma-ni-ô",
 "dimension": "đai-men-sần",
 "star schema": "sờ-ta xkê-ma",
 "data warehouse": "đây-ta que-hao",

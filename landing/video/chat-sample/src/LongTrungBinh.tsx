@@ -3,8 +3,8 @@ import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
-  SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Arrow, Sent,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap,
+  SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Arrow,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, joinPhrase,
 } from "./longkit";
 import TJ from "../../videos/trung-binh-noi-doi/timings.json";
 import BJ from "../../videos/trung-binh-noi-doi/beats.json";
@@ -16,20 +16,6 @@ import EST05b from "./est/trung-binh-noi-doi-05b.json";
    Claim 05b: vi/dashboards/charts.md §13 (Reference Lines Average/Median), vi/ai-chat/metric-diagnostics.md. */
 const { TM, BEATS, s, w } = loadSlug(TJ, BJ, "trung-binh-noi-doi", [{ est: EST05b as Est, after: "05" }]);
 
-/** phụ đề: gộp cụm phiên âm nhiều chữ về chính tả đúng ("mê đi ừn" → median, "xim sần" → Simpson) */
-const joinPhrase = (tm: Record<string, Sent[]>, parts: string[], to: string) => {
-  for (const sents of Object.values(tm)) for (const st of sents) {
-    const ws = st.words;
-    for (let i = 0; i + parts.length <= ws.length; i++) {
-      const last = ws[i + parts.length - 1].w;
-      const ok = parts.every((p, j) => (j === parts.length - 1 ? ws[i + j].w.replace(/[.,:?!]+$/, "") : ws[i + j].w) === p);
-      if (!ok) continue;
-      const punct = last.slice(parts[parts.length - 1].length);
-      ws[i] = { ...ws[i], w: to + punct };
-      for (let j = 1; j < parts.length; j++) ws[i + j] = { ...ws[i + j], w: "" };
-    }
-  }
-};
 joinPhrase(TM, ["mê", "đi", "ừn"], "median");
 joinPhrase(TM, ["xim", "sần"], "Simpson");
 

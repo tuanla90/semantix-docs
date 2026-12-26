@@ -113,6 +113,21 @@ export const makeTiming = (TM: Record<string, Sent[]>) => ({
   },
 });
 
+/** phụ đề: gộp cụm phiên âm nhiều chữ về chính tả đúng ("mê đi ừn" → median, "xim sần" → Simpson) */
+export const joinPhrase = (tm: Record<string, Sent[]>, parts: string[], to: string) => {
+  for (const sents of Object.values(tm)) for (const st of sents) {
+    const ws = st.words;
+    for (let i = 0; i + parts.length <= ws.length; i++) {
+      const last = ws[i + parts.length - 1].w;
+      const ok = parts.every((p, j) => (j === parts.length - 1 ? ws[i + j].w.replace(/[.,:?!]+$/, "") : ws[i + j].w) === p);
+      if (!ok) continue;
+      const punct = last.slice(parts[parts.length - 1].length);
+      ws[i] = { ...ws[i], w: to + punct };
+      for (let j = 1; j < parts.length; j++) ws[i + j] = { ...ws[i + j], w: "" };
+    }
+  }
+};
+
 /** nạp timings + beats của slug; beat nào chưa thu voice thì chèn timings ước lượng (tools/estimate_timings.py) */
 export type BeatInfo = { id: string; audio: string; durationInFrames: number; real?: boolean };
 export type Est = { id: string; durationInFrames: number; sentences: unknown[] };

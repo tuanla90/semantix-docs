@@ -13,10 +13,12 @@ import { LongTrungBinh, TOTAL_TRUNGBINH } from "./LongTrungBinh";
 import { LongDashboard, TOTAL_DASHBOARD } from "./LongDashboard";
 import { LongPhanTram, TOTAL_PHANTRAM } from "./LongPhanTram";
 import { LongAiSql, TOTAL_AISQL } from "./LongAiSql";
+import { LongFactDim, TOTAL_FACTDIM } from "./LongFactDim";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="LongFactDim" component={LongFactDim} durationInFrames={TOTAL_FACTDIM} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongAiSql" component={LongAiSql} durationInFrames={TOTAL_AISQL} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongPhanTram" component={LongPhanTram} durationInFrames={TOTAL_PHANTRAM} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongDashboard" component={LongDashboard} durationInFrames={TOTAL_DASHBOARD} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

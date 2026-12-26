@@ -145,11 +145,12 @@ export const loadSlug = (tj: unknown, bj: unknown, slug: string, ests: { est: Es
 };
 
 /** thanh tiêu đề cửa sổ app sản phẩm */
-export const AppWindow: React.FC<{ title: string; style?: React.CSSProperties; children: React.ReactNode }> = ({ title, style, children }) => (
+/** plain: bỏ tiền tố tên sản phẩm (cửa sổ chatbot chung chung, không phải Semanio) */
+export const AppWindow: React.FC<{ title: string; style?: React.CSSProperties; children: React.ReactNode; plain?: boolean }> = ({ title, style, children, plain }) => (
   <div style={{ background: "#fff", borderRadius: 26, border: `1px solid ${C.line}`, overflow: "hidden", boxShadow: "0 18px 50px -14px rgba(12,10,9,.18)", ...style }}>
     <div style={{ height: 54, borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", gap: 10, padding: "0 22px", color: C.ink3, font: `500 18px ${FONT}` }}>
       {[0, 1, 2].map((i) => <div key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: C.line }} />)}
-      <span style={{ marginLeft: 14 }}>{BRAND.productSlug} · {title}</span>
+      <span style={{ marginLeft: 14 }}>{plain ? title : `${BRAND.productSlug} · ${title}`}</span>
     </div>
     {children}
   </div>

@@ -284,7 +284,7 @@ const B04b: React.FC = () => {
     <>
       <Phase from={0} to={s(b, 1) - 2}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 320, display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
-          <Pop at={2} style={{ position: "relative" }}><ProductLogo size={110} /></Pop>
+          <Pop at={2} style={{ position: "relative", font: `800 120px ${DISPLAY}`, letterSpacing: "-.03em" }}><ProductLogo size={110} /></Pop>
           <Pop at={w(b, 0, "bốn")} style={{ position: "relative" }}><Tag size={34}>Bốn lớp: có sẵn</Tag></Pop>
         </div>
       </Phase>

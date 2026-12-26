@@ -1,3 +1,4 @@
+import { VatGallery } from "./vat";
 import React from "react";
 import { Composition } from "remotion";
 import { ChatSample, TOTAL } from "./Scenes";
@@ -68,6 +69,7 @@ const khung60 = (total: number) => ({ props }: { props: { audio?: boolean; fps60
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="VatGallery" component={VatGallery} durationInFrames={90} fps={30} width={1920} height={1080} />
     <Composition id="PeopleGallery" component={PeopleGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="LongDiCho" component={LongDiCho} durationInFrames={TOTAL_DICHO} fps={30} width={1920} height={1080} defaultProps={{ audio: false, fps60: false }} calculateMetadata={khung60(TOTAL_DICHO)} />

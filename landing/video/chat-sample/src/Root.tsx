@@ -17,10 +17,12 @@ import { LongFactDim, TOTAL_FACTDIM } from "./LongFactDim";
 import { LongHanhTrinh, TOTAL_HANHTRINH } from "./LongHanhTrinh";
 import { LongLeadLag, TOTAL_LEADLAG } from "./LongLeadLag";
 import { LongTinHieu, TOTAL_TINHIEU } from "./LongTinHieu";
+import { LongTuDuy, TOTAL_TUDUY } from "./LongTuDuy";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="LongTuDuy" component={LongTuDuy} durationInFrames={TOTAL_TUDUY} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongTinHieu" component={LongTinHieu} durationInFrames={TOTAL_TINHIEU} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongLeadLag" component={LongLeadLag} durationInFrames={TOTAL_LEADLAG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongHanhTrinh" component={LongHanhTrinh} durationInFrames={TOTAL_HANHTRINH} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

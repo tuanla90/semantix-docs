@@ -5,6 +5,7 @@ import { lerp } from "./ScenesV3";
 import { Swap,
   SKY, AMBER, ROSE, EMERALD, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
+  muot,
 } from "./longkit";
 import { Icon, Person } from "./illus";
 import { Noi } from "./LongMoHinh";
@@ -76,7 +77,7 @@ const B02: React.FC = () => {
       <Phase from={0} to={t6 - 2}>
         <Mid at={0} top={95} size={54}><Swap at={0} base={<>Hỏi khách <Acc>đang ngồi ăn</Acc></>} steps={[[s(b, 5), <>Người chê <Acc c={C.bad}>đâu còn ngồi đó</Acc></>], [s(b, 2), <>10 người, <Acc>9 người khen</Acc></>]]} /></Mid>
         <Pop at={s(b, 1)} style={{ left: 200, top: 200 }}><div style={{ width: 1060, height: 540, borderRadius: 26, background: "#FFFBEB", border: "10px solid #B45309", boxSizing: "border-box", position: "relative" }}>{Array.from({ length: 10 }, (_, i) => <div key={i} style={{ position: "absolute", left: 40 + (i % 5) * 196, top: 40 + Math.floor(i / 5) * 246 }}><Person size={150} look={(["short", "bob", "long", "glasses", "curly", "bun", "short", "long", "bob", "glasses"] as const)[i]} shirt={[SKY, ROSE, EMERALD, C.acc, AMBER, SKY, "#94A3B8", ROSE, EMERALD, AMBER][i]} mood={i === 7 ? "blank" : f >= s(b, 2) + i * 3 ? "happy" : "neutral"} /><div style={{ marginTop: -14, marginLeft: -14, width: 178, height: 34, borderRadius: 10, background: "#D97706" }} />{i !== 7 && <Pop at={s(b, 2) + i * 3} style={{ left: 112, top: -18 }}><Icon name="heart" size={50} color={ROSE} /></Pop>}</div>)}</div></Pop>
-        {[0, 1, 2].map((i) => <Pop key={i} at={s(b, 5) + i * 8} style={{ left: 1330 + i * 150 + lerp(f, s(b, 5) + i * 8, s(b, 5) + 90, 0, 60), top: 480 }}><div style={{ filter: "grayscale(1)", opacity: 0.55 }}><Person size={190} look={(["curly", "bob", "short"] as const)[i]} shirt={["#A8A29E", "#94A3B8", "#A8A29E"][i]} mood="worried" walk={f / 3} /></div></Pop>)}<Note left={200} top={770} />
+        {[0, 1, 2].map((i) => <Pop key={i} at={s(b, 5) + i * 8} style={{ left: 1330 + i * 150, top: 480 }}><div style={{ transform: `translateX(${muot(f, s(b, 5) + i * 8, s(b, 5) + 100, 0, 60)}px)`, filter: "grayscale(1)", opacity: 0.55 }}><Person size={190} look={(["curly", "bob", "short"] as const)[i]} shirt={["#A8A29E", "#94A3B8", "#A8A29E"][i]} mood="worried" walk={f / 3} /></div></Pop>)}<Note left={200} top={770} />
       </Phase>
       <Phase from={t6}>
         <Mid at={t6} top={95} size={54}><Swap at={t6} base={<>Giả sử có <Acc>100 khách</Acc></>} steps={[[s(b, 11), <>thiên kiến <Acc>kẻ sống sót</Acc></>]]} /></Mid>

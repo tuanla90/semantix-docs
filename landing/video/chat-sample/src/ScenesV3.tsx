@@ -13,7 +13,8 @@ import {
 export const BEAT = 15;
 
 export const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
-const ease = Easing.bezier(0.2, 0.8, 0.2, 1);
+// khởi động nhẹ rồi hãm dài; đường cong cũ (0.2,0.8) lao hết tốc độ ngay khung đầu nên nhìn bị giật
+const ease = Easing.bezier(0.3, 0.12, 0.22, 1);
 export const lerp = (f: number, a: number, b: number, from: number, to: number) => interpolate(f, [a, b], [from, to], { ...clamp, easing: ease });
 
 /** camera trôi nhẹ suốt cảnh + đẩy vào điểm cần xem */

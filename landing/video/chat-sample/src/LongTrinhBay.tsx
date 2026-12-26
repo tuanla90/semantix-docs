@@ -257,7 +257,7 @@ const B04: React.FC = () => {
         {Array.from({ length: 20 }, (_, i) => {
           const keep = [0, 7, 14].includes(i), j = [0, 7, 14].indexOf(i), t = cut + i * 2, k = lerp(f, t, t + 20, 0, 1);
           const x0 = 230 + (i % 5) * 180, y0 = 230 + Math.floor(i / 5) * 128, x1 = keep ? 230 + j * 300 : 1340, y1 = keep ? 400 : 620, z = keep ? 170 + k * 110 : 170 * (1 - k * 0.6);
-          return k >= 1 && !keep ? null : <div key={i} style={{ position: "absolute", zIndex: keep ? 2 : 1, left: x0 + (x1 - x0) * k, top: y0 + (y1 - y0) * k, opacity: lerp(f, s(b, 7) + i, s(b, 7) + i + 8, 0, 1) }}><Thumb i={i} size={z} style={keep && k > 0.8 ? { border: `4px solid ${EMERALD}` } : undefined} /></div>;
+          return k >= 1 && !keep ? null : <div key={i} style={{ position: "absolute", zIndex: keep ? 2 : 1, left: 0, top: 0, transform: `translate(${x0 + (x1 - x0) * k}px, ${y0 + (y1 - y0) * k}px)`, opacity: lerp(f, s(b, 7) + i, s(b, 7) + i + 8, 0, 1) }}><Thumb i={i} size={z} style={keep && k > 0.8 ? { border: `4px solid ${EMERALD}` } : undefined} /></div>;
         })}
         <Pop at={s(b, 9)} style={{ left: 1190, top: 440, width: 460, textAlign: "center" }}><Tag size={32}>ai hỏi thì mở</Tag></Pop>
       </Phase>

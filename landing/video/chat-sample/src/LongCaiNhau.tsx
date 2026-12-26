@@ -156,7 +156,7 @@ const B03: React.FC = () => {
         <Pop at={w(b, 2, "luật")} style={{ left: 510, top: 210 }}><Luat W={860} at={[w(b, 4, "Doanh"), w(b, 4, "khách"), w(b, 4, "viết")]} /></Pop>
       </Phase>
       <Phase from={t5}>
-        {([["Có định nghĩa", "đối chiếu", EMERALD, t5], ["Không có", "to tiếng", C.bad, s(b, 6)]] as [string, string, string, number][]).map(([a, r, c, at], i) => <Pop key={a} at={at} style={{ left: 240 + i * 740, top: 190, width: 700 }}><Card style={{ padding: 44, height: 560, boxSizing: "border-box", textAlign: "center" }}><div style={{ font: `700 50px ${FONT}`, color: C.ink2 }}>{a}</div><div style={{ display: "flex", justifyContent: "center", gap: 60, margin: "50px 0 44px", transform: i ? `translateX(${Math.sin(f * 1.3) * 5}px)` : undefined }}><May size={210} c={B1} mood={i ? "sad" : "ok"} /><Soi size={210} mood={i ? "sad" : "ok"} /></div><div style={{ font: `800 92px ${DISPLAY}`, letterSpacing: "-.04em", color: c }}>{r}</div></Card></Pop>)}
+        {([["Có định nghĩa", "đối chiếu", EMERALD, t5], ["Không có", "to tiếng", C.bad, s(b, 6)]] as [string, string, string, number][]).map(([a, r, c, at], i) => <Pop key={a} at={at} style={{ left: 240 + i * 740, top: 190, width: 700 }}><Card style={{ padding: 44, height: 560, boxSizing: "border-box", textAlign: "center" }}><div style={{ font: `700 50px ${FONT}`, color: C.ink2 }}>{a}</div><div style={{ display: "flex", justifyContent: "center", gap: 60, margin: "50px 0 44px", transform: i ? `translateX(${Math.sin(f * 0.8) * 4}px)` : undefined }}><May size={210} c={B1} mood={i ? "sad" : "ok"} /><Soi size={210} mood={i ? "sad" : "ok"} /></div><div style={{ font: `800 92px ${DISPLAY}`, letterSpacing: "-.04em", color: c }}>{r}</div></Card></Pop>)}
       </Phase>
     </>
   );

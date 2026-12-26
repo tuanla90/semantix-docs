@@ -412,10 +412,10 @@ export const Windshield: React.FC<{ w?: number }> = ({ w = 600 }) => {
 };
 
 /** xe nhìn ngang, bánh quay; tuỳ chọn có gương chiếu hậu nổi bật. */
-export const Car: React.FC<{ w?: number; color?: string; mirror?: boolean }> = ({ w = 360, color = SKY, mirror }) => {
-  const f = useCurrentFrame();
+/** lan = quãng đường xe đã đi (px): bánh quay đúng theo đó, xe đứng thì bánh đứng */
+export const Car: React.FC<{ w?: number; color?: string; mirror?: boolean; lan?: number }> = ({ w = 360, color = SKY, mirror, lan = 0 }) => {
   const wheel = (cx: number) => (
-    <g transform={`rotate(${f * 8} ${cx} 150)`}><circle cx={cx} cy={150} r={26} fill={INK} /><circle cx={cx} cy={150} r={11} fill="#D6D3D1" /><path d={`M${cx - 11} 150 H${cx + 11} M${cx} 139 V161`} stroke={INK} strokeWidth={3} /></g>
+    <g transform={`rotate(${(lan / (w / 360) / 26) * 57.3} ${cx} 150)`}><circle cx={cx} cy={150} r={26} fill={INK} /><circle cx={cx} cy={150} r={11} fill="#D6D3D1" /><path d={`M${cx - 11} 150 H${cx + 11} M${cx} 139 V161`} stroke={INK} strokeWidth={3} /></g>
   );
   return (
     <svg viewBox="0 0 360 190" width={w} height={(w * 190) / 360} style={{ overflow: "visible" }}>

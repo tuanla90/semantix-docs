@@ -5,6 +5,7 @@ import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  muot,
 } from "./longkit";
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/rag-la-gi/timings.json";
@@ -146,7 +147,7 @@ const B02: React.FC = () => {
         <Step at={s(b, 4)} x={970} n={3} title="Nhét vào cùng câu hỏi" c={C.acc}><Icon name="box" size={90} color={C.acc} /></Step>
         <Arrow at={s(b, 5)} x={1310} y={480} w={60} color={C.ink3} />
         <Step at={s(b, 5)} x={1380} n={4} title="Mô hình trả lời dựa trên tài liệu" c={EMERALD}><Icon name="brain" size={80} color={EMERALD} /><Icon name="doc" size={60} color={EMERALD} /></Step>
-        {f >= s(b, 3) && f < s(b, 6) && <div style={{ position: "absolute", top: 300, left: lerp(f, s(b, 3), s(b, 5, 2), 300, 1500), width: 26, height: 26, borderRadius: 99, background: AMBER, boxShadow: `0 0 0 8px ${AMBER}33` }} />}
+        {f >= s(b, 3) && f < s(b, 6) && <div style={{ position: "absolute", top: 300, left: 0, transform: `translateX(${muot(f, s(b, 3), s(b, 5, 2), 300, 1500)}px)`, width: 26, height: 26, borderRadius: 99, background: AMBER, boxShadow: `0 0 0 8px ${AMBER}33` }} />}
       </Phase>
       <Phase from={s(b, 6)}>
         <Mid at={s(b, 6)} top={150} size={44}>Giống một <Acc>thủ thư giỏi</Acc></Mid>

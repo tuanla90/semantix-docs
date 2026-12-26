@@ -105,6 +105,8 @@ export const Pop: React.FC<{ at: number; style?: React.CSSProperties; children: 
   else if (k === "quet") more = { clipPath: q < 1 ? (style?.textAlign === "center" ? `inset(-30px ${50 - q * 54}% -30px ${50 - q * 54}%)` : `inset(-30px ${100 - q * 104}% -30px -30px)`) : undefined, opacity: hien };
   else if (k === "roi") more = { transform: `${base} translateY(${-nay(f, at) * 520}px)`, opacity: hien };
   else more = { transform: `${base} perspective(1500px) rotateY(${(1 - swing(f, at, 12, 150)) * 75}deg)`, opacity: hien };
+  // đứng yên rồi thì bỏ hẳn phép xoay 3D: giữ lại vừa làm chữ mờ, vừa có lúc trình duyệt vẽ sót cả khối trong một hai khung
+  if (f > at + 24 && (k === "treo" || k === "moc" || k === "xoay") && Math.abs(1 - swing(f, at, k === "treo" ? 9 : k === "moc" ? 10 : 12, k === "treo" ? 130 : k === "moc" ? 190 : 150)) < 0.0015) more = { transform: base || undefined, opacity: hien };
   return <div style={{ position: "absolute", ...style, ...more }}>{children}</div>;
 };
 export const Title: React.FC<{ at?: number; top?: number; size?: number; children: React.ReactNode }> = ({ at = 0, top = 150, size = 64, children }) => (
@@ -157,9 +159,13 @@ export const Subtitle: React.FC<{ sents: Sent[]; fix?: Record<string, string> }>
   const line = lines[si][li];
   const from = (li ? line[0].s - 0.08 : sents[si].start - 0.05) * FPS;
   const p = rise(f, from);
+  // câu/dòng tắt lúc nào thì mờ dần ngay trước lúc đó, không biến mất trong một khung
+  const nx = sents[si + 1], cuoi = !nx;
+  const het = (li + 1 < lines[si].length ? lines[si][li + 1][0].s - 0.08 : cuoi ? sents[si].end + 0.8 : Math.min(sents[si].end + 0.25, nx.start - 0.05)) * FPS;
+  const mo = muot(f, from - 1, from + 5, 0, 1) * muot(f, het - 5, het, 1, 0);
   return (
     <div style={{ position: "absolute", left: 0, right: 0, bottom: 126, display: "flex", justifyContent: "center" }}>
-      <div style={{ font: `600 44px/1.3 ${FONT}`, letterSpacing: "-.01em", wordSpacing: ".1em", whiteSpace: "nowrap", background: "rgba(255,255,255,.94)", border: `1.5px solid ${C.line}`, borderRadius: 22, padding: "9px 24px", boxShadow: "0 14px 36px -16px rgba(12,10,9,.28)", opacity: Math.min(1, 0.35 + p), transform: `translateY(${(1 - p) * 14}px) scale(${0.97 + 0.03 * p})` }}>
+      <div style={{ font: `600 44px/1.3 ${FONT}`, letterSpacing: "-.01em", wordSpacing: ".1em", whiteSpace: "nowrap", background: "rgba(255,255,255,.94)", border: `1.5px solid ${C.line}`, borderRadius: 22, padding: "9px 24px", boxShadow: "0 14px 36px -16px rgba(12,10,9,.28)", opacity: mo, transform: `translateY(${(1 - p) * 14}px) scale(${0.97 + 0.03 * p})` }}>
         {line.map((w, i) => {
           const end = line[i + 1]?.s ?? w.e + 0.1;
           const on = t >= w.s, k = lerp(t, w.s - 0.03, w.s + 0.08, 0, 1) * (1 - lerp(t, end - 0.02, end + 0.12, 0, 1));

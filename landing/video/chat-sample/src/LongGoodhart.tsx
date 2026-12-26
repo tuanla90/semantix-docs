@@ -5,6 +5,7 @@ import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Big, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  muot,
 } from "./longkit";
 import { Icon, Person, Car } from "./illus";
 import TJ from "../../videos/goodhart-guardrail-metrics/timings.json";
@@ -241,9 +242,9 @@ const B03: React.FC = () => {
       </Phase>
       <Phase from={s(b, 4)} to={s(b, 5) - 2}>
         <Big at={s(b, 4)} top={170} size={88}><Acc>guardrail</Acc> = lan can</Big>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 640, height: 150, background: "#57534E" }}><div style={{ position: "absolute", left: 0, right: 0, top: 70, height: 8, background: `repeating-linear-gradient(90deg,#FAFAF9 0 70px,transparent 70px 130px)`, backgroundPositionX: -f * 14 }} /></div>
-        <div style={{ position: "absolute", left: 0, top: 560 }}><Rail w={1920} h={86} k={lerp(f, w(b, 4, "tức"), w(b, 4, "tức") + 26, 0, 1)} /></div>
-        <div style={{ position: "absolute", left: lerp(f, s(b, 4), s(b, 5), 120, 1250), top: 535 }}><Car w={380} color={C.acc} /></div>
+        <div style={{ position: "absolute", left: -60, width: 2040, top: 640, height: 150, background: "#57534E" }}><div style={{ position: "absolute", left: 0, right: 0, top: 70, height: 8, background: `repeating-linear-gradient(90deg,#FAFAF9 0 70px,transparent 70px 130px)` }} /></div>
+        <div style={{ position: "absolute", left: -60, top: 560 }}><Rail w={2040} h={86} k={lerp(f, w(b, 4, "tức"), w(b, 4, "tức") + 26, 0, 1)} /></div>
+        <div style={{ position: "absolute", left: 0, top: 535, transform: `translateX(${muot(f, s(b, 4) - 20, s(b, 5) + 10, 60, 1330)}px)` }}><Car w={380} color={C.acc} lan={muot(f, s(b, 4) - 20, s(b, 5) + 10, 60, 1330)} /></div>
       </Phase>
       <Phase from={s(b, 5)} to={s(b, 7) - 2}>
         <Mid at={s(b, 5)} top={130} size={46}>Không cần đẩy lên. Chỉ cần <Acc c="#B45309">không vượt vạch</Acc></Mid>
@@ -387,13 +388,14 @@ const B05: React.FC = () => {
   const b = "05";
   const f = useCurrentFrame();
   const t0 = w(b, 0, "giống"), t1 = w(b, 1, "khúc"), EDGE = 1130;
-  const x = lerp(f, t0, t1, -420, EDGE - 190) + Math.max(0, f - t1) * 13;
+  // chạy đều tới mép rồi lao ra với đúng tốc độ đó, không khựng lại ở mép
+  const x = EDGE - 190 + (f - t1) * Math.max(13, (EDGE + 230) / (t1 - t0));
   const fall = Math.max(0, f - t1);
   const t2 = s(b, 2), rail = w(b, 2, "đặt"), go = w(b, 2, "rồi");
   const Cliff = (
-    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
-      <path d={`M0 640 H${EDGE} L${EDGE + 26} 700 L${EDGE - 10} 780 L${EDGE + 20} 860 L${EDGE - 6} 940 V1080 H0 Z`} fill="#D6D3D1" /><rect x={0} y={628} width={EDGE} height={34} fill="#57534E" />
-      <path d={`M0 645 H${EDGE - 20}`} stroke="#FAFAF9" strokeWidth={5} strokeDasharray="50 36" />
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+      <path d={`M-60 640 H${EDGE} L${EDGE + 26} 700 L${EDGE - 10} 780 L${EDGE + 20} 860 L${EDGE - 6} 940 V1140 H-60 Z`} fill="#D6D3D1" /><rect x={-60} y={628} width={EDGE + 60} height={34} fill="#57534E" />
+      <path d={`M-60 645 H${EDGE - 20}`} stroke="#FAFAF9" strokeWidth={5} strokeDasharray="50 36" />
     </svg>
   );
   return (
@@ -401,15 +403,15 @@ const B05: React.FC = () => {
       <Phase from={0} to={t2 - 2}>
         <Big at={0} top={150} size={66}>Chỉ tiêu <Acc c={C.bad}>không lan can</Acc></Big>
         <Mid at={t0} top={250} size={42} color={C.ink2}>đạp ga mà tháo phanh</Mid>
-        <Pop at={2} style={{ left: 0, top: 0, width: 1920, height: 1080 }}>{Cliff}</Pop>
-        <div style={{ position: "absolute", left: x, top: 470 + 0.5 * fall * fall * 0.7, transform: `rotate(${Math.min(80, fall * 2.4)}deg)`, transformOrigin: "70% 80%", opacity: f >= t0 ? lerp(f, t1 + 26, t1 + 36, 1, 0) : 0 }}><Car w={330} color={C.acc} /></div>
+        <Pop at={2} style={{ left: 0, top: 0, width: 1920, height: 1080 }} kieu="quet">{Cliff}</Pop>
+        <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${x}px, ${470 + 0.5 * fall * fall * 0.7}px) rotate(${Math.min(80, fall * 2.4)}deg)`, transformOrigin: "70% 80%", opacity: f >= t0 ? lerp(f, t1 + 26, t1 + 36, 1, 0) : 0 }}><Car w={330} color={C.acc} lan={Math.min(x, 3000)} /></div>
       </Phase>
       <Phase from={t2} to={s(b, 3) - 2}>
         <Big at={rail} top={150} size={74}>Đặt <Acc c="#B45309">lan can</Acc> trước</Big>
         <Big at={go} top={260} size={74}>rồi hãy <Acc c="#047857">đạp ga</Acc></Big>
         {Cliff}
         <div style={{ position: "absolute", left: EDGE - 400, top: 548 }}><Rail w={396} h={84} k={lerp(f, rail, rail + 24, 0, 1)} /></div>
-        <div style={{ position: "absolute", left: lerp(f, go, go + 45, -420, 390), top: 470 }}><Car w={330} color={C.acc} /></div>
+        <div style={{ position: "absolute", left: 0, top: 470, transform: `translateX(${lerp(f, go, go + 45, -420, 390)}px)` }}><Car w={330} color={C.acc} lan={lerp(f, go, go + 45, -420, 390)} /></div>
       </Phase>
       <Phase from={s(b, 3)}><OutroCard at={s(b, 3)} /></Phase>
     </>

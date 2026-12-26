@@ -103,5 +103,8 @@ Tên file phải đúng như `beats.json`: `audio/mot-nguon-su-that/beat-00.mp3`
 |---|---|---|---|
 | Một nguồn sự thật | `LongMotNguon.tsx` | 3:50 (05b ước lượng) | `npm run render:long` |
 | Metric, Dimension, KPI | `LongMetricKpi.tsx` | ~4:28 (05b ước lượng) | `npm run render:metric` |
+| Google Sheets đụng trần | `LongGoogleSheets.tsx` | 3:01 | `npm run render:sheets` |
+
+`google-sheets-dung-tran` đã có beat sản phẩm trong voice (05), không cần 05b. Audio beat 05 cũ còn đọc "Semantix": cần re-voice. Phụ đề đã tự sửa tên cũ và chữ phiên âm ("Gu-gồ Sít" → "Google Sheets") qua bảng `fix` trong `makeLongVideo`.
 
 Cả hai đều có beat **05b** giới thiệu Semanio, lời mới đã viết trong `content.py` của slug, **chưa thu voice**. Ghép audio: chép `public/audio/<slug>` từ blog2video sang `public/audio/<slug>` của project này rồi render với `--props="{\"audio\":true}"`.

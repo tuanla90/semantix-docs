@@ -6,10 +6,12 @@ import { ChatSampleV3, TOTAL_V3 } from "./ScenesV3";
 import { ChatSampleV4, TOTAL_V4 } from "./ScenesV4";
 import { LongMotNguon, TOTAL_LONG } from "./LongMotNguon";
 import { LongMetricKpi, TOTAL_METRIC } from "./LongMetricKpi";
+import { LongGoogleSheets, TOTAL_SHEETS } from "./LongGoogleSheets";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="LongGoogleSheets" component={LongGoogleSheets} durationInFrames={TOTAL_SHEETS} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongMetricKpi" component={LongMetricKpi} durationInFrames={TOTAL_METRIC} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongMotNguon" component={LongMotNguon} durationInFrames={TOTAL_LONG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="ChatSampleV4" component={ChatSampleV4} durationInFrames={TOTAL_V4} fps={30} width={1920} height={1080} />

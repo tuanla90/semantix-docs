@@ -43,7 +43,9 @@ export const Center: React.FC<{ top: number; children: React.ReactNode }> = ({ t
 );
 
 /** phụ đề theo từng từ của voice: từ đã đọc đậm, từ sắp đọc nhạt */
-export const Subtitle: React.FC<{ sents: Sent[] }> = ({ sents }) => {
+/** sửa chữ hiển thị trong phụ đề: timings ghi theo cách đọc ("Gu-gồ Sít") hoặc tên cũ ("Semantix") → chính tả đúng */
+export const BASE_FIX: Record<string, string> = { "Semantix": BRAND.product, "Semantix,": BRAND.product + ",", "Semantix.": BRAND.product + "." };
+export const Subtitle: React.FC<{ sents: Sent[]; fix?: Record<string, string> }> = ({ sents, fix = BASE_FIX }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const cur = sents.find((x, i) => t >= x.start - 0.05 && (t < x.end + 0.25 || (sents[i + 1] === undefined && t < x.end + 0.8)));
@@ -51,7 +53,7 @@ export const Subtitle: React.FC<{ sents: Sent[] }> = ({ sents }) => {
   return (
     <div style={{ position: "absolute", left: 260, right: 260, bottom: 46, textAlign: "center", font: `500 30px/1.4 ${FONT}`, textWrap: "balance" as never }}>
       <span style={{ background: "rgba(255,255,255,.88)", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", padding: "4px 14px", borderRadius: 10 }}>
-        {cur.words.map((w, i) => <span key={i} style={{ color: t >= w.s ? C.ink : C.ink3 }}>{w.w}{" "}</span>)}
+        {cur.words.map((w, i) => <span key={i} style={{ color: t >= w.s ? C.ink : C.ink3 }}>{fix[w.w] ?? w.w}{" "}</span>)}
       </span>
     </div>
   );
@@ -155,7 +157,7 @@ export const OutroCard: React.FC<{ at: number }> = ({ at }) => (
 
 /** ráp video: mỗi beat một Sequence, phụ đề theo voice, audio khi có */
 export type SceneMap = Record<string, { S: React.FC; brand?: (f: number) => "lab" | "semanio"; tag?: string }>;
-export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCENES: SceneMap) => {
+export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCENES: SceneMap, fix: Record<string, string> = {}) => {
   const BeatFrame: React.FC<{ id: string; dur: number; first: boolean; last: boolean }> = ({ id, dur, first, last }) => {
     const f = useCurrentFrame();
     const sc = SCENES[id];
@@ -163,7 +165,7 @@ export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCE
       <ZoomCut dur={dur} first={first} last={last}>
         <Backdrop brand={sc.brand ? sc.brand(f) : "lab"} tag={sc.tag}>
           <Drift dur={dur}><sc.S /></Drift>
-          <Subtitle sents={TM[id]} />
+          <Subtitle sents={TM[id]} fix={{ ...BASE_FIX, ...fix }} />
         </Backdrop>
       </ZoomCut>
     );

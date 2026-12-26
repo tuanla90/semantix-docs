@@ -48,7 +48,9 @@
     "render:rfm": "remotion render src/index.ts LongRfm out/rfm-nang-cao.mp4",
     "render:cohort": "remotion render src/index.ts LongCohort out/cohort-analysis.mp4",
     "render:bogio": "remotion render src/index.ts LongBoGio out/gio-hang-bo-quen.mp4",
-    "render:mau": "remotion render src/index.ts LongMau out/mau-va-tong-the.mp4"
+    "render:mau": "remotion render src/index.ts LongMau out/mau-va-tong-the.mp4",
+    "render:mohinh": "remotion render src/index.ts LongMoHinh out/du-lieu-ban-giet-model.mp4",
+    "render:tudien": "remotion render src/index.ts LongTuDien out/data-catalog-tu-dien-du-lieu.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

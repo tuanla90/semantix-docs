@@ -4,6 +4,8 @@ import { ChatSample, TOTAL } from "./Scenes";
 import { ChatSampleV2, TOTAL_V2 } from "./ScenesV2";
 import { ChatSampleV3, TOTAL_V3 } from "./ScenesV3";
 import { ChatSampleV4, TOTAL_V4 } from "./ScenesV4";
+import { LongBieuDo, TOTAL_BIEUDO } from "./LongBieuDo";
+import { LongLech, TOTAL_LECH } from "./LongLech";
 import { LongGioHang, TOTAL_GIOHANG } from "./LongGioHang";
 import { LongHippo, TOTAL_HIPPO } from "./LongHippo";
 import { LongBay, TOTAL_BAY } from "./LongBay";
@@ -46,6 +48,8 @@ export const Root: React.FC = () => (
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="PeopleGallery" component={PeopleGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LongBieuDo" component={LongBieuDo} durationInFrames={TOTAL_BIEUDO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
+      <Composition id="LongLech" component={LongLech} durationInFrames={TOTAL_LECH} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongGioHang" component={LongGioHang} durationInFrames={TOTAL_GIOHANG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongHippo" component={LongHippo} durationInFrames={TOTAL_HIPPO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongBay" component={LongBay} durationInFrames={TOTAL_BAY} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

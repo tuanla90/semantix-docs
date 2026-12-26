@@ -42,7 +42,9 @@
     "render:camxuc": "remotion render src/index.ts LongCamXuc out/sentiment-analysis.mp4",
     "render:bay": "remotion render src/index.ts LongBay out/sai-lam-khi-phan-tich-du-lieu.mp4",
     "render:hippo": "remotion render src/index.ts LongHippo out/hippo-vs-thu-nghiem.mp4",
-    "render:giohang": "remotion render src/index.ts LongGioHang out/market-basket-ban-kem.mp4"
+    "render:giohang": "remotion render src/index.ts LongGioHang out/market-basket-ban-kem.mp4",
+    "render:lech": "remotion render src/index.ts LongLech out/do-lech-chuan.mp4",
+    "render:bieudo": "remotion render src/index.ts LongBieuDo out/chon-dung-bieu-do.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

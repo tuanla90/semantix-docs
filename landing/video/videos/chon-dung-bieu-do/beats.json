@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/chon-dung-bieu-do/beat-00.mp3",
+    "durationSec": 17.67,
+    "durationInFrames": 530,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/chon-dung-bieu-do/beat-01.mp3",
+    "durationSec": 22.4,
+    "durationInFrames": 672,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/chon-dung-bieu-do/beat-02.mp3",
+    "durationSec": 25.9,
+    "durationInFrames": 777,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/chon-dung-bieu-do/beat-03.mp3",
+    "durationSec": 26.67,
+    "durationInFrames": 800,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/chon-dung-bieu-do/beat-04.mp3",
+    "durationSec": 29.8,
+    "durationInFrames": 894,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/chon-dung-bieu-do/beat-04b.mp3",
+    "durationSec": 18.97,
+    "durationInFrames": 569,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/chon-dung-bieu-do/beat-05.mp3",
+    "durationSec": 15.1,
+    "durationInFrames": 453,
+    "estimated": true
+  }
+]

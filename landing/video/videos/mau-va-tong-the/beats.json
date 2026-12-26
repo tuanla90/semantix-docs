@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/mau-va-tong-the/beat-00.mp3",
+    "durationSec": 18.7,
+    "durationInFrames": 561,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/mau-va-tong-the/beat-01.mp3",
+    "durationSec": 25.27,
+    "durationInFrames": 758,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/mau-va-tong-the/beat-02.mp3",
+    "durationSec": 23.0,
+    "durationInFrames": 690,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/mau-va-tong-the/beat-03.mp3",
+    "durationSec": 25.57,
+    "durationInFrames": 767,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/mau-va-tong-the/beat-04.mp3",
+    "durationSec": 26.7,
+    "durationInFrames": 801,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/mau-va-tong-the/beat-04b.mp3",
+    "durationSec": 23.67,
+    "durationInFrames": 710,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/mau-va-tong-the/beat-05.mp3",
+    "durationSec": 14.07,
+    "durationInFrames": 422,
+    "estimated": true
+  }
+]

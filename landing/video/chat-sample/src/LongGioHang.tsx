@@ -16,9 +16,9 @@ import BJ from "../../videos/market-basket-ban-kem/beats.json";
 const { TM, BEATS, s, w } = loadSlug(TJ, BJ, "market-basket-ban-kem");
 ([["mười hai phẩy năm phần trăm", "12,5%"], ["mười hai phẩy năm", "12,5"], ["chín mươi lăm phần trăm", "95%"], ["bốn mươi phần trăm", "40%"], ["ba phẩy hai", "3,2"], ["một phẩy ba", "1,3"], ["tám phần trăm", "8%"], ["một nghìn", "1.000"], ["Hai trăm", "200"], ["hai trăm", "200"], ["Tám mươi", "80"], ["tám mươi", "80"], ["Bốn mươi", "40"]] as [string, string][]).forEach(([p, t]) => joinPhrase(TM, p.split(" "), t));
 
-type K = "bim" | "sua" | "kem" | "tay" | "tui" | "mi";
+export type K = "bim" | "sua" | "kem" | "tay" | "tui" | "mi";
 /** đồ trong giỏ, vẽ bằng SVG, khung 100x120 */
-const It: React.FC<{ k: K; size?: number }> = ({ k, size = 120 }) => (
+export const It: React.FC<{ k: K; size?: number }> = ({ k, size = 120 }) => (
   <svg width={size} height={size * 1.2} viewBox="0 0 100 120" style={{ display: "block", overflow: "visible" }}>
     {k === "bim" && <><rect x={8} y={22} width={84} height={92} rx={14} fill="#38BDF8" /><path d="M20 22 Q50 -4 80 22" fill="none" stroke="#0284C7" strokeWidth={7} /><rect x={18} y={44} width={64} height={46} rx={10} fill="#fff" /><path d="M30 56 H70 Q68 80 58 82 H42 Q32 80 30 56 Z" fill="#BAE6FD" stroke="#0284C7" strokeWidth={3} /></>}
     {k === "sua" && <><rect x={16} y={24} width={68} height={90} rx={8} fill="#F8FAFC" stroke="#CBD5E1" strokeWidth={3} /><rect x={12} y={12} width={76} height={18} rx={7} fill="#F59E0B" /><rect x={16} y={48} width={68} height={40} fill="#FDE68A" /><text x={50} y={76} textAnchor="middle" style={{ font: `800 24px ${DISPLAY}` }} fill="#92400E">SỮA</text></>}
@@ -29,7 +29,7 @@ const It: React.FC<{ k: K; size?: number }> = ({ k, size = 120 }) => (
   </svg>
 );
 /** giỏ xách; đồ đặt sau thành giỏ */
-const Gio: React.FC<{ size?: number; items?: { k: K; at: number }[] }> = ({ size = 460, items = [] }) => {
+export const Gio: React.FC<{ size?: number; items?: { k: K; at: number }[] }> = ({ size = 460, items = [] }) => {
   const f = useCurrentFrame();
   return <div style={{ position: "relative", width: size, height: size * 0.85 }}><svg width={size} height={size * 0.85} viewBox="0 0 460 391" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><path d="M110 200 C110 40 350 40 350 200" fill="none" stroke="#78716C" strokeWidth={14} /></svg>
     {items.map(({ k, at }, i) => <div key={k} style={{ position: "absolute", left: size * (0.18 + i * 0.32), top: size * (0.2 + lerp(f, at, at + 12, -0.35, 0)), opacity: lerp(f, at, at + 5, 0, 1) }}><It k={k} size={size * 0.3} /></div>)}

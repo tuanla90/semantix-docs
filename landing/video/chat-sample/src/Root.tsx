@@ -4,6 +4,8 @@ import { ChatSample, TOTAL } from "./Scenes";
 import { ChatSampleV2, TOTAL_V2 } from "./ScenesV2";
 import { ChatSampleV3, TOTAL_V3 } from "./ScenesV3";
 import { ChatSampleV4, TOTAL_V4 } from "./ScenesV4";
+import { LongMau, TOTAL_MAU } from "./LongMau";
+import { LongBoGio, TOTAL_BOGIO } from "./LongBoGio";
 import { LongCohort, TOTAL_COHORT } from "./LongCohort";
 import { LongRfm, TOTAL_RFM } from "./LongRfm";
 import { LongBieuDo, TOTAL_BIEUDO } from "./LongBieuDo";
@@ -50,6 +52,8 @@ export const Root: React.FC = () => (
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="PeopleGallery" component={PeopleGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LongMau" component={LongMau} durationInFrames={TOTAL_MAU} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
+      <Composition id="LongBoGio" component={LongBoGio} durationInFrames={TOTAL_BOGIO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongCohort" component={LongCohort} durationInFrames={TOTAL_COHORT} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongRfm" component={LongRfm} durationInFrames={TOTAL_RFM} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongBieuDo" component={LongBieuDo} durationInFrames={TOTAL_BIEUDO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

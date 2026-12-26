@@ -11,6 +11,7 @@ import { May, Noi } from "./LongMoHinh";
 import { Gio } from "./LongGioHang";
 import TJ from "../../videos/bat-dau-tu-cau-hoi/timings.json";
 import BJ from "../../videos/bat-dau-tu-cau-hoi/beats.json";
+import { Moc } from "./mem";
 
 /* BẢN DÀI "Đi chợ chưa biết nấu gì" (slug bat-dau-tu-cau-hoi). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Tình huống và số minh hoạ (nghìn đồng mỗi ngày, khung 2 giờ): tiền bán 300, 1.200, 900, 700, 600, 800; tiền công 360 mỗi khung. */
@@ -110,7 +111,7 @@ const B03: React.FC = () => {
       <Phase from={0} to={t4 - 2}><Pop at={0} style={{ left: 240, top: 170 }}><Giay title="Cần đúng hai thứ" items={[["tiền bán theo giờ", s(b, 1)], ["tiền công theo giờ", s(b, 2)]]} w={760} h={480} fs={68} /></Pop><Pop at={s(b, 3)} style={{ left: 1150, top: 250, font: `800 180px ${DISPLAY}`, letterSpacing: "-.05em" }}><Acc>Hết.</Acc></Pop><Pop at={s(b, 3) + 8} style={{ left: 1160, top: 490, font: `600 48px/1.5 ${FONT}`, color: C.ink3 }}>kho, nhà cung cấp…<br />để sau</Pop></Phase>
       <Phase from={t4}>
         <Mid at={t4} top={80} size={56}><Swap at={t4} base={<>Đặt <Acc>hai cột</Acc> cạnh nhau</>} steps={[[t9, <>Một hình, <Acc>có chuyện để bàn</Acc></>], [s(b, 8), <>Mấy khung kia <Acc c={C.ok}>vẫn ổn</Acc></>], [s(b, 6), <>6–8h: tiền công <Acc c={DO}>nhiều hơn tiền bán</Acc></>]]} /></Mid>
-        {f >= s(b, 6) + 20 && <div style={{ position: "absolute", left: 190, top: 480, width: 280, height: 340, borderRadius: 34, border: `7px solid ${DO}`, background: "rgba(254,242,242,.7)" }} />}
+        <Moc tu={s(b, 6) + 20}><div style={{ position: "absolute", left: 190, top: 480, width: 280, height: 340, borderRadius: 34, border: `7px solid ${DO}`, background: "rgba(254,242,242,.7)" }} /></Moc>
         <Khung x={235} base={740} k={0.42} at={s(b, 5)} conLai={s(b, 8)} sang /><CT left={1150} top={175} at={t4} />
         {f >= s(b, 7) && f < s(b, 8) + 4 && <Phase from={s(b, 7)} to={s(b, 8)}><Pop at={s(b, 7)} style={{ left: 640, top: 420, display: "flex", alignItems: "center", gap: 34 }}><Cafe size={170} /><span style={{ font: `700 52px/1.35 ${FONT}`, whiteSpace: "nowrap" }}>chưa trừ<br />cà phê, sữa</span></Pop></Phase>}
         <Note left={195} top={835}>nghìn đồng mỗi ngày · số minh hoạ</Note>

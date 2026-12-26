@@ -9,7 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/mau-va-tong-the/timings.json";
 import BJ from "../../videos/mau-va-tong-the/beats.json";
-import { ti } from "./mem";
+import { ti, Khi } from "./mem";
 
 /* BẢN DÀI "Mẫu và tổng thể: ba khách khen" (slug mau-va-tong-the). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Các lần bốc bi là mô phỏng thật (bốc không hoàn lại từ 600 đỏ / 400 xanh, hạt giống cố định). Nguồn docs beat 04b trong content.py. */
@@ -37,7 +37,7 @@ const B00: React.FC = () => {
       <Phase from={0} to={t10 - 2}>
         {P.map(([q, l, c, who], i) => <Pop key={q} at={s(b, 1) - 20 + i * 8} style={{ left: 250 + i * 500, top: 170, width: 420, textAlign: "center" }}><div style={{ background: c, color: "#fff", borderRadius: 28, padding: "22px 20px", font: `700 38px ${FONT}` }}>{q}</div><div style={{ display: "grid", placeItems: "center", marginTop: 26 }}><Person size={290} shirt={c} look={l} mood="happy" /></div><Pop at={s(b, 7 + i)} style={{ position: "relative", marginTop: 22 }}><Tag color="#92400E" bg="#FEF3C7" size={44}>{who}</Tag></Pop></Pop>)}
         <Phase from={s(b, 2)} to={t5 - 2}><Pop at={s(b, 3)} style={{ left: 0, right: 0, top: 610, textAlign: "center", font: `800 130px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: C.ok }}>100% khen</Pop><Pop at={s(b, 4)} style={{ left: 0, right: 0, top: 750, display: "flex", justifyContent: "center", gap: 20 }}>{[0, 1, 2].map((i) => <Pop key={i} at={s(b, 4) + i * 5} style={{ position: "relative" }}><Icon name="box" size={90} color={AMBER} /></Pop>)}</Pop></Phase>
-        {f >= t5 && <Note left={250} top={810}>tình huống minh hoạ</Note>}
+        <Khi tu={t5}><Note left={250} top={810}>tình huống minh hoạ</Note></Khi>
       </Phase>
       <Phase from={t10}><Pop at={t10} style={{ left: 0, right: 0, top: 320, textAlign: "center", font: `800 120px/1.2 ${DISPLAY}`, letterSpacing: "-.04em" }}>Bao nhiêu người<br /><Acc>mới đủ tin?</Acc></Pop></Phase>
     </>

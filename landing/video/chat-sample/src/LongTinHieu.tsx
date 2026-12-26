@@ -8,7 +8,7 @@ import {
 } from "./longkit";
 import { Icon, Person } from "./illus";
 import { Bong, Coi, Cot, Dat, Dau, Quan, Roi, Thung } from "./vat";
-import { pha, ti } from "./mem";
+import { pha, ti, Moc } from "./mem";
 import TJ from "../../videos/tin-hieu-vs-nhieu/timings.json";
 import BJ from "../../videos/tin-hieu-vs-nhieu/beats.json";
 import EST04b from "./est/tin-hieu-vs-nhieu-04b.json";
@@ -316,7 +316,7 @@ const B04b: React.FC = () => {
               <svg width={W} height={H} style={{ marginTop: 14, overflow: "visible" }}>
                 <polygon points={[...up, ...lo].join(" ")} fill="#ECFDF5" stroke={EMERALD} strokeDasharray="6 6" opacity={lerp(f, s(b, 1, 3), s(b, 1, 4), 0, 1)} />
                 <polyline points={Array.from({ length: Math.ceil(n) }, (_, i) => `${x(i)},${val(i)}`).join(" ")} fill="none" stroke={SKY} strokeWidth={4} />
-                {f >= s(b, 3) && <circle cx={x(24)} cy={val(24)} r={14} fill="none" stroke={C.bad} strokeWidth={5} />}
+                <Moc tu={s(b, 3)}><circle cx={x(24)} cy={val(24)} r={14} fill="none" stroke={C.bad} strokeWidth={5} /></Moc>
               </svg>
               <div style={{ display: "flex", justifyContent: "space-between", font: `500 22px ${FONT}`, color: C.ink3 }}><span>vùng xanh: AI học từ lịch sử · cuối tuần thấp/cao theo nhịp</span><span>số minh hoạ</span></div>
             </div>

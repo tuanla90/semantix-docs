@@ -9,7 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/do-lech-chuan/timings.json";
 import BJ from "../../videos/do-lech-chuan/beats.json";
-import { pha } from "./mem";
+import { pha, Moc } from "./mem";
 
 /* BẢN DÀI "Độ lệch chuẩn: quán ngủ ngon, quán mất ngủ" (slug do-lech-chuan). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Quán A lệch chuẩn 0,2; quán B 2,55 (đã tính từ dãy DA, DB). Nguồn docs beat 04b trong content.py. */
@@ -38,7 +38,7 @@ const Dots: React.FC<{ d: number[]; c: string; x: number; W: number; top: number
   const f = useCurrentFrame(), X = (i: number) => x + 50 + i * ((W - 100) / 6), Y = (v: number) => top + H - v * H / 10;
   return <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}>
     <line x1={x} x2={x + W} y1={Y(0)} y2={Y(0)} stroke="#D6D3D1" strokeWidth={4} />
-    {f >= mean && <line x1={x} x2={x + W * lerp(f, mean, mean + 16, 0, 1)} y1={Y(5)} y2={Y(5)} stroke={C.ink3} strokeWidth={4} strokeDasharray="12 10" />}
+    <Moc tu={mean}><line x1={x} x2={x + W * lerp(f, mean, mean + 16, 0, 1)} y1={Y(5)} y2={Y(5)} stroke={C.ink3} strokeWidth={4} strokeDasharray="12 10" /></Moc>
     {gap !== undefined && f >= gap && d.map((v, i) => <line key={i} x1={X(i)} x2={X(i)} y1={Y(5)} y2={Y(5) + (Y(v) - Y(5)) * lerp(f, gap + i * 3, gap + 14 + i * 3, 0, 1)} stroke={c} strokeWidth={14} opacity={0.35} />)}
     {d.map((v, i) => { const a = at(i), k = lerp(f, a, a + 7, 0, 1); return <g key={i} opacity={k}>{i > 0 && <line x1={X(i - 1)} y1={Y(d[i - 1])} x2={X(i - 1) + (X(i) - X(i - 1)) * k} y2={Y(d[i - 1]) + (Y(v) - Y(d[i - 1])) * k} stroke={c} strokeWidth={5} opacity={0.5} />}<circle cx={X(i)} cy={Y(v)} r={17} fill={c} stroke="#fff" strokeWidth={5} />{lab && <text x={X(i)} y={Y(v) + (v >= 5 ? -32 : 54)} textAnchor="middle" style={{ font: `800 32px ${DISPLAY}` }} fill={C.ink}>{vn(v)}</text>}<text x={X(i)} y={Y(0) + 40} textAnchor="middle" style={{ font: `600 26px ${FONT}` }} fill={C.ink3}>{DAY[i]}</text></g>; })}
   </svg>;
@@ -149,7 +149,7 @@ const B04: React.FC = () => {
   const f = useCurrentFrame();
   const t4 = s(b, 4), t7 = s(b, 7), t8 = s(b, 8);
   const X = (m: number) => 280 + m * 7.4;
-  const Plot = (a: number) => <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}><line x1={250} x2={1680} y1={640} y2={640} stroke="#A8A29E" strokeWidth={4} />{Array.from({ length: 99 }, (_, i) => { const c = i % 9, r = Math.floor(i / 9); return <circle key={i} cx={X(5) - 60 + c * 15} cy={626 - r * 15} r={6} fill={SKY} opacity={lerp(f, a + i * 0.3, a + 6 + i * 0.3, 0, 1)} />; })}{f >= s(b, 3) && <circle cx={X(180)} cy={622} r={16} fill={C.bad} />}{[[5, "5 phút"], [60, "1 giờ"], [120, "2 giờ"], [180, "3 giờ"]].map(([m, t]) => <text key={t} x={X(m as number)} y={690} textAnchor="middle" style={{ font: `600 30px ${FONT}` }} fill={C.ink3}>{t}</text>)}</svg>;
+  const Plot = (a: number) => <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}><line x1={250} x2={1680} y1={640} y2={640} stroke="#A8A29E" strokeWidth={4} />{Array.from({ length: 99 }, (_, i) => { const c = i % 9, r = Math.floor(i / 9); return <circle key={i} cx={X(5) - 60 + c * 15} cy={626 - r * 15} r={6} fill={SKY} opacity={lerp(f, a + i * 0.3, a + 6 + i * 0.3, 0, 1)} />; })}<Moc tu={s(b, 3)}><circle cx={X(180)} cy={622} r={16} fill={C.bad} /></Moc>{[[5, "5 phút"], [60, "1 giờ"], [120, "2 giờ"], [180, "3 giờ"]].map(([m, t]) => <text key={t} x={X(m as number)} y={690} textAnchor="middle" style={{ font: `600 30px ${FONT}` }} fill={C.ink3}>{t}</text>)}</svg>;
   return (
     <>
       <Phase from={0} to={t4 - 2}>

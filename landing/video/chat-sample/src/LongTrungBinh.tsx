@@ -8,7 +8,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Title, Big, Swap, Acc, Tag, muot, swing, nay,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, joinPhrase, Note,
 } from "./longkit";
-import { Khi, Tan, pha, ti } from "./mem";
+import { Khi, Tan, pha, ti, Moc } from "./mem";
 import TJ from "../../videos/trung-binh-noi-doi/timings.json";
 import BJ from "../../videos/trung-binh-noi-doi/beats.json";
 import EST05b from "./est/trung-binh-noi-doi-05b.json";
@@ -35,16 +35,12 @@ const Hist: React.FC<{ at: number; left: number; top: number; meanAt?: number; m
       })}
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 38, borderTop: `2px solid ${C.line}` }} />
       {["0", "250k", "500k", "750k", "1tr", "5tr+"].map((t, i) => <div key={t} style={{ position: "absolute", bottom: 0, left: (i / 5) * W - 30, width: 60, textAlign: "center", font: `500 20px ${FONT}`, color: C.ink3 }}>{t}</div>)}
-      {meanAt !== undefined && f >= meanAt && (
-        <div style={{ position: "absolute", left: 0.4 * W, top: -20, bottom: 40, borderLeft: `4px dashed ${C.bad}` }}>
+      {meanAt !== undefined && <Moc tu={meanAt}><div style={{ position: "absolute", left: 0.4 * W, top: -20, bottom: 40, borderLeft: `4px dashed ${C.bad}` }}>
           <span style={{ position: "absolute", left: 10, top: -10, font: `700 26px ${FONT}`, color: C.bad, whiteSpace: "nowrap" }}>Trung bình 500k</span>
-        </div>
-      )}
-      {medAt !== undefined && f >= medAt && (
-        <div style={{ position: "absolute", left: 0.12 * W, top: 40, bottom: 40, borderLeft: `4px solid ${C.ok}` }}>
+        </div></Moc>}
+      {medAt !== undefined && <Moc tu={medAt}><div style={{ position: "absolute", left: 0.12 * W, top: 40, bottom: 40, borderLeft: `4px solid ${C.ok}` }}>
           <span style={{ position: "absolute", left: 10, top: -10, font: `700 26px ${FONT}`, color: C.ok, whiteSpace: "nowrap" }}>Trung vị 150k</span>
-        </div>
-      )}
+        </div></Moc>}
     </div>
   );
 };
@@ -127,7 +123,7 @@ const B01: React.FC = () => {
         {MUC.map((m, i) => { const h = (m + (150 - m) * chia) * 1.55 + song * Math.cos(i * 1.3), k = muot(f, s(b, 3) + 4 + i * 4, s(b, 3) + 24 + i * 4, 0, 1); return <O key={i} x={150 + i * 250} y={270}><Pop at={s(b, 3) + i * 3} kieu="moc" style={{ position: "relative" }}><div style={{ position: "relative", width: 170, height: 500 }}><div style={{ position: "absolute", left: 10, right: 10, bottom: 10, height: h * k, background: C.acc, borderRadius: "4px 4px 22px 22px" }} /><div style={{ position: "absolute", left: 10, right: 10, bottom: 10 + h * k - 12, height: 12, background: "#A78BFA", borderRadius: 6 }} /><div style={{ position: "absolute", inset: 0, border: "10px solid #A8A29E", borderTop: 0, borderRadius: "0 0 32px 32px" }} /><div style={{ position: "absolute", left: 24, top: 20, bottom: 40, width: 12, borderRadius: 6, background: "#fff", opacity: 0.45 }} /></div></Pop>
           {i < 4 && <div style={{ position: "absolute", left: 160, top: 420, width: 100, height: 44, zIndex: 3, background: "#A8A29E", opacity: muot(f, s(b, 3) + 10, s(b, 3) + 20, 0, 1) }}><div style={{ position: "absolute", left: -12, right: -12, top: 9, bottom: 9, background: C.acc, transform: `scaleX(${muot(f, w(b, 4, "cộng"), w(b, 4, "cộng") + 14, 0, 1)})` }} /></div>}
           <div style={{ position: "absolute", left: 0, width: 170, bottom: -58, textAlign: "center", ...chu(44, C.ink2), opacity: k }}>{Math.round(m + (150 - m) * chia)}k</div></O>; })}
-        {f >= w(b, 4, "chia") + 20 && <div style={{ position: "absolute", left: 120, top: 270 + 490 - 150 * 1.55 - 4, width: 1240 * muot(f, w(b, 4, "chia") + 20, w(b, 4, "chia") + 40, 0, 1), borderTop: `8px dashed ${C.bad}`, zIndex: 5 }} />}
+        <Moc tu={w(b, 4, "chia") + 20}><div style={{ position: "absolute", left: 120, top: 270 + 490 - 150 * 1.55 - 4, width: 1240 * muot(f, w(b, 4, "chia") + 20, w(b, 4, "chia") + 40, 0, 1), borderTop: `8px dashed ${C.bad}`, zIndex: 5 }} /></Moc>
         <Khi den={s(b, 5) - 6}><Pop at={w(b, 4, "chia") + 26} style={{ left: 1390, top: 450, ...chu(64, C.bad) }}><div style={{ opacity: muot(f, s(b, 5) - 14, s(b, 5) - 6, 1, 0) }}>mean<br /><span style={{ fontSize: 130 }}>150k</span></div></Pop></Khi>
         <Di a={s(b, 5) - 2} b={s(b, 5) + 14} x0={1980} y0={330} x1={1330} y1={330}><Person size={510} shirt="#B45309" beard mood="happy" /></Di>
         <Note at={s(b, 3)} left={160} top={858}>số minh hoạ · mực nước vẽ đúng tỷ lệ</Note>

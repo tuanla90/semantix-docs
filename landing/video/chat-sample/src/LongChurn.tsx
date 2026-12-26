@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/churn-prediction/timings.json";
 import BJ from "../../videos/churn-prediction/beats.json";
+import { Moc } from "./mem";
 
 /* BẢN DÀI "Churn prediction" (slug churn-prediction). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Chị Hà và mọi con số là minh hoạ. Hình xuyên suốt: nhịp mua vẽ như điện tâm đồ.
@@ -127,7 +128,7 @@ const B02: React.FC = () => {
         <svg width={1920} height={900} style={{ position: "absolute", left: 0, top: 0 }}>
           {band.map(([a, z, c, t, at], i) => { const k = lerp(f, at, at + 12, 0, 1); return <g key={t}><rect x={X(a) + (i ? 4 : 0)} y={430} width={X(z) - X(a) - 4} height={110} rx={20} fill={c} opacity={0.16 + 0.84 * k} /><text x={(X(a) + X(z)) / 2} y={502} textAnchor="middle" style={{ font: `800 46px ${DISPLAY}` }} fill="#fff" opacity={k}>{t}</text></g>; })}
           {([[1, "nhịp quen", 0], [1.3, "1,3 lần", w(b, 2, "1,3")], [2, "2 lần", w(b, 3, "hai")]] as [number, string, number][]).map(([r, t, at]) => <g key={t} opacity={lerp(f, at, at + 10, 0, 1)}><line x1={X(r)} x2={X(r)} y1={550} y2={584} stroke={C.ink2} strokeWidth={5} /><text x={X(r)} y={628} textAnchor={r === 1 ? "end" : "middle"} style={{ font: `700 32px ${FONT}` }} fill={C.ink2}>{f >= t5 ? `${Math.round(r * 30)} ngày` : t}</text></g>)}
-          {f >= s(b, 6) && <g transform={`translate(${X(val / 30)} 0)`}><path d="M0 420 L-26 376 H26 Z" fill={C.ink} /><rect x={-108} y={286} width={216} height={92} rx={22} fill={C.ink} /><text x={0} y={350} textAnchor="middle" style={{ font: `800 50px ${DISPLAY}` }} fill="#fff">{Math.round(val)} ngày</text></g>}
+          <Moc tu={s(b, 6)}><g transform={`translate(${X(val / 30)} 0)`}><path d="M0 420 L-26 376 H26 Z" fill={C.ink} /><rect x={-108} y={286} width={216} height={92} rx={22} fill={C.ink} /><text x={0} y={350} textAnchor="middle" style={{ font: `800 50px ${DISPLAY}` }} fill="#fff">{Math.round(val)} ngày</text></g></Moc>
         </svg>
         <Pop at={s(b, 7)} style={{ left: 1500, top: 620 }}><Bell size={210} ring c={C.bad} /></Pop>
         <Pop at={s(b, 7)} style={{ left: 260, top: 700 }}><Tag color={C.bad} bg="#FEF2F2" size={42}>62 : 30 = hơn 2 lần</Tag></Pop>

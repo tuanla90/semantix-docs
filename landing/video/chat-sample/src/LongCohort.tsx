@@ -9,7 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/cohort-analysis/timings.json";
 import BJ from "../../videos/cohort-analysis/beats.json";
-import { ti, pha } from "./mem";
+import { ti, pha, Moc } from "./mem";
 
 /* BẢN DÀI "Cohort: cái xô thủng đáy" (slug cohort-analysis). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Số liệu một shop khớp nhau: NEW x KEEP + OLD = tổng từng tháng (600 -> 842, +40%). Nguồn docs beat 04b trong content.py. */
@@ -38,7 +38,7 @@ const B00: React.FC = () => {
       <Phase from={t3} to={t6 - 2}>
         <Mid at={t3} top={105} size={48}><Acc>200</Acc> khách mới hồi tháng 1</Mid>
         <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}>{Array.from({ length: 200 }, (_, i) => { const stay = (i * 7) % 5 === 0, k = lerp(f, t3 + i * 0.08, t3 + 6 + i * 0.08, 0, 1), g = stay ? 0 : lerp(f, out + (i % 20) * 0.6, out + 14 + (i % 20) * 0.6, 0, 1); return <circle key={i} cx={390 + (i % 20) * 60} cy={230 + Math.floor(i / 20) * 46 + g * 40} r={16} fill={stay ? C.acc : g > 0 ? "#D6D3D1" : C.acc} opacity={k * (1 - g * 0.75)} />; })}</svg>
-        <Pop at={out} style={{ left: 0, right: 0, top: 715, textAlign: "center", font: `800 76px ${DISPLAY}`, letterSpacing: "-.03em" }}>còn <Acc>40</Acc>{f >= s(b, 5) && <span style={{ color: C.bad }}> · 10 người vào, 8 người đi</span>}</Pop>
+        <Pop at={out} style={{ left: 0, right: 0, top: 715, textAlign: "center", font: `800 76px ${DISPLAY}`, letterSpacing: "-.03em" }}>còn <Acc>40</Acc><Moc tu={s(b, 5)}><span style={{ color: C.bad }}> · 10 người vào, 8 người đi</span></Moc></Pop>
       </Phase>
       <Phase from={t6}><Pop at={t6} style={{ left: 0, right: 0, top: 360, textAlign: "center", font: `800 120px ${DISPLAY}`, letterSpacing: "-.04em" }}><Acc>Đang lớn</Acc>, hay <Acc c={C.bad}>đang thủng</Acc>?</Pop></Phase>
     </>
@@ -116,7 +116,7 @@ const B03: React.FC = () => {
         <Bang rows={R2} x={200} rh={100} cw={190} at={(r, c) => c === 1 ? Math.max(8, Math.min(at[r] ?? 0, 99999)) : 8 + r * 4 + c * 3} on={f >= t2 ? (_r, c) => c === 1 : undefined} c="5,150,105" />
         <Pop at={t2} style={{ left: 576, top: 246 }}><div style={{ width: 188, height: 412, borderRadius: 20, border: `6px solid ${EMERALD}`, boxSizing: "border-box" }} /></Pop>
         <Phase from={s(b, 1)} to={t2 - 2}><Pop at={s(b, 1)} style={{ left: 1400, top: 300 }}><Tag color={C.ink2} bg={C.bg2} size={38}>tổng tăng chậm hơn</Tag></Pop></Phase>
-        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}>{f >= t2 && <line x1={1360} x2={1740} y1={660} y2={660} stroke="#A8A29E" strokeWidth={4} />}{[45, 52, 58, 64].map((v, i) => { const h = v * 5.6 * lerp(f, at[i], at[i] + 10, 0, 1); return <g key={v} opacity={0 + (1 - 0) * ti(f, at[i])}><rect x={1375 + i * 92} y={658 - h} width={72} height={h} rx={10} fill={EMERALD} opacity={0.55 + i * 0.15} /><text x={1411 + i * 92} y={642 - h} textAnchor="middle" style={{ font: `800 34px ${DISPLAY}` }}>{v}</text></g>; })}</svg>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><Moc tu={t2}><line x1={1360} x2={1740} y1={660} y2={660} stroke="#A8A29E" strokeWidth={4} /></Moc>{[45, 52, 58, 64].map((v, i) => { const h = v * 5.6 * lerp(f, at[i], at[i] + 10, 0, 1); return <g key={v} opacity={0 + (1 - 0) * ti(f, at[i])}><rect x={1375 + i * 92} y={658 - h} width={72} height={h} rx={10} fill={EMERALD} opacity={0.55 + i * 0.15} /><text x={1411 + i * 92} y={642 - h} textAnchor="middle" style={{ font: `800 34px ${DISPLAY}` }}>{v}</text></g>; })}</svg>
         <Pop at={s(b, 7)} style={{ left: 1340, top: 700 }}><Tag color={C.ok} bg="#ECFDF5" size={34}>nhóm sau ở lại nhiều hơn</Tag></Pop>
         <Note left={200} top={810}>% khách còn quay lại mua · số minh hoạ</Note>
       </Phase>

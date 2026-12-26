@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/time-series-forecast/timings.json";
 import BJ from "../../videos/time-series-forecast/beats.json";
+import { Moc } from "./mem";
 
 /* BẢN DÀI "Chuỗi thời gian" (slug time-series-forecast). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Chuỗi 24 tháng minh hoạ = TREND + SEASON + NOISE; tháng cuối 5,6 / tháng trước 5,0 / năm ngoái 5,49 tỷ.
@@ -82,7 +83,7 @@ const B01: React.FC = () => {
             <div style={{ position: "absolute", left: 0, top: 130 + i * 218, width: 1600, height: 200, borderRadius: 26, background: "#fff", border: `2px solid ${C.line}`, boxSizing: "border-box" }} />
             <div style={{ position: "absolute", left: 44, top: 172 + i * 218, width: 480 }}><div style={{ font: `800 50px ${DISPLAY}`, letterSpacing: "-.02em", color: c === "#94A3B8" ? C.ink2 : c === AMBER ? "#B45309" : c }}>{t}</div><div style={{ font: `600 30px ${FONT}`, color: C.ink3, marginTop: 6 }}>{d}</div></div>
             <svg width={1600} height={860} style={{ position: "absolute", left: -160, top: 0, overflow: "visible" }}><Draw d={path(v, X, y)} c={c} at={at + 6} dur={34} sw={7} />
-              {i === 2 && f >= w(b, 6, "một") && <circle cx={X(9)} cy={y(NZ[9])} r={13} fill={ROSE} />}{i === 2 && f >= w(b, 6, "hôm") && <circle cx={X(14)} cy={y(NZ[14])} r={13} fill={SKY} />}</svg>
+              {i === 2 && <Moc tu={w(b, 6, "một")}><circle cx={X(9)} cy={y(NZ[9])} r={13} fill={ROSE} /></Moc>}{i === 2 && <Moc tu={w(b, 6, "hôm")}><circle cx={X(14)} cy={y(NZ[14])} r={13} fill={SKY} /></Moc>}</svg>
             {i === 1 && <><Pop at={w(b, 4, "tết")} style={{ left: X(11) - 195, top: 330 }}><Mai size={62} /></Pop><Pop at={w(b, 4, "tết")} style={{ left: X(23) - 195, top: 330 }}><Mai size={62} /></Pop></>}
           </Pop>
         ))}
@@ -123,7 +124,7 @@ const B02: React.FC = () => {
       <Phase from={t7} to={t9 - 2}>
         <Mid at={t7} top={120} size={48}>Tết chạy theo <Acc>lịch âm</Acc></Mid>
         {([["2025", 29, "29 tháng 1"], ["2026", 48, "17 tháng 2"]] as [string, number, string][]).map(([y, d, t], i) => { const at = i ? w(b, 7, "hai") : w(b, 7, "một"), x = (q: number) => 420 + q * 20; return <Pop key={y} at={at} style={{ left: 0, top: 250 + i * 230, width: 1920, height: 200 }}><svg width={1920} height={200} style={{ overflow: "visible" }}><text x={250} y={88} style={{ font: `800 50px ${DISPLAY}` }} fill={C.ink}>{y}</text><rect x={x(0)} y={50} width={31 * 20 - 4} height={54} rx={12} fill="#E7E5E4" /><rect x={x(31)} y={50} width={28 * 20 - 4} height={54} rx={12} fill="#F5F5F4" /><text x={x(4)} y={88} style={{ font: `600 28px ${FONT}` }} fill={C.ink3}>tháng 1</text><text x={x(52)} y={88} style={{ font: `600 28px ${FONT}` }} fill={C.ink3}>tháng 2</text>
-          {f >= s(b, 8) && <rect x={x(d - 1 - 30 < 0 ? 0 : d - 31)} y={50} width={(d - 1 - Math.max(0, d - 31)) * 20 * lerp(f, s(b, 8), s(b, 8) + 16, 0, 1)} height={54} rx={12} fill={C.acc} opacity={0.35} />}
+          <Moc tu={s(b, 8)}><rect x={x(d - 1 - 30 < 0 ? 0 : d - 31)} y={50} width={(d - 1 - Math.max(0, d - 31)) * 20 * lerp(f, s(b, 8), s(b, 8) + 16, 0, 1)} height={54} rx={12} fill={C.acc} opacity={0.35} /></Moc>
           <text x={x(d - 0.5)} y={148} textAnchor="middle" style={{ font: `700 30px ${FONT}` }} fill="#B45309">mùng 1: {t}</text></svg><div style={{ position: "absolute", left: x(d - 0.5) - 38, top: 38 }}><Mai size={76} /></div></Pop>; })}
         <Pop at={s(b, 8)} style={{ left: 0, right: 0, top: 730, textAlign: "center" }}><Tag size={40}>so theo số ngày trước Tết</Tag></Pop>
       </Phase>
@@ -147,7 +148,7 @@ const Fan: React.FC<{ at: number; cone: number; H?: number }> = ({ at, cone }) =
   const g = lerp(f, cone, cone + 34, 0, 1), pts = [H12[n], ...FC], half = (i: number) => i * 0.1;
   const m = 1 + Math.floor(g * (pts.length - 1) + 0.001);
   const up = pts.slice(0, m).map((v, i) => `${X(n + i)} ${YY(v + half(i))}`), dn = pts.slice(0, m).map((v, i) => `${X(n + i)} ${YY(v - half(i))}`).reverse();
-  return <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}><line x1={X(n)} x2={X(n)} y1={250} y2={690} stroke="#D6D3D1" strokeWidth={4} strokeDasharray="8 10" /><text x={X(n) - 16} y={684} textAnchor="end" style={{ font: `600 28px ${FONT}` }} fill={C.ink3}>hôm nay</text>{m > 1 && f >= cone && <path d={`M${[...up, ...dn].join(" L")} Z`} fill={C.acc} opacity={0.2} />}<Draw d={path(H12, X, YY)} c={C.ink} at={at} dur={26} sw={8} />{f >= cone && <path d={path(pts.slice(0, m), (i) => X(n + i), YY)} fill="none" stroke={C.acc} strokeWidth={8} strokeDasharray="18 14" strokeLinecap="round" />}</svg>;
+  return <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}><line x1={X(n)} x2={X(n)} y1={250} y2={690} stroke="#D6D3D1" strokeWidth={4} strokeDasharray="8 10" /><text x={X(n) - 16} y={684} textAnchor="end" style={{ font: `600 28px ${FONT}` }} fill={C.ink3}>hôm nay</text>{m > 1 && <Moc tu={cone}><path d={`M${[...up, ...dn].join(" L")} Z`} fill={C.acc} opacity={0.2} /></Moc>}<Draw d={path(H12, X, YY)} c={C.ink} at={at} dur={26} sw={8} /><Moc tu={cone}><path d={path(pts.slice(0, m), (i) => X(n + i), YY)} fill="none" stroke={C.acc} strokeWidth={8} strokeDasharray="18 14" strokeLinecap="round" /></Moc></svg>;
 };
 const B03: React.FC = () => {
   const b = "03";
@@ -166,9 +167,9 @@ const B03: React.FC = () => {
         <Phase from={t3} to={s(b, 4) - 2}><Pop at={w(b, 3, "chắc")} style={{ left: 0, right: 0, top: 400, textAlign: "center" }}><Tag color={C.bad} bg="#FEF2F2" size={52}>chắc tới đâu?</Tag></Pop></Phase>
         <Phase from={s(b, 4)}><svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}>
           <line x1={px(6.5)} x2={px(7.9)} y1={560} y2={560} stroke="#D6D3D1" strokeWidth={6} strokeLinecap="round" />
-          {f >= w(b, 4, "6,9") && <rect x={px(6.9)} y={526} width={(px(7.6) - px(6.9)) * lerp(f, w(b, 4, "6,9"), w(b, 4, "7,6"), 0, 1)} height={68} rx={34} fill={C.acc} opacity={0.3} />}
-          {f >= w(b, 4, "6,9") && <text x={px(6.9)} y={668} textAnchor="middle" style={{ font: `800 60px ${DISPLAY}` }} fill={C.ink}>6,9</text>}
-          {f >= w(b, 4, "7,6") && <text x={px(7.6)} y={668} textAnchor="middle" style={{ font: `800 60px ${DISPLAY}` }} fill={C.ink}>7,6</text>}
+          <Moc tu={w(b, 4, "6,9")}><rect x={px(6.9)} y={526} width={(px(7.6) - px(6.9)) * lerp(f, w(b, 4, "6,9"), w(b, 4, "7,6"), 0, 1)} height={68} rx={34} fill={C.acc} opacity={0.3} /></Moc>
+          <Moc tu={w(b, 4, "6,9")}><text x={px(6.9)} y={668} textAnchor="middle" style={{ font: `800 60px ${DISPLAY}` }} fill={C.ink}>6,9</text></Moc>
+          <Moc tu={w(b, 4, "7,6")}><text x={px(7.6)} y={668} textAnchor="middle" style={{ font: `800 60px ${DISPLAY}` }} fill={C.ink}>7,6</text></Moc>
           {f >= w(b, 4, "7,3") && <><circle cx={px(7.3)} cy={560} r={26} fill={C.acc} stroke="#fff" strokeWidth={6} /><text x={px(7.3)} y={490} textAnchor="middle" style={{ font: `800 84px ${DISPLAY}` }} fill={C.acc}>7,3</text></>}
         </svg></Phase>
         <Note left={460} top={780}>số minh hoạ · tỷ đồng</Note>

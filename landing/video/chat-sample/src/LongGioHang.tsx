@@ -9,6 +9,7 @@ import { Swap,
 import { Person } from "./illus";
 import TJ from "../../videos/market-basket-ban-kem/timings.json";
 import BJ from "../../videos/market-basket-ban-kem/beats.json";
+import { Moc } from "./mem";
 
 /* BẢN DÀI "Bán kèm: hơn người khác" (slug market-basket-ban-kem). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ khớp nhau: 1.000 đơn, 200 kem, 125 tẩy trang, 80 cả hai -> 40% / 12,5% = 3,2.
@@ -81,7 +82,7 @@ const B01: React.FC = () => {
       </Phase>
       <Phase from={t6} to={t8 - 2}>
         <Mid at={t6} top={120} size={48}><Acc>80 trên 200</Acc> = 40%</Mid>
-        {Array.from({ length: 10 }, (_, i) => { const hit = i < 4, a = w(b, 7, "bốn") + i * 5; return <Pop key={i} at={t6 + 6 + i * 2} style={{ left: 310 + (i % 5) * 265, top: 250 + Math.floor(i / 5) * 270 }}><Person size={200} shirt={hit && f >= a ? "#EC4899" : "#FB923C"} look={(["long", "bob", "short", "bun", "glasses", "curly", "long", "short", "bob", "bun"] as const)[i]} mood={hit && f >= a ? "happy" : "neutral"} />{hit && f >= a && <div style={{ position: "absolute", left: 150, top: 80 }}><It k="tay" size={76} /></div>}</Pop>; })}
+        {Array.from({ length: 10 }, (_, i) => { const hit = i < 4, a = w(b, 7, "bốn") + i * 5; return <Pop key={i} at={t6 + 6 + i * 2} style={{ left: 310 + (i % 5) * 265, top: 250 + Math.floor(i / 5) * 270 }}><Person size={200} shirt={hit && f >= a ? "#EC4899" : "#FB923C"} look={(["long", "bob", "short", "bun", "glasses", "curly", "long", "short", "bob", "bun"] as const)[i]} mood={hit && f >= a ? "happy" : "neutral"} />{hit && <Moc tu={a}><div style={{ position: "absolute", left: 150, top: 80 }}><It k="tay" size={76} /></div></Moc>}</Pop>; })}
       </Phase>
       <Phase from={t8}>
         <Pop at={t8} style={{ left: 420, top: 300, display: "flex", alignItems: "center", gap: 40 }}><It k="kem" size={210} /><span style={{ font: `800 120px ${DISPLAY}`, color: C.ink3 }}>+</span><It k="tay" size={210} /></Pop>

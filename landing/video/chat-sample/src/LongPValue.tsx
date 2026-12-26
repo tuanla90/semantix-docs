@@ -10,7 +10,7 @@ import { Icon, Person } from "./illus";
 import { Noi } from "./LongMoHinh";
 import TJ from "../../videos/do-tin-cay-p-value/timings.json";
 import BJ from "../../videos/do-tin-cay-p-value/beats.json";
-import { ti } from "./mem";
+import { ti, Moc } from "./mem";
 
 /* BẢN DÀI "p-value: đồng xu chín lần ngửa" (slug do-tin-cay-p-value). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    11/1.000 là xác suất thật của đồng xu cân (11/1024). Số còn lại minh hoạ. Nguồn docs beat 04b trong content.py. */
@@ -98,7 +98,7 @@ const B03: React.FC = () => {
         {Array.from({ length: 20 }, (_, i) => { const p = ["0,62", "0,31", "0,88", "0,17", "0,45", "0,73", "0,09", "0,54", "0,96", "0,28", "0,40", "0,67", "0,22", "0,03", "0,81", "0,36", "0,12", "0,59", "0,48", "0,75"][i], at = t4 + 8 + i * 5, hot = i === W && f >= win; return <Pop key={i} at={t2 + i * 1.5} style={{ left: 180 + (i % 5) * 320, top: 200 + Math.floor(i / 5) * 150 }}><div style={{ width: 280, height: 76, borderRadius: 20, background: MAU[i % 10], opacity: f >= win && !hot ? 0.3 : 1, filter: i > 9 ? "brightness(.8)" : undefined, color: "#fff", font: `700 36px/76px ${FONT}`, textAlign: "center", boxShadow: hot ? `0 0 0 8px #FECACA, 0 0 0 14px ${C.bad}` : undefined }}>Mua ngay</div><div style={{ opacity: 0 + (1 - 0) * ti(f, at), textAlign: "center", font: `700 32px ${FONT}`, marginTop: hot ? 16 : 6, color: hot ? C.bad : C.ink3 }}>p = {p}</div></Pop>; })}
         <Note left={180} top={825}>số minh hoạ</Note>
       </Phase>
-      <Phase from={t7} to={t8 - 2}><Mid at={t7} top={110} size={54}>Đem đi khoe, <Acc c={C.bad}>tháng sau xẹp</Acc></Mid><svg width={1200} height={520} style={{ position: "absolute", left: 360, top: 240 }}><path d="M40 470 H1160" stroke="#A8A29E" strokeWidth={6} /><path d="M80 350 L300 340 L480 110 L660 330 L880 345 L1120 340" fill="none" stroke={C.acc} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={lerp(f, t7, t7 + 34, 1, 0)} />{f > t7 + 12 && <circle cx={480} cy={110} r={20} fill={C.bad} />}</svg><Pop at={t7 + 12} style={{ left: 900, top: 270 }}><Tag color={C.bad} bg="#FEF2F2" size={42}>lúc khoe</Tag></Pop></Phase>
+      <Phase from={t7} to={t8 - 2}><Mid at={t7} top={110} size={54}>Đem đi khoe, <Acc c={C.bad}>tháng sau xẹp</Acc></Mid><svg width={1200} height={520} style={{ position: "absolute", left: 360, top: 240 }}><path d="M40 470 H1160" stroke="#A8A29E" strokeWidth={6} /><path d="M80 350 L300 340 L480 110 L660 330 L880 345 L1120 340" fill="none" stroke={C.acc} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={lerp(f, t7, t7 + 34, 1, 0)} /><Moc tu={t7 + 12}><circle cx={480} cy={110} r={20} fill={C.bad} /></Moc></svg><Pop at={t7 + 12} style={{ left: 900, top: 270 }}><Tag color={C.bad} bg="#FEF2F2" size={42}>lúc khoe</Tag></Pop></Phase>
       <Phase from={t8}>{([["Chọn trước mình đo gì", "target", C.acc, t8], ["Thấy lạ thì đo lại", "rearview", SKY, s(b, 9)]] as [string, "target" | "rearview", string, number][]).map(([t, ic, c, at], i) => <Pop key={t} at={at} style={{ left: 230 + i * 750, top: 220, width: 710 }}><Card style={{ height: 460, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 40 }}><Icon name={ic} size={190} color={c} /><div style={{ font: `800 58px ${DISPLAY}`, letterSpacing: "-.03em" }}>{t}</div></Card></Pop>)}</Phase>
     </>
   );

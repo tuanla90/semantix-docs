@@ -10,7 +10,7 @@ import { Icon, Person } from "./illus";
 import { Noi } from "./LongMoHinh";
 import TJ from "../../videos/de-dup-khach-hang-truoc-khi-tinh-ltv/timings.json";
 import BJ from "../../videos/de-dup-khach-hang-truoc-khi-tinh-ltv/beats.json";
-import { ti } from "./mem";
+import { ti, Moc } from "./mem";
 
 /* BẢN DÀI "Chị Lan đổi nón" (slug de-dup-khach-hang-truoc-khi-tinh-ltv). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Số minh hoạ: 24 triệu / 5 hồ sơ = 4,8; 3 tỷ / 1.000 hồ sơ = 3 triệu, / 600 người = 5 triệu. Số điện thoại che bớt, không phải số thật. */
@@ -60,7 +60,7 @@ const B01: React.FC = () => {
     <>
       <Phase from={0} to={t4 - 2}>
         <Mid at={0} top={80} size={52}><Swap at={0} base={<>Cái <Acc>máy đếm</Acc> ở cửa</>} steps={[[t2, <>Đổi nón, <Acc>đếm thêm một</Acc></>]]} /></Mid>
-        <Pop at={0} style={{ left: 1060, top: 170 }}><Cua n={n} /></Pop>{f >= t1 - 6 && <div style={{ position: "absolute", left: x, top: 450, opacity: an }}><Lan size={340} k={doi ? 1 : 0} walk={f} /></div>}<div style={{ position: "absolute", left: 160, top: 790, width: 1600, height: 8, background: "#D6D3D1", borderRadius: 4 }} />
+        <Pop at={0} style={{ left: 1060, top: 170 }}><Cua n={n} /></Pop><Moc tu={t1 - 6}><div style={{ position: "absolute", left: x, top: 450, opacity: an }}><Lan size={340} k={doi ? 1 : 0} walk={f} /></div></Moc><div style={{ position: "absolute", left: 160, top: 790, width: 1600, height: 8, background: "#D6D3D1", borderRadius: 4 }} />
         {[c1 + 4, t3 + 14].map((a) => f >= a && f < a + 34 && <div key={a} style={{ position: "absolute", left: 1430, top: 190 - lerp(f, a, a + 30, 0, 50), opacity: lerp(f, a + 14, a + 34, 1, 0), font: `800 90px ${DISPLAY}`, color: C.ok }}>+1</div>)}
       </Phase>
       <Phase from={t4} to={t8 - 2}><Mid at={t4} top={100} size={54}>Cái nón = <Acc>số điện thoại</Acc></Mid>{KENH.map(([n1, p, k], i) => <Pop key={n1} at={s(b, 5 + i)} style={{ left: 190 + i * 525, top: 220, width: 500 }}><Card style={{ height: 520, display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 34, boxSizing: "border-box" }}><Lan size={270} k={k} /><div style={{ font: `800 50px ${DISPLAY}`, marginTop: 20 }}>{n1}</div><div style={{ font: `700 46px/1.5 ${FONT}`, color: C.accInk }}>{p}</div><div style={{ font: `600 34px ${FONT}`, color: C.ink3 }}>{["số của chị", "số của chồng", "số Zalo"][i]}</div></Card></Pop>)}<Note left={190} top={775}>tình huống minh hoạ, số đã che</Note></Phase>
@@ -85,7 +85,7 @@ const B02: React.FC = () => {
       <Phase from={t5}>
         <Mid at={t5} top={95} size={54}><Swap at={t5} base={<>Một năm của <Acc>chị Lan</Acc></>} steps={[[s(b, 12), <>Khách <Acc>có quay lại</Acc></>], [may, <>Máy ghi <Acc c={C.bad}>ba khách mới, rồi mất</Acc></>]]} /></Mid>
         <div style={{ position: "absolute", left: 420, top: 215 }}>{Array.from({ length: 12 }, (_, i) => <span key={i} style={{ position: "absolute", left: mx(i + 1) - 420 - 40, width: 80, textAlign: "center", font: `600 36px ${FONT}`, color: C.ink3 }}>T{i + 1}</span>)}</div>
-        <Pop at={t5} style={{ left: 160, top: 270, width: 1600 }}><Card style={{ height: 180, outline: f >= s(b, 12) ? `6px solid ${C.ok}` : undefined }}><div style={{ position: "absolute", left: 40, top: 24 }}><Lan size={130} /></div></Card></Pop>{f >= s(b, 7) && <div style={{ position: "absolute", left: mx(1), top: 356, width: (f >= s(b, 8) ? lerp(f, s(b, 8), s(b, 8) + 14, 312, 728) : lerp(f, s(b, 7), s(b, 7) + 14, 0, 312)), height: 10, background: C.ok, borderRadius: 5 }} />}{T.map(([m, at], i) => <Pop key={i} at={at} style={{ left: mx(m) - 42, top: 318 }}><div style={{ width: 84, height: 84, borderRadius: 42, background: AOL, display: "grid", placeItems: "center" }}><Icon name="box" size={52} color="#fff" /></div></Pop>)}
+        <Pop at={t5} style={{ left: 160, top: 270, width: 1600 }}><Card style={{ height: 180, outline: f >= s(b, 12) ? `6px solid ${C.ok}` : undefined }}><div style={{ position: "absolute", left: 40, top: 24 }}><Lan size={130} /></div></Card></Pop><Moc tu={s(b, 7)}><div style={{ position: "absolute", left: mx(1), top: 356, width: (f >= s(b, 8) ? lerp(f, s(b, 8), s(b, 8) + 14, 312, 728) : lerp(f, s(b, 7), s(b, 7) + 14, 0, 312)), height: 10, background: C.ok, borderRadius: 5 }} /></Moc>{T.map(([m, at], i) => <Pop key={i} at={at} style={{ left: mx(m) - 42, top: 318 }}><div style={{ width: 84, height: 84, borderRadius: 42, background: AOL, display: "grid", placeItems: "center" }}><Icon name="box" size={52} color="#fff" /></div></Pop>)}
         {T.map(([m], i) => <Pop key={i} at={may + i * 6} style={{ left: 160, top: 480 + i * 112, width: 1600 }}><div style={{ height: 100, borderRadius: 20, background: "#F5F5F4", position: "relative" }}><div style={{ position: "absolute", left: 60, top: 6 }}><Lan size={88} k={i} mood="neutral" /></div><span style={{ position: "absolute", left: mx(m) - 160 - 28, top: 22, width: 56, height: 56, borderRadius: 28, background: "#78716C" }} /><Pop at={w(b, 10, "mất") + i * 4} style={{ left: mx(m) - 160 + 50, top: 24, font: `700 38px ${FONT}`, color: C.bad, whiteSpace: "nowrap" }}>mất</Pop></div></Pop>)}<Note left={160} top={835} />
       </Phase>
     </>

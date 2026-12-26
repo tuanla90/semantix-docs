@@ -10,7 +10,7 @@ import { Icon, Person } from "./illus";
 import { Noi } from "./LongMoHinh";
 import TJ from "../../videos/trung-binh-co-trong-so/timings.json";
 import BJ from "../../videos/trung-binh-co-trong-so/beats.json";
-import { ti, Khi } from "./mem";
+import { ti, Khi, Moc } from "./mem";
 
 /* BẢN DÀI "Trung bình có trọng số" (slug trung-binh-co-trong-so). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Số minh hoạ. Hai bao vẽ diện tích đúng tỷ lệ 500:20, điểm kê đúng vạch 4,73 (bỏ qua sức nặng cây thước). Nguồn docs beat 04b trong content.py. */
@@ -64,7 +64,7 @@ const B01: React.FC = () => {
       <Phase from={0} to={t7 - 2}>
         <Mid at={0} top={95} size={50}>{R ? <>Đứng yên ở vạch <Acc>4,73</Acc></> : f >= t5 ? <>Nhích <Acc>về bên nặng</Acc></> : f >= t4 ? <>Kê chính giữa: <Acc c={C.bad}>đổ</Acc></> : kê ? <>Kê chỗ nào thì <Acc>nằm ngang</Acc>?</> : <>Cây thước <Acc>số sao</Acc></>}</Mid>
         <div style={{ position: "absolute", left: 200, right: 200, top: PY + 172, height: 8, borderRadius: 4, background: "#D6D3D1" }} />
-        {f >= t4 && <svg width={170} height={134} viewBox="0 0 170 134" style={{ position: "absolute", left: px(piv) - 85, top: PY + 40 }}><path d="M85 0 L166 134 H4Z" fill={R ? C.acc : "#78716C"} /></svg>}
+        <Moc tu={t4}><svg width={170} height={134} viewBox="0 0 170 134" style={{ position: "absolute", left: px(piv) - 85, top: PY + 40 }}><path d="M85 0 L166 134 H4Z" fill={R ? C.acc : "#78716C"} /></svg></Moc>
         <Khi den={t4}>{[2.87, 4.9].map((v) => <div key={v} style={{ position: "absolute", left: px(v) - 25, top: PY + 40, width: 50, height: 132, background: "#D6D3D1", borderRadius: 8 }} />)}</Khi>
         <div style={{ position: "absolute", left: 0, top: PY, width: 1920, height: 40, transform: `rotate(${ang}deg)`, transformOrigin: `${px(piv)}px 40px` }}>
           <div style={{ position: "absolute", left: px(2.8), width: 1330, height: 40, background: "#FDE68A", border: "3px solid #B45309", borderRadius: 8, boxSizing: "border-box" }} />

@@ -9,7 +9,7 @@ import { Swap,
 import { Person } from "./illus";
 import TJ from "../../videos/chon-dung-bieu-do/timings.json";
 import BJ from "../../videos/chon-dung-bieu-do/beats.json";
-import { ti } from "./mem";
+import { ti, Moc, Khi } from "./mem";
 
 /* BẢN DÀI "Chọn đúng biểu đồ" (slug chon-dung-bieu-do). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Sáu kênh 26/23/18/14/11/8 = 100% (minh hoạ). Nguồn docs beat 04b trong content.py. */
@@ -59,7 +59,7 @@ const B01: React.FC = () => {
         <Mid at={0} top={110} size={48}><Swap at={0} base={<>Mắt so <Acc c={C.bad}>góc</Acc>: dở</>} steps={[[s(b, 3), <>Mắt so <Acc>chiều cao</Acc>: giỏi</>]]} /></Mid>
         <Pop at={0} style={{ left: 260, top: 230 }}><Pie d={CH} size={500} dim={f >= s(b, 1) ? 2 : undefined} /></Pop>
         <Pop at={s(b, 2)} style={{ left: 390, top: 750 }}><Tag color={C.bad} bg="#FEF2F2" size={38}>miếng nào to hơn?</Tag></Pop>
-        <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}>{f >= s(b, 3) && <line x1={1040} x2={1640} y1={730} y2={730} stroke="#A8A29E" strokeWidth={5} />}{CH.slice(0, 2).map(([t, v, c], i) => { const h = v * 18 * lerp(f, s(b, 4) + i * 6, s(b, 4) + 18 + i * 6, 0, 1); return <rect key={t} x={1100 + i * 260} y={727 - h} width={200} height={h} rx={16} fill={c} />; })}{f >= s(b, 4, 1.8) && <><path d="M1300 259 H1600" stroke={C.bad} strokeWidth={5} strokeDasharray="12 10" /><path d="M1590 262 V310 M1574 296 L1590 312 L1606 296 M1574 276 L1590 260 L1606 276" stroke={C.bad} strokeWidth={6} fill="none" strokeLinecap="round" /></>}</svg>
+        <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}><Moc tu={s(b, 3)}><line x1={1040} x2={1640} y1={730} y2={730} stroke="#A8A29E" strokeWidth={5} /></Moc>{CH.slice(0, 2).map(([t, v, c], i) => { const h = v * 18 * lerp(f, s(b, 4) + i * 6, s(b, 4) + 18 + i * 6, 0, 1); return <rect key={t} x={1100 + i * 260} y={727 - h} width={200} height={h} rx={16} fill={c} />; })}{f >= s(b, 4, 1.8) && <><path d="M1300 259 H1600" stroke={C.bad} strokeWidth={5} strokeDasharray="12 10" /><path d="M1590 262 V310 M1574 296 L1590 312 L1606 296 M1574 276 L1590 260 L1606 276" stroke={C.bad} strokeWidth={6} fill="none" strokeLinecap="round" /></>}</svg>
         <Pop at={s(b, 4, 1.8)} style={{ left: 1620, top: 258 }}><Tag color="#fff" bg={C.bad} size={32}>thấy liền</Tag></Pop>
       </Phase>
       <Phase from={t5}>
@@ -89,7 +89,7 @@ const B02: React.FC = () => {
         <Mid at={t3} top={105} size={48}><Swap at={t3} base={"Tên dài thì sao?"} steps={[[s(b, 4), <>Tên dài: <Acc>xoay ngang</Acc></>]]} /></Mid>
         <Phase from={t3} to={s(b, 4) - 2}><svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><line x1={420} x2={1560} y1={560} y2={560} stroke="#A8A29E" strokeWidth={5} />{LONG.map(([t, v], i) => <g key={t}><rect x={480 + i * 220} y={557 - v * 3.3} width={130} height={v * 3.3} rx={12} fill={SKY} /><text transform={`translate(${565 + i * 220} 590) rotate(-42)`} textAnchor="end" style={{ font: `600 28px ${FONT}` }} fill={C.ink2}>{t}</text></g>)}</svg></Phase>
         <Phase from={s(b, 4)}>{LONG.map(([t, v], i) => <React.Fragment key={t}><Pop at={s(b, 4) + i * 3} style={{ left: 220, top: 232 + i * 108, width: 520, textAlign: "right", font: `700 38px ${FONT}` }}>{t}</Pop><div style={{ position: "absolute", left: 780, top: 220 + i * 108, height: 76, borderRadius: 14, background: i ? "#7DD3FC" : SKY, width: v * 7.6 * lerp(f, s(b, 4) + i * 3, s(b, 4) + 16 + i * 3, 0, 1) }} /><Pop at={s(b, 4) + 12 + i * 3} style={{ left: 800 + v * 7.6, top: 230 + i * 108, font: `800 42px ${DISPLAY}` }}>{v}</Pop></React.Fragment>)}</Phase>
-        {f >= s(b, 4) && <Note left={780} top={800}>số đơn minh hoạ</Note>}
+        <Khi tu={s(b, 4)}><Note left={780} top={800}>số đơn minh hoạ</Note></Khi>
       </Phase>
       <Phase from={t6} to={t9 - 2}>
         <Q at={t6} n={2} a={<Pop at={s(b, 7)} style={{ position: "relative" }}><Tag size={42}>đường</Tag></Pop>}>Đang lên hay đang xuống?</Q>
@@ -112,7 +112,7 @@ const B03: React.FC = () => {
   const b = "03";
   const f = useCurrentFrame();
   const t5 = s(b, 5), t8 = s(b, 8);
-  const Sc: React.FC<{ x: number; W: number; at: number; k: 1 | 2; c: string; band?: number }> = ({ x, W, at, k, c, band }) => { const X = (v: number) => x + 30 + v * (W - 60), Y = (v: number) => 700 - v * 430; return <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d={`M${x} 250 V700 H${x + W}`} fill="none" stroke="#A8A29E" strokeWidth={5} />{band && f >= band && <path d={`M${X(0)} ${Y(0.14)} L${X(1)} ${Y(0.76)}`} stroke={c} strokeWidth={96} opacity={0.15 * lerp(f, band, band + 14, 0, 1)} strokeLinecap="round" />}{PT.map((p, i) => <circle key={i} cx={X(p[0])} cy={Y(p[k])} r={13} fill={c} opacity={0.85 * lerp(f, at + i, at + 6 + i, 0, 1)} />)}</svg>; };
+  const Sc: React.FC<{ x: number; W: number; at: number; k: 1 | 2; c: string; band?: number }> = ({ x, W, at, k, c, band }) => { const X = (v: number) => x + 30 + v * (W - 60), Y = (v: number) => 700 - v * 430; return <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d={`M${x} 250 V700 H${x + W}`} fill="none" stroke="#A8A29E" strokeWidth={5} />{band && <Moc tu={band}><path d={`M${X(0)} ${Y(0.14)} L${X(1)} ${Y(0.76)}`} stroke={c} strokeWidth={96} opacity={0.15 * lerp(f, band, band + 14, 0, 1)} strokeLinecap="round" /></Moc>}{PT.map((p, i) => <circle key={i} cx={X(p[0])} cy={Y(p[k])} r={13} fill={c} opacity={0.85 * lerp(f, at + i, at + 6 + i, 0, 1)} />)}</svg>; };
   return (
     <>
       <Phase from={0} to={t5 - 2}>

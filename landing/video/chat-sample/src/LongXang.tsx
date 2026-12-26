@@ -11,6 +11,7 @@ import { AoKhoac, Car, Cay, Doi, QuanGap, QuanVat, TruXang, XeTai } from "./hinh
 import { Noi } from "./LongMoHinh";
 import TJ from "../../videos/du-bao-ton-kho-thuc-chien/timings.json";
 import BJ from "../../videos/du-bao-ton-kho-thuc-chien/beats.json";
+import { ti, Moc } from "./mem";
 
 /* BẢN DÀI "Đèn báo xăng" (slug du-bao-ton-kho-thuc-chien). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Số minh hoạ: 6 cái/ngày x 5 ngày = 30, phòng hờ 3 x 5 = 15, đèn sáng ở 45. Nhập xa 6 x 20 = 120. Mùa lạnh 12 x 5 + 15 = 75.
@@ -62,7 +63,7 @@ const Ao: React.FC<{ size?: number; c?: string; ma?: boolean }> = ({ size = 150,
 const KAKIS = ["#CFAE78", "#B9A27E", "#DCC59B", "#A88F62"];
 const Nui: React.FC<{ at: number; n?: number; k?: number }> = ({ at, n = 6, k = 1 }) => {
   const f = useCurrentFrame();
-  return <>{Array.from({ length: n }, (_, r) => Array.from({ length: n - r }, (_, i) => { const a = at + r * 5 + i * 1.5, h = nay(f, a, 10), bep = f > a + 10 && f < a + 15 ? 0.86 : 1, le = (((r * 7 + i * 5) % 5) - 2) * 5 * k, ng = (((r * 3 + i * 7) % 5) - 2) * 0.8; return f < a ? null : <div key={`${r}-${i}`} style={{ position: "absolute", left: (i * 130 + r * 65) * k + le, bottom: r * 45 * k, transform: `translateY(${-h * 620}px) rotate(${h * (i % 2 ? 14 : -14) + (1 - h) * ng}deg) scaleY(${bep})`, transformOrigin: "50% 100%" }}><QuanGap w={208 * k} c={KAKIS[(r * 2 + i * 3) % 4]} /></div>; }))}<div style={{ position: "absolute", left: (n * 65 + 38 - 112) * k, bottom: (n - 1) * 45 * k - 88 * k, transform: `translateY(${-nay(f, at + n * 5 + 6, 10) * 620}px)`, opacity: f < at + n * 5 + 6 ? 0 : 1 }}><QuanVat w={224 * k} c="#E3CFA8" /></div></>;
+  return <>{Array.from({ length: n }, (_, r) => Array.from({ length: n - r }, (_, i) => { const a = at + r * 5 + i * 1.5, h = nay(f, a, 10), bep = f > a + 10 && f < a + 15 ? 0.86 : 1, le = (((r * 7 + i * 5) % 5) - 2) * 5 * k, ng = (((r * 3 + i * 7) % 5) - 2) * 0.8; return f < a ? null : <div key={`${r}-${i}`} style={{ position: "absolute", left: (i * 130 + r * 65) * k + le, bottom: r * 45 * k, transform: `translateY(${-h * 620}px) rotate(${h * (i % 2 ? 14 : -14) + (1 - h) * ng}deg) scaleY(${bep})`, transformOrigin: "50% 100%" }}><QuanGap w={208 * k} c={KAKIS[(r * 2 + i * 3) % 4]} /></div>; }))}<div style={{ position: "absolute", left: (n * 65 + 38 - 112) * k, bottom: (n - 1) * 45 * k - 88 * k, transform: `translateY(${-nay(f, at + n * 5 + 6, 10) * 620}px)`, opacity: 0 + (1 - 0) * ti(f, at + n * 5 + 6) }}><QuanVat w={224 * k} c="#E3CFA8" /></div></>;
 };
 /** đồng hồ xăng: p 0..1, vach = mức đèn sáng */
 const DongHo: React.FC<{ p: number; vach?: number; size?: number; tren?: string; lo?: string; hi?: string }> = ({ p, vach = 0.25, size = 560, tren, lo = "E", hi = "F" }) => {
@@ -134,7 +135,7 @@ const B01: React.FC = () => {
       </Phase>
       <Phase from={t4} to={t7 - 2}>
         <Mid at={t4} top={80} size={56}><Swap at={t4} base={<>Kho hàng <Acc>cũng vậy</Acc></>} steps={[[tr, <>Hàng còn <Acc c={DO}>phải đi đường</Acc></>], [s(b, 5), <>Kệ trống mới đặt: <Acc c={DO}>trễ rồi</Acc></>]]} /></Mid>
-        <Pop at={t4} style={{ left: 170, top: 240 }}><Ke n={0} w={800} at={t4} ban={s(b, 5) - 24} /></Pop><Duong top={765} />{f >= tr - 8 && <div style={{ position: "absolute", left: 0, top: 612, transform: `translateX(${xeTai}px) scaleX(-1)`, transformOrigin: "165px 0" }}><XeTai size={330} lan={2060 - xeTai} /></div>}
+        <Pop at={t4} style={{ left: 170, top: 240 }}><Ke n={0} w={800} at={t4} ban={s(b, 5) - 24} /></Pop><Duong top={765} /><Moc tu={tr - 8}><div style={{ position: "absolute", left: 0, top: 612, transform: `translateX(${xeTai}px) scaleX(-1)`, transformOrigin: "165px 0" }}><XeTai size={330} lan={2060 - xeTai} /></div></Moc>
         <Pop at={s(b, 5)} style={{ left: 1130, top: 300 }}><Tag size={52} color={DO} bg="#FEF2F2">hết hàng để bán</Tag></Pop>
       </Phase>
       <Phase from={t7}><Pop at={t7} style={{ left: 610, top: 100 }}><DongHo p={0.8 - 0.35 * swing(f, t7 + 4, 6, 45)} vach={0.45} size={700} lo="0" hi="đầy" /></Pop><Pop at={w(b, 7, "mấy")} style={{ left: 0, right: 0, top: 660, textAlign: "center", font: `800 110px ${DISPLAY}`, letterSpacing: "-.04em" }}>Còn <Acc>mấy cái</Acc> thì sáng?</Pop></Phase>
@@ -244,7 +245,7 @@ const B04b: React.FC = () => {
           <path d="M70 440 H1300" stroke="#A8A29E" strokeWidth={5} />
           {!hid && <><path d={`M${X(11)} ${Y(45)} L${DB.map((v, i) => `${X(12 + i)} ${Y(v + 5 + i)}`).join(" L")} L${[...DB].map((v, i) => [v, i]).reverse().map(([v, i]) => `${X(12 + i)} ${Y(v - 5 - i)}`).join(" L")} Z`} fill={C.acc} opacity={0.18 * d} /><path d={`M${X(11)} ${Y(45)} L${pt(DB, 12)}`} fill="none" stroke={C.acc} strokeWidth={9} strokeDasharray="20 14" opacity={d} /></>}
           {hid && <path d={`M${X(8)} ${Y(42)} L${pt(GIAU, 9)}`} fill="none" stroke={VANG} strokeWidth={9} strokeDasharray="18 13" opacity={grow(f, w(b, 3, "đoán"), 12)} />}{hid && <rect x={X(8) + 30} y={440 - 380 * man} width={X(11) - X(8)} height={380 * man} rx={16} fill="#FDE68A" opacity={0.4 + 0.6 * che} />}
-          <path d={`M${pt(hid ? LS.slice(0, 9) : LS, 0)}`} {...net(lerp(f, t1 - 10, t1 + 14, 0, 1))} fill="none" stroke={C.acc} strokeWidth={9} strokeLinejoin="round" />{hid && <path d={`M${X(8)} ${Y(42)} L${pt(LS.slice(9), 9)}`} fill="none" stroke={C.acc} strokeWidth={9} strokeLinejoin="round" opacity={f >= w(b, 3, "cho") ? 1 : 0.15} />}
+          <path d={`M${pt(hid ? LS.slice(0, 9) : LS, 0)}`} {...net(lerp(f, t1 - 10, t1 + 14, 0, 1))} fill="none" stroke={C.acc} strokeWidth={9} strokeLinejoin="round" />{hid && <path d={`M${X(8)} ${Y(42)} L${pt(LS.slice(9), 9)}`} fill="none" stroke={C.acc} strokeWidth={9} strokeLinejoin="round" opacity={0.15 + (1 - 0.15) * ti(f, w(b, 3, "cho"))} />}
           <text x={X(5)} y={495} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={34} fill={C.ink3}>12 tuần đã bán</text><text x={X(13.5)} y={495} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={34} fill={C.accInk} opacity={hid ? 0 : d}>4 tuần tới</text>
         </svg></Pop>}
         {!hid && <Pop at={s(b, 2)} style={{ left: 985, top: 350 }}><Tag size={34}>khoảng tin cậy 80%</Tag></Pop>}<Pop at={w(b, 3, "lệch")} style={{ left: 728, top: 400 }}><Tag size={40} color="#B45309" bg="#FEF3C7">lệch chừng 6%</Tag></Pop>

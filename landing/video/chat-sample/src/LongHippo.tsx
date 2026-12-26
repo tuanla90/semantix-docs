@@ -9,7 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/hippo-vs-thu-nghiem/timings.json";
 import BJ from "../../videos/hippo-vs-thu-nghiem/beats.json";
-import { ti } from "./mem";
+import { ti, Moc } from "./mem";
 
 /* BẢN DÀI "HiPPO hay thử xem" (slug hippo-vs-thu-nghiem). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ đã kiểm: 341/11.000 = 3,1%, 418/11.000 = 3,8%.
@@ -166,7 +166,7 @@ const B03: React.FC = () => {
           <rect x={300} y={240} width={150} height={545} rx={16} fill={C.bad} opacity={0.08} />
           <line x1={300} x2={1640} y1={785} y2={785} stroke="#A8A29E" strokeWidth={4} />
           <path d={P(day)} fill="none" stroke={XANH} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" /><path d={P(day2)} fill="none" stroke={CAM} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
-          {f >= s(b, 7) && <path d={`M${X(11)} 240 V785`} stroke={C.acc} strokeWidth={6} strokeDasharray="14 12" />}
+          <Moc tu={s(b, 7)}><path d={`M${X(11)} 240 V785`} stroke={C.acc} strokeWidth={6} strokeDasharray="14 12" /></Moc>
         </svg>
         <Pop at={t6} style={{ left: 306, top: 250 }}><Tag color={C.bad} bg="#fff" size={28}>2 ngày</Tag></Pop>
         <Pop at={s(b, 7)} style={{ left: X(11) - 200, top: 690 }}><Tag size={28}>đủ khách</Tag></Pop>

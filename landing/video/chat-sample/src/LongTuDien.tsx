@@ -9,7 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/data-catalog-tu-dien-du-lieu/timings.json";
 import BJ from "../../videos/data-catalog-tu-dien-du-lieu/beats.json";
-import { pha, ti } from "./mem";
+import { pha, ti, Moc } from "./mem";
 
 /* BẢN DÀI "Data catalog: cuốn từ điển đang nằm trong đầu một người" (slug data-catalog-tu-dien-du-lieu). Kịch bản mới viết từ blog,
    CHƯA thu voice: timings ước lượng. Số minh hoạ: 8.400 - 5.100 = 3.300 tin thừa, thanh vẽ đúng tỷ lệ. Nguồn docs 04b trong content.py. */
@@ -123,7 +123,7 @@ const B03: React.FC = () => {
       <Phase from={t2} to={t7 - 2}>
         <Mid at={t2} top={110} size={52}><Swap at={t2} base={<>Hai bảng khách, <Acc>bảng nào?</Acc></>} steps={[[s(b, 6), <>Thừa <Acc c={C.bad}>3.300 tin</Acc></>]]} /></Mid>
         {([["dim_cust", "bảng cũ", 8400, old, "#A8A29E", s(b, 3)], ["dim_cust_v2", "đã gộp người trùng số", 5100, nw, EMERALD, s(b, 4)]] as [string, string, number, number, string, number][]).map(([m, t, n, g, c, at], i) => <React.Fragment key={m}><Pop at={at} style={{ left: 170, top: 250 + i * 210, width: 370 }}><div style={{ font: `800 40px ${MONO}` }}>{m}</div><div style={{ font: `600 32px ${FONT}`, color: C.ink3, marginTop: 8 }}>{t}</div></Pop><div style={{ position: "absolute", left: x0, top: 240 + i * 210, width: n * K * g, height: 110, borderRadius: 16, background: c, outline: i === 0 && f >= w(b, 5, "bảng") ? `7px solid ${C.bad}` : undefined, outlineOffset: 5 }} /><Pop at={at + 14} style={{ left: x0 + 30, top: 240 + i * 210, font: `800 56px/110px ${DISPLAY}`, color: "#fff" }}>{i ? "5.100" : "8.400"}</Pop></React.Fragment>)}
-        {f >= s(b, 6) && <div style={{ position: "absolute", left: x0 + 5100 * K, top: 240, width: 3300 * K * lerp(f, s(b, 6), s(b, 6) + 14, 0, 1), height: 110, background: C.bad, borderRadius: "0 16px 16px 0", display: "grid", placeItems: "center", font: `800 50px ${DISPLAY}`, color: "#fff", overflow: "hidden", whiteSpace: "nowrap" }}>3.300 thừa</div>}
+        <Moc tu={s(b, 6)}><div style={{ position: "absolute", left: x0 + 5100 * K, top: 240, width: 3300 * K * lerp(f, s(b, 6), s(b, 6) + 14, 0, 1), height: 110, background: C.bad, borderRadius: "0 16px 16px 0", display: "grid", placeItems: "center", font: `800 50px ${DISPLAY}`, color: "#fff", overflow: "hidden", whiteSpace: "nowrap" }}>3.300 thừa</div></Moc>
         <Pop at={w(b, 5, "rồi")} style={{ left: x0, top: 650, display: "flex", alignItems: "center", gap: 30 }}><div style={{ background: C.acc, color: "#fff", borderRadius: 24, padding: "24px 50px", font: `700 44px ${FONT}` }}>Gửi khuyến mãi</div></Pop>
         <Note left={x0} top={800}>số minh hoạ · thanh vẽ đúng tỷ lệ</Note>
       </Phase>
@@ -143,7 +143,7 @@ const B03: React.FC = () => {
 const CO = [340, 640, 260, 260];
 const SheetT: React.FC<{ rows: React.ReactNode[][]; ats: number[]; heads: number[]; hotCol?: number; hot?: number }> = ({ rows, ats, heads, hotCol, hot = 1e9 }) => {
   const f = useCurrentFrame();
-  return <Card style={{ padding: 0, width: 1500, overflow: "hidden", position: "relative" }}>{hotCol !== undefined && f >= hot && <div style={{ position: "absolute", left: CO.slice(0, hotCol).reduce((a, q) => a + q, 0), width: CO[hotCol], top: 0, bottom: 0, background: C.accSoft }} />}<div style={{ display: "flex", height: 84, background: "#ECFDF5" }}>{["tên", "nghĩa", "ai giữ", "sửa lần cuối"].map((h, k) => <Pop key={h} at={heads[k]} style={{ position: "relative", width: CO[k], paddingLeft: 30, boxSizing: "border-box", font: `800 36px/84px ${FONT}`, color: "#047857" }}>{h}</Pop>)}</div>{rows.map((r, i) => <Pop key={i} at={ats[i]} style={{ position: "relative", display: "flex", height: 100, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>{r.map((v, k) => <span key={k} style={{ width: CO[k], paddingLeft: 30, boxSizing: "border-box", font: `${k ? 600 : 700} 34px/1.2 ${FONT}`, whiteSpace: "nowrap" }}>{v}</span>)}</Pop>)}</Card>;
+  return <Card style={{ padding: 0, width: 1500, overflow: "hidden", position: "relative" }}>{hotCol !== undefined && <Moc tu={hot}><div style={{ position: "absolute", left: CO.slice(0, hotCol).reduce((a, q) => a + q, 0), width: CO[hotCol], top: 0, bottom: 0, background: C.accSoft }} /></Moc>}<div style={{ display: "flex", height: 84, background: "#ECFDF5" }}>{["tên", "nghĩa", "ai giữ", "sửa lần cuối"].map((h, k) => <Pop key={h} at={heads[k]} style={{ position: "relative", width: CO[k], paddingLeft: 30, boxSizing: "border-box", font: `800 36px/84px ${FONT}`, color: "#047857" }}>{h}</Pop>)}</div>{rows.map((r, i) => <Pop key={i} at={ats[i]} style={{ position: "relative", display: "flex", height: 100, borderTop: `1px solid ${C.line}`, alignItems: "center" }}>{r.map((v, k) => <span key={k} style={{ width: CO[k], paddingLeft: 30, boxSizing: "border-box", font: `${k ? 600 : 700} 34px/1.2 ${FONT}`, whiteSpace: "nowrap" }}>{v}</span>)}</Pop>)}</Card>;
 };
 const RW: React.ReactNode[][] = [["Doanh thu", "tiền hàng, trừ giảm giá và hoàn", "chị Thu", "03/11"], ["Khách mới", "mua lần đầu trong tháng", "anh Bảo", "03/11"], ["Đơn huỷ", "huỷ trước khi giao", "chị Mai", "04/11"]];
 const B04: React.FC = () => {

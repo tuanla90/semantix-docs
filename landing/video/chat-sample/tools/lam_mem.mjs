@@ -4,7 +4,7 @@ import ts from "typescript"; import fs from "fs";
 const xem = process.argv.includes("--xem");
 for (const file of process.argv.slice(2).filter((a) => a !== "--xem")) {
   const src = fs.readFileSync(file, "utf8"), sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-  const sua = [], dung = new Set(), dem = { khi: 0, mau: 0, mo: 0, bo: [] };
+  const sua = [], dung = new Set(), dem = { khi: 0, mau: 0, mo: 0, moc: 0, bo: [] };
   const T = (n) => src.slice(n.getStart(sf), n.end);
   const tron = (n) => { while (ts.isParenthesizedExpression(n)) n = n.expression; return n; };
   // f < X → {den:X}; f >= X → {tu:X}; ghép bằng &&
@@ -44,6 +44,15 @@ for (const file of process.argv.slice(2).filter((a) => a !== "--xem")) {
         const d = dk(e.left);
         // chỉ có `tu`: bên trong thường đã có Pop tự hiện dần
         if (d && d.den && neo(e.right) && !trongSvg(n)) { sua.push([n.getStart(sf), n.end, khi(d, e.right)]); dung.add("Khi"); dem.khi++; return; }
+        // chỉ có `tu`, ngay sau là thẻ trần chưa tự hiện dần: hiện mềm bằng Moc (dùng được cả trong SVG)
+        const trai = tron(e.left), L = ts.isBinaryExpression(trai) && trai.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken && !d ? trai : null, dt = d ?? (L && dk(L.right)), E = tron(e.right);
+        if (dt && dt.tu && !dt.den) {
+          const o = ts.isJsxElement(E) ? E.openingElement : ts.isJsxSelfClosingElement(E) ? E : null, ten = o ? T(o.tagName) : "";
+          const nguyen = `<Moc tu={${dt.tu}}>${T(E)}</Moc>`;
+          if (o && (/^[a-z]/.test(ten) || ten === "Note") && !/opacity(=\{|: ?)(lerp|muot|Math|ti|pha)|pathLength/.test(T(o)) && !(ts.isJsxElement(E) && /^\s*\{?<Pop/.test(src.slice(o.end, o.end + 12)))) {
+            sua.push([n.getStart(sf), n.end, ten === "Note" ? `${L ? `{${T(L.left)} && ` : ""}<Khi tu={${dt.tu}}>${T(E)}</Khi>${L ? "}" : ""}` : L ? `{${T(L.left)} && ${nguyen}}` : nguyen]); dung.add(ten === "Note" ? "Khi" : "Moc"); dem.moc++; return;
+          }
+        }
         if (d && d.den) dem.bo.push(T(n).slice(0, 110));
       }
       if (ts.isConditionalExpression(e)) {
@@ -66,7 +75,7 @@ for (const file of process.argv.slice(2).filter((a) => a !== "--xem")) {
     ts.forEachChild(n, di);
   };
   di(sf);
-  console.log(`${file}: khi ${dem.khi}, màu ${dem.mau}, mờ ${dem.mo}`); if (xem) dem.bo.forEach((b) => console.log("   bỏ qua:", b.replace(/\s+/g, " ")));
+  console.log(`${file}: khi ${dem.khi}, màu ${dem.mau}, mờ ${dem.mo}, mốc ${dem.moc}`); if (xem) dem.bo.forEach((b) => console.log("   bỏ qua:", b.replace(/\s+/g, " ")));
   if (xem || !sua.length) continue;
   let out = src; for (const [a, b, s] of sua.sort((x, y) => y[0] - x[0])) out = out.slice(0, a) + s + out.slice(b);
   if (!/from "\.\/mem"/.test(out)) { const i = [...out.matchAll(/^(import[^;]*?|\} )from "[^"]+";$/gm)].pop(); const k = i.index + i[0].length; out = out.slice(0, k) + `\nimport { ${[...dung].join(", ")} } from "./mem";` + out.slice(k); }

@@ -10,6 +10,7 @@ import { Icon, Person } from "./illus";
 import { Noi } from "./LongMoHinh";
 import TJ from "../../videos/doc-tang-truong-mom-yoy/timings.json";
 import BJ from "../../videos/doc-tang-truong-mom-yoy/beats.json";
+import { Moc } from "./mem";
 
 /* BẢN DÀI "MoM, YoY: con nước và mực biển" (slug doc-tang-truong-mom-yoy). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Mọi cột, đường vẽ đúng tỷ lệ. Số minh hoạ. Nguồn docs beat 04b trong content.py. */
@@ -120,7 +121,7 @@ const B03: React.FC = () => {
       </Phase>
       <Phase from={t4} to={t7 - 2}>
         <Mid at={t4} top={100} size={54}>2. <Acc>Chọn mốc</Acc> để khoe</Mid>
-        <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}><path d="M200 760 H1720" stroke="#D6D3D1" strokeWidth={5} /><path d={`M${pts}`} fill="none" stroke={C.acc} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={dr} />{f >= s(b, 5) && <path d={`M${X(2)} ${Yv(450)} H${X(6)} V${Yv(810)}`} fill="none" stroke={C.ok} strokeWidth={5} strokeDasharray="14 10" />}{f >= s(b, 6) && <path d={`M${X(0)} ${Yv(780)} H${X(6)}`} stroke={XAM} strokeWidth={5} strokeDasharray="14 10" />}{[2, 6].map((i) => f >= s(b, 5) && <circle key={i} cx={X(i)} cy={Yv(DAY[i])} r={17} fill={i === 2 ? C.bad : C.ok} />)}</svg>
+        <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}><path d="M200 760 H1720" stroke="#D6D3D1" strokeWidth={5} /><path d={`M${pts}`} fill="none" stroke={C.acc} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={dr} /><Moc tu={s(b, 5)}><path d={`M${X(2)} ${Yv(450)} H${X(6)} V${Yv(810)}`} fill="none" stroke={C.ok} strokeWidth={5} strokeDasharray="14 10" /></Moc><Moc tu={s(b, 6)}><path d={`M${X(0)} ${Yv(780)} H${X(6)}`} stroke={XAM} strokeWidth={5} strokeDasharray="14 10" /></Moc>{[2, 6].map((i) => f >= s(b, 5) && <circle key={i} cx={X(i)} cy={Yv(DAY[i])} r={17} fill={i === 2 ? C.bad : C.ok} />)}</svg>
         <Pop at={s(b, 5)} style={{ left: X(2) - 120, top: Yv(450) + 28, width: 240, textAlign: "center", font: `700 42px ${FONT}`, color: C.bad }}>đáy: 450</Pop><Pop at={s(b, 5)} style={{ left: X(6) - 230, top: Yv(810) - 150, width: 400, textAlign: "center", font: `800 104px/1.2 ${DISPLAY}`, letterSpacing: "-.05em", color: C.ok }}>+80%</Pop><Pop at={s(b, 6)} style={{ left: X(3) - 40, top: Yv(780) - 86 }}><Tag color={C.ink2} bg="#F5F5F4" size={42}>so với đầu kỳ: chỉ +4%</Tag></Pop><Note left={200} top={835}>780 lên 810 triệu · số minh hoạ</Note>
       </Phase>
       <Phase from={t7}>

@@ -19,3 +19,9 @@ export const Tan: React.FC<{ moc: number[]; d?: number; style?: React.CSSPropert
   const f = useCurrentFrame();
   return <div style={{ display: "grid", ...style }}>{React.Children.map(children, (c, i) => <div style={{ gridArea: "1 / 1", opacity: (i ? muot(f, moc[i - 1], moc[i - 1] + d, 0, 1) : 1) * (i < moc.length ? muot(f, moc[i], moc[i] + d, 1, 0) : 1) }}>{c}</div>)}</div>;
 };
+/** cho một phần tử (thẻ div hoặc nét SVG) hiện dần từ mốc, không thêm lớp bọc nên giữ nguyên bố cục */
+export const Moc: React.FC<{ tu: number; d?: number; children: React.ReactElement<{ style?: React.CSSProperties; opacity?: number | string }> }> = ({ tu, d = 7, children }) => {
+  const f = useCurrentFrame(), k = muot(f, tu - 1, tu + d, 0, 1), { style, opacity } = children.props;
+  if (f < tu) return null;
+  return k >= 1 ? children : React.cloneElement(children, { style: { ...style, opacity: k * Number(style?.opacity ?? opacity ?? 1) } });
+};

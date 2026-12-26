@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/sentiment-analysis/timings.json";
 import BJ from "../../videos/sentiment-analysis/beats.json";
+import { Moc } from "./mem";
 
 /* BẢN DÀI "Sentiment analysis" (slug sentiment-analysis). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ: chê 12/13/13/18%; tháng tư 54/300 lời chê, 38 giao chậm, 6 về kem.
@@ -165,7 +166,7 @@ const B04: React.FC = () => {
         <Mid at={t7} top={120} size={48}><Swap at={t7} base={"Con số thì có thể lệch"} steps={[[s(b, 8), <>Tin vào <Acc>chiều đi</Acc>, cùng một cách đo</>]]} /></Mid>
         <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}>
           {([[13, 620], [18, 1180]] as [number, number][]).map(([v, x], i) => { const y = 760 - (v - 6) * 38, k = i ? 1 : lerp(f, w(b, 8, "13"), w(b, 8, "13") + 10, 0, 1); return <g key={v} opacity={k}><line x1={x} x2={x} y1={y - 76} y2={y + 76} stroke={G} strokeWidth={8} strokeLinecap="round" /><path d={`M${x - 26} ${y - 76} H${x + 26} M${x - 26} ${y + 76} H${x + 26}`} stroke={G} strokeWidth={8} strokeLinecap="round" /><circle cx={x} cy={y} r={24} fill={RED} stroke="#fff" strokeWidth={5} /><text x={x + (i ? 60 : -60)} y={y + 24} textAnchor={i ? "start" : "end"} style={{ font: `800 76px ${DISPLAY}` }} fill={C.ink}>{v}%</text></g>; })}
-          {f >= w(b, 8, "18") && <path d={`M660 480 L${660 + 470 * lerp(f, w(b, 8, "18"), w(b, 8, "18") + 16, 0, 1)} ${480 - 160 * lerp(f, w(b, 8, "18"), w(b, 8, "18") + 16, 0, 1)}`} stroke={C.acc} strokeWidth={12} strokeLinecap="round" />}
+          <Moc tu={w(b, 8, "18")}><path d={`M660 480 L${660 + 470 * lerp(f, w(b, 8, "18"), w(b, 8, "18") + 16, 0, 1)} ${480 - 160 * lerp(f, w(b, 8, "18"), w(b, 8, "18") + 16, 0, 1)}`} stroke={C.acc} strokeWidth={12} strokeLinecap="round" /></Moc>
         </svg>
         <Pop at={w(b, 7, "lệch")} style={{ left: 1250, top: 400, font: `600 32px ${FONT}`, color: C.ink3 }}>± vài điểm</Pop>
         <Note left={620} top={780}>số minh hoạ</Note>

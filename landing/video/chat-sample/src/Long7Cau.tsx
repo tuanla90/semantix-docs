@@ -47,8 +47,8 @@ const Err: React.FC<{
       <Pop at={at} style={{ left: 0, right: 0, top: 128, textAlign: "center", font: `800 62px ${DISPLAY}`, letterSpacing: "-.03em" }}><Acc>Lỗi {n}:</Acc> {title}</Pop>
       <Pop at={at + 4} kieu="moc" style={{ left: 90, top: 500 }}><Person size={330} shirt={SKY} look="bob" mood={xong ? "happy" : ngo ? "worried" : "neutral"} /></Pop>
       <Pop at={at + 8} kieu="moc" style={{ left: 1500, top: 490 }}><div style={{ transform: `translateY(${gat}px) rotate(${lac}deg)`, transformOrigin: "50% 100%" }}><May size={340} c={SLATE} mood={xong ? "ok" : hoi ? "blank" : "ok"} /></div></Pop>
-      <Pop at={badAt} style={{ left: 0, top: 0 }} kieu="quet">
-        <div style={{ position: "absolute", left: 440, top: 0, transform: `translateY(${400 - 145 * g}px) scale(${1 - 0.3 * g})`, transformOrigin: "0 0", width: 980, opacity: 1 - 0.35 * g }}>
+      <Pop at={badAt} style={{ left: 440, top: 0, width: 980, height: 820 }} kieu="quet">
+        <div style={{ position: "absolute", left: 0, top: 0, transform: `translateY(${400 - 145 * g}px) scale(${1 - 0.3 * g})`, transformOrigin: "0 0", width: 980, opacity: 1 - 0.35 * g }}>
           <div style={{ display: "inline-block", padding: "26px 40px", borderRadius: "36px 36px 36px 8px", background: "#FEF2F2", border: `4px solid ${C.bad}`, font: `700 54px/1.3 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}><span style={{ textDecoration: "line-through", textDecorationThickness: 5, textDecorationColor: `rgba(220,38,38,${g})` }}>“{bad}”</span></div>
         </div>
       </Pop>

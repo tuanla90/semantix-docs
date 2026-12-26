@@ -10,7 +10,7 @@ import { Icon, Person } from "./illus";
 import { It } from "./LongGioHang";
 import TJ from "../../videos/du-lieu-ban-giet-model/timings.json";
 import BJ from "../../videos/du-lieu-ban-giet-model/beats.json";
-import { ti, pha } from "./mem";
+import { ti, pha, Moc } from "./mem";
 
 /* BẢN DÀI "Dữ liệu bẩn giết mô hình: sửa sách trước, khoan đổi học trò" (slug du-lieu-ban-giet-model). Kịch bản mới viết từ blog,
    CHƯA thu voice: timings ước lượng. Số trong hình là minh hoạ; thanh 4.200.000 và 4.200 vẽ đúng tỷ lệ 1.000 lần. */
@@ -119,7 +119,7 @@ const Bang: React.FC<{ real?: boolean; hot: number; doan: number; at: number }> 
   const f = useCurrentFrame();
   const W = [270, 250, 260, 270], H = ["khách", "đơn 90 ngày", "mua gần nhất", "ngày huỷ"];
   return <Pop at={at} style={{ left: 170, top: 210 }}><Card style={{ padding: 0, width: 1050, overflow: "hidden", position: "relative" }}>
-    {f >= hot && <div style={{ position: "absolute", left: 780, top: 0, width: 270, bottom: 0, background: "#FEE2E2" }} />}
+    <Moc tu={hot}><div style={{ position: "absolute", left: 780, top: 0, width: 270, bottom: 0, background: "#FEE2E2" }} /></Moc>
     {[H, ...KH].map((r, i) => <div key={i} style={{ display: "flex", height: i ? 88 : 76, alignItems: "center", borderTop: i ? `1px solid ${C.line}` : undefined, position: "relative", font: `${i ? 700 : 600} ${i ? 38 : 32}px ${FONT}`, color: i ? C.ink : C.ink3 }}>{r.map((v, k) => <span key={k} style={{ width: W[k], paddingLeft: 34, boxSizing: "border-box", color: k === 3 && f >= hot ? C.bad : undefined }}>{i && real && k === 3 ? <span style={{ color: "#D6D3D1" }}>trống</span> : i && k === 3 && !v ? <span style={{ color: "#D6D3D1" }}>trống</span> : v}</span>)}</div>)}
   </Card><div style={{ position: "absolute", left: 1086, top: 0, width: 230 }}><Pop at={doan - 4} style={{ position: "relative", font: `600 32px/76px ${FONT}`, color: C.ink3 }}>máy đoán</Pop>{KH.map((r, i) => <Pop key={i} at={doan + i * 4} style={{ position: "relative", height: 89, display: "flex", alignItems: "center" }}><Tag color="#fff" bg={real ? "#A8A29E" : r[3] ? C.bad : EMERALD} size={36}>{real ? "?" : r[3] ? "huỷ" : "ở lại"}</Tag></Pop>)}</div></Pop>;
 };

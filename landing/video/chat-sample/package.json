@@ -32,7 +32,8 @@
     "render:outlier": "remotion render src/index.ts LongOutlier out/outlier-rac-hay-mo-vang.mp4",
     "render:dongtien": "remotion render src/index.ts LongDongTien out/dong-tien-vs-loi-nhuan.mp4",
     "render:goodhart": "remotion render src/index.ts LongGoodhart out/goodhart-guardrail-metrics.mp4",
-    "render:trinhbay": "remotion render src/index.ts LongTrinhBay out/trinh-bay-so-cho-sep.mp4"
+    "render:trinhbay": "remotion render src/index.ts LongTrinhBay out/trinh-bay-so-cho-sep.mp4",
+    "render:funnel": "remotion render src/index.ts LongFunnel out/funnel-analysis.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

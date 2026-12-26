@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/outlier-rac-hay-mo-vang/beat-00.mp3",
+    "durationSec": 31.13,
+    "durationInFrames": 934,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/outlier-rac-hay-mo-vang/beat-01.mp3",
+    "durationSec": 26.73,
+    "durationInFrames": 802,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/outlier-rac-hay-mo-vang/beat-02.mp3",
+    "durationSec": 35.2,
+    "durationInFrames": 1056,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/outlier-rac-hay-mo-vang/beat-03.mp3",
+    "durationSec": 30.0,
+    "durationInFrames": 900,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/outlier-rac-hay-mo-vang/beat-04.mp3",
+    "durationSec": 33.13,
+    "durationInFrames": 994,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/outlier-rac-hay-mo-vang/beat-04b.mp3",
+    "durationSec": 24.4,
+    "durationInFrames": 732,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/outlier-rac-hay-mo-vang/beat-05.mp3",
+    "durationSec": 18.17,
+    "durationInFrames": 545,
+    "estimated": true
+  }
+]

@@ -9,7 +9,7 @@
 # Short = beat "00" (hook "AI bịa cả cột") + "short-outro".
 # TRẠNG THÁI: chưa render, chưa gen audio — chỉ script voiceover để duyệt trong Studio trước.
 
-ORDER = ["00", "01", "02", "03", "04", "05"]
+ORDER = ["00", "01", "02", "03", "04", "05", "05b"]
 
 BEATS = {
 "00":
@@ -55,6 +55,16 @@ BEATS = {
 
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng), caption giữ CHÍNH TẢ GỐC.
 # Các mục dưới là PHỎNG ĐOÁN — đọc to bản TTS, nghe chỗ nào lạ thì sửa lại (xem BLOG-TO-VIDEO.md §B3.6).
+# 05b: beat sản phẩm (thêm 2026-12-26, chưa thu voice). Claim dựa vi/ai-chat/README.md (SQL sinh dựa trên Data Model; nút Xem SQL),
+# vi/studio/relations.md (khai báo JOIN), vi/studio/metrics.md. KHÔNG claim "AI tự dừng lại hỏi" (docs chưa có).
+BEATS["05b"] = (
+"[warm] Ở Semanio, tụi mình làm đúng cái việc đưa sơ đồ kho đó.\n"
+"AI chỉ viết câu truy vấn dựa trên Data Model, tức danh sách bảng, cột có thật mà bạn đã nhập từ database. Cách nối các bảng được khai báo sẵn trong phần quan hệ, nên AI không phải tự đoán.\n"
+"Doanh thu là một metric định nghĩa một lần, có công thức, có điều kiện lọc, và AI dùng đúng cái đó.\n"
+"Mỗi câu trả lời còn có nút xem SQL, để bạn kiểm lại nó đã chạy gì.\n"
+"Theo dõi kênh nhé. Mỗi tuần mình gỡ một khái niệm data, gọn trong vài phút."
+)
+
 PRON = {
     "Semanio": "Xê-ma-ni-ô",   # tránh đọc kiểu Anh-Việt lai; chỉnh khi nghe thử
     "SQL": "ét-quèo",            # tránh TTS đánh vần S-Q-L rời rạc; tắt nếu nghe đã ổn

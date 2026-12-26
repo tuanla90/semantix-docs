@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/do-lech-chuan/timings.json";
 import BJ from "../../videos/do-lech-chuan/beats.json";
+import { pha } from "./mem";
 
 /* BẢN DÀI "Độ lệch chuẩn: quán ngủ ngon, quán mất ngủ" (slug do-lech-chuan). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Quán A lệch chuẩn 0,2; quán B 2,55 (đã tính từ dãy DA, DB). Nguồn docs beat 04b trong content.py. */
@@ -159,7 +160,7 @@ const B04: React.FC = () => {
       </Phase>
       <Phase from={t4} to={t7 - 2}>
         <Pop at={t4} style={{ left: 0, right: 0, top: 200, textAlign: "center", font: `600 44px ${FONT}`, color: C.ink3 }}>độ lệch chuẩn</Pop>
-        <Pop at={t4} style={{ left: 0, right: 0, top: 270, textAlign: "center", font: `800 250px/1.1 ${DISPLAY}`, letterSpacing: "-.05em", color: f >= w(b, 4, "nhảy") ? C.bad : C.ink }}>{Math.round(lerp(f, w(b, 4, "nhảy"), w(b, 4, "nhảy") + 20, 1, 17))} phút</Pop>
+        <Pop at={t4} style={{ left: 0, right: 0, top: 270, textAlign: "center", font: `800 250px/1.1 ${DISPLAY}`, letterSpacing: "-.05em", color: pha(f, w(b, 4, "nhảy"), C.ink, C.bad) }}>{Math.round(lerp(f, w(b, 4, "nhảy"), w(b, 4, "nhảy") + 20, 1, 17))} phút</Pop>
         <Pop at={s(b, 6)} style={{ left: 0, right: 0, top: 640, textAlign: "center" }}><Tag size={46}>chỉ tại một đơn</Tag></Pop>
       </Phase>
       <Phase from={t7} to={t8 - 2}>

@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/hippo-vs-thu-nghiem/timings.json";
 import BJ from "../../videos/hippo-vs-thu-nghiem/beats.json";
+import { ti } from "./mem";
 
 /* BẢN DÀI "HiPPO hay thử xem" (slug hippo-vs-thu-nghiem). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ đã kiểm: 341/11.000 = 3,1%, 418/11.000 = 3,8%.
@@ -84,7 +85,7 @@ const B01: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t4 - 2}>
-        <Pop at={w(b, 0, "hippo")} style={{ left: 220, top: 170, width: 720 }}>{W.map(([a, r], i) => <div key={i} style={{ font: `800 104px/1.12 ${DISPLAY}`, letterSpacing: "-.03em" }}><Acc>{a}</Acc><span style={{ color: C.ink3, opacity: f >= s(b, 1) ? 1 : 0.15 }}>{r}</span></div>)}</Pop>
+        <Pop at={w(b, 0, "hippo")} style={{ left: 220, top: 170, width: 720 }}>{W.map(([a, r], i) => <div key={i} style={{ font: `800 104px/1.12 ${DISPLAY}`, letterSpacing: "-.03em" }}><Acc>{a}</Acc><span style={{ color: C.ink3, opacity: 0.15 + (1 - 0.15) * ti(f, s(b, 1)) }}>{r}</span></div>)}</Pop>
         <Pop at={s(b, 1)} style={{ left: 220, top: 680 }}><Tag color="#92400E" bg="#FEF3C7" size={40}>ý kiến của người lương cao nhất</Tag></Pop>
         <Pop at={s(b, 2)} style={{ left: 1040, top: 260 + drop * 0.6 }}><Hippo size={560} /></Pop>
         <Pop at={w(b, 3, "khó")} style={{ left: 1030, top: 460 }}><svg width={90} height={160} viewBox="0 0 90 160"><path d={`M4 80 H${56 + Math.sin(f / 4) * 8} M34 54 L62 80 L34 106`} fill="none" stroke={C.ink3} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" /></svg></Pop>

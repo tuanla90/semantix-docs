@@ -9,6 +9,7 @@ import { Icon, Person } from "./illus";
 import { May } from "./LongMoHinh";
 import TJ from "../../videos/7-cau-hoi-sai-voi-ai/timings.json";
 import BJ from "../../videos/7-cau-hoi-sai-voi-ai/beats.json";
+import { Khi } from "./mem";
 
 /* BẢN DÀI "7 câu hỏi sai khiến AI trả lời lệch" (slug 7-cau-hoi-sai-voi-ai). Kịch bản mới viết từ blog,
    CHƯA thu voice: timings ước lượng. Tình huống & con số đều minh hoạ.
@@ -51,9 +52,9 @@ const Err: React.FC<{
           <div style={{ display: "inline-block", padding: "26px 40px", borderRadius: "36px 36px 36px 8px", background: "#FEF2F2", border: `4px solid ${C.bad}`, font: `700 54px/1.3 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}><span style={{ textDecoration: "line-through", textDecorationThickness: 5, textDecorationColor: `rgba(220,38,38,${g})` }}>“{bad}”</span></div>
         </div>
       </Pop>
-      {f < goodAt + 14 && <div style={{ position: "absolute", left: 440, top: 640, width: 1020, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 16, opacity: 1 - g }}>
+      <Khi den={goodAt + 14}><div style={{ position: "absolute", left: 440, top: 640, width: 1020, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 16, opacity: 1 - g }}>
         {why.map(([t, a]) => <Pop key={t} at={a} style={{ position: "relative" }}><Tag color="#92400E" bg="#FEF3C7" size={42}>{t}</Tag></Pop>)}
-      </div>}
+      </div></Khi>
       <Pop at={goodAt + 6} style={{ left: 440, top: 410, width: 1020 }}>
         <div style={{ padding: "28px 42px", borderRadius: "36px 36px 36px 8px", background: "#ECFDF5", border: `4px solid ${C.ok}`, font: `700 ${good.length > 62 ? 46 : 54}px/1.28 ${DISPLAY}`, letterSpacing: "-.02em", display: "inline-block" }}>“{good}”</div>
       </Pop>

@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/data-cho-ai-an-toan/timings.json";
 import BJ from "../../videos/data-cho-ai-an-toan/beats.json";
+import { pha } from "./mem";
 
 /* BẢN DÀI "Đưa dữ liệu cho AI có an toàn không?" (slug data-cho-ai-an-toan). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Bốn câu hỏi = bốn ổ khoá trên cánh cửa, mở dần qua từng beat.
@@ -157,7 +158,7 @@ const B02: React.FC = () => {
         <Pop at={s(b, 5)} style={{ left: 560, top: 440, width: 800 }}><Card style={{ padding: "34px 44px" }}><div style={{ font: `600 30px ${FONT}`, color: C.ink3, marginBottom: 14 }}>Nhật ký ở nhà cung cấp</div>{["câu hỏi lúc 9:02", "câu hỏi lúc 9:15", "câu hỏi lúc 10:40"].map((t, i) => <Pop key={t} at={s(b, 5) + 8 + i * 7} style={{ position: "relative", display: "flex", alignItems: "center", gap: 20, height: 68, borderTop: `1px solid ${C.line}`, font: `600 32px ${FONT}` }}><Icon name="clock" size={42} color={AMBER} />{t}</Pop>)}</Card></Pop>
       </Phase>
       <Phase from={s(b, 6)}>
-        <Pop at={s(b, 6)} style={{ left: 300, top: 260, width: 620 }}><Card style={{ padding: "50px 54px", height: 540, boxSizing: "border-box" }}><div style={{ font: `800 40px ${DISPLAY}`, marginBottom: 24 }}>Điều khoản dịch vụ</div>{[1, 0.9, 0.95, 0.6, 1, 0.8, 0.92, 0.5].map((k, i) => { const hot = i === 2 ? w(b, 7, "huấn") : i === 5 ? w(b, 7, "lưu") : 1e9; return <div key={i} style={{ height: 22, borderRadius: 11, width: `${k * 100}%`, marginBottom: 24, background: f >= hot ? "#FDE68A" : "#E7E5E4" }} />; })}</Card></Pop>
+        <Pop at={s(b, 6)} style={{ left: 300, top: 260, width: 620 }}><Card style={{ padding: "50px 54px", height: 540, boxSizing: "border-box" }}><div style={{ font: `800 40px ${DISPLAY}`, marginBottom: 24 }}>Điều khoản dịch vụ</div>{[1, 0.9, 0.95, 0.6, 1, 0.8, 0.92, 0.5].map((k, i) => { const hot = i === 2 ? w(b, 7, "huấn") : i === 5 ? w(b, 7, "lưu") : 1e9; return <div key={i} style={{ height: 22, borderRadius: 11, width: `${k * 100}%`, marginBottom: 24, background: pha(f, hot, "#E7E5E4", "#FDE68A") }} />; })}</Card></Pop>
         <Pop at={w(b, 7, "huấn")} style={{ left: 1040, top: 330 }}><div style={{ font: `800 90px ${DISPLAY}`, letterSpacing: "-.03em" }}>huấn luyện</div></Pop>
         <Pop at={w(b, 7, "lưu")} style={{ left: 1040, top: 490 }}><div style={{ font: `800 90px ${DISPLAY}`, letterSpacing: "-.03em" }}>lưu trữ</div></Pop>
       </Phase>

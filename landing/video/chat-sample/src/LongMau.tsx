@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/mau-va-tong-the/timings.json";
 import BJ from "../../videos/mau-va-tong-the/beats.json";
+import { ti } from "./mem";
 
 /* BẢN DÀI "Mẫu và tổng thể: ba khách khen" (slug mau-va-tong-the). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Các lần bốc bi là mô phỏng thật (bốc không hoàn lại từ 600 đỏ / 400 xanh, hạt giống cố định). Nguồn docs beat 04b trong content.py. */
@@ -61,7 +62,7 @@ const B01: React.FC = () => {
       <Phase from={t6} to={t10 - 2}>
         <Mid at={t6} top={105} size={50}><Swap at={t6} base={<>Bốc 10 viên: <Acc>vẫn còn nhảy</Acc></>} steps={[[s(b, 8), <>Bốc nhiều thì <Acc>tụm lại quanh 60%</Acc></>]]} /></Mid>
         <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d="M330 230 V700 H1640" fill="none" stroke="#A8A29E" strokeWidth={5} />{[0, 0.5, 1].map((v) => <text key={v} x={310} y={Y(v) + 10} textAnchor="end" style={{ font: `600 30px ${FONT}` }} fill={C.ink3}>{v * 100}%</text>)}<line x1={330} x2={1640} y1={Y(0.6)} y2={Y(0.6)} stroke={RED} strokeWidth={4} strokeDasharray="14 10" /><text x={1655} y={Y(0.6) + 11} style={{ font: `800 34px ${DISPLAY}` }} fill={RED}>60%</text>
-          {cols.map(([d, n, t, a], c) => <g key={n} opacity={f >= a ? 1 : 0}><text x={560 + c * 430} y={750} textAnchor="middle" style={{ font: `700 36px ${FONT}` }}>{t}</text>{d.map((k, i) => <circle key={i} cx={560 + c * 430 + (i - 4.5) * 32} cy={Y(k / n)} r={15} fill={[AMBER, SKY, C.acc][c]} opacity={0.9 * lerp(f, a + i * 2, a + 6 + i * 2, 0, 1)} stroke="#fff" strokeWidth={3} />)}</g>)}</svg>
+          {cols.map(([d, n, t, a], c) => <g key={n} opacity={0 + (1 - 0) * ti(f, a)}><text x={560 + c * 430} y={750} textAnchor="middle" style={{ font: `700 36px ${FONT}` }}>{t}</text>{d.map((k, i) => <circle key={i} cx={560 + c * 430 + (i - 4.5) * 32} cy={Y(k / n)} r={15} fill={[AMBER, SKY, C.acc][c]} opacity={0.9 * lerp(f, a + i * 2, a + 6 + i * 2, 0, 1)} stroke="#fff" strokeWidth={3} />)}</g>)}</svg>
         <Note left={330} top={790}>tỷ lệ đỏ mỗi lần bốc · mỗi chấm một lần · mô phỏng</Note>
       </Phase>
       <Phase from={t10}><Pop at={t10} style={{ left: 260, top: 220 }}><Hop W={640} at={t10 - 40} /></Pop><Pop at={t10} style={{ left: 1010, top: 240, font: `800 66px/1.3 ${DISPLAY}`, letterSpacing: "-.03em" }}>Cái hộp <Acc>không đổi</Acc></Pop><Pop at={s(b, 11)} style={{ left: 1010, top: 350, font: `700 46px ${FONT}`, color: C.ink2 }}>chỉ số viên bốc là đổi</Pop><Pop at={s(b, 12)} style={{ left: 1010, top: 470, display: "flex", alignItems: "center", gap: 20 }}>{(["bob", "long", "glasses"] as const).map((l, i) => <Person key={l} size={130} shirt={[ROSE, SKY, EMERALD][i]} look={l} mood="happy" />)}<span style={{ font: `800 70px ${FONT}`, color: C.ink3 }}>=</span>{[RED, RED, RED].map((c, i) => <Bi key={i} c={c} size={74} />)}</Pop></Phase>

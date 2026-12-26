@@ -10,6 +10,7 @@ import { Icon, Person } from "./illus";
 import { It } from "./LongGioHang";
 import TJ from "../../videos/du-lieu-ban-giet-model/timings.json";
 import BJ from "../../videos/du-lieu-ban-giet-model/beats.json";
+import { ti, pha } from "./mem";
 
 /* BẢN DÀI "Dữ liệu bẩn giết mô hình: sửa sách trước, khoan đổi học trò" (slug du-lieu-ban-giet-model). Kịch bản mới viết từ blog,
    CHƯA thu voice: timings ước lượng. Số trong hình là minh hoạ; thanh 4.200.000 và 4.200 vẽ đúng tỷ lệ 1.000 lần. */
@@ -179,7 +180,7 @@ const B03: React.FC = () => {
         {([["4.200.000", "đồng", w(b, 9, "đồng")], ["4.200", "nghìn đồng", w(b, 9, "nghìn")]] as [string, string, number][]).map(([n, u, at], i) => <Pop key={n} at={at} style={{ left: 260 + i * 720, top: 210, width: 680 }}><Card style={{ padding: "26px 40px", height: 220, boxSizing: "border-box", textAlign: "center" }}><div style={{ font: `800 92px ${DISPLAY}`, letterSpacing: "-.03em" }}>{n}</div><div style={{ font: `600 38px ${FONT}`, color: C.ink3 }}>{u}</div></Card></Pop>)}
         <Pop at={s(b, 10)} style={{ left: 250, top: 470, display: "flex", alignItems: "center", gap: 30 }}><Person size={170} shirt={SKY} look="long" mood="happy" /><span style={{ font: `700 46px ${FONT}` }}>“Cùng một đơn mà.”</span></Pop>
         <Pop at={s(b, 11)} style={{ left: 240, top: 660 }}><May size={180} /></Pop>
-        {[1400, 1.4].map((W, i) => <div key={i} style={{ position: "absolute", left: 450, top: 690 + i * 70, width: Math.max(1.4, W * 0.86 * lerp(f, w(b, 11, "thấy"), w(b, 11, "thấy") + 20, 0, 1)), height: 52, background: C.bad, opacity: f >= w(b, 11, "thấy") ? 1 : 0 }} />)}<Pop at={w(b, 11, "cách")} style={{ left: 480, top: 762, font: `700 36px ${FONT}`, color: C.bad }}>← vạch này nhỏ hơn 1.000 lần</Pop>
+        {[1400, 1.4].map((W, i) => <div key={i} style={{ position: "absolute", left: 450, top: 690 + i * 70, width: Math.max(1.4, W * 0.86 * lerp(f, w(b, 11, "thấy"), w(b, 11, "thấy") + 20, 0, 1)), height: 52, background: C.bad, opacity: 0 + (1 - 0) * ti(f, w(b, 11, "thấy")) }} />)}<Pop at={w(b, 11, "cách")} style={{ left: 480, top: 762, font: `700 36px ${FONT}`, color: C.bad }}>← vạch này nhỏ hơn 1.000 lần</Pop>
       </Phase>
     </>
   );
@@ -198,7 +199,7 @@ const B04: React.FC = () => {
         <Pop at={t2} style={{ left: 200, top: 150 }}><div style={{ display: "grid", gridTemplateColumns: "repeat(10,1fr)", gap: 14, width: 700 }}>{Array.from({ length: 100 }, (_, i) => { const d = DI.includes(i), lazy = f >= w(b, 3, "ở") + (i % 10); return <span key={i} style={{ width: 50, height: 50, borderRadius: 30, background: d ? ROSE : "#D6D3D1", boxShadow: d && f >= miss ? `0 0 0 ${6 + Math.sin(f / 4) * 4}px #FECDD3` : lazy ? `inset 0 0 0 9px ${EMERALD}` : undefined }} />; })}</div></Pop>
         <Pop at={w(b, 2, "ba")} style={{ left: 200, top: 795, display: "flex", gap: 18, alignItems: "center", font: `600 34px ${FONT}` }}><span style={{ width: 34, height: 34, borderRadius: 20, background: ROSE }} />3 người sắp đi · số minh hoạ</Pop>
         <Pop at={s(b, 3)} style={{ left: 1060, top: 130 }}><May size={280} c="#78716C" /></Pop><Pop at={w(b, 3, "ở")} style={{ left: 1360, top: 220 }}><Noi c={EMERALD}>“Ở lại!”</Noi></Pop>
-        <Pop at={s(b, 4)} style={{ left: 1060, top: 440, font: `800 150px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: f >= miss ? C.ink3 : C.ok }}>97<span style={{ fontSize: 70, letterSpacing: "-.01em" }}> /100 đúng</span></Pop>
+        <Pop at={s(b, 4)} style={{ left: 1060, top: 440, font: `800 150px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: pha(f, miss, C.ok, C.ink3) }}>97<span style={{ fontSize: 70, letterSpacing: "-.01em" }}> /100 đúng</span></Pop>
         <Pop at={miss} style={{ left: 1060, top: 630, font: `800 150px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: C.bad }}>0<span style={{ fontSize: 70, letterSpacing: "-.01em" }}> /3 bắt được</span></Pop>
       </Phase>
       <Phase from={t7} to={t8 - 2}><Pop at={t7} style={{ left: 0, right: 0, top: 380, textAlign: "center", font: `800 92px ${DISPLAY}`, letterSpacing: "-.04em" }}><Strike at={t7 + 24}>Đúng bao nhiêu phần trăm?</Strike></Pop></Phase>

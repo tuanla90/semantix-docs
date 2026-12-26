@@ -10,6 +10,7 @@ import { Icon, Person } from "./illus";
 import { Gio, It } from "./LongGioHang";
 import TJ from "../../videos/gio-hang-bo-quen/timings.json";
 import BJ from "../../videos/gio-hang-bo-quen/beats.json";
+import { ti } from "./mem";
 
 /* BẢN DÀI "Giỏ hàng bỏ quên: hòn đá trước nút thanh toán" (slug gio-hang-bo-quen). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Phễu 10.000 6.000 4.000 1.800 1.500; MB + PC cộng lại đúng bằng phễu. Nguồn docs beat 04b trong content.py. */
@@ -112,7 +113,7 @@ const B03: React.FC = () => {
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 300, top: 250 }}><Gio size={520} items={[{ k: "kem", at: 0 }, { k: "tay", at: 0 }]} /></Pop><Pop at={w(b, 1, "gửi")} style={{ left: 1130, top: 330 }}><div style={{ transform: "rotate(-4deg)" }}><Ma size={1.3} /></div></Pop><Pop at={w(b, 1, "gửi")} style={{ left: 900, top: 360, font: `800 100px ${FONT}`, color: C.ink3 }}>→</Pop></Phase>
       <Phase from={t2} to={t4 - 2}>
         <Mid at={t2} top={110} size={48}><Swap at={t2} base={<>Tuần đầu: <Acc>đơn tăng</Acc></>} steps={[[s(b, 3), <>Vài tuần sau: <Acc c={C.bad}>bỏ giỏ nhiều hơn trước</Acc></>]]} /></Mid>
-        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d="M360 230 V700 H1580" fill="none" stroke="#A8A29E" strokeWidth={5} />{[60, 60, 61, 64, 68, 72, 75].map((v, i) => { const a = i < 2 ? t2 : s(b, 3) + (i - 2) * 4, h = v * 5.4 * lerp(f, a, a + 12, 0, 1); return <g key={i}><rect x={420 + i * 164} y={697 - h} width={100} height={h} rx={12} fill={i < 3 ? "#D6D3D1" : C.bad} opacity={i < 3 ? 1 : 0.5 + i * 0.07} /><text x={470 + i * 164} y={742} textAnchor="middle" style={{ font: `600 28px ${FONT}` }} fill={C.ink3} opacity={f >= a ? 1 : 0}>{i < 1 ? "trước" : `tuần ${i}`}</text><text x={470 + i * 164} y={682 - h} textAnchor="middle" style={{ font: `800 34px ${DISPLAY}` }} opacity={f >= a + 8 ? 1 : 0}>{v}%</text></g>; })}</svg>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d="M360 230 V700 H1580" fill="none" stroke="#A8A29E" strokeWidth={5} />{[60, 60, 61, 64, 68, 72, 75].map((v, i) => { const a = i < 2 ? t2 : s(b, 3) + (i - 2) * 4, h = v * 5.4 * lerp(f, a, a + 12, 0, 1); return <g key={i}><rect x={420 + i * 164} y={697 - h} width={100} height={h} rx={12} fill={i < 3 ? "#D6D3D1" : C.bad} opacity={i < 3 ? 1 : 0.5 + i * 0.07} /><text x={470 + i * 164} y={742} textAnchor="middle" style={{ font: `600 28px ${FONT}` }} fill={C.ink3} opacity={0 + (1 - 0) * ti(f, a)}>{i < 1 ? "trước" : `tuần ${i}`}</text><text x={470 + i * 164} y={682 - h} textAnchor="middle" style={{ font: `800 34px ${DISPLAY}` }} opacity={0 + (1 - 0) * ti(f, a + 8)}>{v}%</text></g>; })}</svg>
         <Pop at={w(b, 2, "đơn")} style={{ left: 420, top: 230 }}><Tag color={C.ok} bg="#ECFDF5" size={38}>+ đơn</Tag></Pop>
         <Note left={360} top={790}>tỷ lệ bỏ giỏ · số minh hoạ</Note>
       </Phase>

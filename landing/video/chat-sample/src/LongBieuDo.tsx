@@ -9,6 +9,7 @@ import { Swap,
 import { Person } from "./illus";
 import TJ from "../../videos/chon-dung-bieu-do/timings.json";
 import BJ from "../../videos/chon-dung-bieu-do/beats.json";
+import { ti } from "./mem";
 
 /* BẢN DÀI "Chọn đúng biểu đồ" (slug chon-dung-bieu-do). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Sáu kênh 26/23/18/14/11/8 = 100% (minh hoạ). Nguồn docs beat 04b trong content.py. */
@@ -23,7 +24,7 @@ const Pie: React.FC<{ d: [string, number, string][]; size?: number; k?: number; 
 };
 const Q: React.FC<{ at: number; n: number; children: React.ReactNode; a?: React.ReactNode }> = ({ at, n, children, a }) => <Pop at={at} style={{ left: 0, right: 0, top: 100, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}><span style={{ width: 68, height: 68, borderRadius: 40, background: C.acc, color: "#fff", display: "grid", placeItems: "center", font: `800 38px ${DISPLAY}` }}>{n}</span><span style={{ font: `700 48px ${FONT}` }}>{children}</span>{a}</Pop>;
 const M12 = [3.1, 2.9, 3.3, 3.4, 3.7, 3.6, 3.9, 4.2, 4.1, 4.5, 4.8, 5.4];
-const Line12: React.FC<{ at: number; x: number; y: number; W: number; H: number; c?: string }> = ({ at, x, y, W, H, c = C.acc }) => { const f = useCurrentFrame(), X = (i: number) => x + i * W / 11, Y = (v: number) => y + H - v / 6 * H; return <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><line x1={x - 20} x2={x + W + 20} y1={y + H} y2={y + H} stroke="#D6D3D1" strokeWidth={4} /><path d={M12.map((v, i) => `${i ? "L" : "M"}${X(i)} ${Y(v)}`).join(" ")} pathLength={1} fill="none" stroke={c} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={1} strokeDashoffset={lerp(f, at, at + 34, 1, 0)} opacity={f < at ? 0 : 1} />{M12.map((_, i) => <text key={i} x={X(i)} y={y + H + 42} textAnchor="middle" style={{ font: `600 26px ${FONT}` }} fill={C.ink3}>T{i + 1}</text>)}</svg>; };
+const Line12: React.FC<{ at: number; x: number; y: number; W: number; H: number; c?: string }> = ({ at, x, y, W, H, c = C.acc }) => { const f = useCurrentFrame(), X = (i: number) => x + i * W / 11, Y = (v: number) => y + H - v / 6 * H; return <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><line x1={x - 20} x2={x + W + 20} y1={y + H} y2={y + H} stroke="#D6D3D1" strokeWidth={4} /><path d={M12.map((v, i) => `${i ? "L" : "M"}${X(i)} ${Y(v)}`).join(" ")} pathLength={1} fill="none" stroke={c} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={1} strokeDashoffset={lerp(f, at, at + 34, 1, 0)} opacity={0 + (1 - 0) * ti(f, at)} />{M12.map((_, i) => <text key={i} x={X(i)} y={y + H + 42} textAnchor="middle" style={{ font: `600 26px ${FONT}` }} fill={C.ink3}>T{i + 1}</text>)}</svg>; };
 
 /* ---------- 00 ---------- */
 const B00: React.FC = () => {
@@ -82,7 +83,7 @@ const B02: React.FC = () => {
     <>
       <Phase from={0} to={t3 - 2}>
         <Q at={0} n={1} a={<Pop at={s(b, 1)} style={{ position: "relative" }}><Tag size={42}>cột</Tag></Pop>}>Cái nào hơn cái nào?</Q>
-        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><line x1={300} x2={1620} y1={720} y2={720} stroke="#A8A29E" strokeWidth={5} />{CH.map(([t, v, c], i) => { const p0 = mess.indexOf(i), x = 350 + (p0 + (i - p0) * srt) * 210, a = s(b, 1) + p0 * 3, h = v * 17.5 * lerp(f, a, a + 14, 0, 1); return <g key={t} opacity={f < a ? 0 : 1}><rect x={x} y={717 - h} width={150} height={h} rx={14} fill={c} /><text x={x + 75} y={700 - h} textAnchor="middle" style={{ font: `800 40px ${DISPLAY}` }} fill={C.ink}>{v}%</text><text x={x + 75} y={764} textAnchor="middle" style={{ font: `700 30px ${FONT}` }} fill={C.ink}>{t}</text></g>; })}</svg>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><line x1={300} x2={1620} y1={720} y2={720} stroke="#A8A29E" strokeWidth={5} />{CH.map(([t, v, c], i) => { const p0 = mess.indexOf(i), x = 350 + (p0 + (i - p0) * srt) * 210, a = s(b, 1) + p0 * 3, h = v * 17.5 * lerp(f, a, a + 14, 0, 1); return <g key={t} opacity={0 + (1 - 0) * ti(f, a)}><rect x={x} y={717 - h} width={150} height={h} rx={14} fill={c} /><text x={x + 75} y={700 - h} textAnchor="middle" style={{ font: `800 40px ${DISPLAY}` }} fill={C.ink}>{v}%</text><text x={x + 75} y={764} textAnchor="middle" style={{ font: `700 30px ${FONT}` }} fill={C.ink}>{t}</text></g>; })}</svg>
       </Phase>
       <Phase from={t3} to={t6 - 2}>
         <Mid at={t3} top={105} size={48}><Swap at={t3} base={"Tên dài thì sao?"} steps={[[s(b, 4), <>Tên dài: <Acc>xoay ngang</Acc></>]]} /></Mid>

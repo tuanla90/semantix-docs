@@ -9,6 +9,7 @@ import {
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/dong-tien-vs-loi-nhuan/timings.json";
 import BJ from "../../videos/dong-tien-vs-loi-nhuan/beats.json";
+import { pha } from "./mem";
 
 /* BẢN DÀI "Dòng tiền vs lợi nhuận" (slug dong-tien-vs-loi-nhuan). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ khớp nhau: 180 + 200 − 120 − 180 = 80 triệu; lương 130 → thiếu 50.
@@ -260,7 +261,7 @@ const B02: React.FC = () => {
             );
           })}
         </div>
-        <Pop at={t0} style={{ left: 1310, top: 330 }}><Safe v={cash} size={320} /><div style={{ width: 322, textAlign: "center", marginTop: 16, font: `800 52px ${DISPLAY}`, letterSpacing: "-.02em", color: f >= t4 ? C.bad : C.ink }}>{Math.round(cash)} triệu</div></Pop>
+        <Pop at={t0} style={{ left: 1310, top: 330 }}><Safe v={cash} size={320} /><div style={{ width: 322, textAlign: "center", marginTop: 16, font: `800 52px ${DISPLAY}`, letterSpacing: "-.02em", color: pha(f, t4, C.ink, C.bad) }}>{Math.round(cash)} triệu</div></Pop>
         <Phase from={s(b, 5)} to={s(b, 6) - 2}><Pop at={s(b, 5)} style={{ left: 140, top: 775 }}><Tag color="#92400E" bg="#FFFBEB" size={30}>Trên sổ: hàng tồn là tài sản, chưa phải chi phí → lãi vẫn nguyên 200</Tag></Pop></Phase>
         <Phase from={s(b, 7)} to={s(b, 8) - 2}><Pop at={s(b, 7)} style={{ left: 140, top: 775 }}><Tag color="#9F1239" bg="#FFF1F2" size={30}>Trên sổ: đã ghi doanh thu · trong két: chưa có đồng nào</Tag></Pop></Phase>
         <Note left={1590} top={775}>triệu đồng · số minh hoạ</Note>

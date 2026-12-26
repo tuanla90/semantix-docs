@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/ai-biet-hoi-lai/timings.json";
 import BJ from "../../videos/ai-biet-hoi-lai/beats.json";
+import { pha } from "./mem";
 
 /* BẢN DÀI "AI tốt là AI biết hỏi lại" (slug ai-biet-hoi-lai). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ: 1,84 tỷ -22% = 1,44 tỷ; -18% = 1,18 tỷ.
@@ -204,7 +205,7 @@ const B04b: React.FC = () => {
       <Phase from={s(b, 3)} to={s(b, 6) - 2}>
         {["ý tôi là doanh số", "doanh số, không phải tiền thu", "tính theo doanh số nhé"].map((t, i) => { const g = lerp(f, s(b, 4), s(b, 4) + 20, 0, 1); return <Pop key={t} at={s(b, 3, 0.6) + i * 14} style={{ left: 180 + g * 60, top: 230 + i * 150 + (1 - i) * g * 56, opacity: 1 }}><div style={{ background: C.bg2, borderRadius: 26, padding: "20px 32px", font: `600 34px ${FONT}`, whiteSpace: "nowrap" }}>“{t}”</div></Pop>; })}
         <Arrow at={s(b, 4)} x={850} y={440} w={120} color={C.acc} />
-        <Pop at={s(b, 4)} style={{ left: 1010, top: 230, width: 720 }}><AppWindow title="Change Requests" style={{ position: "relative" }}><div style={{ padding: "32px 40px 38px" }}><Tag size={24}>đề xuất từ hội thoại</Tag><div style={{ font: `800 42px/1.3 ${DISPLAY}`, marginTop: 20, letterSpacing: "-.02em" }}>“doanh thu” hiểu là doanh số</div><div style={{ display: "flex", gap: 18, marginTop: 34 }}><div style={{ padding: "18px 38px", borderRadius: 16, font: `700 32px ${FONT}`, background: f >= w(b, 5, "duyệt") ? EMERALD : C.bg2, color: f >= w(b, 5, "duyệt") ? "#fff" : C.ink }}>{f >= w(b, 5, "duyệt") ? "✓ Approved" : "Approve"}</div><div style={{ padding: "18px 38px", borderRadius: 16, font: `700 32px ${FONT}`, background: C.bg2, color: C.ink3 }}>Reject</div></div></div></AppWindow></Pop>
+        <Pop at={s(b, 4)} style={{ left: 1010, top: 230, width: 720 }}><AppWindow title="Change Requests" style={{ position: "relative" }}><div style={{ padding: "32px 40px 38px" }}><Tag size={24}>đề xuất từ hội thoại</Tag><div style={{ font: `800 42px/1.3 ${DISPLAY}`, marginTop: 20, letterSpacing: "-.02em" }}>“doanh thu” hiểu là doanh số</div><div style={{ display: "flex", gap: 18, marginTop: 34 }}><div style={{ padding: "18px 38px", borderRadius: 16, font: `700 32px ${FONT}`, background: pha(f, w(b, 5, "duyệt"), C.bg2, EMERALD), color: pha(f, w(b, 5, "duyệt"), C.ink, "#fff") }}>{f >= w(b, 5, "duyệt") ? "✓ Approved" : "Approve"}</div><div style={{ padding: "18px 38px", borderRadius: 16, font: `700 32px ${FONT}`, background: C.bg2, color: C.ink3 }}>Reject</div></div></div></AppWindow></Pop>
         <Pop at={s(b, 5)} style={{ left: 1010, top: 660, display: "flex", alignItems: "center", gap: 20 }}><Person size={140} look="long" shirt={C.acc} mood="happy" /><span style={{ font: `700 36px ${FONT}` }}>người phụ trách duyệt</span></Pop>
       </Phase>
       <Phase from={s(b, 6)}>

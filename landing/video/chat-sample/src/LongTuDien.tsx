@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/data-catalog-tu-dien-du-lieu/timings.json";
 import BJ from "../../videos/data-catalog-tu-dien-du-lieu/beats.json";
+import { pha, ti } from "./mem";
 
 /* BẢN DÀI "Data catalog: cuốn từ điển đang nằm trong đầu một người" (slug data-catalog-tu-dien-du-lieu). Kịch bản mới viết từ blog,
    CHƯA thu voice: timings ước lượng. Số minh hoạ: 8.400 - 5.100 = 3.300 tin thừa, thanh vẽ đúng tỷ lệ. Nguồn docs 04b trong content.py. */
@@ -80,7 +81,7 @@ const B01: React.FC = () => {
       </Phase>
       <Phase from={t9}>
         <Mid at={t9} top={120} size={54}>Còn <Acc>công ty mình?</Acc></Mid>
-        <Pop at={t9} style={{ left: 460, top: 260, width: 1000 }}><div style={{ height: 96, borderRadius: 18, background: f >= t10 ? C.bad : C.acc, color: "#fff", display: "grid", placeItems: "center", font: `800 46px ${DISPLAY}`, transform: `rotate(${f >= t10 ? Math.sin((f - t10) / 7) * 1.6 : 0}deg)` }}>công ty đọc được số của mình</div></Pop>
+        <Pop at={t9} style={{ left: 460, top: 260, width: 1000 }}><div style={{ height: 96, borderRadius: 18, background: pha(f, t10, C.acc, C.bad), color: "#fff", display: "grid", placeItems: "center", font: `800 46px ${DISPLAY}`, transform: `rotate(${f >= t10 ? Math.sin((f - t10) / 7) * 1.6 : 0}deg)` }}>công ty đọc được số của mình</div></Pop>
         <Pop at={t10} style={{ left: 820, top: 390 }}><Person size={280} shirt={C.acc} look="glasses" mood="worried" /></Pop>
         <Pop at={w(b, 10, "một")} style={{ left: 1190, top: 430, font: `800 200px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: C.bad }}>= 1</Pop>
         <Pop at={w(b, 10, "ngồi")} style={{ left: 790, top: 640 }}><svg width={340} height={150} viewBox="0 0 340 150">{[0, 1, 2, 3, 4].map((i) => { const h = 86 + Math.sin(f / 4 + i * 1.7) * 18 + (i % 2) * 18, x = 40 + i * 65; return <g key={i}><path d={`M${x - 36} 150 Q${x - 40} ${150 - h * 0.55} ${x} ${150 - h} Q${x + 40} ${150 - h * 0.55} ${x + 36} 150Z`} fill="#FB923C" /><path d={`M${x - 18} 150 Q${x - 20} ${150 - h * 0.3} ${x} ${150 - h * 0.6} Q${x + 20} ${150 - h * 0.3} ${x + 18} 150Z`} fill="#FDE68A" /></g>; })}</svg></Pop>
@@ -158,7 +159,7 @@ const B04: React.FC = () => {
       </Phase>
       <Phase from={t2} to={t4 - 2}>
         <Mid at={t2} top={115} size={54}><Swap at={t2} base={<>Đừng ghi <Acc c={C.bad}>hết mấy trăm cột</Acc></>} steps={[[s(b, 3), <>Ghi <Acc>mười con số</Acc> hay bị hỏi</>]]} /></Mid>
-        <div style={{ position: "absolute", left: 300, top: 240, width: 1320, display: "grid", gridTemplateColumns: "repeat(24,1fr)", gap: 12 }}>{Array.from({ length: 240 }, (_, i) => { const k = (i * 53) % 240 < 10, on = k && f >= s(b, 3) + ((i * 53) % 240) * 2; return <span key={i} style={{ height: 42, borderRadius: 9, background: on ? C.acc : f >= s(b, 3) ? "#EFEDEB" : "#D6D3D1", opacity: f >= t2 + (i % 24) * 0.6 ? 1 : 0, transform: on ? "scale(1.18)" : undefined }} />; })}</div>
+        <div style={{ position: "absolute", left: 300, top: 240, width: 1320, display: "grid", gridTemplateColumns: "repeat(24,1fr)", gap: 12 }}>{Array.from({ length: 240 }, (_, i) => { const k = (i * 53) % 240 < 10, on = k && f >= s(b, 3) + ((i * 53) % 240) * 2; return <span key={i} style={{ height: 42, borderRadius: 9, background: on ? C.acc : f >= s(b, 3) ? "#EFEDEB" : "#D6D3D1", opacity: 0 + (1 - 0) * ti(f, t2 + (i % 24) * 0.6), transform: on ? "scale(1.18)" : undefined }} />; })}</div>
         <Note left={300} top={800}>mỗi ô một cột dữ liệu · minh hoạ</Note>
       </Phase>
       <Phase from={t4} to={t6 - 2}>

@@ -11,6 +11,7 @@ import { Icon, Person } from "./illus";
 import { Noi } from "./LongMoHinh";
 import TJ from "../../videos/thien-kien-trong-doc-so/timings.json";
 import BJ from "../../videos/thien-kien-trong-doc-so/beats.json";
+import { ti } from "./mem";
 
 /* BẢN DÀI "Cây đèn pin" (slug thien-kien-trong-doc-so). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Số minh hoạ: mẫu A 6 ngày x 20 + 24 ngày x 2 = 168, mẫu B 30 ngày x 9 = 270; cột vẽ đúng tỷ lệ. */
@@ -107,7 +108,7 @@ const B03: React.FC = () => {
         <Mid at={t5} top={95} size={54}>Con số đầu tiên: <Acc>cái mỏ neo</Acc></Mid>
         <svg width={1920} height={700} style={{ position: "absolute", left: 0, top: 440, overflow: "visible" }}><g transform="translate(-70 0) scale(1.08 1.1)"><path d={song(0)} fill="#7DD3FC" /><path transform="translate(0 70)" d={song(0)} fill="#38BDF8" opacity={0.4} /><path transform="translate(0 190)" d={song(0)} fill="#0EA5E9" opacity={0.3} /></g></svg>
         <div style={{ position: "absolute", left: 960 - 170 + bx, top: 230 + Math.sin(f / 13) * 8 }}><svg width={340} height={280} viewBox="0 0 340 280"><rect x={163} y={14} width={12} height={168} rx={5} fill="#8A5A34" /><path d="M175 14 l34 10 -34 12Z" fill="#DC2626" /><path d="M180 34 Q262 88 288 164 H180Z" fill="#fff" /><path d="M180 128 H277 Q284 146 288 164 H180Z" fill="#64748B" opacity={0.18} /><path d="M158 50 Q96 100 74 164 H158Z" fill={C.acc} /><path d="M158 128 H88 Q79 146 74 164 H158Z" fill="#1C1008" opacity={0.16} /><path d="M16 178 H324 Q318 226 278 260 H70 Q32 230 16 178Z" fill="#B07A43" /><path d="M42 226 H302 Q292 246 278 260 H70 Q54 246 42 226Z" fill="#DC2626" /><path d="M16 178 H324 L321 192 H19Z" fill="#8A5A34" /><path d="M40 204 H290" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.35} /></svg></div>
-        <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}><path d={`M${960 + bx} 480 Q${960 + bx * 0.4} 600 960 ${lerp(f, t5, t5 + 24, 500, 660)}`} fill="none" stroke="#475569" strokeWidth={6} strokeDasharray="14 8" /><path d="M700 440 H1220" stroke={C.bad} strokeWidth={6} strokeDasharray="4 18" strokeLinecap="round" opacity={f >= s(b, 6) ? 1 : 0} /></svg>
+        <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}><path d={`M${960 + bx} 480 Q${960 + bx * 0.4} 600 960 ${lerp(f, t5, t5 + 24, 500, 660)}`} fill="none" stroke="#475569" strokeWidth={6} strokeDasharray="14 8" /><path d="M700 440 H1220" stroke={C.bad} strokeWidth={6} strokeDasharray="4 18" strokeLinecap="round" opacity={0 + (1 - 0) * ti(f, s(b, 6))} /></svg>
         <div style={{ position: "absolute", left: 885, top: lerp(f, t5, t5 + 24, 490, 650) }}><Neo size={150} /></div><Pop at={t5 + 24} style={{ left: 1060, top: 680, font: `800 90px ${DISPLAY}`, letterSpacing: "-.05em", color: "#0C4A6E" }}>12 tỷ</Pop>
         <Pop at={s(b, 6)} style={{ left: 480, top: 350, font: `800 64px ${DISPLAY}`, color: C.ink3 }}>11</Pop><Pop at={s(b, 6)} style={{ left: 1370, top: 350, font: `800 64px ${DISPLAY}`, color: C.ink3 }}>13</Pop>
       </Phase>

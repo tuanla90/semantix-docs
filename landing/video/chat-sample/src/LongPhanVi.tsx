@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/phan-vi-percentile/timings.json";
 import BJ from "../../videos/phan-vi-percentile/beats.json";
+import { ti } from "./mem";
 
 /** 100 chấm = 1.000 đơn (mỗi chấm 10 đơn), đã xếp nhanh tới chậm. Tổng 3.000 nên trung bình đúng 30; vị trí 50/90/99 = 25/55/105 phút. */
 const V = [9, 9, 10, 10, 10, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 19, 20, 20, 20, 21, 21, 21, 22, 22, 22, 23, 23, 23, 23, 24, 24, 24, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 26, 26, 26, 26, 27, 27, 27, 28, 28, 29, 29, 30, 31, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 43, 44, 46, 47, 49, 51, 53, 55, 56, 60, 64, 69, 75, 81, 88, 96, 105, 112];
@@ -132,7 +133,7 @@ const B04: React.FC = () => {
       </Phase>
       <Phase from={t3} to={t7 - 2}>
         <Mid at={t3} top={110} size={54}><Swap at={t3} base={<>Nhớ <Acc>ba điều</Acc></>} steps={[[s(b, 4), <>1. Ít đơn, <Acc c={C.bad}>đừng xem P99</Acc></>]]} /></Mid>
-        <div style={{ position: "absolute", left: 260, top: 240, display: "grid", gridTemplateColumns: "repeat(10,1fr)", gap: 24, width: 900 }}>{Array.from({ length: 50 }, (_, i) => <span key={i} style={{ width: 66, height: 66, borderRadius: 40, background: i === 49 && f >= w(b, 5, "một") ? C.bad : "#D6D3D1", opacity: f >= s(b, 4) + i * 0.5 ? 1 : 0, boxShadow: i === 49 && f >= w(b, 5, "một") ? `0 0 0 ${10 + Math.sin(f / 5) * 5}px #FECACA` : undefined }} />)}</div>
+        <div style={{ position: "absolute", left: 260, top: 240, display: "grid", gridTemplateColumns: "repeat(10,1fr)", gap: 24, width: 900 }}>{Array.from({ length: 50 }, (_, i) => <span key={i} style={{ width: 66, height: 66, borderRadius: 40, background: i === 49 && f >= w(b, 5, "một") ? C.bad : "#D6D3D1", opacity: 0 + (1 - 0) * ti(f, s(b, 4) + i * 0.5), boxShadow: i === 49 && f >= w(b, 5, "một") ? `0 0 0 ${10 + Math.sin(f / 5) * 5}px #FECACA` : undefined }} />)}</div>
         <Pop at={s(b, 5)} style={{ left: 260, top: 700 }}><Tag size={42}>50 đơn</Tag></Pop>
         <Pop at={w(b, 5, "một")} style={{ left: 1260, top: 250, font: `600 44px ${FONT}`, color: C.ink3 }}>P99</Pop><Pop at={w(b, 5, "một")} style={{ left: 1260, top: 300, font: `800 170px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: C.bad }}>{Math.round(lerp(f, rain, rain + 20, 62, 140))}</Pop>
         <Pop at={rain} style={{ left: 1270, top: 510 }}><svg width={260} height={220} viewBox="0 0 260 220"><path d="M60 120 a46 46 0 0 1 8 -90 a62 62 0 0 1 116 14 a40 40 0 0 1 6 76 Z" fill="#A8A29E" />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M${66 + i * 32} ${134 + ((f * 5 + i * 17) % 60)} l-9 24`} stroke={SKY} strokeWidth={7} strokeLinecap="round" />)}</svg></Pop>

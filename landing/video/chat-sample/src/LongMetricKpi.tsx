@@ -4,6 +4,7 @@ import { C, FONT, DISPLAY, useSpring, fadeUp, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import { Icon, Person } from "./illus";
 import { Bang, Bong, Cot, Dat, Dau, Dem, Giay, Lup, Nguoi, Roi, Thung } from "./vat";
+import { Khi, Tan, pha, ti } from "./mem";
 import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Title, Acc, Tag, Big, Swap, Note, Num, Strike, muot,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap,
@@ -62,8 +63,8 @@ const B00: React.FC = () => {
         <Bien2 at={w(b, 6, "ba")} x={1280} ten="Kế toán" c={EMERALD} so="3,8 tỷ" ok={s(b, 10, 1.4)} />
         <Pop at={s(b, 7, 3)} style={{ left: 700, top: 700, width: 520, textAlign: "center" }}><span style={{ display: "inline-block", background: C.bad, color: "#fff", borderRadius: 18, padding: "14px 34px", font: `800 56px ${DISPLAY}`, letterSpacing: "-.02em" }}>lệch 0,4 tỷ</span></Pop>
       </Hop>
-      {f < s(b, 8) && <Bong at={s(b, 2)} x={560} y={112} size={56} duoi="duoi">Doanh thu tháng này bao nhiêu?</Bong>}
-      {f >= s(b, 8) && f < s(b, 10) && <Bong at={s(b, 9)} x={690} y={112} size={62} c={C.bad} duoi="duoi">Đứa nào tính sai?</Bong>}
+      <Khi den={s(b, 8)}><Bong at={s(b, 2)} x={560} y={112} size={56} duoi="duoi">Doanh thu tháng này bao nhiêu?</Bong></Khi>
+      <Khi den={s(b, 10)}><Bong at={s(b, 9)} x={690} y={112} size={62} c={C.bad} duoi="duoi">Đứa nào tính sai?</Bong></Khi>
       <Big at={s(b, 10)} top={130} size={84} color={EMERALD}>Chẳng ai tính sai</Big>
       <Note top={860}>tình huống & số minh hoạ</Note>
     </Phase>
@@ -77,11 +78,12 @@ const Soi: React.FC<{ roi: number }> = ({ roi }) => <svg width={1920} height={86
 const B01: React.FC = () => {
   const b = "01", f = useCurrentFrame();
   const roi = f < s(b, 5) ? muot(f, s(b, 3) + 8, s(b, 4) + 6, 1, 0) : muot(f, s(b, 5) + 6, s(b, 5) + 56, 0, 0.75);
-  const kieu = f < w(b, 7, "kênh") ? 0 : f < w(b, 7, "vùng") ? 1 : 2;
+  const k1 = w(b, 7, "kênh") - 4, k2 = w(b, 7, "vùng") - 4;
+  // lớp sau hiện đè lên lớp trước, lớp trước giữ nguyên cho tới khi bị che hết nên không lộ nền
+  const hienKieu = (n: number) => n === 0 ? (f < k1 + 12 ? 1 : 0) : n === 1 ? (f < k2 + 12 ? muot(f, k1, k1 + 12, 0, 1) : 0) : muot(f, k2, k2 + 12, 0, 1);
   const CHIA = [[1.2, 0.8, 0.9, 0.9], [1.5, 1.1, 0.7, 0.5], [1.7, 1.3, 0.8]], TEN = [["tuần 1", "tuần 2", "tuần 3", "tuần 4"], ["TikTok", "Shopee", "Web", "cửa hàng"], ["miền Nam", "miền Bắc", "miền Trung"]], MAU = [C.acc, SKY, EMERALD, AMBER];
-  const ho = muot(f, w(b, 7, "cắt"), w(b, 7, "cắt") + 14, 0, 1) * muot(f, s(b, 8), s(b, 8) + 14, 1, 0);
+  const cat = w(b, 7, "cắt"), lien = muot(f, cat - 6, cat + 4, 0, 1) * muot(f, s(b, 8) + 12, s(b, 8) + 24, 1, 0), ho = muot(f, cat + 2, cat + 20, 0, 1) * muot(f, s(b, 8), s(b, 8) + 14, 1, 0);
   const co = muot(f, s(b, 6), s(b, 6) + 26, 0, 1);
-  let x = 0;
   return (
     <>
       <Phase from={0} to={s(b, 3) - 2}>
@@ -95,19 +97,20 @@ const B01: React.FC = () => {
       <Phase from={s(b, 3)} to={s(b, 6) - 2}>
         <Soi roi={roi} />
         {[["metric", "Metric", SKY], ["dimension", "Dimension", C.acc], ["kpi", "KPI", ROSE]].map(([k, t, c], i) => <div key={k} style={{ opacity: muot(f, s(b, 5) + 10, s(b, 5) + 40, 1, 0.28) }}><Pop at={w(b, 4, k)} style={{ left: 1010, top: 228 + i * 190, font: `800 118px ${DISPLAY}`, letterSpacing: "-.04em", color: c }}>{t}</Pop></div>)}
-        <Pop at={s(b, 3) + 4} style={{ left: 0, right: 0, top: 118, textAlign: "center", font: `700 52px ${DISPLAY}`, color: C.ink2 }}>{f < s(b, 5) ? "Gỡ rối bằng ba từ" : ""}</Pop>
+        <Khi den={s(b, 5)}><Pop at={s(b, 3) + 4} style={{ left: 0, right: 0, top: 118, textAlign: "center", font: `700 52px ${DISPLAY}`, color: C.ink2 }}>Gỡ rối bằng ba từ</Pop></Khi>
         {f >= s(b, 5) && <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 118, textAlign: "center", font: `700 52px ${DISPLAY}`, color: C.bad }}>Lẫn ba từ này là rối lại ngay</Pop>}
       </Phase>
       <Phase from={s(b, 6)}>
         <div style={{ position: "absolute", left: 0, width: 1920, top: 130, display: "grid", justifyItems: "center" }}><Swap at={s(b, 6)} base={<Dong c={SKY} a="Metric" d="con số đo được" />} steps={[[s(b, 7), <Dong c={C.acc} a="Dimension" d="cái trục để cắt" />], [s(b, 8), <Dong c={ROSE} a="KPI" d="con số có đích" />]]} /></div>
         <div style={{ position: "absolute", left: TX, top: 430, height: 190, width: 1500 }}>
-          {ho < 0.02 ? <div style={{ width: TW * co, height: 190, background: C.acc, borderRadius: 18 }} /> : CHIA[kieu].map((v, i) => { const l = x; x += (v / 3.8) * TW; return <div key={`${kieu}${i}`} style={{ position: "absolute", left: l + i * 26 * ho - 39 * ho, width: (v / 3.8) * TW, height: 190, background: MAU[i], borderRadius: 18 * ho + 2, display: "grid", placeItems: "center", font: `800 48px ${DISPLAY}`, letterSpacing: "-.02em", color: "#fff" }}><span style={{ opacity: ho }}>{TEN[kieu][i]}</span></div>; })}
-          {ho < 0.02 && <div style={{ position: "absolute", left: 44, top: 38, font: `800 100px/1.1 ${DISPLAY}`, letterSpacing: "-.04em", color: "#fff", opacity: muot(f, s(b, 6) + 14, s(b, 6) + 22, 0, 1), whiteSpace: "nowrap" }}>3,8 tỷ doanh thu</div>}
+          {/* thanh liền nằm dưới; các khúc màu hiện đè lên rồi mới tách ra */}
+          <div style={{ position: "absolute", left: 0, top: 0, width: TW * co, height: 190, background: C.acc, borderRadius: 18, opacity: 1 - lien }}><div style={{ position: "absolute", left: 44, top: 38, font: `800 100px/1.1 ${DISPLAY}`, letterSpacing: "-.04em", color: "#fff", opacity: muot(f, s(b, 6) + 14, s(b, 6) + 22, 0, 1), whiteSpace: "nowrap" }}>3,8 tỷ doanh thu</div></div>
+          {lien > 0 && CHIA.map((V, n) => { const o = hienKieu(n); if (o <= 0) return null; let x = 0; return <div key={n} style={{ position: "absolute", inset: 0, opacity: lien * o }}>{V.map((v, i) => { const l = x; x += (v / 3.8) * TW; return <div key={i} style={{ position: "absolute", left: 0, top: 0, transform: `translateX(${l + i * 26 * ho - 39 * ho}px)`, width: (v / 3.8) * TW, height: 190, background: MAU[i], borderRadius: 18 * ho + 2, display: "grid", placeItems: "center", textAlign: "center", font: `800 ${v < 0.6 ? 36 : 48}px/1.05 ${DISPLAY}`, letterSpacing: "-.02em", color: "#fff" }}><span style={{ opacity: ho }}>{TEN[n][i]}</span></div>; })}</div>; })}
         </div>
         <Dat y={628} x={TX - 60} w={1580} />
         <Pop at={w(b, 8, "đích")} kieu="roi" style={{ left: TX + (4 / 3.8) * TW - 4, top: 330 }}><Co /></Pop>
         <Pop at={w(b, 8, "đích") + 10} style={{ left: TX + (4 / 3.8) * TW - 200, top: 650, width: 400, textAlign: "center", font: `800 60px ${DISPLAY}`, color: ROSE }}>đích: 4 tỷ</Pop>
-        {f < s(b, 8) && <Pop at={w(b, 7, "thời")} style={{ left: 0, right: 0, top: 680, textAlign: "center", font: `700 56px ${DISPLAY}`, color: C.ink }}>theo <Acc>{["thời gian", "kênh bán", "vùng miền"][kieu]}</Acc></Pop>}
+        <Khi den={s(b, 8)}><Pop at={w(b, 7, "thời")} style={{ left: 0, right: 0, top: 680, textAlign: "center", font: `700 56px ${DISPLAY}`, color: C.ink }}><Tan moc={[k1, k2]}>{["thời gian", "kênh bán", "vùng miền"].map((n) => <span key={n}>theo <Acc>{n}</Acc></span>)}</Tan></Pop></Khi>
         <Note top={860}>số minh hoạ · thanh vẽ đúng tỷ lệ</Note>
       </Phase>
     </>
@@ -166,26 +169,26 @@ const B03: React.FC = () => {
   const roi = f < s(b, 2) ? 0 : Math.pow((f - s(b, 2)) / 14, 2) * 420, lo = muot(f, s(b, 2) - 4, s(b, 2) + 8, 0, 1);
   const m5 = w(b, 5, "rơi"), m6 = w(b, 6, "nhảy"), m7 = w(b, 7, "lùi"), bx = f < m6 ? TX3[0] : f < m7 ? muot(f, m6, m6 + 18, TX3[0], TX3[1]) : muot(f, m7, m7 + 18, TX3[1], TX3[2]);
   const vong = f < m6 ? 0 : f < m7 ? Math.sin(muot(f, m6, m6 + 18, 0, Math.PI)) : Math.sin(muot(f, m7, m7 + 18, 0, Math.PI));
-  const cot = f < w(b, 10, "thu") ? 0 : f < w(b, 10, "giao") ? 1 : 2, cx = f < w(b, 10, "giao") ? muot(f, w(b, 10, "thu"), w(b, 10, "thu") + 12, 0, 1) : muot(f, w(b, 10, "giao"), w(b, 10, "giao") + 12, 1, 2);
+  const cx = f < w(b, 10, "giao") ? muot(f, w(b, 10, "thu"), w(b, 10, "thu") + 12, 0, 1) : muot(f, w(b, 10, "giao"), w(b, 10, "giao") + 12, 1, 2);
   return (
     <>
       <Phase from={0} to={s(b, 4) - 2}>
-        <Nguoi at={0} x={280} y={304} size={380} shirt={SKY} look="short" tie mood={f < s(b, 2) ? "happy" : "worried"} /><Nguoi at={3} x={1260} y={304} size={380} shirt={EMERALD} look="bun" mood={f < s(b, 2) ? "happy" : "worried"} />
+        <Nguoi at={0} x={280} y={304} size={380} shirt={SKY} look="short" tie mood={f < s(b, 2) + 6 ? "happy" : "worried"} /><Nguoi at={3} x={1260} y={304} size={380} shirt={EMERALD} look="bun" mood={f < s(b, 2) ? "happy" : "worried"} />
         <Dat y={690} x={160} w={620} h={14} c="#A8662A" /><Dat y={690} x={1140} w={620} h={14} c="#A8662A" />
         {[0, 1].map((i) => <div key={i} style={{ position: "absolute", left: i ? 960 : 780, top: 690, width: 180, height: 14, background: "#8A5220", borderRadius: 4, transformOrigin: i ? "100% 0" : "0 0", transform: `rotate(${(i ? -1 : 1) * 78 * lo}deg)` }} />)}
         <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 850, overflow: "hidden", clipPath: "inset(0 0 0 0)" }}><Pop at={w(b, 0, "ba")} kieu="roi" style={{ left: 760, top: 474, width: 400 }}><div style={{ transform: `translateY(${Math.min(roi, 900)}px)`, opacity: muot(roi, 180, 330, 1, 0), height: 210, boxSizing: "border-box", background: "#fff", border: `8px solid ${EMERALD}`, borderRadius: 24, display: "grid", placeItems: "center", font: `800 100px ${DISPLAY}`, letterSpacing: "-.04em" }}>3,8 tỷ</div></Pop></div>
-        {f < s(b, 2) ? <Big at={s(b, 1)} top={130} size={92}>Tưởng xong rồi?</Big> : <Big at={s(b, 2)} top={124} size={110} color={C.bad}>Chưa đâu!</Big>}
+        <Khi den={s(b, 2)}><Big at={s(b, 1)} top={130} size={92}>Tưởng xong rồi?</Big></Khi><Khi tu={s(b, 2)}><Big at={s(b, 2)} top={124} size={110} color={C.bad}>Chưa đâu!</Big></Khi>
       </Phase>
       <Phase from={s(b, 4)} to={s(b, 9) - 2}>
         <Title at={s(b, 4)} top={124} size={72}>Một đơn hàng, ghi vào <Acc>tháng nào</Acc>?</Title>
         {["Tháng 5", "Tháng 6", "Tháng 7"].map((t, i) => <Lich key={t} x={TX3[i]} t={t} at={s(b, 4) + 6 + i * 4} c={[SKY, EMERALD, AMBER][i]} />)}
-        {f >= s(b, 8) ? TX3.map((x) => <div key={x} style={{ position: "absolute", left: x - 100, top: 392 }}><Thung size={200} nhan="#1024" /></div>) : <Roi at={m5} x={0} y={0} cao={420}><div style={{ position: "absolute", left: bx - 100, top: 392 - vong * 190 }}><Thung size={200} nhan="#1024" /></div></Roi>}
+        {TX3.slice(0, 2).map((x, i) => <Khi key={x} tu={s(b, 8) + i * 4}><div style={{ position: "absolute", left: x - 100, top: 392 }}><Thung size={200} nhan="#1024" /></div></Khi>)}{ <Roi at={m5} x={0} y={0} cao={420}><div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${bx - 100}px, ${392 - vong * 190}px)` }}><Thung size={200} nhan="#1024" /></div></Roi>}
         {([[5, "short", "Kinh doanh", "ngày chốt đơn", SKY], [6, "bun", "Kế toán", "ngày trả tiền", EMERALD], [7, "curly", "Vận hành", "ngày giao xong", AMBER]] as const).map(([n, l, ten, ngay, c], i) => <React.Fragment key={n}><Nguoi at={s(b, n)} x={TX3[i] - 240} y={640} size={190} shirt={c} look={l} /><Pop at={s(b, n) + 6} style={{ left: TX3[i] - 40, top: 668, font: `700 38px/1.35 ${FONT}`, color: C.ink2, whiteSpace: "nowrap" }}><b style={{ font: `800 50px ${DISPLAY}`, color: C.ink }}>{ten}</b><br />{ngay}</Pop></React.Fragment>)}
       </Phase>
       <Phase from={s(b, 9)}>
         <Title at={s(b, 9)} top={124} size={72}>Cột ngày bạn chọn: <Acc>Dimension thời gian</Acc></Title>
-        <Pop at={s(b, 9) + 8} style={{ left: 180, top: 270, width: 1560 }}><div style={{ background: "#fff", border: "3px solid #D6D3D1", borderRadius: 24, display: "flex", overflow: "hidden" }}>{[["chốt đơn", "28/5", SKY], ["thu tiền", "3/6", EMERALD], ["giao hàng", "1/7", AMBER]].map(([a, v, c], i) => <div key={a} style={{ flex: 1, textAlign: "center", padding: "24px 0 26px", borderLeft: i ? "3px solid #E7E5E4" : 0, opacity: f < s(b, 10) || i === cot ? 1 : 0.45 }}><div style={{ font: `700 44px ${FONT}`, color: c }}>ngày {a}</div><div style={{ font: `800 110px/1.15 ${DISPLAY}`, letterSpacing: "-.04em" }}>{v}</div></div>)}</div></Pop>
-        {f >= s(b, 10) && <div style={{ position: "absolute", left: 172 + cx * 520, top: 262, width: 520, height: 236, border: `10px solid ${C.acc}`, borderRadius: 28, boxSizing: "border-box", opacity: muot(f, s(b, 10), s(b, 10) + 8, 0, 1) }} />}
+        <Pop at={s(b, 9) + 8} style={{ left: 180, top: 270, width: 1560 }}><div style={{ background: "#fff", border: "3px solid #D6D3D1", borderRadius: 24, display: "flex", overflow: "hidden" }}>{[["chốt đơn", "28/5", SKY], ["thu tiền", "3/6", EMERALD], ["giao hàng", "1/7", AMBER]].map(([a, v, c], i) => <div key={a} style={{ flex: 1, textAlign: "center", padding: "24px 0 26px", borderLeft: i ? "3px solid #E7E5E4" : 0, opacity: 1 - 0.55 * ti(f, s(b, 10)) * Math.min(1, Math.abs(cx - i)) }}><div style={{ font: `700 44px ${FONT}`, color: c }}>ngày {a}</div><div style={{ font: `800 110px/1.15 ${DISPLAY}`, letterSpacing: "-.04em" }}>{v}</div></div>)}</div></Pop>
+        {f >= s(b, 10) && <div style={{ position: "absolute", left: 172, transform: `translateX(${cx * 520}px)`, top: 262, width: 520, height: 236, border: `10px solid ${C.acc}`, borderRadius: 28, boxSizing: "border-box", opacity: muot(f, s(b, 10), s(b, 10) + 8, 0, 1) }} />}
         {f >= s(b, 11) && <><Pop at={s(b, 11)} style={{ left: 180, top: 640, font: `800 60px/1.15 ${DISPLAY}`, letterSpacing: "-.03em" }}>Doanh thu<br />tháng 6</Pop><Dat y={830} x={620} w={1120} />{([[SKY, 210, "theo ngày chốt"], [EMERALD, 270, "theo ngày thu"], [AMBER, 160, "theo ngày giao"]] as const).map(([c, h, t], i) => <React.Fragment key={c}><Cot at={s(b, 11, 1.4) + i * 14} x={700 + i * 370} day={830} w={220} h={h} c={c} /><div style={{ position: "absolute", left: 620 + i * 370, width: 380, top: 830 - 62, textAlign: "center", font: `700 32px ${FONT}`, color: "#fff", opacity: muot(f, s(b, 11, 1.4) + i * 14 + 10, s(b, 11, 1.4) + i * 14 + 18, 0, 1), whiteSpace: "nowrap" }}>{t.replace("theo ", "")}</div></React.Fragment>)}</>}
         <Note top={860}>đơn & số minh hoạ</Note>
       </Phase>
@@ -209,19 +212,19 @@ const B04: React.FC = () => {
       <Phase from={s(b, 3)} to={s(b, 7) - 2}>
         <div style={{ position: "absolute", left: 420, top: day - 4.5 * PX, width: 330, height: 4.5 * PX, border: "10px solid #A8A29E", borderTop: 0, borderRadius: "0 0 36px 36px", boxSizing: "border-box", background: "#fff", overflow: "hidden" }}><div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: nuoc, background: C.acc }} /></div>
         <Pop at={s(b, 3) + 24} style={{ left: 420, width: 330, top: day - 340, textAlign: "center", font: `800 92px ${DISPLAY}`, letterSpacing: "-.04em", color: "#fff" }}>3,8 tỷ</Pop>
-        {f < s(b, 4) ? <><Nguoi at={s(b, 3) + 6} x={1080} y={430} size={390} shirt={AMBER} look="bob" mood="blank" /><Bong at={s(b, 3, 1.6)} x={1180} y={230} size={60}>Tốt hay tệ?</Bong></> : <>
+        <Khi den={s(b, 4)}><Nguoi at={s(b, 3) + 6} x={1080} y={430} size={390} shirt={AMBER} look="bob" mood="blank" /><Bong at={s(b, 3, 1.6)} x={1180} y={230} size={60}>Tốt hay tệ?</Bong></Khi><Khi tu={s(b, 4)}>
           <Pop at={s(b, 4)} style={{ left: 900, top: 160, width: 900, font: `800 92px/1.1 ${DISPLAY}`, letterSpacing: "-.04em" }}>Metric + cái đích<br />= <Acc c={ROSE}>KPI</Acc></Pop>
           <Pop at={co} kieu="quet" style={{ left: 390, top: day - 4 * PX - 6, width: 480 }}><div style={{ height: 12, background: ROSE, borderRadius: 6 }} /></Pop>
           <Pop at={co + 4} kieu="roi" style={{ left: 770, top: day - 4 * PX - 180 }}><Co h={180} /></Pop>
           <Pop at={co + 8} style={{ left: 900, top: 420, font: `700 56px ${FONT}`, color: C.ink2 }}>đích tháng này: <b style={{ color: ROSE }}>4 tỷ</b></Pop>
-          <Pop at={w(b, 5, "chín")} style={{ left: 900, top: 480, font: `800 230px/1.1 ${DISPLAY}`, letterSpacing: "-.05em", color: C.acc }}><Dem at={w(b, 5, "chín")} toi={95} dai={20} sau="%" /></Pop>
-          <Pop at={s(b, 6)} style={{ left: 900, top: 745, font: `700 50px ${FONT}`, color: EMERALD }}>có thước, biết tốt hay tệ</Pop></>}
+          <Pop at={w(b, 5, "chín")} style={{ left: 900, top: 480, font: `800 230px/1.1 ${DISPLAY}`, letterSpacing: "-.05em", color: C.acc }}><Dem at={w(b, 5, "chín")} tu={60} toi={95} dai={34} sau="%" /></Pop>
+          <Pop at={s(b, 6)} style={{ left: 900, top: 745, font: `700 50px ${FONT}`, color: EMERALD }}>có thước, biết tốt hay tệ</Pop></Khi>
         <Note top={860}>số minh hoạ · bình vẽ đúng tỷ lệ</Note>
       </Phase>
       <Phase from={s(b, 7)}>
         <div style={{ position: "absolute", left: 130, top: 130, display: "grid", gridTemplateColumns: "repeat(9, 1fr)", gap: 14, width: 1660 }}>{Array.from({ length: 36 }, (_, i) => { const k = muot(f, s(b, 7) + i * 1.2, s(b, 7) + i * 1.2 + 8, 0, 1), red = (i * 7) % 3 === 0, giu = i === 13, m = muot(f, s(b, 8, 0.8), s(b, 8, 1.6), 0, 1); return <div key={i} style={{ height: 86, borderRadius: 14, background: red ? "#FCA5A5" : "#86EFAC", opacity: k * (giu ? 1 : 1 - 0.86 * m), outline: giu ? `${10 * m}px solid ${C.acc}` : undefined, display: "grid", placeItems: "center", font: `800 38px ${DISPLAY}`, color: red ? "#991B1B" : "#166534" }}>{giu && m > 0.5 ? "95%" : "KPI"}</div>; })}</div>
         <Nguoi at={s(b, 7, 3.2)} x={800} y={530} size={320} shirt={SKY} look="glasses" mood={f < s(b, 8, 1.2) ? "sick" : "neutral"} />
-        {f < s(b, 8) ? <Bong at={s(b, 7, 4.6)} x={1090} y={570} size={54}>Nhìn cái nào trước?</Bong> : <Pop at={s(b, 8, 1)} style={{ left: 1150, top: 590, width: 660, font: `800 62px/1.15 ${DISPLAY}`, letterSpacing: "-.03em" }}>Then chốt thì<br />chỉ <Acc>vài cái</Acc> thôi</Pop>}
+        <Khi den={s(b, 8)}><Bong at={s(b, 7, 4.6)} x={1090} y={570} size={54}>Nhìn cái nào trước?</Bong></Khi><Pop at={s(b, 8, 1)} style={{ left: 1150, top: 590, width: 660, font: `800 62px/1.15 ${DISPLAY}`, letterSpacing: "-.03em" }}>Then chốt thì<br />chỉ <Acc>vài cái</Acc> thôi</Pop>
       </Phase>
     </>
   );
@@ -234,11 +237,11 @@ const B05: React.FC = () => {
   return (
     <Phase from={0}>
       <Hop at={0} sep={sang ? "neutral" : "worried"} go={s(b, 4)}>
-        {!sang && <Dau at={w(b, 4, "mười")} x={560} y={668} size={92} goc={-4}>15 phút cãi vã</Dau>}
+        <Khi den={s(b, 5)}><Dau at={w(b, 4, "mười")} x={560} y={668} size={92} goc={-4}>15 phút cãi vã</Dau></Khi>
         {sang && <Pop at={s(b, 5, 0.6)} style={{ left: 200, top: 676, width: 1520, textAlign: "center", font: `800 92px ${DISPLAY}`, letterSpacing: "-.03em", color: "#fff" }}>Chỉ cần hỏi đúng một câu</Pop>}
       </Hop>
-      {D.map(([ten, hoi, n, k, dap], i) => { const on = sang ? muot(f, w(b, 6, k), w(b, 6, k) + 8, 0, 1) : 0, x = 175 + i * 535; return <React.Fragment key={ten}>
-        <Pop at={s(b, n)} kieu="treo" style={{ left: x, top: 0, width: 500 }}><div style={{ width: 8, height: 110, background: "#78716C", margin: "0 auto" }} /><div style={{ background: on > 0.5 ? C.acc : "#fff", border: `6px solid ${on > 0.5 ? C.acc : "#A8A29E"}`, borderRadius: 26, padding: "14px 0 18px", textAlign: "center" }}><div style={{ font: `800 68px/1.1 ${DISPLAY}`, letterSpacing: "-.04em", color: on > 0.5 ? "#fff" : C.acc }}>{ten}</div><div style={{ font: `700 42px ${FONT}`, color: on > 0.5 ? "#fff" : C.bad }}>{on > 0.5 ? dap : hoi}</div></div></Pop>
+      {D.map(([ten, hoi, n, k, dap], i) => { const on = sang ? muot(f, w(b, 6, k) - 3, w(b, 6, k) + 11, 0, 1) : 0, x = 175 + i * 535; return <React.Fragment key={ten}>
+        <Pop at={s(b, n)} kieu="treo" style={{ left: x, top: 0, width: 500 }}><div style={{ width: 8, height: 110, background: "#78716C", margin: "0 auto" }} /><div style={{ background: pha(on, 0, "#ffffff", C.acc, 1), border: `6px solid ${pha(on, 0, "#A8A29E", C.acc, 1)}`, borderRadius: 26, padding: "14px 0 18px", textAlign: "center" }}><div style={{ font: `800 68px/1.1 ${DISPLAY}`, letterSpacing: "-.04em", color: pha(on, 0, C.acc, "#ffffff", 1) }}>{ten}</div><div style={{ display: "grid", font: `700 42px ${FONT}` }}><span style={{ gridArea: "1 / 1", color: C.bad, opacity: Math.max(0, 1 - on * 2) }}>{hoi}</span><span style={{ gridArea: "1 / 1", color: "#fff", opacity: Math.max(0, on * 2 - 1) }}>{dap}</span></div></div></Pop>
       </React.Fragment>; })}
     </Phase>
   );
@@ -315,12 +318,12 @@ const B05b: React.FC = () => {
 
 /* ---------- 06. Câu hỏi mang về + outro ---------- */
 const B06: React.FC = () => {
-  const b = "06", f = useCurrentFrame(), khop = f >= s(b, 3, 1.4);
+  const b = "06", f = useCurrentFrame(), mk = s(b, 3, 1.4);
   return (
     <>
       <Phase from={0} to={s(b, 4) - 2}>
-        {[150, 1310].map((l, i) => <Pop key={l} at={i * 5} kieu="roi" style={{ left: l, top: 210 }}><Giay w={460} h={560}><div style={{ font: `700 42px ${FONT}`, color: C.ink2, textAlign: "center" }}>{i ? "Kế toán" : "Sales"}</div><div style={{ margin: "56px 0", textAlign: "center", font: `800 120px/1.2 ${DISPLAY}`, letterSpacing: "-.05em", color: khop ? EMERALD : C.ink }}>{i || khop ? "3,8" : "4,2"}<span style={{ fontSize: 56 }}> tỷ</span></div>{[1, 0.7].map((q) => <div key={q} style={{ height: 16, borderRadius: 8, background: "#E7E5E4", width: `${q * 100}%`, marginBottom: 26 }} />)}</Giay></Pop>)}
-        {f < s(b, 1) ? <><Pop at={s(b, 0, 1.6)} style={{ left: 820, top: 330 }}><Lup size={280} /></Pop><Pop at={s(b, 0, 2)} style={{ left: 660, width: 600, top: 640, textAlign: "center", font: `700 54px ${DISPLAY}`, color: C.bad }}><Strike at={s(b, 0, 2.4)}>tìm lỗi cộng trừ</Strike></Pop></> : [["metric", "Metric nào?", SKY], ["dimension", "Dimension nào?", C.acc], ["kpi", "KPI nào?", ROSE]].map(([k, t, c], i) => <Pop key={k} at={w(b, 2, k)} style={{ left: 650, top: 265 + i * 160, width: 620 }} kieu="roi"><div style={{ background: c, color: "#fff", borderRadius: 24, textAlign: "center", font: `800 66px/128px ${DISPLAY}`, letterSpacing: "-.03em" }}>{t}</div></Pop>)}
+        {[150, 1310].map((l, i) => <Pop key={l} at={i * 5} kieu="roi" style={{ left: l, top: 210 }}><Giay w={460} h={560}><div style={{ font: `700 42px ${FONT}`, color: C.ink2, textAlign: "center" }}>{i ? "Kế toán" : "Sales"}</div><div style={{ margin: "56px 0", textAlign: "center", font: `800 120px/1.2 ${DISPLAY}`, letterSpacing: "-.05em", color: pha(f, mk, C.ink, EMERALD) }}><Tan moc={i ? [] : [mk]} style={{ display: "inline-grid" }}>{(i ? ["3,8"] : ["4,2", "3,8"]).map((n) => <span key={n}>{n}</span>)}</Tan><span style={{ fontSize: 56 }}> tỷ</span></div>{[1, 0.7].map((q) => <div key={q} style={{ height: 16, borderRadius: 8, background: "#E7E5E4", width: `${q * 100}%`, marginBottom: 26 }} />)}</Giay></Pop>)}
+        <Khi den={s(b, 1)}><Pop at={s(b, 0, 1.6)} style={{ left: 820, top: 330 }}><Lup size={280} /></Pop><Pop at={s(b, 0, 2)} style={{ left: 660, width: 600, top: 640, textAlign: "center", font: `700 54px ${DISPLAY}`, color: C.bad }}><Strike at={s(b, 0, 2.4)}>tìm lỗi cộng trừ</Strike></Pop></Khi>{[["metric", "Metric nào?", SKY], ["dimension", "Dimension nào?", C.acc], ["kpi", "KPI nào?", ROSE]].map(([k, t, c], i) => <Pop key={k} at={w(b, 2, k)} style={{ left: 650, top: 265 + i * 160, width: 620 }} kieu="roi"><div style={{ background: c, color: "#fff", borderRadius: 24, textAlign: "center", font: `800 66px/128px ${DISPLAY}`, letterSpacing: "-.03em" }}>{t}</div></Pop>)}
         <Pop at={s(b, 3, 1.4)} style={{ left: 895, top: 720 }}><Dung size={130} /></Pop>
       </Phase>
       <Phase from={s(b, 4)} to={s(b, 6) - 2}>

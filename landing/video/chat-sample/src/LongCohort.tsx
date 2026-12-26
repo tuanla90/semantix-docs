@@ -9,6 +9,7 @@ import { Swap,
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/cohort-analysis/timings.json";
 import BJ from "../../videos/cohort-analysis/beats.json";
+import { ti, pha } from "./mem";
 
 /* BẢN DÀI "Cohort: cái xô thủng đáy" (slug cohort-analysis). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Số liệu một shop khớp nhau: NEW x KEEP + OLD = tổng từng tháng (600 -> 842, +40%). Nguồn docs beat 04b trong content.py. */
@@ -115,7 +116,7 @@ const B03: React.FC = () => {
         <Bang rows={R2} x={200} rh={100} cw={190} at={(r, c) => c === 1 ? Math.max(8, Math.min(at[r] ?? 0, 99999)) : 8 + r * 4 + c * 3} on={f >= t2 ? (_r, c) => c === 1 : undefined} c="5,150,105" />
         <Pop at={t2} style={{ left: 576, top: 246 }}><div style={{ width: 188, height: 412, borderRadius: 20, border: `6px solid ${EMERALD}`, boxSizing: "border-box" }} /></Pop>
         <Phase from={s(b, 1)} to={t2 - 2}><Pop at={s(b, 1)} style={{ left: 1400, top: 300 }}><Tag color={C.ink2} bg={C.bg2} size={38}>tổng tăng chậm hơn</Tag></Pop></Phase>
-        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}>{f >= t2 && <line x1={1360} x2={1740} y1={660} y2={660} stroke="#A8A29E" strokeWidth={4} />}{[45, 52, 58, 64].map((v, i) => { const h = v * 5.6 * lerp(f, at[i], at[i] + 10, 0, 1); return <g key={v} opacity={f >= at[i] ? 1 : 0}><rect x={1375 + i * 92} y={658 - h} width={72} height={h} rx={10} fill={EMERALD} opacity={0.55 + i * 0.15} /><text x={1411 + i * 92} y={642 - h} textAnchor="middle" style={{ font: `800 34px ${DISPLAY}` }}>{v}</text></g>; })}</svg>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}>{f >= t2 && <line x1={1360} x2={1740} y1={660} y2={660} stroke="#A8A29E" strokeWidth={4} />}{[45, 52, 58, 64].map((v, i) => { const h = v * 5.6 * lerp(f, at[i], at[i] + 10, 0, 1); return <g key={v} opacity={0 + (1 - 0) * ti(f, at[i])}><rect x={1375 + i * 92} y={658 - h} width={72} height={h} rx={10} fill={EMERALD} opacity={0.55 + i * 0.15} /><text x={1411 + i * 92} y={642 - h} textAnchor="middle" style={{ font: `800 34px ${DISPLAY}` }}>{v}</text></g>; })}</svg>
         <Pop at={s(b, 7)} style={{ left: 1340, top: 700 }}><Tag color={C.ok} bg="#ECFDF5" size={34}>nhóm sau ở lại nhiều hơn</Tag></Pop>
         <Note left={200} top={810}>% khách còn quay lại mua · số minh hoạ</Note>
       </Phase>
@@ -150,7 +151,7 @@ const B04: React.FC = () => {
       <Phase from={t8}>
         <Mid at={t8} top={120} size={48}><Swap at={t8} base={<>Nhầm 2: <Acc c={C.bad}>nhóm quá nhỏ</Acc></>} steps={[[s(b, 11), <>Cạnh % luôn để <Acc>số người</Acc></>]]} /></Mid>
         <Pop at={t8} style={{ left: 330, top: 260, display: "flex", gap: 20 }}>{[0, 1, 2, 3, 4].map((i) => { const gone = (i === 4 && f >= w(b, 9, "còn")) || (i === 3 && f >= s(b, 10)); return <div key={i} style={{ opacity: gone ? 0.18 : 1 }}><Person size={236} shirt={COL[i]} look={(["short", "bob", "glasses", "bun", "curly"] as const)[i]} mood={gone ? "blank" : "happy"} /></div>; })}</Pop>
-        <Phase from={w(b, 9, "80%")}><Pop at={w(b, 9, "80%")} style={{ left: 0, right: 0, top: 530, textAlign: "center", font: `800 170px ${DISPLAY}`, letterSpacing: "-.05em", color: f >= s(b, 10) ? C.bad : C.ink }}>{f >= s(b, 10) ? "60%" : "80%"}<span style={{ font: `700 60px ${FONT}`, letterSpacing: 0, color: C.ink3 }}>{f >= s(b, 11) ? "  (3 trên 5 người)" : ""}</span></Pop></Phase>
+        <Phase from={w(b, 9, "80%")}><Pop at={w(b, 9, "80%")} style={{ left: 0, right: 0, top: 530, textAlign: "center", font: `800 170px ${DISPLAY}`, letterSpacing: "-.05em", color: pha(f, s(b, 10), C.ink, C.bad) }}>{f >= s(b, 10) ? "60%" : "80%"}<span style={{ font: `700 60px ${FONT}`, letterSpacing: 0, color: C.ink3 }}>{f >= s(b, 11) ? "  (3 trên 5 người)" : ""}</span></Pop></Phase>
       </Phase>
     </>
   );

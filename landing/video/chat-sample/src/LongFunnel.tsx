@@ -9,6 +9,7 @@ import {
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/funnel-analysis/timings.json";
 import BJ from "../../videos/funnel-analysis/beats.json";
+import { ti } from "./mem";
 
 /* BẢN DÀI "Funnel Analysis" (slug funnel-analysis). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ khớp nhau: 82k →44%→ 36k →33%→ 12k →75%→ 9k; vá 33→50% = 13,5k đơn.
@@ -62,7 +63,7 @@ const Funnel: React.FC<{ at: number[]; rate?: (number | undefined)[]; hot?: numb
         const k = lerp(f, at[i], at[i] + 18, 0, 1), h = half(vals[i]) * k, y = i * rh;
         const nx = i < 3 ? half(vals[i + 1]) : 0, kn = i < 3 ? lerp(f, at[i + 1], at[i + 1] + 18, 0, 1) : 0, bad = on && i === 1;
         return (
-          <g key={n} opacity={f >= at[i] ? 1 : 0}>
+          <g key={n} opacity={0 + (1 - 0) * ti(f, at[i])}>
             {i < 3 && kn > 0 && <path d={`M${cx - half(vals[i])} ${y + bh} L${cx + half(vals[i])} ${y + bh} L${cx + nx} ${y + rh} L${cx - nx} ${y + rh} Z`} fill={bad ? "#FCA5A5" : c} opacity={bad ? 0.55 + 0.2 * Math.sin(f / 5) : 0.16 * kn} />}
             <rect x={cx - h} y={y} width={h * 2} height={bh} rx={12} fill={c} />
             <text x={cx} y={y + bh / 2 + 13} textAnchor="middle" style={{ font: `800 ${vals[i] < 20 ? 26 : 38}px ${DISPLAY}` }} fill={vals[i] < 20 ? C.ink : "#fff"} dx={vals[i] < 20 ? half(vals[i]) + 60 : 0}>{dot(vals[i] * 1000)}</text>

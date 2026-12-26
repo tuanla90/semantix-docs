@@ -104,6 +104,23 @@ Tên file phải đúng như `beats.json`: `audio/mot-nguon-su-that/beat-00.mp3`
 | Một nguồn sự thật | `LongMotNguon.tsx` | 3:50 (05b ước lượng) | `npm run render:long` |
 | Metric, Dimension, KPI | `LongMetricKpi.tsx` | ~4:28 (05b ước lượng) | `npm run render:metric` |
 | Google Sheets đụng trần | `LongGoogleSheets.tsx` | 3:01 | `npm run render:sheets` |
+| 4 loại thang đo dữ liệu | `LongThangDo.tsx` | 3:14 (05b ước lượng) | `npm run render:thangdo` |
+| LLM bịa SQL | `LongLlmSql.tsx` | 3:09 (05b ước lượng) | `npm run render:llmsql` |
+| Trung bình nói dối | `LongTrungBinh.tsx` | 3:05 (05b ước lượng) | `npm run render:trungbinh` |
+| Dashboard linh hoạt hoá rối | `LongDashboard.tsx` | 2:23 | `npm run render:dashboard` |
+| Phần trăm vs điểm phần trăm | `LongPhanTram.tsx` | 3:25 (05b ước lượng) | `npm run render:phantram` |
+| AI viết SQL, nghề data đi đâu | `LongAiSql.tsx` | 2:24 | `npm run render:aisql` |
+| Fact và Dimension | `LongFactDim.tsx` | 2:58 (04b ước lượng) | `npm run render:factdim` |
+| Hành trình mười năm qua các công cụ | `LongHanhTrinh.tsx` | 3:02 | `npm run render:hanhtrinh` |
+| Chỉ số báo trước vs đã rồi | `LongLeadLag.tsx` | 2:55 (04b ước lượng) | `npm run render:leadlag` |
+| Tín hiệu vs nhiễu | `LongTinHieu.tsx` | 2:45 (04b ước lượng) | `npm run render:tinhieu` |
+| Từ công cụ đến tư duy | `LongTuDuy.tsx` | 2:18 | `npm run render:tuduy` |
+
+### Việc thu voice còn lại
+
+- **Thu mới beat sản phẩm** (lời đã viết trong `content.py`, timings đang ước lượng ở `src/est/`): `mot-nguon-su-that` 05b, `metric-dimension-kpi` 05b, `4-loai-thang-do-du-lieu` 05b, `llm-bia-sql` 05b, `trung-binh-noi-doi` 05b, `phan-tram-vs-diem-phan-tram` 05b, `data-modeling-fact-dimension` 04b, `leading-lagging-indicator` 04b, `tin-hieu-vs-nhieu` 04b. Thu xong thì chạy lại align để có timings thật và xoá file `src/est/` tương ứng.
+- **Thu lại câu còn đọc "Semantix"**: `google-sheets-dung-tran` 05, `dashboard-linh-hoat-hoa-roi` 05, `ai-viet-sql-nghe-data` 05 câu 0, `hanh-trinh-cong-cu` 06 câu 0, `tu-cong-cu-den-tu-duy` 04 câu 6. Phụ đề đã tự sửa sang Semanio.
+- Tên công cụ chỉ ghi chữ (Excel, Power BI, Looker Studio, TikTok Shop…), không dùng logo. Phụ đề gộp chữ phiên âm về tên gốc bằng `fix` hoặc `joinPhrase` trong `longkit.tsx`.
 
 `google-sheets-dung-tran` đã có beat sản phẩm trong voice (05), không cần 05b. Audio beat 05 cũ còn đọc "Semantix": cần re-voice. Phụ đề đã tự sửa tên cũ và chữ phiên âm ("Gu-gồ Sít" → "Google Sheets") qua bảng `fix` trong `makeLongVideo`.
 

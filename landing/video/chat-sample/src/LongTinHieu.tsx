@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap,
 } from "./longkit";
+import { Icon, Coin, Gauge } from "./illus";
 import TJ from "../../videos/tin-hieu-vs-nhieu/timings.json";
 import BJ from "../../videos/tin-hieu-vs-nhieu/beats.json";
 import EST04b from "./est/tin-hieu-vs-nhieu-04b.json";
@@ -57,6 +58,7 @@ const Bars: React.FC<{ vals: number[]; at: number; band?: number; stagger?: numb
 /* ---------- 00. Sáng thứ Hai, −8% ---------- */
 const B00: React.FC = () => {
   const b = "00";
+  const f = useCurrentFrame();
   return (
     <>
       <Phase from={0} to={s(b, 5) - 2}>
@@ -66,7 +68,7 @@ const B00: React.FC = () => {
             <Pop at={s(b, 1)} style={{ position: "relative", font: `800 140px ${DISPLAY}`, color: C.bad, lineHeight: 1.1 }}>−8%</Pop>
           </Card>
         </Pop>
-        <Pop at={s(b, 2)} style={{ left: 1400, top: 240, font: `400 90px ${FONT}` }}>💓</Pop>
+        <Pop at={s(b, 2)} style={{ left: 1400, top: 230 }}><div style={{ transform: `scale(${1 + Math.max(0, Math.sin((f - s(b, 2)) / 4)) * 0.12})` }}><Icon name="heart" size={120} color={C.bad} /></div></Pop>
         <div style={{ position: "absolute", left: 0, right: 0, top: 520, display: "flex", justifyContent: "center", gap: 24 }}>
           <Pop at={s(b, 3)} style={{ position: "relative" }}><Tag color={C.ink} bg={C.bg2} size={32}>Họp khẩn đội sales?</Tag></Pop>
           <Pop at={s(b, 4)} style={{ position: "relative" }}><Tag color={C.ink} bg={C.bg2} size={32}>Cắt luôn kênh quảng cáo?</Tag></Pop>
@@ -74,7 +76,7 @@ const B00: React.FC = () => {
         <Note at={0} left={560} top={480}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 5)} to={s(b, 10) - 2}>
-        <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 150, textAlign: "center", font: `800 56px ${DISPLAY}` }}>Khoan. ✋</Pop>
+        <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 150, textAlign: "center", font: `800 56px ${DISPLAY}` }}>Khoan.<Icon name="hand" size={70} style={{ verticalAlign: "middle", marginLeft: 14 }} color={C.bad} /></Pop>
         <Pop at={s(b, 5)} style={{ left: 310, top: 280 }}>
           <Bars vals={WEEKS} at={s(b, 9)} band={s(b, 9, 1.5)} stagger={2} hi={10} />
         </Pop>
@@ -179,7 +181,7 @@ const B03: React.FC = () => {
           <Card style={{ padding: 28, textAlign: "center" }}>
             <div style={{ font: `500 24px ${FONT}`, color: C.ink3 }}>Tung đồng xu</div>
             <div style={{ display: "flex", justifyContent: "center", gap: 12, marginTop: 14 }}>
-              {[0, 1, 2, 3].map((i) => <div key={i} style={{ width: 70, height: 70, borderRadius: 99, background: AMBER, color: "#fff", font: `800 30px ${FONT}`, display: "flex", alignItems: "center", justifyContent: "center", opacity: f >= s(b, 4, i * 0.4) ? 1 : 0.15 }}>S</div>)}
+              {[0, 1, 2, 3].map((i) => <Coin key={i} at={s(b, 4, i * 0.4)} size={78} />)}
             </div>
             <div style={{ font: `600 26px ${FONT}`, marginTop: 14 }}>sấp 4 lần liên tiếp</div>
           </Card>
@@ -337,12 +339,7 @@ const B05: React.FC = () => {
     <>
       <Phase from={0} to={s(b, 5) - 2}>
         <Pop at={s(b, 1)} style={{ left: 200, top: 220 }}>
-          <svg width={500} height={320}>
-            <path d="M 30 290 A 220 220 0 0 1 470 290" fill="none" stroke={C.line} strokeWidth={16} />
-            <path d="M 160 105 A 220 220 0 0 1 340 105" fill="none" stroke="#86EFAC" strokeWidth={16} />
-            <g transform={`rotate(${rot} 250 290)`}><line x1={250} y1={290} x2={250} y2={100} stroke={C.ink} strokeWidth={8} strokeLinecap="round" /></g>
-            <circle cx={250} cy={290} r={16} fill={C.ink} />
-          </svg>
+          <Gauge w={500} swing={f >= s(b, 3) && f < s(b, 4) ? lerp(f, s(b, 3), s(b, 3) + 20, 0, 30) : 0} />
         </Pop>
         <Pop at={s(b, 1)} style={{ left: 760, top: 230, font: `700 40px ${FONT}`, width: 1000 }}>Mỗi chỉ số là một cây kim, <span style={{ color: C.ink2 }}>lúc nào cũng rung nhẹ</span></Pop>
         <Pop at={s(b, 2)} style={{ left: 760, top: 350, font: `700 38px ${FONT}`, color: C.bad }}>Đừng chỉnh đồng hồ mỗi lần kim rung.</Pop>

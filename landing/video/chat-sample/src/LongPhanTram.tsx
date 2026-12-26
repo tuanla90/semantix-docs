@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, Phase, Pop, Acc, Tag, Strike, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap,
 } from "./longkit";
+import { Icon } from "./illus";
 import TJ from "../../videos/phan-tram-vs-diem-phan-tram/timings.json";
 import BJ from "../../videos/phan-tram-vs-diem-phan-tram/beats.json";
 import EST05b from "./est/phan-tram-vs-diem-phan-tram-05b.json";
@@ -97,7 +98,7 @@ const B01: React.FC = () => {
       <Phase from={s(b, 10)}>
         <Pop at={s(b, 10)} style={{ left: 0, right: 0, top: 160, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={32}>✓ Cả hai đều đúng</Tag></Pop>
         <Pop at={s(b, 11)} style={{ left: 300, top: 280, width: 600 }}>
-          <Card style={{ padding: 30, textAlign: "center" }}><div style={{ font: `500 26px ${FONT}`, color: C.ink3 }}>Bạn nói</div><div style={{ font: `800 56px ${FONT}` }}>“tăng 4%”</div><div style={{ font: `500 28px ${FONT}`, color: C.ink2, marginTop: 8 }}>👂 nghe thành: nhích tí xíu</div></Card>
+          <Card style={{ padding: 30, textAlign: "center" }}><div style={{ font: `500 26px ${FONT}`, color: C.ink3 }}>Bạn nói</div><div style={{ font: `800 56px ${FONT}` }}>“tăng 4%”</div><div style={{ font: `500 28px ${FONT}`, color: C.ink2, marginTop: 8 }}><Icon name="ear" size={40} style={{ verticalAlign: "middle", marginRight: 8 }} />nghe thành: nhích tí xíu</div></Card>
         </Pop>
         <Pop at={w(b, 11, "trong")} style={{ left: 1020, top: 280, width: 600 }}>
           <Card style={{ padding: 30, textAlign: "center", borderColor: C.acc, borderWidth: 2, borderStyle: "solid" }}><div style={{ font: `500 26px ${FONT}`, color: C.ink3 }}>Thực tế</div><div style={{ font: `800 56px ${FONT}`, color: C.acc }}>to lên gần ¼</div><div style={{ font: `500 28px ${FONT}`, color: C.ink2, marginTop: 8 }}>18 → 22</div></Card>
@@ -156,7 +157,7 @@ const B02: React.FC = () => {
 /* ---------- 03. Giảm 50% rồi tăng 50% ---------- */
 const Price: React.FC<{ at: number; x: number; v: string; color?: string }> = ({ at, x, v, color = C.ink }) => (
   <Pop at={at} style={{ left: x, top: 330, width: 300 }}>
-    <Card style={{ padding: "30px 20px", textAlign: "center" }}><div style={{ font: `400 50px ${FONT}` }}>☕</div><div style={{ font: `800 54px ${FONT}`, color }}>{v}</div></Card>
+    <Card style={{ padding: "30px 20px", textAlign: "center" }}><Icon name="cup" size={76} color="#92400E" /><div style={{ font: `800 54px ${FONT}`, color }}>{v}</div></Card>
   </Pop>
 );
 const B03: React.FC = () => {
@@ -171,10 +172,10 @@ const B03: React.FC = () => {
       <Arrow at={s(b, 3)} x={1130} y={440} w={180} color={C.ok} />
       <Pop at={s(b, 3)} style={{ left: 1140, top: 380, width: 170, textAlign: "center", font: `700 30px ${FONT}`, color: C.ok }}>+50%</Pop>
       <Pop at={s(b, 4)} style={{ left: 1340, top: 330, width: 300, opacity: 1 }}>
-        <Card style={{ padding: "30px 20px", textAlign: "center", borderStyle: "dashed" }}><div style={{ font: `400 50px ${FONT}` }}>☕</div><div style={{ font: `800 54px ${FONT}`, color: C.ink3 }}>{"100k?"}</div></Card>
+        <Card style={{ padding: "30px 20px", textAlign: "center", borderStyle: "dashed" }}><Icon name="cup" size={76} color="#92400E" /><div style={{ font: `800 54px ${FONT}`, color: C.ink3 }}>{"100k?"}</div></Card>
       </Pop>
       <Pop at={s(b, 6)} style={{ left: 1340, top: 330, width: 300 }}>
-        <Card style={{ padding: "30px 20px", textAlign: "center", borderColor: C.bad, borderWidth: 2, borderStyle: "solid" }}><div style={{ font: `400 50px ${FONT}` }}>☕</div><div style={{ font: `800 54px ${FONT}`, color: C.bad }}>75k</div></Card>
+        <Card style={{ padding: "30px 20px", textAlign: "center", borderColor: C.bad, borderWidth: 2, borderStyle: "solid" }}><Icon name="cup" size={76} color="#92400E" /><div style={{ font: `800 54px ${FONT}`, color: C.bad }}>75k</div></Card>
       </Pop>
       <Pop at={s(b, 5)} style={{ left: 1380, top: 580 }}><Tag color={C.bad} bg="#FEF2F2" size={30}>Không nhé.</Tag></Pop>
       <Pop at={s(b, 7)} style={{ left: 260, top: 640, width: 1400, display: "flex", gap: 30, justifyContent: "center" }}>
@@ -193,8 +194,8 @@ const B04: React.FC = () => {
       <Phase from={0} to={s(b, 8) - 2}>
         <Pop at={0} style={{ left: 0, right: 0, top: 150, textAlign: "center" }}><Tag color={C.bad} bg="#FEF2F2" size={30}>Bẫy hay gặp nhất: tăng từ nền nhỏ</Tag></Pop>
         <div style={{ position: "absolute", left: 460, top: 260, display: "flex", gap: 80, alignItems: "flex-end" }}>
-          <Pop at={s(b, 2)} style={{ position: "relative", textAlign: "center" }}><div style={{ font: `400 70px ${FONT}` }}>🧾</div><div style={{ font: `600 30px ${FONT}` }}>Tháng trước: 1 đơn Zalo</div></Pop>
-          <Pop at={s(b, 3)} style={{ position: "relative", textAlign: "center" }}><div style={{ font: `400 70px ${FONT}` }}>🧾🧾</div><div style={{ font: `600 30px ${FONT}` }}>Tháng này: 2 đơn</div></Pop>
+          <Pop at={s(b, 2)} style={{ position: "relative", textAlign: "center" }}><div><Icon name="receipt" size={100} color={EMERALD} /></div><div style={{ font: `600 30px ${FONT}` }}>Tháng trước: 1 đơn Zalo</div></Pop>
+          <Pop at={s(b, 3)} style={{ position: "relative", textAlign: "center" }}><div><Icon name="receipt" size={100} color={EMERALD} /><Icon name="receipt" size={100} color={EMERALD} /></div><div style={{ font: `600 30px ${FONT}` }}>Tháng này: 2 đơn</div></Pop>
         </div>
         <Big at={s(b, 4)} top={430} size={110} color={C.ok}>+100% ✨</Big>
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 590, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={28}>Đúng về số học</Tag></Pop>

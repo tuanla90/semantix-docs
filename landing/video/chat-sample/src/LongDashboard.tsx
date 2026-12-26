@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap,
 } from "./longkit";
+import { Icon, Person } from "./illus";
 import TJ from "../../videos/dashboard-linh-hoat-hoa-roi/timings.json";
 import BJ from "../../videos/dashboard-linh-hoat-hoa-roi/beats.json";
 
@@ -70,7 +71,7 @@ const B00: React.FC = () => {
       <Phase from={s(b, 10)}>
         <Mid at={s(b, 10)} top={220} size={40} color={C.ink2}>Rồi ngồi xem họ dùng thật…</Mid>
         <div style={{ position: "absolute", left: 0, right: 0, top: 360, display: "flex", justifyContent: "center", gap: 70 }}>
-          {[0, 1, 2, 3].map((i) => <Pop key={i} at={s(b, 11, i * 0.2)} style={{ position: "relative", font: `400 130px ${FONT}` }}>😶</Pop>)}
+          {[0, 1, 2, 3].map((i) => <Pop key={i} at={s(b, 11, i * 0.2)} style={{ position: "relative" }}><Person size={160} mood="blank" shirt={["#A8A29E", "#94A3B8", "#C4B5FD", "#FCA5A5"][i]} /></Pop>)}
         </div>
         <Big at={s(b, 12)} top={580} size={80}>…ngơ ngác.</Big>
       </Phase>
@@ -94,7 +95,7 @@ const B01: React.FC = () => {
       <Phase from={s(b, 3)}>
         <Mid at={s(b, 3)} top={220} size={40} color={C.ink2}>Trên giấy thì quá đẹp</Mid>
         <Big at={s(b, 4)} top={300} size={66}>1 dashboard = <Acc>1.000 câu hỏi</Acc></Big>
-        <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 460, textAlign: "center", font: `400 140px ${FONT}` }}>🔑</Pop>
+        <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 440, textAlign: "center" }}><Icon name="key" size={190} color={AMBER} /></Pop>
         <Mid at={s(b, 5, 0.6)} top={650} size={38}>“Chiếc chìa khoá vạn năng”</Mid>
       </Phase>
     </>
@@ -108,8 +109,8 @@ const B02: React.FC = () => {
     <>
       <Phase from={0} to={s(b, 2) - 2}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 260, display: "flex", justifyContent: "center", gap: 60, alignItems: "center" }}>
-          <Pop at={0} style={{ position: "relative", font: `400 130px ${FONT}` }}>🔑</Pop>
-          {[0, 1, 2, 3, 4].map((i) => <Pop key={i} at={s(b, 1, i * 0.3)} style={{ position: "relative", font: `400 90px ${FONT}` }}>🔒</Pop>)}
+          <Pop at={0} style={{ position: "relative" }}><Icon name="key" size={170} color={AMBER} /></Pop>
+          {[0, 1, 2, 3, 4].map((i) => <Pop key={i} at={s(b, 1, i * 0.3)} style={{ position: "relative" }}><Icon name="lock" size={110} color={[SKY, EMERALD, ROSE, C.acc, "#64748B"][i]} /></Pop>)}
         </div>
         <Mid at={s(b, 1)} top={520} size={44}>Đa số người dùng không biết <Acc>cắm vào ổ nào</Acc></Mid>
       </Phase>
@@ -180,8 +181,8 @@ const B04: React.FC = () => {
       <Phase from={0} to={s(b, 2) - 2}>
         <Mid at={0} top={200} size={40} color={C.ink2}>Mãi sau mình mới thấm:</Mid>
         <div style={{ position: "absolute", left: 0, right: 0, top: 320, display: "flex", justifyContent: "center", gap: 120 }}>
-          <Pop at={s(b, 1)} style={{ position: "relative", textAlign: "center" }}><div style={{ font: `400 130px ${FONT}` }}>🔧</div><div style={{ font: `700 36px ${FONT}`, color: C.ok }}>✓ Đã đưa công cụ</div></Pop>
-          <Pop at={w(b, 1, "quên")} style={{ position: "relative", textAlign: "center" }}><div style={{ font: `400 130px ${FONT}`, opacity: 0.35 }}>🧠</div><div style={{ font: `700 36px ${FONT}`, color: C.bad }}>✕ Quên đưa tư duy</div></Pop>
+          <Pop at={s(b, 1)} style={{ position: "relative", textAlign: "center" }}><Icon name="wrench" size={160} color={SKY} /><div style={{ font: `700 36px ${FONT}`, color: C.ok }}>✓ Đã đưa công cụ</div></Pop>
+          <Pop at={w(b, 1, "quên")} style={{ position: "relative", textAlign: "center" }}><Icon name="brain" size={160} color={C.acc} style={{ opacity: 0.35 }} /><div style={{ font: `700 36px ${FONT}`, color: C.bad }}>✕ Quên đưa tư duy</div></Pop>
         </div>
       </Phase>
       <Phase from={s(b, 2)} to={s(b, 5) - 2}>

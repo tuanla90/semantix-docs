@@ -7,6 +7,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Title, Acc, Tag, Center, Num, Badge, Strike, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est,
 } from "./longkit";
+import { Icon } from "./illus";
 import TJ from "../../videos/mot-nguon-su-that/timings.json";
 import BJ from "../../videos/mot-nguon-su-that/beats.json";
 import EST05b from "./est/mot-nguon-su-that-05b.json";
@@ -156,7 +157,7 @@ const B02: React.FC = () => {
         <Arrow at={s(b, 0, 3.6)} x={560} y={675} w={460} rot={-14} />
         <Pop at={s(b, 0, 0.4)} style={{ left: 1060, top: 380, width: 520 }}>
           <Card style={{ padding: 44, textAlign: "center" }}>
-            <div style={{ font: `400 80px ${FONT}` }}>🗄</div>
+            <Icon name="db" size={110} color={C.acc} />
             <div style={{ font: `700 42px ${FONT}`, marginTop: 8 }}>Kho dữ liệu</div>
             <div style={{ font: `500 26px ${FONT}`, color: C.ink3, marginTop: 8 }}>vài trăm triệu</div>
           </Card>
@@ -403,7 +404,7 @@ const B05Inner: React.FC = () => {
 const Src: React.FC<{ at: number; name: string; sub: string; icon: string; left: number }> = ({ at, name, sub, icon, left }) => (
   <Pop at={at} style={{ left, top: 330, width: 340 }}>
     <Card style={{ padding: 30, textAlign: "center" }}>
-      <div style={{ font: `400 64px ${FONT}` }}>{icon}</div>
+      <Icon name={icon as any} size={88} color={C.acc} />
       <div style={{ font: `700 32px ${FONT}`, marginTop: 10 }}>{name}</div>
       <div style={{ font: `500 22px ${FONT}`, color: C.ink3, marginTop: 6 }}>{sub}</div>
     </Card>
@@ -446,9 +447,9 @@ const B05b: React.FC = () => {
         <Step at={s(b, 2) - 4} n="3" t="Ai cũng hỏi bằng tiếng Việt" top={600} on={false} />
       </Phase>
       <Phase from={s(b, 1)} to={s(b, 2) - 2}>
-        <Src at={w(b, 1, "google")} icon="📊" name="Google Sheets" sub="bảng tính" left={620} />
-        <Src at={w(b, 1, "postgresql")} icon="🐘" name="PostgreSQL" sub="cơ sở dữ liệu" left={1000} />
-        <Src at={w(b, 1, "bigquery")} icon="☁️" name="BigQuery" sub="kho dữ liệu" left={1380} />
+        <Src at={w(b, 1, "google")} icon="sheet" name="Google Sheets" sub="bảng tính" left={620} />
+        <Src at={w(b, 1, "postgresql")} icon="db" name="PostgreSQL" sub="cơ sở dữ liệu" left={1000} />
+        <Src at={w(b, 1, "bigquery")} icon="cloud" name="BigQuery" sub="kho dữ liệu" left={1380} />
         <Pop at={w(b, 1, "không")} style={{ left: 620, width: 1100, top: 640, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={30}>Truy vấn chạy trên nguồn gốc · không chép dữ liệu đi đâu</Tag></Pop>
       </Phase>
       <Phase from={s(b, 2)} to={s(b, 3) - 2}>

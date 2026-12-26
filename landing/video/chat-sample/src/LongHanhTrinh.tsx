@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Acc, Tag, Arrow,
   loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
+import { Icon, Person, BrickWall, Server } from "./illus";
 import TJ from "../../videos/hanh-trinh-cong-cu/timings.json";
 import BJ from "../../videos/hanh-trinh-cong-cu/beats.json";
 
@@ -46,7 +47,7 @@ const B00: React.FC = () => {
           {TOOLS.map(([n, c], i) => (
             <Pop key={n} at={s(b, 1 + i)} style={{ position: "relative", display: "flex", alignItems: "center", gap: 22 }}>
               <ToolChip name={n} c={c} />
-              {walls && i < TOOLS.length - 1 && <div style={{ width: 14, height: 70, borderRadius: 3, background: `repeating-linear-gradient(0deg, ${SLATE} 0 14px, #A8A29E 14px 18px)` }} />}
+              {walls && i < TOOLS.length - 1 && <BrickWall at={s(b, 9, i * 0.15)} w={30} h={72} />}
             </Pop>
           ))}
         </div>
@@ -144,9 +145,9 @@ const B02: React.FC = () => {
       </Phase>
       <Phase from={s(b, 9)}>
         <Big at={s(b, 9)} top={220} size={60}>Nút cổ chai <Acc c={C.bad}>không mất đi</Acc>.</Big>
-        <Pop at={s(b, 10)} style={{ left: 420, top: 420, width: 400 }}><Card style={{ padding: 30, textAlign: "center" }}><div style={{ font: `400 64px ${FONT}` }}>📄</div><div style={{ font: `700 32px ${FONT}` }}>Cái file</div></Card></Pop>
+        <Pop at={s(b, 10)} style={{ left: 420, top: 420, width: 400 }}><Card style={{ padding: 30, textAlign: "center" }}><Icon name="doc" size={90} color={SKY} /><div style={{ font: `700 32px ${FONT}` }}>Cái file</div></Card></Pop>
         <Arrow at={s(b, 10, 1)} x={850} y={510} w={220} color={C.bad} />
-        <Pop at={s(b, 11)} style={{ left: 1100, top: 420, width: 400 }}><Card style={{ padding: 30, textAlign: "center", borderColor: C.bad, borderWidth: 2, borderStyle: "solid" }}><div style={{ font: `400 64px ${FONT}` }}>🙋</div><div style={{ font: `700 32px ${FONT}`, color: C.bad }}>Chính mình</div></Card></Pop>
+        <Pop at={s(b, 11)} style={{ left: 1100, top: 420, width: 400 }}><Card style={{ padding: 30, textAlign: "center", borderColor: C.bad, borderWidth: 2, borderStyle: "solid" }}><Person size={96} raise mood="worried" shirt={C.bad} /><div style={{ font: `700 32px ${FONT}`, color: C.bad }}>Chính mình</div></Card></Pop>
       </Phase>
     </>
   );
@@ -171,17 +172,17 @@ const B03: React.FC = () => {
         <Mid at={0} top={170} size={42} color={C.ink2}>Tìm tới mã nguồn mở</Mid>
         <Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 260, display: "flex", justifyContent: "center", gap: 22 }}><ToolChip name="Superset" c={ROSE} /><ToolChip name="Metabase" c={SKY} /></Pop>
         <div style={{ position: "absolute", left: 0, right: 0, top: 400, display: "flex", justifyContent: "center", gap: 30 }}>
-          {[["Cài", "⏱", "15 phút cài"], ["license", "💸", "0đ license"], ["dữ", "🖥", "Dữ liệu trên máy mình"]].map(([k, ic, t]) => (
-            <Pop key={k} at={w(b, 2, k)} style={{ position: "relative" }}><Card style={{ padding: "26px 34px", textAlign: "center", width: 340 }}><div style={{ font: `400 56px ${FONT}` }}>{ic}</div><div style={{ font: `700 30px ${FONT}`, marginTop: 6 }}>{t}</div></Card></Pop>
+          {[["Cài", "stopwatch", "15 phút cài"], ["license", "money", "0đ license"], ["dữ", "monitor", "Dữ liệu trên máy mình"]].map(([k, ic, t]) => (
+            <Pop key={k} at={w(b, 2, k)} style={{ position: "relative" }}><Card style={{ padding: "26px 34px", textAlign: "center", width: 340 }}><Icon name={ic as any} size={80} color={EMERALD} /><div style={{ font: `700 30px ${FONT}`, marginTop: 6 }}>{t}</div></Card></Pop>
           ))}
         </div>
         <Pop at={s(b, 3)} style={{ left: 0, right: 0, top: 650, textAlign: "center" }}><Tag size={30}>Cảm giác tự chủ có thật · quý tới giờ</Tag></Pop>
       </Phase>
       <Phase from={s(b, 4)} to={s(b, 8) - 2}>
         <Pop at={s(b, 4)} style={{ left: 200, top: 200, font: `600 34px ${FONT}`, color: C.ink2 }}>Tháng thứ ba · đêm trước ngày họp</Pop>
-        <Pop at={s(b, 4)} style={{ left: 200, top: 290 }}><Disk at={s(b, 4, 1)} /></Pop>
+        <Pop at={s(b, 4)} style={{ left: 200, top: 270, display: "flex", alignItems: "center", gap: 30 }}><Server at={s(b, 4, 1)} size={130} /><Disk at={s(b, 4, 1)} /></Pop>
         <Pop at={s(b, 5)} style={{ left: 200, top: 430, width: 640 }}><Card style={{ padding: 26, background: "#1C1917", color: "#E7E5E4", font: `500 22px/1.6 'DejaVu Sans Mono', monospace` }}>$ du -sh /var/log<br />$ rm app-2026-*.log<br /><span style={{ color: "#FCA5A5" }}>No space left on device</span></Card></Pop>
-        <Pop at={s(b, 5)} style={{ left: 1100, top: 260, font: `800 140px ${DISPLAY}` }}>🕐 1:00</Pop>
+        <Pop at={s(b, 5)} style={{ left: 1100, top: 250, display: "flex", alignItems: "center", gap: 24, font: `800 140px ${DISPLAY}` }}><Icon name="clock" size={150} color={C.acc} />1:00</Pop>
         <Pop at={s(b, 6)} style={{ left: 1100, top: 470, width: 640 }}><Card style={{ padding: 28 }}><div style={{ font: `600 32px ${FONT}` }}>Công cụ: <span style={{ color: C.ok }}>miễn phí</span></div><Pop at={s(b, 7)} style={{ position: "relative", font: `600 32px ${FONT}`, marginTop: 10 }}>Đêm đó của mình: <span style={{ color: C.bad }}>không</span></Pop></Card></Pop>
       </Phase>
       <Phase from={s(b, 8)}>
@@ -205,8 +206,8 @@ const B04: React.FC = () => {
           ))}
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, top: 400, display: "flex", justifyContent: "center", gap: 36 }}>
-          {[["xưởng", "🧵", "Xưởng may"], ["phòng", "🩺", "Phòng khám"], ["xuất", "🚢", "Xuất nhập khẩu"]].map(([k, ic, t]) => (
-            <Pop key={k} at={w(b, 2, k)} style={{ position: "relative" }}><Card style={{ padding: "26px 40px", textAlign: "center", width: 320 }}><div style={{ font: `400 60px ${FONT}` }}>{ic}</div><div style={{ font: `700 32px ${FONT}`, marginTop: 6 }}>{t}</div></Card></Pop>
+          {[["xưởng", "spool", "Xưởng may"], ["phòng", "stethoscope", "Phòng khám"], ["xuất", "ship", "Xuất nhập khẩu"]].map(([k, ic, t]) => (
+            <Pop key={k} at={w(b, 2, k)} style={{ position: "relative" }}><Card style={{ padding: "26px 40px", textAlign: "center", width: 320 }}><Icon name={ic as any} size={84} color={C.acc} /><div style={{ font: `700 32px ${FONT}`, marginTop: 6 }}>{t}</div></Card></Pop>
           ))}
         </div>
         <Pop at={s(b, 3)} style={{ left: 0, right: 0, top: 650, textAlign: "center" }}><Tag size={30}>Mỗi nghề một cách tổ chức số liệu</Tag></Pop>
@@ -250,8 +251,8 @@ const B05: React.FC = () => {
       <Phase from={s(b, 6)}>
         <Big at={s(b, 6)} top={190} size={52}>Doanh thu: <Acc>chốt đơn</Acc> hay <Acc>đã thu tiền</Acc>?</Big>
         <Mid at={s(b, 7)} top={300} size={44}>Có gồm phí ship chưa?</Mid>
-        <Pop at={s(b, 9)} style={{ left: 380, top: 440, width: 520 }}><Card style={{ padding: 30, textAlign: "center", opacity: 0.6 }}><div style={{ font: `400 60px ${FONT}` }}>💻</div><div style={{ font: `700 30px ${FONT}` }}>Không nằm trong phần mềm</div></Card></Pop>
-        <Pop at={s(b, 10)} style={{ left: 1020, top: 440, width: 520 }}><Card style={{ padding: 30, textAlign: "center", borderColor: C.acc, borderWidth: 2, borderStyle: "solid" }}><div style={{ font: `400 60px ${FONT}` }}>🧠</div><div style={{ font: `700 30px ${FONT}`, color: C.accInk }}>Nằm trong đầu người hiểu nghề</div></Card></Pop>
+        <Pop at={s(b, 9)} style={{ left: 380, top: 440, width: 520 }}><Card style={{ padding: 30, textAlign: "center", opacity: 0.6 }}><Icon name="laptop" size={90} color={SKY} /><div style={{ font: `700 30px ${FONT}` }}>Không nằm trong phần mềm</div></Card></Pop>
+        <Pop at={s(b, 10)} style={{ left: 1020, top: 440, width: 520 }}><Card style={{ padding: 30, textAlign: "center", borderColor: C.acc, borderWidth: 2, borderStyle: "solid" }}><Icon name="brain" size={90} color={C.acc} /><div style={{ font: `700 30px ${FONT}`, color: C.accInk }}>Nằm trong đầu người hiểu nghề</div></Card></Pop>
       </Phase>
     </>
   );

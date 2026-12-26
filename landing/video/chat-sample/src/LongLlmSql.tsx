@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Title, Acc, Tag, Center, Strike, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap,
 } from "./longkit";
+import { Icon, Person } from "./illus";
 import TJ from "../../videos/llm-bia-sql/timings.json";
 import BJ from "../../videos/llm-bia-sql/beats.json";
 import EST05b from "./est/llm-bia-sql-05b.json";
@@ -122,7 +123,7 @@ const B01: React.FC = () => {
         <div style={{ position: "absolute", left: 360, top: 170, width: 1200, display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: 14 }}>
           {Array.from({ length: 40 }, (_, i) => (
             <Pop key={i} at={s(b, 5, (i % 13) * 0.08)} style={{ position: "relative" }}>
-              <div style={{ height: 70, borderRadius: 12, background: "#fff", border: `1px solid ${C.line}`, display: "grid", placeItems: "center", font: `400 30px ${FONT}` }}>🗄</div>
+              <div style={{ height: 70, borderRadius: 12, background: "#fff", border: `1px solid ${C.line}`, display: "grid", placeItems: "center" }}><Icon name="db" size={44} color={["#A8A29E", SKY, "#A8A29E", EMERALD][i % 4]} /></div>
             </Pop>
           ))}
         </div>
@@ -154,7 +155,7 @@ const B02: React.FC = () => {
       {["B1", "B2", "B3", "B4", "B5"].map((l, i) => <Shelf key={l} at={s(b, 0, 2 + i * 0.2)} x={180 + i * 190} label={l} />)}
       {showGhost && <Shelf at={s(b, 6)} x={1130} label="B6" ghost />}
       {showGhost && <Shelf at={s(b, 6, 0.2)} x={1320} label="B7" ghost />}
-      <div style={{ position: "absolute", left: 1500 - walk * 120, top: 560, font: `400 120px ${FONT}` }}>🧑‍💼</div>
+      <div style={{ position: "absolute", left: 1500 - walk * 120, top: 540 }}><Person size={160} tie mood="happy" shirt="#334155" walk={walk > 0 && walk < 1 ? f : undefined} /></div>
       <Pop at={s(b, 1)} style={{ left: 1260, top: 330 }}>
         <div style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 18, padding: "16px 22px", font: `600 30px ${FONT}` }}>“Lấy giúp anh số ở kệ B7”</div>
       </Pop>
@@ -272,7 +273,7 @@ const B05: React.FC = () => {
         <Pop at={s(b, 6)} style={{ left: 0, right: 0, top: 220, textAlign: "center", font: `500 38px ${FONT}`, color: C.ink2 }}>Cậu nhân viên mới đáng tin hơn không vì <Strike at={s(b, 6, 2)}>thông minh hơn</Strike></Pop>
         <Pop at={s(b, 7)} style={{ left: 660, top: 340, width: 600 }}>
           <Card style={{ padding: 30, display: "flex", gap: 24, alignItems: "center" }}>
-            <span style={{ font: `400 90px ${FONT}` }}>🧑‍💼</span>
+            <Person size={110} tie mood="happy" shirt="#334155" />
             <div><div style={{ font: `700 38px ${FONT}` }}>🗺 Sơ đồ kho thật</div><div style={{ font: `500 26px ${FONT}`, color: C.ok, marginTop: 8 }}>✓ B1 → B5, hết</div></div>
           </Card>
         </Pop>

@@ -5,6 +5,7 @@ import {
   SKY, EMERALD, AMBER, Phase, Pop, Acc, Tag, Strike, Arrow,
   loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap,
 } from "./longkit";
+import { Icon } from "./illus";
 import TJ from "../../videos/ai-viet-sql-nghe-data/timings.json";
 import BJ from "../../videos/ai-viet-sql-nghe-data/beats.json";
 
@@ -115,8 +116,8 @@ const B02: React.FC = () => {
         <Big at={s(b, 9)} top={230} size={60}>AI <Acc c={C.bad}>không tra</Acc> dữ liệu của bạn.</Big>
         <Mid at={s(b, 10)} top={350} size={44}>Nó đoán cái gì nghe hợp lý nhất.</Mid>
         <div style={{ position: "absolute", left: 0, right: 0, top: 470, display: "flex", justifyContent: "center", gap: 60 }}>
-          <Pop at={w(b, 12, "trúng")} style={{ position: "relative" }}><Card style={{ padding: "26px 40px", textAlign: "center" }}><div style={{ font: `400 70px ${FONT}` }}>🎯</div><div style={{ font: `700 32px ${FONT}`, color: C.ok }}>có lúc trúng</div></Card></Pop>
-          <Pop at={w(b, 12, "bịa")} style={{ position: "relative" }}><Card style={{ padding: "26px 40px", textAlign: "center" }}><div style={{ font: `400 70px ${FONT}` }}>🎭</div><div style={{ font: `700 32px ${FONT}`, color: C.bad }}>có lúc bịa</div></Card></Pop>
+          <Pop at={w(b, 12, "trúng")} style={{ position: "relative" }}><Card style={{ padding: "26px 40px", textAlign: "center" }}><Icon name="target" size={90} color={C.ok} /><div style={{ font: `700 32px ${FONT}`, color: C.ok }}>có lúc trúng</div></Card></Pop>
+          <Pop at={w(b, 12, "bịa")} style={{ position: "relative" }}><Card style={{ padding: "26px 40px", textAlign: "center" }}><Icon name="mask" size={90} color={C.bad} /><div style={{ font: `700 32px ${FONT}`, color: C.bad }}>có lúc bịa</div></Card></Pop>
         </div>
       </Phase>
     </>

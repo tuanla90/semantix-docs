@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Title, Acc, Tag, Center, Badge, Strike, Arrow,
   loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap,
 } from "./longkit";
+import { Icon, Person } from "./illus";
 import TJ from "../../videos/google-sheets-dung-tran/timings.json";
 import BJ from "../../videos/google-sheets-dung-tran/beats.json";
 
@@ -143,7 +144,7 @@ const B02: React.FC = () => {
         <Big at={s(b, 5)} top={300} size={66}>Nó thua vì nó <Acc>quá vạn năng</Acc>.</Big>
         <Pop at={s(b, 6)} style={{ left: 560, top: 470, width: 800 }}>
           <Card style={{ padding: 36, display: "flex", gap: 30, alignItems: "center" }}>
-            <span style={{ font: `400 90px ${FONT}` }}>🧰</span>
+            <Icon name="toolbox" size={110} color={AMBER} />
             <div>
               <div style={{ font: `700 36px ${FONT}` }}>Dao đa năng</div>
               <Pop at={s(b, 7)} style={{ position: "relative", font: `500 30px/1.6 ${FONT}`, color: C.ok }}>✓ Tiện cho trăm việc nhỏ</Pop>
@@ -184,7 +185,7 @@ const B03: React.FC = () => {
         </Ceiling>
         <Ceiling at={s(b, 6)} n={2} title="Báo cáo luôn trễ" left={L[1]} active={act === 1}>
           <Pop at={s(b, 8)} style={{ position: "relative", font: `500 28px/1.4 ${FONT}`, color: C.ink2 }}>Số xong thì chuyện đã xảy ra rồi</Pop>
-          <Pop at={s(b, 9)} style={{ position: "relative", marginTop: 26, font: `400 70px ${FONT}` }}>🪞</Pop>
+          <Pop at={s(b, 9)} style={{ position: "relative", marginTop: 26 }}><Icon name="rearview" size={110} color={C.acc} /></Pop>
           <Pop at={s(b, 9, 0.5)} style={{ position: "relative", font: `500 24px ${FONT}`, color: C.ink3 }}>Lái xe nhìn gương chiếu hậu</Pop>
         </Ceiling>
         <Ceiling at={s(b, 10)} n={3} title="Dễ sai, nhiều phiên bản" left={L[2]} active={act === 2}>
@@ -195,7 +196,7 @@ const B03: React.FC = () => {
         </Ceiling>
         <Ceiling at={s(b, 15)} n={4} title="Một người gánh tất" left={L[3]} active={act === 3}>
           <Pop at={s(b, 17)} style={{ position: "relative", font: `500 26px/1.4 ${FONT}`, color: C.ink2 }}>Chỉ một người hiểu công thức trong file thần thánh</Pop>
-          <Pop at={s(b, 18)} style={{ position: "relative", marginTop: 26, font: `400 64px ${FONT}` }}>🤒</Pop>
+          <Pop at={s(b, 18)} style={{ position: "relative", marginTop: 20 }}><Person size={100} mood="sick" shirt={C.bad} /></Pop>
           <Pop at={s(b, 19)} style={{ position: "relative", marginTop: 6 }}><Tag color={C.bad} bg="#FEF2F2" size={24}>Nghỉ một hôm = cả công ty mù</Tag></Pop>
         </Ceiling>
         <Pop at={s(b, 2)} style={{ left: 0, right: 0, top: 150, textAlign: "center", font: `700 46px ${DISPLAY}` }}>Bốn cái trần của Sheets</Pop>
@@ -250,7 +251,7 @@ const B05: React.FC = () => {
         </div>
       </Phase>
       <Phase from={s(b, 1)} to={s(b, 3) - 2}>
-        <Pop at={s(b, 1)} style={{ left: 220, top: 330, width: 520 }}><Card style={{ padding: 40, textAlign: "center" }}><div style={{ font: `400 70px ${FONT}`, color: SHEET }}>▦</div><div style={{ font: `700 40px ${FONT}` }}>Google Sheets</div><div style={{ font: `500 26px ${FONT}`, color: C.ok, marginTop: 10 }}>✓ vẫn dùng tiếp</div></Card></Pop>
+        <Pop at={s(b, 1)} style={{ left: 220, top: 330, width: 520 }}><Card style={{ padding: 40, textAlign: "center" }}><Icon name="sheet" size={96} color={SHEET} /><div style={{ font: `700 40px ${FONT}` }}>Google Sheets</div><div style={{ font: `500 26px ${FONT}`, color: C.ok, marginTop: 10 }}>✓ vẫn dùng tiếp</div></Card></Pop>
         <Arrow at={s(b, 2)} x={760} y={450} w={380} color={C.acc} />
         <Pop at={s(b, 2)} style={{ left: 790, top: 380, width: 320, textAlign: "center", font: `600 26px ${FONT}`, color: C.accInk }}>cánh cửa vào</Pop>
         <Pop at={s(b, 2, 0.6)} style={{ left: 1180, top: 330, width: 520 }}><Card style={{ padding: 40, textAlign: "center", borderColor: "#D9C8F2", background: "#FBF8FF", font: `800 56px ${DISPLAY}` }}><ProductLogo size={56} /></Card></Pop>

@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, joinPhrase,
 } from "./longkit";
+import { Icon, Person as Figure } from "./illus";
 import TJ from "../../videos/trung-binh-noi-doi/timings.json";
 import BJ from "../../videos/trung-binh-noi-doi/beats.json";
 import EST05b from "./est/trung-binh-noi-doi-05b.json";
@@ -70,7 +71,7 @@ const B00: React.FC = () => {
         <Big at={0} top={240} size={140}>500.000đ<span style={{ font: `600 50px ${FONT}`, color: C.ink3 }}> / đơn</span></Big>
         <Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 460, textAlign: "center" }}><Tag color={C.ink2} bg={C.bg2} size={28}>Chủ shop mỹ phẩm · tình huống minh hoạ</Tag></Pop>
         <Mid at={s(b, 3)} top={540} size={46}>“Khách mình <Acc>sộp</Acc> thật!”</Mid>
-        <Pop at={s(b, 4)} style={{ left: 660, top: 650, width: 600 }}><Card style={{ padding: "22px 30px", display: "flex", gap: 20, alignItems: "center" }}><span style={{ font: `400 56px ${FONT}` }}>📦</span><div style={{ font: `600 32px ${FONT}` }}>Nhập lô combo cao cấp ~600k</div></Card></Pop>
+        <Pop at={s(b, 4)} style={{ left: 660, top: 650, width: 600 }}><Card style={{ padding: "22px 30px", display: "flex", gap: 20, alignItems: "center" }}><Icon name="box" size={70} color={AMBER} /><div style={{ font: `600 32px ${FONT}` }}>Nhập lô combo cao cấp ~600k</div></Card></Pop>
       </Phase>
       <Phase from={s(b, 5)} to={s(b, 7) - 2}>
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 150, textAlign: "center", font: `700 44px ${FONT}` }}>Một tháng sau: lô combo <span style={{ color: C.bad }}>nằm đắp chiếu</span></Pop>
@@ -96,7 +97,7 @@ const B01: React.FC = () => {
         <Mid at={0} top={200} size={50}>500k ở đâu ra?</Mid>
         <Pop at={s(b, 1)} style={{ left: 560, top: 330, width: 800 }}>
           <Card style={{ padding: 34, display: "flex", gap: 28, alignItems: "center" }}>
-            <span style={{ font: `400 90px ${FONT}` }}>🧔</span>
+            <Figure size={110} beard mood="happy" shirt={SKY} />
             <div><div style={{ font: `700 40px ${FONT}` }}>Vài đơn sỉ</div><div style={{ font: `500 30px ${FONT}`, color: C.ink2, marginTop: 6 }}>người bán lại, ôm 5–10 triệu một lần</div></div>
           </Card>
         </Pop>
@@ -179,9 +180,9 @@ const B03: React.FC = () => {
         <Mid at={s(b, 6)} top={160} size={38} color={C.ink2}>Kẻ nói dối thứ hai: <b style={{ color: C.ink }}>phần trăm trên nền nhỏ</b></Mid>
         <Pop at={s(b, 9)} style={{ left: 460, top: 290, width: 1000 }}>
           <div style={{ display: "flex", gap: 40, alignItems: "flex-end", justifyContent: "center" }}>
-            <div style={{ textAlign: "center" }}><div style={{ font: `400 60px ${FONT}` }}>🧾</div><div style={{ font: `600 28px ${FONT}` }}>Tháng trước: 1 đơn</div></div>
+            <div style={{ textAlign: "center" }}><div><Icon name="receipt" size={90} color={EMERALD} /></div><div style={{ font: `600 28px ${FONT}` }}>Tháng trước: 1 đơn</div></div>
             <div style={{ font: `700 50px ${FONT}`, color: C.ink3, marginBottom: 30 }}>→</div>
-            <div style={{ textAlign: "center" }}><div style={{ font: `400 60px ${FONT}` }}>🧾🧾🧾🧾</div><div style={{ font: `600 28px ${FONT}` }}>Tháng này: 4 đơn</div></div>
+            <div style={{ textAlign: "center" }}><div>{[0, 1, 2, 3].map((i) => <Icon key={i} name="receipt" size={90} color={EMERALD} />)}</div><div style={{ font: `600 28px ${FONT}` }}>Tháng này: 4 đơn</div></div>
           </div>
         </Pop>
         <Big at={s(b, 10)} top={480} size={110} color={C.bad}>+300% 🚀</Big>

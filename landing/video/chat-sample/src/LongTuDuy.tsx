@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Arrow,
   loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap,
 } from "./longkit";
+import { Icon, Baby } from "./illus";
 import TJ from "../../videos/tu-cong-cu-den-tu-duy/timings.json";
 import BJ from "../../videos/tu-cong-cu-den-tu-duy/beats.json";
 
@@ -36,7 +37,7 @@ const B00: React.FC = () => {
         <Mid at={0} top={180} size={40} color={C.ink2}>Mình vừa mở lại kênh.</Mid>
         <Pop at={s(b, 1)} style={{ left: 560, top: 280, width: 800 }}>
           <Card style={{ padding: 30, display: "flex", gap: 26, alignItems: "center" }}>
-            <div style={{ width: 240, height: 135, borderRadius: 10, background: "#E7E5E4", display: "flex", alignItems: "center", justifyContent: "center", font: `400 50px ${FONT}` }}>▶</div>
+            <div style={{ width: 240, height: 135, borderRadius: 10, background: "#E7E5E4", display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="play" size={110} color={C.ink2} /></div>
             <div><div style={{ font: `700 30px ${FONT}` }}>Video gần nhất</div><Pop at={s(b, 2)} style={{ position: "relative", font: `600 28px ${FONT}`, color: C.bad, marginTop: 8 }}>đăng hơn một năm trước</Pop></div>
           </Card>
         </Pop>
@@ -64,7 +65,7 @@ const B01: React.FC = () => {
     <>
       <Reason at={0} n={1} label="Đời thường thôi" />
       <Phase from={0} to={s(b, 4) - 2}>
-        <Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 280, textAlign: "center", font: `400 160px ${FONT}` }}>👶</Pop>
+        <Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 240, display: "flex", justifyContent: "center" }}><Baby size={250} at={s(b, 1)} /></Pop>
         <Mid at={s(b, 1)} top={480} size={40}>Nhà mình đón thêm một em bé</Mid>
         <Pop at={s(b, 2)} style={{ left: 0, right: 0, top: 580, display: "flex", justifyContent: "center", gap: 20 }}>
           <Tag color={C.ink} bg={C.bg2} size={30}>🎙 Nói to, thu âm</Tag><Tag color={C.ink} bg={C.bg2} size={30}>😴 Bé giật mình dậy</Tag>
@@ -193,9 +194,9 @@ const B05: React.FC = () => {
   return (
     <>
       <Phase from={0} to={s(b, 6) - 2}>
-        <Pop at={0} style={{ left: 300, top: 200, width: 520 }}><Card style={{ padding: 30, textAlign: "center" }}><div style={{ font: `500 26px ${FONT}`, color: C.ink3 }}>Từ</div><div style={{ font: `800 50px ${DISPLAY}`, marginTop: 6 }}>🛠 Công cụ</div></Card></Pop>
+        <Pop at={0} style={{ left: 300, top: 200, width: 520 }}><Card style={{ padding: 30, textAlign: "center" }}><div style={{ font: `500 26px ${FONT}`, color: C.ink3 }}>Từ</div><div style={{ font: `800 50px ${DISPLAY}`, marginTop: 6 }}><Icon name="tools" size={64} style={{ verticalAlign: "middle", marginRight: 10 }} color={SKY} />Công cụ</div></Card></Pop>
         <Arrow at={s(b, 1)} x={860} y={280} w={200} color={C.acc} />
-        <Pop at={s(b, 1)} style={{ left: 1100, top: 200, width: 520 }}><Card style={{ padding: 30, textAlign: "center", borderColor: C.acc, borderWidth: 2, borderStyle: "solid", background: "#FBF8FF" }}><div style={{ font: `500 26px ${FONT}`, color: C.ink3 }}>Sang</div><div style={{ font: `800 50px ${DISPLAY}`, marginTop: 6, color: C.acc }}>🧠 Tư duy</div></Card></Pop>
+        <Pop at={s(b, 1)} style={{ left: 1100, top: 200, width: 520 }}><Card style={{ padding: 30, textAlign: "center", borderColor: C.acc, borderWidth: 2, borderStyle: "solid", background: "#FBF8FF" }}><div style={{ font: `500 26px ${FONT}`, color: C.ink3 }}>Sang</div><div style={{ font: `800 50px ${DISPLAY}`, marginTop: 6, color: C.acc }}><Icon name="brain" size={64} style={{ verticalAlign: "middle", marginRight: 10 }} color={C.acc} />Tư duy</div></Card></Pop>
         <Pop at={s(b, 2)} style={{ left: 300, top: 430, width: 520 }}><Tag color={C.ok} bg="#ECFDF5" size={28}>Mẹo Google Sheets cũ: vẫn đúng, đừng bỏ</Tag></Pop>
         <Pop at={s(b, 4)} style={{ left: 260, right: 260, top: 560 }}>
           <Card style={{ padding: 30, textAlign: "center" }}>

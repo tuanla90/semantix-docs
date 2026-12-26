@@ -6,6 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap,
 } from "./longkit";
+import { Icon, Car, RearMirror, Windshield } from "./illus";
 import TJ from "../../videos/leading-lagging-indicator/timings.json";
 import BJ from "../../videos/leading-lagging-indicator/beats.json";
 import EST04b from "./est/leading-lagging-indicator-04b.json";
@@ -56,7 +57,7 @@ const B00: React.FC = () => {
   return (
     <>
       <Phase from={0} to={s(b, 4) - 2}>
-        <Pop at={0} style={{ left: 0, right: 0, top: 170, textAlign: "center", font: `400 150px ${FONT}` }}>🚗🪞</Pop>
+        <Pop at={0} style={{ left: 0, right: 0, top: 130, display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 40 }}><Car w={340} mirror /><Icon name="rearview" size={150} color={C.acc} /></Pop>
         <Big at={0} top={380} size={76}>Lái xe bằng <Acc>gương chiếu hậu</Acc>.</Big>
         <Mid at={s(b, 1)} top={500} size={40} color={C.ink2}>Nghe vô lý đúng không?</Mid>
         <Pop at={s(b, 2)} style={{ left: 0, right: 0, top: 600, textAlign: "center" }}><Tag size={32}>Vậy mà nhiều công ty đang lái y hệt: xem doanh thu quý rồi mới quyết</Tag></Pop>
@@ -135,17 +136,13 @@ const B02: React.FC = () => {
       <Phase from={s(b, 8)}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 220, display: "flex", justifyContent: "center", gap: 80 }}>
           <Pop at={s(b, 8)} style={{ position: "relative", textAlign: "center" }}>
-            <div style={{ width: 600, height: 300, borderRadius: 150, border: `10px solid ${C.ink}`, background: "linear-gradient(#BAE6FD, #E7E5E4)", position: "relative", overflow: "hidden" }}>
-              <div style={{ position: "absolute", left: 250, top: 120, width: 100, height: 150, background: "#57534E", clipPath: "polygon(45% 0, 55% 0, 100% 100%, 0 100%)" }} />
-            </div>
-            <div style={{ font: `700 36px ${FONT}`, marginTop: 20 }}>🪞 Gương chiếu hậu</div>
+            <RearMirror w={600} />
+            <div style={{ font: `700 36px ${FONT}`, marginTop: 20 }}>Gương chiếu hậu</div>
             <div style={{ font: `500 26px ${FONT}`, color: C.ink2 }}>sắc nét · đoạn đường đã qua</div>
           </Pop>
           <Pop at={s(b, 9)} style={{ position: "relative", textAlign: "center" }}>
-            <div style={{ width: 600, height: 300, borderRadius: 24, border: `10px solid ${C.ink}`, background: "linear-gradient(#BAE6FD, #E7E5E4)", position: "relative", overflow: "hidden", filter: "blur(1.5px)" }}>
-              <div style={{ position: "absolute", left: 180, top: 110, width: 260, height: 200, borderTop: "36px solid #57534E", borderRadius: "100% 0 0 0", borderLeft: "36px solid #57534E" }} />
-            </div>
-            <div style={{ font: `700 36px ${FONT}`, marginTop: 20, color: C.ok }}>🪟 Kính chắn gió</div>
+            <Windshield w={600} />
+            <div style={{ font: `700 36px ${FONT}`, marginTop: 20, color: C.ok }}>Kính chắn gió</div>
             <div style={{ font: `500 26px ${FONT}`, color: C.ink2 }}>mờ, rung · nhưng thấy khúc cua đang tới</div>
           </Pop>
         </div>
@@ -293,9 +290,9 @@ const B05: React.FC = () => {
       <Phase from={0} to={s(b, 2) - 2}>
         <Mid at={0} top={180} size={38} color={C.ink2}>Lần tới, trước khi mở báo cáo doanh thu quý, hỏi lại mình:</Mid>
         <div style={{ position: "absolute", left: 0, right: 0, top: 320, display: "flex", justifyContent: "center", alignItems: "center", gap: 40 }}>
-          <Pop at={s(b, 1)} style={{ position: "relative" }}><Card style={{ padding: "30px 40px", textAlign: "center", borderColor: EMERALD, borderWidth: 2, borderStyle: "solid" }}><div style={{ font: `400 60px ${FONT}` }}>🪟</div><div style={{ font: `700 32px ${FONT}` }}>Đường phía trước?</div></Card></Pop>
+          <Pop at={s(b, 1)} style={{ position: "relative" }}><Card style={{ padding: "30px 40px", textAlign: "center", borderColor: EMERALD, borderWidth: 2, borderStyle: "solid" }}><Icon name="window" size={90} color={C.ink2} /><div style={{ font: `700 32px ${FONT}` }}>Đường phía trước?</div></Card></Pop>
           <Pop at={s(b, 1)} style={{ position: "relative", font: `700 40px ${FONT}`, color: C.ink3 }}>hay</Pop>
-          <Pop at={w(b, 1, "chỉ")} style={{ position: "relative" }}><Card style={{ padding: "30px 40px", textAlign: "center", borderColor: ROSE, borderWidth: 2, borderStyle: "solid" }}><div style={{ font: `400 60px ${FONT}` }}>🪞</div><div style={{ font: `700 32px ${FONT}` }}>Đoạn vừa đi qua?</div></Card></Pop>
+          <Pop at={w(b, 1, "chỉ")} style={{ position: "relative" }}><Card style={{ padding: "30px 40px", textAlign: "center", borderColor: ROSE, borderWidth: 2, borderStyle: "solid" }}><Icon name="rearview" size={90} color={ROSE} /><div style={{ font: `700 32px ${FONT}` }}>Đoạn vừa đi qua?</div></Card></Pop>
         </div>
       </Phase>
       <Phase from={s(b, 2)} to={s(b, 5) - 2}>

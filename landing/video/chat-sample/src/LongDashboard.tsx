@@ -7,7 +7,7 @@ import {
 } from "./longkit";
 import { Icon, Person } from "./illus";
 import { Khi, pha, ti } from "./mem";
-import { Ban, Bien, Bong, Dat, Dau, Dem, Di, Lac, Nguoi, Roi } from "./vat";
+import { Ban, Bien, Bong, CanDia, Dat, Dau, Dem, Di, Lac, Nguoi, Roi } from "./vat";
 import TJ from "../../videos/dashboard-linh-hoat-hoa-roi/timings.json";
 import BJ from "../../videos/dashboard-linh-hoat-hoa-roi/beats.json";
 
@@ -266,22 +266,38 @@ const BigCu: React.FC<{ at: number; top: number; size?: number; color?: string; 
 const MidCu: React.FC<{ at: number; top: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, top, children, size = 40, color = C.ink }) => (
   <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}>{children}</Pop>
 );
+/** phép phóng cố định của cảnh sản phẩm giữ nguyên (trước nằm trong fit.json) */
+const Vua: React.FC<{ x: [number, number, number]; children: React.ReactNode }> = ({ x: [k, tx, ty], children }) => <div style={{ position: "absolute", inset: 0, transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: "0 0" }}>{children}</div>;
 const B05: React.FC = () => {
-  const b = "05";
+  const b = "05", f = useCurrentFrame();
+  const TRAN = 330, N = ["nút lọc", "ô chọn", "tab", "nút xuất", "kiểu xem"], t3 = s(b, 3);
+  const cham = t3 + 5 * 11 + 6, ep = f < cham ? 0 : Math.max(0, 1 - (f - cham) / 26) * Math.abs(Math.sin((f - cham) / 3.4));
+  const nghieng = muot(f, s(b, 7) + 4, s(b, 7) + 34, 0, -0.75) + (f < w(b, 8, "tư") ? 0 : swing(f, w(b, 8, "tư") + 8, 9, 110) * 1.6);
   return (
     <>
       <Phase from={0} to={s(b, 2) - 2}>
-        <Pop at={0} style={{ left: 420, top: 270, width: 520 }}><Card style={{ padding: 34, textAlign: "center" }}><div style={{ font: `700 38px ${FONT}` }}>Looker Studio</div><div style={{ font: `600 28px ${FONT}`, color: C.ok, marginTop: 12 }}>✓ Không có lỗi gì</div></Card></Pop>
-        <Pop at={s(b, 1)} style={{ left: 1000, top: 270, width: 520 }}><Card style={{ padding: 34, textAlign: "center" }}><div style={{ font: `700 38px ${FONT}` }}>Dashboard</div><div style={{ font: `600 28px ${FONT}`, color: C.ok, marginTop: 12 }}>✓ Tuyệt cho thứ theo dõi đều</div></Card></Pop>
+        <Roi at={0} x={0} y={0} cao={90}><Man x={620} y={124} w={1180} h={620}>
+          <div style={{ position: "absolute", left: 36, top: 30, font: `800 50px ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink2 }}>Theo dõi hằng ngày</div>
+          <svg width={1136} height={440} style={{ position: "absolute", left: 0, top: 110 }}>{[80, 190, 300].map((y) => <path key={y} d={`M36 ${y} H1100`} stroke="#EFEDEA" strokeWidth={4} />)}{(() => { const pt = Array.from({ length: 15 }, (_, i) => [36 + i * 76, 220 - i * 8 + Math.sin(i * 1.9) * 46]); const d = pt.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(""), k = muot(f, 0, s(b, 2) - 10, 0.12, 1); const m = k * 14, i0 = Math.min(13, Math.floor(m)), u = m - i0, cx = pt[i0][0] + (pt[i0 + 1][0] - pt[i0][0]) * u, cy = pt[i0][1] + (pt[i0 + 1][1] - pt[i0][1]) * u; return <><clipPath id="d05"><rect x={0} y={0} width={cx} height={440} /></clipPath><path d={`${d}V400 H36Z`} fill={EMERALD} opacity={0.15} clipPath="url(#d05)" /><path d={d} fill="none" stroke={EMERALD} strokeWidth={12} strokeLinejoin="round" strokeLinecap="round" clipPath="url(#d05)" /><circle cx={cx} cy={cy} r={20} fill={EMERALD} stroke="#fff" strokeWidth={7} /></>; })()}</svg>
+        </Man></Roi>
+        <Nguoi at={0} x={110} y={360} size={470} shirt={EMERALD} look="bun" mood="happy" />
+        <Pop at={s(b, 1)} kieu="roi" style={{ left: 430, top: 650, zIndex: 4 }}><Icon name="cup" size={190} /></Pop>
+        <Ban x={110} y={816} w={1700} />
+        <Dau at={w(b, 0, "không")} x={1180} y={560} size={84} c="#047857" goc={-5}>Không có lỗi</Dau>
+        <Note top={866}>số trên biểu đồ là minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 2)} to={s(b, 5) - 2}>
-        <MidCu at={s(b, 2)} top={200} size={40} color={C.ink2}>Cái trần nằm ở chỗ khác</MidCu>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap", padding: "0 300px" }}>
-          {["+ nút lọc", "+ ô chọn", "+ tính năng", "+ tab", "+ nút xuất", "+ chế độ xem"].map((t, i) => <Pop key={t} at={s(b, 3, i * 0.25)} style={{ position: "relative" }}><Tag color={C.ink2} bg={C.bg2} size={30}>{t}</Tag></Pop>)}
-        </div>
-        <BigCu at={s(b, 4)} top={500} size={54}>…không thay được <Acc>tư duy phía sau câu hỏi</Acc></BigCu>
+        <div style={{ position: "absolute", left: 100, top: TRAN - 26 * ep * 0.4, width: 1720, height: 46, background: "#78716C", borderRadius: 8, boxShadow: "inset 0 -14px 0 rgba(0,0,0,.2)", backgroundImage: "repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.18) 118px 122px)" }} />
+        <Pop at={w(b, 2, "trần")} style={{ left: 1330, top: TRAN + 66, font: `800 92px/1 ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink2 }}>cái trần</Pop>
+        {N.map((t, i) => { const at = t3 + i * 11; return f < at ? null : <div key={t} style={{ position: "absolute", left: 640 + (i % 2) * 26, top: 0, opacity: muot(f, at, at + 3, 0, 1), transformOrigin: "50% 856px", transform: `scale(${1 + 0.05 * ep}, ${1 - 0.09 * ep}) translateY(${752 - i * 94 - nay(f, at, 10) * 90}px)` }}><Nut w={500} h={78} c={[SKY, EMERALD, AMBER, ROSE, SLATE][i]} size={48}>+ {t}</Nut></div>; })}
+        <Minh at={s(b, 2) + 2} x={150} y={440} size={420} mood="neutral" doi={[[cham, "worried"]]} />
+        <Pop at={w(b, 4, "tư")} kieu="roi" style={{ left: 640, top: 104 }}><Icon name="brain" size={225} /></Pop>
+        <Pop at={w(b, 4, "tư")} style={{ left: 900, top: 150, font: `800 120px/1 ${DISPLAY}`, letterSpacing: "-.04em", color: C.acc }}>tư duy</Pop>
+        <Pop at={s(b, 4)} style={{ left: 1230, top: 610, width: 590, font: `800 70px/1.12 ${DISPLAY}`, letterSpacing: "-.03em" }}>Cộng mấy cũng <Acc c={C.bad}>không với tới</Acc></Pop>
+        <Dat y={852} />
       </Phase>
       <Phase from={s(b, 5)} to={s(b, 7) - 2}>
+        <Vua x={[1.261, -250.4, -91.3]}>
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 150, display: "flex", justifyContent: "center", font: `800 72px ${DISPLAY}` }}><ProductLogo size={64} /></Pop>
         <Pop at={s(b, 6)} style={{ left: 410, top: 280, width: 1100 }}>
           <AppWindow title="Chat" style={{ position: "relative" }}>
@@ -299,10 +315,12 @@ const B05: React.FC = () => {
             <div style={{ display: "flex", gap: 14 }}>{["◆ Doanh thu = đơn đã thu tiền", "▦ Kênh bán", "📅 Theo ngày thu tiền"].map((t) => <Tag key={t} size={24}>{t}</Tag>)}</div>
           </div>
         </Pop>
+        </Vua>
       </Phase>
       <Phase from={s(b, 7)}>
-        <MidCu at={s(b, 7)} top={290} size={46} color={C.ink2}>Tính năng: ai cũng cộng thêm được.</MidCu>
-        <BigCu at={s(b, 8)} top={400} size={80} color={C.acc}>Thứ khó cộng là tư duy.</BigCu>
+        <div style={{ position: "absolute", left: 310, top: 334 }}><CanDia w={1300} nghieng={nghieng} trai={<div style={{ position: "relative", width: 290, height: 250 }}>{Array.from({ length: 8 }, (_, i) => { const at = s(b, 7) + 2 + i * 5; return <Roi key={i} at={at} x={(i % 2) * 148 + (Math.floor(i / 2) % 2) * 4} y={184 - Math.floor(i / 2) * 62} cao={210} d={9}><Nut w={138} h={48} c={[SKY, EMERALD, AMBER, ROSE, SLATE, C.acc, SKY, EMERALD][i]} size={38}>+1</Nut></Roi>; })}</div>} phai={<Roi at={w(b, 8, "tư")} x={0} y={-18} cao={420} d={12}><div style={{ width: 290 }}><Icon name="brain" size={290} /></div></Roi>} /></div>
+        <Pop at={s(b, 7) + 6} style={{ left: 120, top: 128, width: 760, textAlign: "center", font: `800 76px/1.1 ${DISPLAY}`, letterSpacing: "-.03em", color: C.ink2 }}>Cộng tính năng: dễ</Pop>
+        <Pop at={s(b, 8)} style={{ left: 1040, top: 128, width: 760, textAlign: "center", font: `800 76px/1.1 ${DISPLAY}`, letterSpacing: "-.03em" }}>Cộng <Acc>tư duy</Acc>: khó</Pop>
       </Phase>
     </>
   );

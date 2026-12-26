@@ -297,24 +297,36 @@ const B04: React.FC = () => {
 const BigCu: React.FC<{ at: number; top: number; size?: number; color?: string; children: React.ReactNode }> = ({ at, top, size = 72, color = C.ink, children }) => (
   <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `800 ${size}px/1.2 ${DISPLAY}`, letterSpacing: "-.03em", color }}>{children}</Pop>
 );
+/** phép phóng cố định của cảnh sản phẩm giữ nguyên (trước nằm trong fit.json) */
+const Vua: React.FC<{ x: [number, number, number]; children: React.ReactNode }> = ({ x: [k, tx, ty], children }) => <div style={{ position: "absolute", inset: 0, transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: "0 0" }}>{children}</div>;
+/** xe đẩy hai bánh, bánh quay theo quãng */
+const Di3: React.FC<{ x: number; di: number; children: React.ReactNode }> = ({ x, di, children }) => <div style={{ position: "absolute", left: 0, top: 480, transform: `translateX(${x}px)` }}><svg width={680} height={380} viewBox="0 0 680 380" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><path d="M8 250 L-60 110 H-96" fill="none" stroke="#64748B" strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" /><rect x={0} y={228} width={620} height={64} rx={16} fill="#B4692E" /><rect x={0} y={270} width={620} height={22} rx={11} fill="#1C1008" opacity={0.18} />{[120, 500].map((c) => <g key={c} transform={`rotate(${(di / 52) * 57.3} ${c} 320)`}><circle cx={c} cy={320} r={52} fill="#292524" /><circle cx={c} cy={320} r={32} fill="#CBD5E1" /><path d={`M${c - 28} 320 h56 M${c} 292 v56`} stroke="#64748B" strokeWidth={8} /></g>)}</svg>{children}</div>;
 const B05: React.FC = () => {
-  const b = "05";
+  const b = "05", f = useCurrentFrame();
+  const di = muot(f, s(b, 6) + 14, s(b, 7) + 6, 0, 570);
+  const TRAN = [["copy tay", SKY], ["báo cáo trễ", "#D97706"], ["ba người, ba số", ROSE], ["một người gánh", SHEET]] as const;
+  const moc = TRAN.map((_, i) => s(b, 7, 0.8) + i * 14), Y = TRAN.map((_, i) => 700 - i * 158), k = moc.reduce((a, m, i) => a + (i ? muot(f, m - 9, m + 3, 0, 1) : 0), 0), ty = 755 - 158 * k;
   return (
     <>
       <Phase from={0} to={s(b, 1) - 2}>
+        <Vua x={[1.5, -480.0, -236.8]}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 320, display: "flex", flexDirection: "column", alignItems: "center", gap: 30 }}>
           <Pop at={2} style={{ position: "relative", font: `800 120px ${DISPLAY}`, letterSpacing: "-.03em" }}><ProductLogo size={110} /></Pop>
           <Pop at={s(b, 0, 1.6)} style={{ position: "relative" }}><Tag size={34}>Đi đúng từ chỗ đau này</Tag></Pop>
         </div>
+        </Vua>
       </Phase>
       <Phase from={s(b, 1)} to={s(b, 3) - 2}>
+        <Vua x={[1.236, -226.5, -181.4]}>
         <Pop at={s(b, 1)} style={{ left: 220, top: 330, width: 520 }}><Card style={{ padding: 40, textAlign: "center" }}><Icon name="sheet" size={96} color={SHEET} /><div style={{ font: `700 40px ${FONT}` }}>Google Sheets</div><div style={{ font: `500 26px ${FONT}`, color: C.ok, marginTop: 10 }}>✓ vẫn dùng tiếp</div></Card></Pop>
         <Arrow at={s(b, 2)} x={760} y={450} w={380} color={C.acc} />
         <Pop at={s(b, 2)} style={{ left: 790, top: 380, width: 320, textAlign: "center", font: `600 26px ${FONT}`, color: C.accInk }}>cánh cửa vào</Pop>
         <Pop at={s(b, 2, 0.6)} style={{ left: 1180, top: 330, width: 520 }}><Card style={{ padding: 40, textAlign: "center", borderColor: "#D9C8F2", background: "#FBF8FF", font: `800 56px ${DISPLAY}` }}><ProductLogo size={56} /></Card></Pop>
         <Pop at={s(b, 2, 1.2)} style={{ left: 0, right: 0, top: 660, textAlign: "center", font: `600 38px ${FONT}` }}>Cánh cửa vào, <Strike at={s(b, 2, 1.8)}>không phải cái trần</Strike></Pop>
+        </Vua>
       </Phase>
       <Phase from={s(b, 3)} to={s(b, 6) - 2}>
+        <Vua x={[1.24, -230.4, -76]}>
         <Pop at={s(b, 3)} style={{ left: 0, right: 0, top: 150, textAlign: "center", font: `500 38px ${FONT}`, color: C.ink2 }}>Ý tưởng gọn thôi:</Pop>
         <Pop at={s(b, 4)} style={{ left: 560, top: 230, width: 800 }}>
           <Card style={{ padding: 36, borderColor: "#D9C8F2", background: "#FBF8FF" }}>
@@ -328,13 +340,21 @@ const B05: React.FC = () => {
           </Pop>
         ))}
         <Pop at={w(b, 5, "cùng")} style={{ left: 0, right: 0, top: 700, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={32}>✓ Ai hỏi cũng ra cùng một con số · số minh hoạ</Tag></Pop>
+        </Vua>
       </Phase>
-      <Phase from={s(b, 6)}>
-        <Pop at={s(b, 6)} style={{ left: 0, right: 0, top: 230, textAlign: "center", font: `500 40px ${FONT}`, color: C.ink3 }}>Đó là chuyện của mấy video sau.</Pop>
-        <BigCu at={s(b, 7)} top={330} size={60}>Hôm nay: nhìn ra <Acc>bốn cái trần</Acc> trước đã</BigCu>
-        <Center top={520}>
-          {["Copy tay", "Báo cáo trễ", "Ba người ba số", "Một người gánh"].map((t, i) => <Pop key={t} at={s(b, 7, 0.8 + i * 0.3)} style={{ position: "relative" }}><Tag color={C.ink2} bg={C.bg2} size={28}>{t}</Tag></Pop>)}
-        </Center>
+      <Phase from={s(b, 6)} to={s(b, 7) - 2}>
+        <Title at={s(b, 6)} top={122} size={92}>Để dành <Acc>mấy video sau</Acc></Title>
+        <Minh at={s(b, 6)} x={130} y={400} size={450} mood="happy" />
+        <Di3 x={600 + di} di={di}>{[SKY, AMBER, ROSE].map((m, i) => <div key={m} style={{ position: "absolute", left: 20 + i * 190, top: i === 1 ? -20 : 14, width: 176, height: i === 1 ? 250 : 216, borderRadius: 22, background: m, boxShadow: "inset 0 -16px 0 rgba(28,16,8,.17), inset 0 8px 0 rgba(255,255,255,.32)", display: "grid", placeItems: "center" }}><svg width={90} height={90} viewBox="0 0 90 90"><path d="M20 8 L80 45 L20 82Z" fill="#fff" stroke="#fff" strokeWidth={8} strokeLinejoin="round" /></svg></div>)}</Di3>
+        <Dat y={852} />
+      </Phase>
+      <Phase from={s(b, 7)}>
+        <Pop at={s(b, 7)} style={{ left: 110, top: 130, width: 700, font: `800 104px/1.04 ${DISPLAY}`, letterSpacing: "-.05em" }}>Hôm nay:<br /><Acc>bốn cái trần</Acc></Pop>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d={`M566 668 L890 ${ty - 90} H1800 V${ty + 90} H890Z`} fill="#FDE68A" opacity={0.62 * ti(f, s(b, 7) + 14)} /></svg>
+        {TRAN.map(([t, c], i) => { const sang = ti(f, moc[i] - 2, 10); return <Pop key={t} at={s(b, 7) + 3 + i * 3} kieu="quet" style={{ left: 900, top: Y[i], zIndex: 2 }}><div style={{ position: "relative", width: 900, height: 110 }}>{["#A8A29E", c].map((m, n) => <div key={m} style={{ position: "absolute", inset: 0, opacity: n ? sang : 1, borderRadius: 14, background: m, boxShadow: "inset 0 -18px 0 rgba(28,16,8,.2), inset 0 7px 0 rgba(255,255,255,.3)" }} />)}<div style={{ position: "relative", opacity: sang, textAlign: "center", font: `800 74px/100px ${DISPLAY}`, letterSpacing: "-.04em", color: "#fff", whiteSpace: "nowrap" }}>{t}</div></div></Pop>; })}
+        <Minh at={s(b, 7)} x={120} y={430} size={420} mood="neutral" doi={[[moc[3], "happy"]]} />
+        <Pop at={s(b, 7) + 6} kieu="moc" style={{ left: 440, top: 610, zIndex: 3 }}><div style={{ transform: `rotate(${-6 - k * 9}deg)`, transformOrigin: "30px 60px" }}><svg width={170} height={120} viewBox="0 0 170 120"><rect x={0} y={36} width={104} height={48} rx={14} fill="#334155" /><path d="M100 30 L150 10 V110 L100 90Z" fill="#475569" /><rect x={146} y={6} width={16} height={108} rx={8} fill="#FDE68A" /><rect x={36} y={28} width={30} height={12} rx={6} fill="#EF4444" /><path d="M10 46 H92" stroke="#fff" strokeWidth={6} opacity={0.3} strokeLinecap="round" /></svg></div></Pop>
+        <Dat y={852} />
       </Phase>
     </>
   );

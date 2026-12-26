@@ -295,12 +295,16 @@ const BigCu: React.FC<{ at: number; top: number; size?: number; color?: string; 
 const MidCu: React.FC<{ at: number; top: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, top, children, size = 40, color = C.ink }) => (
   <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}>{children}</Pop>
 );
+/** phép phóng cố định của cảnh sản phẩm giữ nguyên (trước nằm trong fit.json) */
+const Vua: React.FC<{ x: [number, number, number]; children: React.ReactNode }> = ({ x: [k, tx, ty], children }) => <div style={{ position: "absolute", inset: 0, transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: "0 0" }}>{children}</div>;
 const B06: React.FC = () => {
-  const b = "06";
+  const b = "06", f = useCurrentFrame();
   const base = [["tự", "Tự do hỏi", "Excel", EMERALD], ["kỷ", "Kỷ luật mô hình hoá", "Power BI", AMBER], ["quyền", "Quyền làm chủ dữ liệu", "Superset", ROSE]] as const;
+  const go = w(b, 5, "không"), roi = muot(f, go + 16, go + 34, 0, 1), chi = w(b, 6, "sợi"), mang = w(b, 6, "mang"), cuon = muot(f, mang - 14, mang + 22, 0, 1);
   return (
     <>
       <Phase from={0} to={s(b, 5) - 2}>
+        <Vua x={[1.308, -298.7, -98.8]}>
         <Pop at={0} style={{ left: 0, right: 0, top: 150, display: "flex", justifyContent: "center", font: `800 90px ${DISPLAY}` }}><ProductLogo size={84} /></Pop>
         <Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 290, textAlign: "center", font: `600 34px ${FONT}`, color: C.ink2 }}>Không để chê công cụ cũ · <b style={{ color: C.ink }}>đứng trên vai chúng</b></Pop>
         <Pop at={s(b, 4)} style={{ left: 360, right: 360, top: 400 }}>
@@ -318,10 +322,22 @@ const B06: React.FC = () => {
             </Pop>
           ))}
         </div>
+        </Vua>
       </Phase>
-      <Phase from={s(b, 5)}>
-        <BigCu at={s(b, 5)} top={290} size={64}>Đây <Acc c={C.bad}>không phải</Acc> video bán hàng.</BigCu>
-        <MidCu at={s(b, 6)} top={420} size={40} color={C.ink2}>Sợi chỉ đỏ ở dưới mới là thứ đáng mang về 🧵</MidCu>
+      <Phase from={s(b, 5)} to={s(b, 6) - 2}>
+        <Title at={s(b, 5)} top={122} size={92}>Đây <Acc c={C.bad}>không phải</Acc> video bán hàng</Title>
+        <Minh at={s(b, 5)} x={180} y={392} size={460} mood="neutral" doi={[[go + 18, "happy"]]} />
+        <div style={{ position: "absolute", left: 0, top: 0, opacity: 1 - Math.max(0, roi - 0.6) * 2.5, transform: `translate(${260 * roi}px, ${520 * roi * roi}px) rotate(${Math.sin(f / 10) * 3 * (1 - roi) + 46 * roi}deg)`, transformOrigin: "1230px 260px" }}><Pop at={s(b, 5)} kieu="treo" style={{ left: 860, top: 260 }}><svg width={800} height={440} viewBox="0 0 800 440" style={{ overflow: "visible" }}><path d="M190 0 H760 Q800 0 800 40 V400 Q800 440 760 440 H190 L0 220Z" fill="#DC2626" /><path d="M160 406 H800 V400 Q800 440 760 440 H190Z" fill="#1C1008" opacity={0.18} /><path d="M196 22 H756" stroke="#fff" strokeWidth={12} opacity={0.35} strokeLinecap="round" /><circle cx={150} cy={220} r={34} fill="#FAFAF9" /><path d="M150 220 Q150 90 20 24" fill="none" stroke="#78716C" strokeWidth={9} strokeLinecap="round" /><circle cx={20} cy={22} r={15} fill="#57534E" /><text x={492} y={262} textAnchor="middle" fill="#fff" style={{ font: `800 116px ${DISPLAY}`, letterSpacing: "-.04em" }}>mua ngay!</text></svg></Pop></div>
+        <Dat y={852} />
+      </Phase>
+      <Phase from={s(b, 6)}>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d="M100 560 H1820 V826 a26 26 0 0 1 -26 26 H126 a26 26 0 0 1 -26 -26Z" fill="#8B5E3C" /><path d="M100 560 H1820 V584 H100Z" fill="#4FA66A" />{[[260, 790], [560, 640], [900, 800], [1240, 650], [1560, 800], [1720, 640]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx={38} ry={16} fill="#1C1008" opacity={0.14} />)}
+          <path d="M1700 720 C1560 640 1460 800 1300 720 S1040 640 900 730 S640 790 520 690 S410 560 402 500" fill="none" stroke="#DC2626" strokeWidth={18} strokeLinecap="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={cuon < 1e-3 ? -(1 - muot(f, chi, chi + 34, 0, 1)) : cuon * 0.999} opacity={ti(f, chi, 5) * (1 - Math.max(0, cuon - 0.85) * 6.6)} /></svg>
+        {TOOLS.filter((_, i) => i === 0 || i === 2 || i === 4).map(([t, c], i) => <Pop key={t} at={s(b, 6) + 3 + i * 4} kieu="moc" style={{ left: 800 + i * 340, top: 300 }}><div style={{ width: 310, height: 262, borderRadius: "24px 24px 0 0", background: c, boxShadow: "inset -20px 0 0 rgba(28,16,8,.14), inset 0 10px 0 rgba(255,255,255,.3)", display: "grid", placeItems: "center", whiteSpace: "nowrap", font: `800 64px ${DISPLAY}`, letterSpacing: "-.04em", color: "#fff" }}>{t}</div></Pop>)}
+        <Minh at={s(b, 6)} x={140} y={178} size={390} mood="neutral" doi={[[mang, "happy"]]} />
+        <div style={{ position: "absolute", left: 402, top: 440, zIndex: 4, opacity: ti(f, mang - 12, 8), transform: `translate(-50%, -50%) scale(${0.35 + 0.65 * cuon}) rotate(${cuon * 300}deg)` }}><svg width={230} height={230} viewBox="0 0 230 230"><circle cx={115} cy={115} r={106} fill="#DC2626" /><g fill="none" stroke="#fff" strokeWidth={9} opacity={0.32} strokeLinecap="round"><path d="M30 80 Q110 20 196 82 M18 118 Q110 50 212 122 M26 156 Q112 90 204 158" /></g><g fill="none" stroke="#1C1008" strokeWidth={9} opacity={0.2} strokeLinecap="round"><path d="M80 18 Q150 110 84 212 M122 10 Q190 110 126 220" /></g></svg></div>
+        <Khi den={w(b, 6, "đáng")}><Pop at={chi} style={{ left: 640, width: 1180, top: 130, textAlign: "center", font: `800 92px/1.05 ${DISPLAY}`, letterSpacing: "-.04em" }}>sợi <Acc c="#DC2626">chỉ đỏ</Acc> ở dưới</Pop></Khi>
+        <Pop at={w(b, 6, "đáng")} style={{ left: 640, width: 1180, top: 130, textAlign: "center", font: `800 92px/1.05 ${DISPLAY}`, letterSpacing: "-.04em" }}>mới <Acc>đáng mang về</Acc></Pop>
       </Phase>
     </>
   );

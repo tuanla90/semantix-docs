@@ -8,6 +8,7 @@ import {
 import { Icon, Baby, Person } from "./illus";
 import { Khi, Tan, pha, ti } from "./mem";
 import { Ban, Bong, Cua, Dat, Dau, Den, Nguoi, Roi, Thung } from "./vat";
+import { Cay } from "./hinh";
 import TJ from "../../videos/tu-cong-cu-den-tu-duy/timings.json";
 import BJ from "../../videos/tu-cong-cu-den-tu-duy/beats.json";
 
@@ -200,37 +201,62 @@ const B03: React.FC = () => {
 const Khoi: React.FC<{ c: string; children: React.ReactNode }> = ({ c, children }) => <span style={{ display: "inline-block", background: c, borderRadius: 24, padding: "18px 34px", whiteSpace: "nowrap", boxShadow: "inset 0 -10px 0 rgba(28,16,8,.18), inset 0 7px 0 rgba(255,255,255,.3)", ...chu(84, "#fff") }}>{children}</span>;
 
 /* ---------- 04. Ngữ cảnh + Semanio chạm nhẹ ---------- */
+/** phép phóng cố định của cảnh sản phẩm giữ nguyên (trước nằm trong fit.json) */
+const Vua: React.FC<{ x: [number, number, number]; children: React.ReactNode }> = ({ x: [k, tx, ty], children }) => <div style={{ position: "absolute", inset: 0, transform: `translate(${tx}px, ${ty}px) scale(${k})`, transformOrigin: "0 0" }}>{children}</div>;
+/** mảnh ghép 240x240, khuyết ba cạnh trên trái phải */
+const Manh: React.FC<{ c: string; children?: React.ReactNode }> = ({ c, children }) => <div style={{ position: "relative", width: 240, height: 240 }}><svg width={240} height={240} viewBox="0 0 240 240"><path d="M8 0 H86 A34 34 0 0 0 154 0 H232 Q240 0 240 8 V86 A34 34 0 0 0 240 154 V232 Q240 240 232 240 H8 Q0 240 0 232 V154 A34 34 0 0 0 0 86 V8 Q0 0 8 0Z" fill={c} /><path d="M0 212 H240 V232 Q240 240 232 240 H8 Q0 240 0 232Z" fill="#1C1008" opacity={0.18} /><path d="M10 6 H80 M160 6 H230" stroke="#fff" strokeWidth={8} opacity={0.4} strokeLinecap="round" /></svg><div style={{ position: "absolute", inset: 0, top: 20, display: "grid", placeItems: "center", textAlign: "center", ...chu(72, "#fff") }}><span>{children}</span></div></div>;
+/** công tắc gạt; v = -1 trái … 1 phải */
+const Gat: React.FC<{ y: number; trai: string; phai: string; v: number; c: string }> = ({ y, trai, phai, v, c }) => <div style={{ position: "absolute", left: 40, top: y, width: 760, height: 180 }}><div style={{ position: "absolute", left: 0, top: 0, width: 240, height: 180, display: "grid", placeItems: "center", textAlign: "center", ...chu(58, C.ink), opacity: 0.45 + 0.55 * Math.max(0, -v) }}>{trai}</div><div style={{ position: "absolute", left: 520, top: 0, width: 240, height: 180, display: "grid", placeItems: "center", textAlign: "center", ...chu(58, C.ink), opacity: 0.45 + 0.55 * Math.max(0, v) }}>{phai}</div><div style={{ position: "absolute", left: 260, top: 36, width: 240, height: 108, borderRadius: 54, background: "#D6D3D1", boxShadow: "inset 0 10px 14px rgba(28,16,8,.2)" }}><div style={{ position: "absolute", left: 70, top: 4, width: 100, height: 100, borderRadius: 99, background: c, boxShadow: "inset 0 -12px 0 rgba(28,16,8,.2), inset 0 8px 0 rgba(255,255,255,.4)", transform: `translateX(${v * 64}px)` }} /></div></div>;
 const B04: React.FC = () => {
-  const b = "04";
+  const b = "04", f = useCurrentFrame();
+  const thu = w(b, 0, "ai"), va = Math.sin(Math.min(1, Math.max(0, (f - thu) / 44)) * Math.PI), nc = s(b, 1), ghep = muot(f, w(b, 2, "riêng"), w(b, 2, "riêng") + 22, 0, 1);
+  const ship = w(b, 4, "gồm"), chot = w(b, 4, "chốt"), nghe = w(b, 5, "người"), ph = muot(f, nghe + 4, nghe + 16, 0, 1), ph2 = muot(f, nghe + 14, nghe + 26, 0, 1);
+  const lung = (at: number, k: number) => Math.sin(Math.max(0, f - at) / 8) * 0.85 * (1 - k) + k;
+  const doi = w(b, 8, "đổi"), chay = muot(f, s(b, 7) + 6, doi - 4, 0, 1), re = muot(f, doi - 4, s(b, 8) + 44, 0, 1);
+  const bz = (p: number[], u: number) => p[0] * (1 - u) ** 3 + 3 * p[1] * u * (1 - u) ** 2 + 3 * p[2] * u * u * (1 - u) + p[3] * u ** 3, bd = (p: number[], u: number) => 3 * ((p[1] - p[0]) * (1 - u) ** 2 + 2 * (p[2] - p[1]) * u * (1 - u) + (p[3] - p[2]) * u * u);
+  const PX = [900, 1160, 1200, 1500], PY = [640, 640, 320, 320], gx = re > 0 ? bz(PX, re) : 260 + 640 * chay, gy = re > 0 ? bz(PY, re) : 640, goc = re > 0 ? (Math.atan2(bd(PY, re), bd(PX, re)) * 180) / Math.PI : 0;
+  const O = [["#94A3B8", 0, 0], ["#64748B", 1, 0], ["#94A3B8", 2, 0], ["#64748B", 0, 1], ["#64748B", 2, 1]] as const;
   return (
     <>
       <Phase from={0} to={s(b, 3) - 2}>
-        <Mid at={0} top={220} size={40} color={C.ink2}>Cho tới khi chạm vào một thứ AI không tự làm được</Mid>
-        <Big at={s(b, 1)} top={330} size={120} color={C.acc}>ngữ cảnh</Big>
-        <Mid at={s(b, 2)} top={510} size={38}>Bối cảnh nghiệp vụ <b>của riêng bạn</b></Mid>
+        <Khi den={nc}><Title at={0} top={118} size={84}>Thứ <Acc>AI không tự làm được</Acc></Title></Khi>
+        <Khi tu={nc} den={s(b, 2)}><Title at={nc} top={108} size={112}><Acc>Ngữ cảnh</Acc></Title></Khi>
+        <Khi tu={s(b, 2)}><Title at={s(b, 2)} top={118} size={84}>Nghiệp vụ <Acc>của riêng bạn</Acc></Title></Khi>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d="M660 780 L620 852 M1260 780 L1300 852" stroke="#8A6A4A" strokeWidth={26} strokeLinecap="round" opacity={ti(f, 2)} /></svg>
+        <Pop at={0} kieu="moc" style={{ left: 584, top: 266 }}><svg width={752} height={526} viewBox="-16 -23 752 526"><rect x={-16} y={-23} width={752} height={526} rx={26} fill="#B98350" /><rect width={720} height={480} fill="#3B3633" />{O.map(([c, x, y]) => <rect key={`${x}${y}`} x={x * 240 + 2} y={y * 240 + 2} width={236} height={236} rx={8} fill={c} />)}{([[240, 120, 0], [480, 120, 1], [120, 240, 0], [600, 240, 0], [240, 360, 3], [480, 360, 4], [360, 240, 1]] as const).map(([x, y, o], i) => <circle key={i} cx={x} cy={y} r={34} fill={O[o][0]} />)}{O.map(([, x, y]) => <path key={`${x}${y}`} d={`M${x * 240 + 14} ${y * 240 + 9} H${x * 240 + 76}`} stroke="#fff" strokeWidth={7} opacity={0.35} strokeLinecap="round" />)}</svg></Pop>
+        <Pop at={3} kieu="roi" style={{ left: 120, top: 434 }}><Robot size={420} f={f} nhanh={0.3} /></Pop>
+        <Khi den={s(b, 2)}><div style={{ position: "absolute", left: 0, top: 0, zIndex: 3, opacity: ti(f, 8), transform: `translate(${430 + 200 * va}px, ${600 - 60 * va}px) rotate(${-14 + 10 * va + Math.sin(f / 2) * 3 * Math.max(0, va - 0.9) * 10}deg) scale(.8)` }}><Manh c="#A8A29E">?</Manh></div></Khi>
+        <Minh at={nc - 6} x={1390} y={420} size={430} mood="happy" />
+        <div style={{ position: "absolute", left: 0, top: 0, zIndex: 4, opacity: ti(f, nc, 6), transform: `translate(${1440 + (840 - 1440) * ghep}px, ${190 + (529 - 190) * ghep - Math.sin(ghep * Math.PI) * 90 - (1 - Math.min(1.04, Math.max(0, swing(f, nc, 13, 130)))) * 120}px) rotate(${(1 - ghep) * (6 + Math.sin(f / 13) * 2)}deg)` }}><Manh c={C.acc}>ngữ<br />cảnh</Manh></div>
+        <Dat y={852} />
       </Phase>
       <Phase from={s(b, 3)} to={s(b, 6) - 2}>
-        <Pop at={s(b, 3)} style={{ left: 200, top: 220, width: 700 }}><Card style={{ padding: 30 }}><div style={{ font: `700 34px ${FONT}`, color: C.ok }}>✓ AI viết được câu query</div></Card></Pop>
-        <Pop at={s(b, 4)} style={{ left: 1000, top: 220, width: 720 }}>
-          <Card style={{ padding: 30, borderColor: C.bad, borderWidth: 2, borderStyle: "solid" }}>
-            <div style={{ font: `700 34px ${FONT}`, color: C.bad }}>✕ Nhưng không biết doanh thu công ty bạn:</div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 16 }}>
-              {[["ship", "gồm ship hay chưa?"], ["chốt", "chốt đơn hay đã thu tiền?"]].map(([k, t]) => <Pop key={k} at={w(b, 4, k)} style={{ position: "relative" }}><Tag color={C.ink} bg="#FEF9C3" size={30}>{t}</Tag></Pop>)}
-            </div>
-          </Card>
-        </Pop>
-        <Big at={s(b, 5)} top={560} size={56}>Chỉ <Acc>người hiểu nghề</Acc> mới cấp được.</Big>
+        <Khi den={s(b, 4)}><Title at={s(b, 3)} top={118} size={92}>Câu query: <Acc c="#047857">viết được</Acc></Title></Khi>
+        <Khi tu={s(b, 4)} den={s(b, 5)}><Title at={s(b, 4)} top={118} size={92}>Doanh thu: <Acc c={C.bad}>không biết</Acc></Title></Khi>
+        <Khi tu={s(b, 5)}><Title at={s(b, 5)} top={118} size={92}>Chỉ <Acc>người hiểu nghề</Acc></Title></Khi>
+        <Pop at={s(b, 3)} kieu="roi" style={{ left: 110, top: 434 }}><Robot size={420} f={f} nhanh={0.3 + 0.7 * (1 - ti(f, s(b, 4)))} /></Pop>
+        {[0, 1, 2].map((i) => { const at = s(b, 3) + 5 + i * 7, u = muot(f, at, at + 14, 0, 1); return f < at ? null : <div key={i} style={{ position: "absolute", left: 0, top: 0, opacity: ti(f, at, 4) * muot(f, s(b, 4) + 2, s(b, 4) + 12, 1, 0), transform: `translate(${430 + (300 + i * 270) * u}px, ${600 - 210 * u - Math.sin(u * Math.PI) * 120}px) rotate(${(1 - u) * 40 + (i - 1) * 5}deg)` }}><To s={230} sql c="#047857" /></div>; })}
+        <Pop at={s(b, 4) + 6} kieu="moc" style={{ left: 550, top: 262 }}><div style={{ position: "relative", width: 840, height: 588, borderRadius: 34, background: "#FFFDF7", boxShadow: "0 20px 44px -22px rgba(0,0,0,.45), inset 0 -20px 0 rgba(28,16,8,.08)", border: "10px solid #B98350", boxSizing: "border-box" }}><div style={{ textAlign: "center", paddingTop: 22, ...chu(76, C.acc) }}>doanh thu</div><div style={{ opacity: ti(f, ship) }}><Gat y={130} trai="gồm ship" phai="chưa ship" v={lung(ship, ph)} c={AMBER} /></div><div style={{ opacity: ti(f, chot) }}><Gat y={340} trai="chốt đơn" phai="đã thu tiền" v={lung(chot, ph2)} c={SKY} /></div></div></Pop>
+        <Khi tu={s(b, 4) + 10} den={nghe}><div style={{ position: "absolute", left: 254, top: 222, transform: `rotate(${Math.sin(f / 9) * 7}deg)`, ...chu(170, C.bad) }}>?</div></Khi>
+        <Nguoi at={s(b, 5)} x={1420} y={420} size={430} shirt={EMERALD} look="bun" mood="happy" />
+        <Dat y={852} />
       </Phase>
       <Phase from={s(b, 6)} to={s(b, 7) - 2}>
+        <Vua x={[1.202, -194.1, -53.8]}>
         <Mid at={s(b, 6)} top={200} size={36} color={C.ink2}>Nung nấu suốt loạt bài blog, rồi thành ý tưởng cho thứ mình đang xây</Mid>
         <Pop at={w(b, 6, "ý")} style={{ left: 0, right: 0, top: 330, display: "flex", justifyContent: "center", font: `800 110px ${DISPLAY}` }}><ProductLogo size={100} /></Pop>
         <Pop at={w(b, 6, "ý") + 20} style={{ left: 0, right: 0, top: 500, display: "flex", justifyContent: "center", gap: 20 }}>
           {[["◆ Định nghĩa chỉ số", C.acc], ["▦ Bảng, cột có thật", SKY], ["💬 Hỏi bằng tiếng Việt", EMERALD]].map(([t, c]) => <Tag key={t} color="#fff" bg={c} size={30}>{t}</Tag>)}
         </Pop>
+        </Vua>
       </Phase>
       <Phase from={s(b, 7)}>
-        <Mid at={s(b, 7)} top={300} size={42} color={C.ink2}>Hiểu ra điều đó, mình biết:</Mid>
-        <Big at={s(b, 8)} top={400} size={84}>Kênh này phải <Acc>đổi hướng</Acc>.</Big>
+        <Khi den={s(b, 8)}><Title at={s(b, 7)} top={118} size={92}>Hiểu ra <Acc>rồi</Acc></Title></Khi>
+        <Khi tu={s(b, 8)}><Title at={s(b, 8)} top={118} size={110}>Kênh phải <Acc>đổi hướng</Acc></Title></Khi>
+        <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><rect x={-60} y={250} width={2040} height={606} fill="#DCEFE2" opacity={ti(f, s(b, 7) - 1)} /><g fill="none" stroke="#6B6560" strokeWidth={150}><path d="M-60 640 H1980" /><path d="M820 640 H900 C1160 640 1200 320 1500 320 H1980" /></g><g fill="none" stroke="#fff" strokeWidth={9} strokeDasharray="56 40"><path d="M-60 640 H860 M1130 640 H1980" /><path d="M900 640 C1160 640 1200 320 1500 320 H1980" stroke="#FDE68A" opacity={ti(f, doi - 8)} /></g>
+          <g opacity={ti(f, doi - 10)} transform={`rotate(${-90 * (1 - muot(f, doi - 10, doi + 2, 0, 1))} 1290 716)`}><rect x={1276} y={560} width={28} height={160} rx={8} fill="#fff" />{[0, 1, 2].map((i) => <rect key={i} x={1276} y={574 + i * 50} width={28} height={26} fill="#DC2626" />)}</g><circle cx={1290} cy={724} r={24} fill="#475569" opacity={ti(f, doi - 10)} /></svg>
+        <div style={{ position: "absolute", left: 0, top: 0, zIndex: 3, opacity: ti(f, s(b, 7) + 2), transform: `translate(${gx - 130}px, ${gy - 60}px) rotate(${goc}deg)`, transformOrigin: "130px 60px" }}><svg width={260} height={120} viewBox="0 0 260 120" style={{ overflow: "visible" }}>{[[40, -6], [180, -6], [40, 108], [180, 108]].map(([x, y]) => <rect key={`${x}${y}`} x={x} y={y} width={46} height={18} rx={7} fill="#1C1917" />)}<rect width={260} height={120} rx={34} fill={C.acc} /><rect y={94} width={260} height={26} rx={13} fill="#1C1008" opacity={0.18} /><rect x={196} y={18} width={34} height={84} rx={12} fill="#BAE6FD" /><path d="M84 28 L142 60 L84 92Z" fill="#fff" stroke="#fff" strokeWidth={6} strokeLinejoin="round" /><rect x={248} y={14} width={12} height={24} rx={6} fill="#FDE68A" /><rect x={248} y={82} width={12} height={24} rx={6} fill="#FDE68A" /></svg></div>
+        {[[330, 420, 170, 0], [700, 380, 200, 1], [1650, 420, 150, 2]].map(([x, y, h, l], i) => <Pop key={x} at={s(b, 7) + 2 + i * 3} kieu="moc" style={{ left: x, top: y }}><Cay h={h} loai={l} /></Pop>)}
       </Phase>
     </>
   );

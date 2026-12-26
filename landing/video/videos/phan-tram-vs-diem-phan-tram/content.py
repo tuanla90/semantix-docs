@@ -5,7 +5,7 @@
 # TRẠNG THÁI: chưa render, chưa gen audio.
 # (refined) Thêm beat KINETIC "giảm 50% rồi tăng 50%" (bẫy punchy nhất blog) để cắt Short; hook neo cảnh phòng họp.
 
-ORDER = ["00", "01", "02", "03", "04", "05", "06"]
+ORDER = ["00", "01", "02", "03", "04", "05", "05b", "06"]
 
 BEATS = {
 "00":
@@ -50,6 +50,14 @@ BEATS = {
 "Nên liều vắc-xin đơn giản nhất là ghi luôn cả hai con số gốc. Từ mười tám lên hai mươi hai, rồi mới nói thêm cộng bốn điểm hay cộng hai mươi phần trăm.\n"
 "Lần tới đọc một con số phần trăm trong báo cáo, hỏi luôn: nó đang đứng trên cái nền nào? Trả lời được câu đó, bạn đã đi trước phần lớn người đọc số. Thấy hữu ích thì theo dõi kênh nhé.",
 }
+
+# 05b: beat sản phẩm (thêm 2026-12-26, chưa thu voice), đặt trước phần chốt 06. Claim dựa vi/studio/metrics.md
+# (mẫu Ratio A÷B, Growth % A÷B−1, Difference A−B) + vi/deep-dives/three-layer-architecture.md (gộp trên dữ liệu thô).
+BEATS["05b"] = (
+"[warm] Ở Semanio, tụi mình xử lý chuyện cái nền ngay trong định nghĩa chỉ số.\n"
+"Tỷ lệ hoàn được khai là một phép chia: tổng đơn hoàn chia tổng đơn. Gộp hai kênh thì nó cộng tử, cộng mẫu rồi mới chia, nên ra đúng bốn phẩy năm phần trăm, chứ không lấy trung bình hai tỷ lệ.\n"
+"Còn tăng trưởng và chênh lệch là hai mẫu công thức khác nhau, đặt tên rõ ràng từ đầu, để ai đọc cũng biết con số đang đứng trên nền nào."
+)
 
 PRON = {
 "Semanio": "Xê-ma-ni-ô",

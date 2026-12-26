@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/de-dup-khach-hang-truoc-khi-tinh-ltv/beat-00.mp3",
+    "durationSec": 17.57,
+    "durationInFrames": 527,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/de-dup-khach-hang-truoc-khi-tinh-ltv/beat-01.mp3",
+    "durationSec": 19.7,
+    "durationInFrames": 591,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/de-dup-khach-hang-truoc-khi-tinh-ltv/beat-02.mp3",
+    "durationSec": 26.97,
+    "durationInFrames": 809,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/de-dup-khach-hang-truoc-khi-tinh-ltv/beat-03.mp3",
+    "durationSec": 24.43,
+    "durationInFrames": 733,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/de-dup-khach-hang-truoc-khi-tinh-ltv/beat-04.mp3",
+    "durationSec": 30.63,
+    "durationInFrames": 919,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/de-dup-khach-hang-truoc-khi-tinh-ltv/beat-04b.mp3",
+    "durationSec": 22.0,
+    "durationInFrames": 660,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/de-dup-khach-hang-truoc-khi-tinh-ltv/beat-05.mp3",
+    "durationSec": 12.8,
+    "durationInFrames": 384,
+    "estimated": true
+  }
+]

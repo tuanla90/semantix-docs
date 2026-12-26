@@ -34,7 +34,9 @@
     "render:goodhart": "remotion render src/index.ts LongGoodhart out/goodhart-guardrail-metrics.mp4",
     "render:trinhbay": "remotion render src/index.ts LongTrinhBay out/trinh-bay-so-cho-sep.mp4",
     "render:funnel": "remotion render src/index.ts LongFunnel out/funnel-analysis.mp4",
-    "render:embedding": "remotion render src/index.ts LongEmbedding out/embedding-vector-search.mp4"
+    "render:embedding": "remotion render src/index.ts LongEmbedding out/embedding-vector-search.mp4",
+    "render:antoan": "remotion render src/index.ts LongAnToan out/data-cho-ai-an-toan.mp4",
+    "render:hoilai": "remotion render src/index.ts LongHoiLai out/ai-biet-hoi-lai.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

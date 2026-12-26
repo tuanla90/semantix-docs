@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/ai-biet-hoi-lai/beat-00.mp3",
+    "durationSec": 21.6,
+    "durationInFrames": 648,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/ai-biet-hoi-lai/beat-01.mp3",
+    "durationSec": 20.0,
+    "durationInFrames": 600,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/ai-biet-hoi-lai/beat-02.mp3",
+    "durationSec": 27.33,
+    "durationInFrames": 820,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/ai-biet-hoi-lai/beat-03.mp3",
+    "durationSec": 21.8,
+    "durationInFrames": 654,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/ai-biet-hoi-lai/beat-04.mp3",
+    "durationSec": 27.37,
+    "durationInFrames": 821,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/ai-biet-hoi-lai/beat-04b.mp3",
+    "durationSec": 26.03,
+    "durationInFrames": 781,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/ai-biet-hoi-lai/beat-05.mp3",
+    "durationSec": 15.7,
+    "durationInFrames": 471,
+    "estimated": true
+  }
+]

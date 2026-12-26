@@ -13,7 +13,8 @@
     "render:sheets": "remotion render src/index.ts LongGoogleSheets out/google-sheets-dung-tran.mp4",
     "render:thangdo": "remotion render src/index.ts LongThangDo out/4-loai-thang-do-du-lieu.mp4",
     "render:llmsql": "remotion render src/index.ts LongLlmSql out/llm-bia-sql.mp4",
-    "render:trungbinh": "remotion render src/index.ts LongTrungBinh out/trung-binh-noi-doi.mp4"
+    "render:trungbinh": "remotion render src/index.ts LongTrungBinh out/trung-binh-noi-doi.mp4",
+    "render:dashboard": "remotion render src/index.ts LongDashboard out/dashboard-linh-hoat-hoa-roi.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

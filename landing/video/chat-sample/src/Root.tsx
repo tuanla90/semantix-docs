@@ -10,10 +10,12 @@ import { LongGoogleSheets, TOTAL_SHEETS } from "./LongGoogleSheets";
 import { LongThangDo, TOTAL_THANGDO } from "./LongThangDo";
 import { LongLlmSql, TOTAL_LLMSQL } from "./LongLlmSql";
 import { LongTrungBinh, TOTAL_TRUNGBINH } from "./LongTrungBinh";
+import { LongDashboard, TOTAL_DASHBOARD } from "./LongDashboard";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="LongDashboard" component={LongDashboard} durationInFrames={TOTAL_DASHBOARD} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongTrungBinh" component={LongTrungBinh} durationInFrames={TOTAL_TRUNGBINH} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongLlmSql" component={LongLlmSql} durationInFrames={TOTAL_LLMSQL} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongThangDo" component={LongThangDo} durationInFrames={TOTAL_THANGDO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

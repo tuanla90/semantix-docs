@@ -15,7 +15,8 @@
     "render:llmsql": "remotion render src/index.ts LongLlmSql out/llm-bia-sql.mp4",
     "render:trungbinh": "remotion render src/index.ts LongTrungBinh out/trung-binh-noi-doi.mp4",
     "render:dashboard": "remotion render src/index.ts LongDashboard out/dashboard-linh-hoat-hoa-roi.mp4",
-    "render:phantram": "remotion render src/index.ts LongPhanTram out/phan-tram-vs-diem-phan-tram.mp4"
+    "render:phantram": "remotion render src/index.ts LongPhanTram out/phan-tram-vs-diem-phan-tram.mp4",
+    "render:aisql": "remotion render src/index.ts LongAiSql out/ai-viet-sql-nghe-data.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

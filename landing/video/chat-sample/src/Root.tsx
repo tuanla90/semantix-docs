@@ -20,12 +20,14 @@ import { LongTinHieu, TOTAL_TINHIEU } from "./LongTinHieu";
 import { LongTuDuy, TOTAL_TUDUY } from "./LongTuDuy";
 import { LongVanity, TOTAL_VANITY } from "./LongVanity";
 import { LongPareto, TOTAL_PARETO } from "./LongPareto";
+import { LongCorrReg, TOTAL_CORRREG } from "./LongCorrReg";
 import { IllusGallery } from "./IllusGallery";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LongCorrReg" component={LongCorrReg} durationInFrames={TOTAL_CORRREG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongPareto" component={LongPareto} durationInFrames={TOTAL_PARETO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongVanity" component={LongVanity} durationInFrames={TOTAL_VANITY} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongTuDuy" component={LongTuDuy} durationInFrames={TOTAL_TUDUY} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/correlation-regression/beat-00.mp3",
+    "durationSec": 29.1,
+    "durationInFrames": 873,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/correlation-regression/beat-01.mp3",
+    "durationSec": 39.47,
+    "durationInFrames": 1184,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/correlation-regression/beat-02.mp3",
+    "durationSec": 33.67,
+    "durationInFrames": 1010,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/correlation-regression/beat-03.mp3",
+    "durationSec": 25.13,
+    "durationInFrames": 754,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/correlation-regression/beat-04.mp3",
+    "durationSec": 34.03,
+    "durationInFrames": 1021,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/correlation-regression/beat-04b.mp3",
+    "durationSec": 29.47,
+    "durationInFrames": 884,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/correlation-regression/beat-05.mp3",
+    "durationSec": 21.27,
+    "durationInFrames": 638,
+    "estimated": true
+  }
+]

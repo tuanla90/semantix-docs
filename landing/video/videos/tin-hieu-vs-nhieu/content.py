@@ -3,7 +3,7 @@
 # CHỈ script voiceover — chưa render, chưa gen audio.
 # "\n" = nhịp ngắt nghỉ. [tag] = delivery cue ElevenLabs v3, đặt ngay trước câu cần đổi giọng (gen_audio strip trước caption; xem BLOG-TO-VIDEO.md §B4).
 
-ORDER = ["00", "01", "02", "03", "04", "05"]
+ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 
 BEATS = {
 "00":
@@ -41,6 +41,15 @@ BEATS = {
 "Phần lớn dao động là hơi thở, không phải triệu chứng.\n"
 "Thấy hữu ích thì theo dõi kênh. Mỗi tuần một khái niệm data, gỡ trong vài phút.",
 }
+
+# 04b: beat sản phẩm (thêm 2026-12-26, chưa thu voice), đặt trước phần chốt 05. Claim dựa vi/notifications/README.md
+# (Anomaly Alert: AI học "vùng bình thường" từ lịch sử 30-90 ngày, nhận ra mùa vụ, chỉnh độ nhạy) + vi/ai-chat/metric-diagnostics.md.
+BEATS["04b"] = (
+"[warm] Ở Semanio, cái dải bình thường đó không cần bạn tự kẻ tay.\n"
+"Cảnh báo bất thường tự học vùng bình thường của chỉ số từ vài chục ngày lịch sử, kể cả nhịp cuối tuần cao, giữa tuần thấp.\n"
+"Số còn rung trong vùng quen thì im lặng. Lệch hẳn ra ngoài mới báo. Muốn ít báo hơn hay nhạy hơn, bạn chỉnh độ nhạy.\n"
+"Còn khi chuông kêu thật, gõ lệnh chẩn đoán chỉ số để AI tách xem nó là cú sốc lẻ hay đà giảm đều."
+)
 
 PRON = {
 "Semanio": "Xê-ma-ni-ô",

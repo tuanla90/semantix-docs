@@ -32,7 +32,7 @@ const MiniBars: React.FC<{ at: number; labels: string[]; vals: number[]; target?
       {vals.map((v, i) => {
         const g = lerp(f, at + i * 4, at + i * 4 + 12, 0, 1);
         return (
-          <div key={i} style={{ flex: 1, height: `${(v / max) * 100 * g}%`, background: i === 0 ? C.acc : "#E9E3F3", borderRadius: "8px 8px 0 0", position: "relative" }}>
+          <div key={i} style={{ flex: 1, height: `${(v / max) * 100 * g}%`, background: i === vals.length - 1 ? C.acc : "#E9E3F3", borderRadius: "8px 8px 0 0", position: "relative" }}>
             <span style={{ position: "absolute", bottom: -34, left: -10, right: -10, textAlign: "center", font: `500 18px ${FONT}`, color: C.ink3 }}>{labels[i]}</span>
           </div>
         );

@@ -128,7 +128,7 @@ const B01: React.FC = () => {
           {i < 4 && <div style={{ position: "absolute", left: 160, top: 420, width: 100, height: 44, zIndex: 3, background: "#A8A29E", opacity: muot(f, s(b, 3) + 10, s(b, 3) + 20, 0, 1) }}><div style={{ position: "absolute", left: -12, right: -12, top: 9, bottom: 9, background: C.acc, transform: `scaleX(${muot(f, w(b, 4, "cộng"), w(b, 4, "cộng") + 14, 0, 1)})` }} /></div>}
           <div style={{ position: "absolute", left: 0, width: 170, bottom: -58, textAlign: "center", ...chu(44, C.ink2), opacity: k }}>{Math.round(m + (150 - m) * chia)}k</div></O>; })}
         {f >= w(b, 4, "chia") + 20 && <div style={{ position: "absolute", left: 120, top: 270 + 490 - 150 * 1.55 - 4, width: 1240 * muot(f, w(b, 4, "chia") + 20, w(b, 4, "chia") + 40, 0, 1), borderTop: `8px dashed ${C.bad}`, zIndex: 5 }} />}
-        {f < s(b, 5) - 6 && <Pop at={w(b, 4, "chia") + 26} style={{ left: 1390, top: 450, ...chu(64, C.bad) }}><div style={{ opacity: muot(f, s(b, 5) - 14, s(b, 5) - 6, 1, 0) }}>mean<br /><span style={{ fontSize: 130 }}>150k</span></div></Pop>}
+        <Khi den={s(b, 5) - 6}><Pop at={w(b, 4, "chia") + 26} style={{ left: 1390, top: 450, ...chu(64, C.bad) }}><div style={{ opacity: muot(f, s(b, 5) - 14, s(b, 5) - 6, 1, 0) }}>mean<br /><span style={{ fontSize: 130 }}>150k</span></div></Pop></Khi>
         <Di a={s(b, 5) - 2} b={s(b, 5) + 14} x0={1980} y0={330} x1={1330} y1={330}><Person size={510} shirt="#B45309" beard mood="happy" /></Di>
         <Note at={s(b, 3)} left={160} top={858}>số minh hoạ · mực nước vẽ đúng tỷ lệ</Note>
       </Phase>

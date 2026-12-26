@@ -52,10 +52,11 @@ const Hist: React.FC<{ at: number; left: number; top: number; meanAt?: number; m
     </div>
   );
 };
-const Person: React.FC<{ at: number; v: string; hl?: boolean; big?: boolean; dim?: boolean }> = ({ at, v, hl, big, dim }) => (
+const SHIRTS = [AMBER, EMERALD, "#94A3B8", "#C4B5FD", "#A8A29E", "#FCA5A5", AMBER, "#F43F5E", "#94A3B8"];
+const Person: React.FC<{ at: number; v: string; i?: number; hl?: boolean; big?: boolean; dim?: boolean }> = ({ at, v, i = 0, hl, big, dim }) => (
   <Pop at={at} style={{ position: "relative" }}>
     <div style={{ width: 130, textAlign: "center", opacity: dim ? 0.35 : 1 }}>
-      <div style={{ font: `400 ${big ? 84 : 64}px ${FONT}` }}>{big ? "🧔" : "🙂"}</div>
+      <Figure size={big ? 128 : 100} beard={big} mood={big ? "happy" : "neutral"} shirt={big ? SKY : SHIRTS[i % SHIRTS.length]} />
       <div style={{ font: `700 26px ${FONT}`, color: hl ? "#fff" : big ? C.bad : C.ink, background: hl ? C.ok : "transparent", borderRadius: 10, padding: "2px 0" }}>{v}</div>
     </div>
   </Pop>
@@ -111,7 +112,7 @@ const B01: React.FC = () => {
       </Phase>
       <Phase from={s(b, 6)}>
         <div style={{ position: "absolute", left: 160, top: 250, display: "flex", gap: 22, alignItems: "flex-end" }}>
-          {Array.from({ length: 9 }, (_, i) => <Person key={i} at={s(b, 6, i * 0.12)} v="150k" dim={f >= s(b, 7) && false} />)}
+          {Array.from({ length: 9 }, (_, i) => <Person key={i} i={i} at={s(b, 6, i * 0.12)} v="150k" dim={f >= s(b, 7) && false} />)}
           <Person at={w(b, 6, "mười")} v="10tr" big />
         </div>
         <Pop at={w(b, 6, "phình")} style={{ left: 0, right: 0, top: 520, textAlign: "center" }}>
@@ -136,7 +137,7 @@ const B02: React.FC = () => {
         <Big at={0} top={150} size={60}>La bàn tỉnh hơn: <Acc c={C.ok}>median</Acc> · trung vị</Big>
         <Mid at={s(b, 2)} top={260} size={36} color={C.ink2}>Xếp từ thấp lên cao, người <b style={{ color: C.ink }}>đứng chính giữa</b> chi bao nhiêu?</Mid>
         <div style={{ position: "absolute", left: 160, top: 360, display: "flex", gap: 22, alignItems: "flex-end" }}>
-          {vals.map((v, i) => <Person key={i} at={s(b, 3, i * 0.1)} v={v} big={i === 9} hl={f >= s(b, 3, 2) && (i === 4 || i === 5)} />)}
+          {vals.map((v, i) => <Person key={i} i={i} at={s(b, 3, i * 0.1)} v={v} big={i === 9} hl={f >= s(b, 3, 2) && (i === 4 || i === 5)} />)}
         </div>
         <Pop at={s(b, 4)} style={{ left: 0, right: 0, top: 620, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={32}>Ông sỉ 10 triệu hay 100 triệu, người giữa vẫn 150k</Tag></Pop>
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 710, textAlign: "center", font: `700 40px ${FONT}` }}>Median ở shop này ≈ <span style={{ color: C.ok }}>150k</span></Pop>

@@ -17,3 +17,20 @@ export const IllusGallery: React.FC = () => (
     <div style={{ display: "flex", gap: 20, marginTop: 20 }}><RearMirror w={520} /><Windshield w={520} /><Gauge w={420} /></div>
   </AbsoluteFill>
 );
+
+/** Bảng nhân vật (dev): 6 ngoại hình × 5 sắc mặt + vest, râu, giơ tay, đặt cạnh icon để so phong cách. */
+const LOOKS = ["bob", "short", "long", "glasses", "bun", "curly"] as const;
+const SHIRTS = ["#0EA5E9", "#F59E0B", "#10B981", C.acc, "#F43F5E", "#A8A29E"];
+const MOODS = ["neutral", "happy", "worried", "blank", "sick"] as const;
+export const PeopleGallery: React.FC = () => (
+  <AbsoluteFill style={{ background: C.bg, padding: "30px 60px" }}>
+    {[0, 1, 2].map((r) => (
+      <div key={r} style={{ display: "flex", gap: 26, marginBottom: 22 }}>
+        {LOOKS.map((l, i) => <Person key={l} size={260} look={l} shirt={SHIRTS[i]} mood={r === 0 ? "neutral" : MOODS[(i + r) % 5]} raise={r === 2 && i % 2 === 0} />)}
+      </div>
+    ))}
+    <div style={{ display: "flex", gap: 30, alignItems: "flex-end" }}>
+      <Person size={170} tie shirt="#334155" mood="happy" /><Person size={170} tie /><Person size={170} beard shirt="#0EA5E9" mood="happy" /><Baby size={170} /><Icon name="laptop" size={130} /><Icon name="doc" size={110} /><Person size={90} shirt="#0EA5E9" /><Person size={80} shirt="#10B981" mood="happy" />
+    </div>
+  </AbsoluteFill>
+);

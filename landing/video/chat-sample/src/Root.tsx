@@ -26,11 +26,12 @@ import { LongTextSql, TOTAL_TEXTSQL } from "./LongTextSql";
 import { Long7Cau, TOTAL_7CAU } from "./Long7Cau";
 import { LongBaseRate, TOTAL_BASERATE } from "./LongBaseRate";
 import { LongOutlier, TOTAL_OUTLIER } from "./LongOutlier";
-import { IllusGallery } from "./IllusGallery";
+import { IllusGallery, PeopleGallery } from "./IllusGallery";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="PeopleGallery" component={PeopleGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="LongOutlier" component={LongOutlier} durationInFrames={TOTAL_OUTLIER} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongBaseRate" component={LongBaseRate} durationInFrames={TOTAL_BASERATE} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

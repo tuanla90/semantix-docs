@@ -35,18 +35,30 @@ const Binh: React.FC<{ id: string; w: number; h: number; k: number; cho: number;
   const mat = (y: number, pha: number) => `M0 ${y} ` + Array.from({ length: 13 }, (_, i) => `L${(i + 1) * W / 13} ${y + Math.sin(i * 0.95 + f / 7 + pha) * son}`).join(" ") + ` V${h} H0 Z`;
   return <svg width={W} height={h} viewBox={`0 0 ${W} ${h}`} style={{ display: "block", overflow: "visible" }}><defs><clipPath id={id}><path d={`M0 0 H${W} V${h - 30} Q${W} ${h} ${W - 30} ${h} H30 Q0 ${h} 0 ${h - 30} Z`} /></clipPath></defs><g clipPath={`url(#${id})`}><rect width={W} height={h} fill="#F5F3FF" />{f >= at && <><path d={mat(h - (cho * p + 15 * q) * k, 1.4)} fill={VANG} /><path d={mat(h - cho * p * k, 0)} fill={C.acc} /></>}</g><path d={`M0 0 V${h - 30} Q0 ${h} 30 ${h} H${W - 30} Q${W} ${h} ${W} ${h - 30} V0`} fill="none" stroke="#A8A29E" strokeWidth={8} strokeLinecap="round" /></svg>;
 };
-/** xúc xắc 3D lăn rồi dừng */
+/** xúc xắc lăn rồi dừng: tự chiếu 6 mặt lên SVG (không dùng CSS 3D vì cạnh bo tròn bị hở và lộ mặt sau) */
+type V3 = [number, number, number];
 const XucXac: React.FC<{ at: number; size?: number; seed?: number }> = ({ at, size = 190, seed = 0 }) => {
-  const f = useCurrentFrame(), p = lerp(f, at, at + 34, 0, 1), h = nay(f, at, 15), z = size / 2;
-  const dot: Record<number, [number, number][]> = { 1: [[50, 50]], 2: [[27, 27], [73, 73]], 3: [[25, 25], [50, 50], [75, 75]], 4: [[27, 27], [73, 27], [27, 73], [73, 73]], 5: [[25, 25], [75, 25], [50, 50], [25, 75], [75, 75]], 6: [[27, 22], [27, 50], [27, 78], [73, 22], [73, 50], [73, 78]] };
-  const mat: [number, string][] = [[seed ? 2 : 5, ""], [seed ? 5 : 2, "rotateY(180deg)"], [3, "rotateY(90deg)"], [4, "rotateY(-90deg)"], [1, "rotateX(90deg)"], [6, "rotateX(-90deg)"]];
-  return <div style={{ width: size, height: size, perspective: 1100, transform: `translateY(${-h * 300}px)` }}><div style={{ width: size, height: size, position: "relative", transformStyle: "preserve-3d", transform: `rotateX(${-20 + (1 - p) * (640 + seed * 160)}deg) rotateY(${26 - seed * 52 - (1 - p) * 500}deg)` }}>{mat.map(([n, tf]) => <svg key={n} width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", left: 0, top: 0, transform: `${tf} translateZ(${z}px)`, backfaceVisibility: "hidden" }}><rect x={0.5} y={0.5} width={99} height={99} rx={13} fill={n === 1 || n === 6 ? "#EDE4FB" : "#fff"} stroke="#C4B5E8" strokeWidth={2.5} />{dot[n].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} fill={C.acc} />)}</svg>)}</div></div>;
+  const f = useCurrentFrame();
+  if (f < at) return null;
+  const p = lerp(f, at, at + 38, 0, 1), rad = Math.PI / 180, ax = (27 + (1 - p) * (560 + seed * 130)) * rad, ay = ((seed ? 38 : -34) - (1 - p) * (430 - seed * 90)) * rad;
+  const xoay = ([x, y, z]: V3): V3 => { const x1 = x * Math.cos(ay) + z * Math.sin(ay), z1 = -x * Math.sin(ay) + z * Math.cos(ay); return [x1, y * Math.cos(ax) - z1 * Math.sin(ax) * -1, z1 * Math.cos(ax) - y * Math.sin(ax)]; };
+  const nut: Record<number, [number, number][]> = { 1: [[50, 50]], 2: [[28, 28], [72, 72]], 3: [[26, 26], [50, 50], [74, 74]], 4: [[28, 28], [72, 28], [28, 72], [72, 72]], 5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]], 6: [[29, 24], [29, 50], [29, 76], [71, 24], [71, 50], [71, 76]] };
+  // [số nút, pháp tuyến, trục ngang, trục dọc]; hai mặt đối nhau cộng lại bằng 7
+  const mat: [number, V3, V3, V3][] = [[seed ? 3 : 5, [0, 0, 1], [1, 0, 0], [0, 1, 0]], [seed ? 4 : 2, [0, 0, -1], [-1, 0, 0], [0, 1, 0]], [seed ? 5 : 3, [1, 0, 0], [0, 0, -1], [0, 1, 0]], [seed ? 2 : 4, [-1, 0, 0], [0, 0, 1], [0, 1, 0]], [6, [0, -1, 0], [1, 0, 0], [0, 0, 1]], [1, [0, 1, 0], [1, 0, 0], [0, 0, -1]]];
+  const R = 50, h = nay(f, at, 14), thay = mat.map(([n, N, U, V]) => ({ n, N: xoay(N), U: xoay(U), V: xoay(V) })).filter((m) => m.N[2] > 0.001);
+  const goc = (m: typeof thay[number], a: number, c: number) => `${(m.N[0] + a * m.U[0] + c * m.V[0]) * R} ${(m.N[1] + a * m.U[1] + c * m.V[1]) * R}`;
+  return <svg width={size} height={size} viewBox="-88 -88 176 176" style={{ display: "block", overflow: "visible" }}><ellipse cx={0} cy={84} rx={62 * (1 - h * 0.4)} ry={11 * (1 - h * 0.4)} fill="#1C1917" opacity={0.16 * (1 - h * 0.7)} /><g transform={`translate(0 ${-h * 48})`}>
+    {thay.map((m) => <path key={`n${m.n}`} d={`M${goc(m, -1, -1)} L${goc(m, 1, -1)} L${goc(m, 1, 1)} L${goc(m, -1, 1)} Z`} fill="#B79BE3" stroke="#B79BE3" strokeWidth={9} strokeLinejoin="round" />)}
+    {thay.map((m) => { const sang = Math.max(0, m.N[0] * -0.25 + m.N[1] * -0.75 + m.N[2] * 0.6), k = R / 50; return <g key={m.n} transform={`matrix(${m.U[0] * k} ${m.U[1] * k} ${m.V[0] * k} ${m.V[1] * k} ${(m.N[0] - m.U[0] - m.V[0]) * R} ${(m.N[1] - m.U[1] - m.V[1]) * R})`}><rect x={0} y={0} width={100} height={100} rx={14} fill={`hsl(265 70% ${86 + sang * 14}%)`} />{nut[m.n].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} fill={C.acc} />)}</g>; })}
+  </g></svg>;
 };
 /** nét tự vẽ: k 0..1 */
 const net = (k: number) => ({ pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1 - k });
 
 /* ---------- vật ---------- */
-const Ao: React.FC<{ size?: number; c?: string; ma?: boolean }> = ({ size = 150, c = AO, ma }) => <svg width={size} height={size} viewBox="0 0 100 100" style={{ display: "block", overflow: "visible", opacity: ma ? 0.2 : 1 }}><path d="M50 14 V6 Q50 0 56 2" fill="none" stroke="#78716C" strokeWidth={3.5} strokeLinecap="round" /><path d="M36 16 L16 26 L4 66 L18 71 L26 48 V96 H74 V48 L82 71 L96 66 L84 26 L64 16 Q50 28 36 16Z" fill={c} strokeLinejoin="round" /><path d="M36 16 Q50 34 64 16 L58 12 Q50 20 42 12Z" fill="#172554" opacity={0.55} /><path d="M50 27 V96" stroke="#fff" strokeWidth={2.6} opacity={0.7} /><path d="M33 68 H43 M57 68 H67" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.6} /></svg>;
+/** ma = chỗ áo đã bán hết: khung nét đứt màu xám đậm, không chìm vào nền trắng */
+const AoMa: React.FC<{ size: number }> = ({ size }) => <svg width={size} height={size} viewBox="0 0 100 100" style={{ display: "block", overflow: "visible" }}><path d="M50 14 V6 Q50 0 56 2" fill="none" stroke="#57534E" strokeWidth={3.5} strokeLinecap="round" /><path d="M36 16 L16 26 L4 66 L18 71 L26 48 V96 H74 V48 L82 71 L96 66 L84 26 L64 16 Q50 28 36 16Z" fill="#E3DFDB" stroke="#78716C" strokeWidth={3} strokeDasharray="7 5" strokeLinejoin="round" strokeLinecap="round" /></svg>;
+const Ao: React.FC<{ size?: number; c?: string; ma?: boolean }> = ({ size = 150, c = AO, ma }) => ma ? <AoMa size={size} /> : <svg width={size} height={size} viewBox="0 0 100 100" style={{ display: "block", overflow: "visible" }}><path d="M50 14 V6 Q50 0 56 2" fill="none" stroke="#78716C" strokeWidth={3.5} strokeLinecap="round" /><path d="M36 16 L16 26 L4 66 L18 71 L26 48 V96 H74 V48 L82 71 L96 66 L84 26 L64 16 Q50 28 36 16Z" fill={c} strokeLinejoin="round" /><path d="M36 16 Q50 34 64 16 L58 12 Q50 20 42 12Z" fill="#172554" opacity={0.55} /><path d="M50 27 V96" stroke="#fff" strokeWidth={2.6} opacity={0.7} /><path d="M33 68 H43 M57 68 H67" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.6} /></svg>;
 const Quan: React.FC<{ w?: number; c?: string }> = ({ w: W = 260, c = KAKI }) => <svg width={W} height={W * 0.2} viewBox="0 0 260 52" style={{ display: "block" }}><rect x={3} y={3} width={254} height={46} rx={16} fill={c} /><path d="M20 26 H238" stroke="#8B6B38" strokeWidth={4} strokeLinecap="round" opacity={0.6} /><rect x={206} y={3} width={26} height={46} fill="#8B6B38" opacity={0.35} /></svg>;
 const Nui: React.FC<{ at: number; n?: number; k?: number }> = ({ at, n = 6, k = 1 }) => {
   const f = useCurrentFrame();
@@ -94,7 +106,7 @@ const B00: React.FC = () => {
         <div style={{ position: "absolute", left: 210, top: 620, width: 1500, height: 24, transform: `rotate(${nghieng}deg)`, transformOrigin: "50% 50%" }}><div style={{ position: "absolute", inset: 0, borderRadius: 12, background: "#78716C" }} /><div style={{ position: "absolute", left: 40, bottom: 18 }}><Ke n={0} w={520} at={t3} /></div><div style={{ position: "absolute", left: 890, bottom: 24, width: 560, height: 300 }}><Nui at={t3 + 6} n={5} k={0.78} /></div></div>
         <Pop at={w(b, 5, "thiếu")} style={{ left: 250, top: 690 }}><Tag size={60} color={DO} bg="#FEF2F2">thiếu</Tag></Pop><Pop at={w(b, 5, "thừa")} style={{ left: 1440, top: 790 }}><Tag size={60} color="#8B6B38" bg="#FEF9EC">thừa</Tag></Pop>
       </Phase>
-      <Phase from={t6}><div style={{ position: "absolute", left: 730, top: 590 }}><XucXac at={w(b, 6, "đặt")} /></div><div style={{ position: "absolute", left: 1000, top: 600 }}><XucXac at={w(b, 6, "đặt") + 5} seed={1} size={175} /></div><Pop at={t6} style={{ left: 0, right: 0, top: 170, textAlign: "center", font: `800 96px ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink3 }}>Vừa thiếu, vừa thừa</Pop><Pop at={w(b, 6, "đặt")} style={{ left: 0, right: 0, top: 310, textAlign: "center", font: `800 128px ${DISPLAY}`, letterSpacing: "-.05em" }}>đặt hàng <Acc>theo cảm giác</Acc></Pop></Phase>
+      <Phase from={t6}><div style={{ position: "absolute", left: 690, top: 540 }}><XucXac at={w(b, 6, "đặt") + 3} size={270} /></div><div style={{ position: "absolute", left: 980, top: 560 }}><XucXac at={w(b, 6, "đặt") + 9} seed={1} size={250} /></div><Pop at={t6} style={{ left: 0, right: 0, top: 170, textAlign: "center", font: `800 96px ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink3 }}>Vừa thiếu, vừa thừa</Pop><Pop at={w(b, 6, "đặt")} style={{ left: 0, right: 0, top: 310, textAlign: "center", font: `800 128px ${DISPLAY}`, letterSpacing: "-.05em" }}>đặt hàng <Acc>theo cảm giác</Acc></Pop></Phase>
     </>
   );
 };
@@ -128,10 +140,12 @@ const TON: [number, number][] = [[0, 93], [8, 45], [13, 15], [13, 105], [18, 75]
 const B02: React.FC = () => {
   const b = "02";
   const f = useCurrentFrame();
-  const t4 = s(b, 4), t7 = s(b, 7), t11 = s(b, 11), g = w(b, 5, "15"), X = (d: number) => 330 + d * 72, Y = (v: number) => 745 - v * 4.8, MOC: [number, number][] = [[t7 + 6, 0], [w(b, 8, "45"), 8], [s(b, 10) + 6, 13], [t11 - 24, 18]],
+  const t4 = s(b, 4), t7 = s(b, 7), t11 = s(b, 11), g = w(b, 5, "15"), X = (d: number) => 330 + d * 72, Y = (v: number) => 745 - v * 4.8, Fve = s(b, 10) - 6, Fxong = Fve + 54, THUNG = 5, xuong = (j: number) => Fve + 4 + j * 8, nhap = Array.from({ length: THUNG }, (_, j) => lerp(f, xuong(j) + 10, xuong(j) + 20, 0, 1)).reduce((x, y) => x + y, 0) / THUNG,
+    MOC: [number, number][] = [[t7 + 6, 0], [w(b, 8, "45"), 8], [Fve, 13], [Fxong, 13], [t11 - 4, 15.4]],
     day = MOC.reduce((v, [f1, d1], i) => { if (!i) return 0; const [f0, d0] = MOC[i - 1]; return f <= f0 ? v : d0 + (d1 - d0) * Math.min(1, (f - f0) / (f1 - f0)); }, 0), ngay = (d: number) => MOC.find((m) => m[1] === d)![0];
   const pts: [number, number][] = []; for (let i = 0; i < TON.length; i++) { const [d, v] = TON[i]; if (d <= day) pts.push([d, v]); else { const [d0, v0] = TON[i - 1]; if (d > d0) pts.push([day, v0 + (v - v0) * (day - d0) / (d - d0)]); break; } }
-  const cu = pts[pts.length - 1];
+  if (day >= 13) { const k = pts.findIndex(([d, v]) => d === 13 && v === 105); if (k >= 0) { pts[k] = [13, 15 + 90 * nhap]; if (day === 13) pts.length = k + 1; } }
+  const cu = pts[pts.length - 1], tan = lerp(f, Fxong - 4, Fxong + 12, 1, 0);
   return (
     <>
       <Phase from={0} to={t4 - 2}>
@@ -153,7 +167,8 @@ const B02: React.FC = () => {
           {day >= 8 && [0, 1, 2].map((i) => { const u = ((f + i * 14) % 42) / 42; return <circle key={i} cx={X(8)} cy={Y(45)} r={16 + u * 62} fill="none" stroke={VANG} strokeWidth={7 * (1 - u) + 1} opacity={1 - u} />; })}{day >= 8 && <circle cx={X(8)} cy={Y(45)} r={24} fill={VANG} />}{day >= 8 && <path d={`M${X(8)} 766 H${X(Math.min(13, day))}`} stroke="#B45309" strokeWidth={7} strokeLinecap="round" />}
           <text x={X(0) - 24} y={Y(45) + 14} textAnchor="end" fontFamily="Inter" fontWeight={800} fontSize={44} fill="#B45309">45</text><text x={X(0) - 24} y={Y(15) + 14} textAnchor="end" fontFamily="Inter" fontWeight={800} fontSize={44} fill="#B45309">15</text><text x={X(0) - 24} y={Y(93) + 14} textAnchor="end" fontFamily="Inter" fontWeight={700} fontSize={36} fill={C.ink3}>còn</text>
         </svg>
-        {day >= 8 && day < 13 && <div style={{ position: "absolute", left: X(day) - 125, top: 672 }}><Tai size={130} /></div>}{day >= 8 && <Pop at={ngay(8)} style={{ left: X(8) + 40, top: Y(45) - 92 }}><Tag size={42} color="#B45309" bg="#FEF3C7">đặt liền</Tag></Pop>}{day >= 13 && <Pop at={ngay(13)} style={{ left: X(13) + 150, top: Y(105) - 40 }}><Tag size={42}>hàng về</Tag></Pop>}
+        {day >= 13 && Array.from({ length: THUNG }, (_, j) => { const u = lerp(f, xuong(j), xuong(j) + 13, 0, 1), dich = Y(15) - (j + 1) * 86.4, x = X(13) - 120 + u * 128, y = 676 + (dich - 676) * u - Math.sin(u * Math.PI) * 60; return f < xuong(j) ? null : <div key={j} style={{ position: "absolute", left: x, top: y, width: 96, height: 82, borderRadius: 10, background: "#FDE68A", border: "4px solid #D97706", boxSizing: "border-box", display: "grid", placeItems: "center", opacity: tan, transform: `rotate(${Math.sin(u * Math.PI) * -14}deg)` }}><Ao size={54} /></div>; })}
+        {day >= 8 && tan > 0 && <div style={{ position: "absolute", left: X(Math.min(13, day)) - 138, top: 672, opacity: tan }}><Tai size={130} /></div>}{day >= 8 && <Pop at={ngay(8)} style={{ left: X(8) + 40, top: Y(45) - 92 }}><Tag size={42} color="#B45309" bg="#FEF3C7">đặt liền</Tag></Pop>}{day >= 13 && <Pop at={Fve + 10} style={{ left: X(13) + 150, top: Y(105) - 40 }}><Tag size={42}>hàng về, +90</Tag></Pop>}
         <div style={{ position: "absolute", left: X(1), top: Y(15) + 14, font: `700 34px ${FONT}`, color: "#B45309" }}>phòng hờ</div>{day >= 13 && <Pop at={ngay(13)} style={{ left: X(8), width: 360, top: 776, textAlign: "center", font: `700 38px ${FONT}`, color: "#B45309" }}>5 ngày chờ</Pop>}<Note left={330} top={775}>số áo còn trong kho theo ngày · số minh hoạ</Note>
       </Phase>
       <Phase from={t11}>

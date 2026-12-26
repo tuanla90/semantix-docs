@@ -5,11 +5,11 @@ import { lerp } from "./ScenesV3";
 import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
-} from "./longkit";
+  muot } from "./longkit";
 import { Person } from "./illus";
 import TJ from "../../videos/chon-dung-bieu-do/timings.json";
 import BJ from "../../videos/chon-dung-bieu-do/beats.json";
-import { ti, Moc, Khi } from "./mem";
+import { ti, Moc, Khi, pha } from "./mem";
 
 /* BẢN DÀI "Chọn đúng biểu đồ" (slug chon-dung-bieu-do). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Sáu kênh 26/23/18/14/11/8 = 100% (minh hoạ). Nguồn docs beat 04b trong content.py. */
@@ -18,9 +18,9 @@ const { TM, BEATS, s, w } = loadSlug(TJ, BJ, "chon-dung-bieu-do");
 
 const CH: [string, number, string][] = [["Shopee", 26, "#7C3AED"], ["TikTok", 23, SKY], ["Cửa hàng", 18, EMERALD], ["Website", 14, AMBER], ["Zalo", 11, ROSE], ["Khác", 8, "#94A3B8"]];
 /** bánh tròn vẽ dần theo k */
-const Pie: React.FC<{ d: [string, number, string][]; size?: number; k?: number; dim?: number; lab?: boolean }> = ({ d, size = 480, k = 1, dim, lab }) => {
+const Pie: React.FC<{ d: [string, number, string][]; size?: number; k?: number; dim?: number; mo?: number; lab?: boolean }> = ({ d, size = 480, k = 1, dim, mo = 1, lab }) => {
   let a = -Math.PI / 2; const tot = d.reduce((x, y) => x + y[1], 0);
-  return <svg width={size} height={size} viewBox="-110 -110 220 220" style={{ display: "block", overflow: "visible" }}>{d.map(([t, v, c], i) => { const da = v / tot * Math.PI * 2 * k, a1 = a, a2 = a + da; a = a2; const L = da > Math.PI ? 1 : 0, m = (a1 + a2) / 2; if (da < 0.001) return null; return <g key={t} opacity={dim !== undefined && i >= dim ? 0.18 : 1}><path d={`M0 0 L${100 * Math.cos(a1)} ${100 * Math.sin(a1)} A100 100 0 ${L} 1 ${100 * Math.cos(a2)} ${100 * Math.sin(a2)} Z`} fill={c} stroke="#fff" strokeWidth={2} />{lab && <text x={62 * Math.cos(m)} y={62 * Math.sin(m) + 5} textAnchor="middle" style={{ font: `800 15px ${DISPLAY}` }} fill="#fff">{v}%</text>}</g>; })}</svg>;
+  return <svg width={size} height={size} viewBox="-110 -110 220 220" style={{ display: "block", overflow: "visible" }}>{d.map(([t, v, c], i) => { const da = v / tot * Math.PI * 2 * k, a1 = a, a2 = a + da; a = a2; const L = da > Math.PI ? 1 : 0, m = (a1 + a2) / 2; if (da < 0.001) return null; return <g key={t} opacity={dim !== undefined && i >= dim ? 1 - 0.82 * mo : 1}><path d={`M0 0 L${100 * Math.cos(a1)} ${100 * Math.sin(a1)} A100 100 0 ${L} 1 ${100 * Math.cos(a2)} ${100 * Math.sin(a2)} Z`} fill={c} stroke="#fff" strokeWidth={2} />{lab && <text x={62 * Math.cos(m)} y={62 * Math.sin(m) + 5} textAnchor="middle" style={{ font: `800 15px ${DISPLAY}` }} fill="#fff">{v}%</text>}</g>; })}</svg>;
 };
 const Q: React.FC<{ at: number; n: number; children: React.ReactNode; a?: React.ReactNode }> = ({ at, n, children, a }) => <Pop at={at} style={{ left: 0, right: 0, top: 100, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}><span style={{ width: 68, height: 68, borderRadius: 40, background: C.acc, color: "#fff", display: "grid", placeItems: "center", font: `800 38px ${DISPLAY}` }}>{n}</span><span style={{ font: `700 48px ${FONT}` }}>{children}</span>{a}</Pop>;
 const M12 = [3.1, 2.9, 3.3, 3.4, 3.7, 3.6, 3.9, 4.2, 4.1, 4.5, 4.8, 5.4];
@@ -34,7 +34,7 @@ const B00: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t6 - 2}>
-        <Pop at={0} style={{ left: 260, top: 180 }}><Pie d={CH} size={540} k={lerp(f, s(b, 1), s(b, 1) + 26, 0.02, 1)} dim={f >= t4 ? 2 : undefined} /></Pop>
+        <Pop at={0} style={{ left: 260, top: 180 }}><Pie d={CH} size={540} k={lerp(f, s(b, 1), s(b, 1) + 26, 0.02, 1)} dim={2} mo={ti(f, t4)} /></Pop>
         <Phase from={0} to={s(b, 2) - 2}><Pop at={2} style={{ left: 960, top: 210 }}>{CH.map(([t, , c], i) => <Pop key={t} at={4 + i * 3} style={{ position: "relative", display: "flex", alignItems: "center", gap: 22, height: 82, font: `700 42px ${FONT}` }}><span style={{ width: 38, height: 38, borderRadius: 10, background: c }} />{t}</Pop>)}</Pop></Phase>
         <Phase from={s(b, 2)} to={t4 - 2}><Pop at={s(b, 2)} style={{ left: 1130, top: 380 }}><Person size={400} shirt="#334155" look="short" tie mood="happy" /></Pop><Pop at={s(b, 2)} style={{ left: 930, top: 170, width: 800, background: "#fff", border: `2px solid ${C.line}`, borderRadius: 28, padding: "26px 36px", boxSizing: "border-box", font: `700 44px/1.35 ${FONT}` }}>“Hai kênh đầu ngang nhau ha.{f >= s(b, 3) && <Acc> Chia đôi ngân sách đi.</Acc>}”</Pop></Phase>
         <Phase from={t4}>{([["Shopee", "26%", "#7C3AED", w(b, 4, "26%")], ["TikTok", "23%", SKY, w(b, 5, "23%")]] as [string, string, string, number][]).map(([t, v, c, at], i) => <Pop key={t} at={at} style={{ left: 960, top: 220 + i * 230 }}><div style={{ font: `700 42px ${FONT}` }}>{t}</div><div style={{ font: `800 150px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: c }}>{v}</div></Pop>)}</Phase>
@@ -57,7 +57,7 @@ const B01: React.FC = () => {
     <>
       <Phase from={0} to={t5 - 2}>
         <Mid at={0} top={110} size={48}><Swap at={0} base={<>Mắt so <Acc c={C.bad}>góc</Acc>: dở</>} steps={[[s(b, 3), <>Mắt so <Acc>chiều cao</Acc>: giỏi</>]]} /></Mid>
-        <Pop at={0} style={{ left: 260, top: 230 }}><Pie d={CH} size={500} dim={f >= s(b, 1) ? 2 : undefined} /></Pop>
+        <Pop at={0} style={{ left: 260, top: 230 }}><Pie d={CH} size={500} dim={2} mo={ti(f, s(b, 1))} /></Pop>
         <Pop at={s(b, 2)} style={{ left: 390, top: 750 }}><Tag color={C.bad} bg="#FEF2F2" size={38}>miếng nào to hơn?</Tag></Pop>
         <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}><Moc tu={s(b, 3)}><line x1={1040} x2={1640} y1={730} y2={730} stroke="#A8A29E" strokeWidth={5} /></Moc>{CH.slice(0, 2).map(([t, v, c], i) => { const h = v * 18 * lerp(f, s(b, 4) + i * 6, s(b, 4) + 18 + i * 6, 0, 1); return <rect key={t} x={1100 + i * 260} y={727 - h} width={200} height={h} rx={16} fill={c} />; })}{f >= s(b, 4, 1.8) && <><path d="M1300 259 H1600" stroke={C.bad} strokeWidth={5} strokeDasharray="12 10" /><path d="M1590 262 V310 M1574 296 L1590 312 L1606 296 M1574 276 L1590 260 L1606 276" stroke={C.bad} strokeWidth={6} fill="none" strokeLinecap="round" /></>}</svg>
         <Pop at={s(b, 4, 1.8)} style={{ left: 1620, top: 258 }}><Tag color="#fff" bg={C.bad} size={32}>thấy liền</Tag></Pop>
@@ -170,21 +170,22 @@ const B04b: React.FC = () => {
   const b = "04b";
   const f = useCurrentFrame();
   const t3 = s(b, 3), t5 = s(b, 5), t6 = s(b, 6);
-  const Bars: React.FC<{ at: number; hor?: number }> = ({ at, hor = 0 }) => <svg width={1160} height={430} style={{ marginTop: 20 }}>{CH.map(([t, v, c], i) => { const k = lerp(f, at + i * 3, at + 14 + i * 3, 0, 1); return hor > 0.5 ? <g key={t}><text x={190} y={52 + i * 70} textAnchor="end" style={{ font: `700 30px ${FONT}` }}>{t}</text><rect x={210} y={18 + i * 70} width={v * 32} height={50} rx={10} fill={c} /><text x={226 + v * 32} y={54 + i * 70} style={{ font: `800 32px ${DISPLAY}` }}>{v}%</text></g> : <g key={t}><rect x={60 + i * 180} y={370 - v * 12 * k} width={130} height={v * 12 * k} rx={12} fill={c} /><text x={125 + i * 180} y={356 - v * 12 * k} textAnchor="middle" style={{ font: `800 32px ${DISPLAY}` }} opacity={k}>{v}%</text><text x={125 + i * 180} y={410} textAnchor="middle" style={{ font: `600 28px ${FONT}` }} fill={C.ink2}>{t}</text></g>; })}</svg>;
-  const turn = f >= t5 + 34 ? 1 : 0;
+  // cột đứng xoay thành cột ngang: từng cột chạy thẳng tới chỗ mới, không đổi phụt
+  const Bars: React.FC<{ at: number; hor?: number }> = ({ at, hor = 0 }) => { const u = (a: number, z: number) => a + (z - a) * hor; return <svg width={1160} height={430} style={{ marginTop: 20 }}>{CH.map(([t, v, c], i) => { const k = lerp(f, at + i * 3, at + 14 + i * 3, 0, 1), an = 1 - Math.sin(hor * Math.PI); return <g key={t}><rect x={u(60 + i * 180, 210)} y={u(370 - v * 12 * k, 18 + i * 70)} width={u(130, v * 32)} height={u(v * 12 * k, 50)} rx={12} fill={c} /><text x={hor > 0.5 ? 226 + v * 32 : 125 + i * 180} y={hor > 0.5 ? 54 + i * 70 : 356 - v * 12 * k} textAnchor={hor > 0.5 ? "start" : "middle"} style={{ font: `800 32px ${DISPLAY}` }} opacity={k * an}>{v}%</text><text x={hor > 0.5 ? 190 : 125 + i * 180} y={hor > 0.5 ? 52 + i * 70 : 410} textAnchor={hor > 0.5 ? "end" : "middle"} style={{ font: `${hor > 0.5 ? 700 : 600} ${hor > 0.5 ? 30 : 28}px ${FONT}` }} fill={hor > 0.5 ? C.ink : C.ink2} opacity={k * an}>{t}</text></g>; })}</svg>; };
+  const turn = muot(f, t5 + 30, t5 + 52, 0, 1);
   return (
     <>
       <Phase from={0} to={t6 - 2}>
-        <Pop at={0} style={{ left: 330, top: 110, width: 1260 }}><AppWindow title="Chat" style={{ position: "relative" }}><div style={{ padding: 40, height: 660, boxSizing: "border-box" }}>
-          {f < t3 && <><Pop at={s(b, 1)} style={{ position: "relative", display: "flex", justifyContent: "flex-end" }}><UserBubble>Doanh thu từng kênh tháng này</UserBubble></Pop>{f >= s(b, 2) - 6 && <Bars at={s(b, 2) - 6} />}</>}
-          {f >= t3 && f < t5 && <Pop at={t3} style={{ position: "relative", display: "flex", justifyContent: "flex-end" }}><UserBubble>Doanh thu 12 tháng qua</UserBubble></Pop>}
-          {f >= t5 && <><Pop at={t5} style={{ position: "relative", display: "flex", gap: 18 }}>{["Bar", "Bar ngang", "Line", "Table"].map((t, i) => <span key={t} style={{ padding: "14px 28px", borderRadius: 16, font: `700 30px ${FONT}`, background: i === turn ? C.acc : C.bg2, color: i === turn ? "#fff" : C.ink2 }}>{t}</span>)}</Pop><Bars at={t5 - 60} hor={turn} /></>}
+        <Pop at={0} style={{ left: 330, top: 110, width: 1260 }}><AppWindow title="Chat" style={{ position: "relative" }}><div style={{ position: "relative", height: 660 }}>
+          <Khi den={t3 - 1} style={{ padding: 40 }}><Pop at={s(b, 1)} style={{ position: "relative", display: "flex", justifyContent: "flex-end" }}><UserBubble>Doanh thu từng kênh tháng này</UserBubble></Pop><Bars at={s(b, 2) - 6} /></Khi>
+          <Khi tu={t3} den={t5 - 1} style={{ padding: 40 }}><Pop at={t3} style={{ position: "relative", display: "flex", justifyContent: "flex-end" }}><UserBubble>Doanh thu 12 tháng qua</UserBubble></Pop></Khi>
+          <Khi tu={t5} style={{ padding: 40 }}><Pop at={t5} style={{ position: "relative", display: "flex", gap: 18 }}>{["Bar", "Bar ngang", "Line", "Table"].map((t, i) => <span key={t} style={{ padding: "14px 28px", borderRadius: 16, font: `700 30px ${FONT}`, background: i < 2 ? pha(i ? turn : 1 - turn, 0, C.bg2, C.acc, 1) : C.bg2, color: i < 2 ? pha(i ? turn : 1 - turn, 0, C.ink2, "#fff", 1) : C.ink2 }}>{t}</span>)}</Pop><Bars at={t5} hor={turn} /></Khi>
         </div></AppWindow></Pop>
         <Phase from={s(b, 4) - 6} to={t5 - 1}><Line12 at={s(b, 4) - 6} x={430} y={330} W={1060} H={360} /></Phase>
         <Phase from={s(b, 2)} to={t3 - 2}><Pop at={s(b, 2)} style={{ left: 370, top: 205 }}><Tag size={36}>nó chọn cột</Tag></Pop></Phase><Phase from={s(b, 4)} to={t5 - 2}><Pop at={s(b, 4)} style={{ left: 370, top: 205 }}><Tag size={36}>nó chọn đường</Tag></Pop></Phase>
         <Note left={330} top={840}>màn hình & số minh hoạ</Note>
       </Phase>
-      <Phase from={t6}><Pop at={t6} style={{ left: 420, top: 260 }}><Person size={420} shirt={SKY} look="bob" mood="happy" /></Pop><Pop at={t6 + 6} style={{ left: 930, top: 310, width: 800, font: `800 74px/1.3 ${DISPLAY}`, letterSpacing: "-.03em" }}>Máy chọn hình,{f >= s(b, 7) && <><br /><Acc>bạn chọn câu hỏi</Acc></>}</Pop></Phase>
+      <Phase from={t6}><Pop at={t6} style={{ left: 420, top: 260 }}><Person size={420} shirt={SKY} look="bob" mood="happy" /></Pop><Pop at={t6 + 6} style={{ left: 930, top: 310, width: 800, font: `800 74px/1.3 ${DISPLAY}`, letterSpacing: "-.03em" }}>Máy chọn hình,<br /><Moc tu={s(b, 7)}><span><Acc>bạn chọn câu hỏi</Acc></span></Moc></Pop></Phase>
     </>
   );
 };

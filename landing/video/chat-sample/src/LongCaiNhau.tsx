@@ -5,12 +5,12 @@ import { lerp } from "./ScenesV3";
 import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note, Strike,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
-} from "./longkit";
+  muot } from "./longkit";
 import { Person } from "./illus";
 import { May, Noi } from "./LongMoHinh";
 import TJ from "../../videos/dual-agent-debate/timings.json";
 import BJ from "../../videos/dual-agent-debate/beats.json";
-import { ti, Khi } from "./mem";
+import { ti, Khi, pha } from "./mem";
 
 /* BẢN DÀI "Hai AI cãi nhau: ai cãi lại con số này chưa?" (slug dual-agent-debate). Kịch bản mới viết từ blog, CHƯA thu voice:
    timings ước lượng. Số minh hoạ (triệu): quý trước 360 + 380 + 360 = 1.100; quý này 390 + 410 = 800.
@@ -115,8 +115,8 @@ const B02: React.FC = () => {
       </Phase>
       <Phase from={t6} to={t9 - 2}>
         <Mid at={t6} top={110} size={54}>2. Lọc có <Acc>đúng</Acc> không?</Mid>
-        <div style={{ position: "absolute", left: 230, top: 250, display: "grid", gridTemplateColumns: "repeat(8,1fr)", gap: 20, width: 840 }}>{Array.from({ length: 32 }, (_, i) => { const dead = i >= 23, shown = f >= s(b, 7) + i * 0.7; return <div key={i} style={{ height: 116, borderRadius: 22, background: dead && off > 0.4 ? "#F5F5F4" : C.accSoft, border: dead && off > 0.4 ? "3px dashed #D6D3D1" : undefined, boxSizing: "border-box", display: "grid", placeItems: "center", opacity: shown ? 1 : 0 }}><svg width={64} height={72} viewBox="0 0 64 72"><circle cx={32} cy={20} r={16} fill={dead && off > 0.4 ? "#D6D3D1" : B1} /><path d="M4 70 Q4 42 32 42 Q60 42 60 70Z" fill={dead && off > 0.4 ? "#D6D3D1" : B1} /></svg></div>; })}</div>
-        <Pop at={w(b, 7, "3.200")} style={{ left: 1200, top: 250, font: `800 130px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: off > 0.4 ? C.ink3 : C.ink }}>3.200</Pop>
+        <div style={{ position: "absolute", left: 230, top: 250, display: "grid", gridTemplateColumns: "repeat(8,1fr)", gap: 20, width: 840 }}>{Array.from({ length: 32 }, (_, i) => { const dead = i >= 23, x = dead ? muot(off, (i - 23) * 0.06, (i - 23) * 0.06 + 0.45, 0, 1) : 0; return <div key={i} style={{ height: 116, borderRadius: 22, background: pha(x, 0, C.accSoft, "#F5F5F4", 1), border: `3px dashed ${pha(x, 0, C.accSoft, "#D6D3D1", 1)}`, boxSizing: "border-box", display: "grid", placeItems: "center", opacity: muot(f, s(b, 7) + i * 0.7 - 1, s(b, 7) + i * 0.7 + 6, 0, 1) }}><svg width={64} height={72} viewBox="0 0 64 72"><circle cx={32} cy={20} r={16} fill={pha(x, 0, B1, "#D6D3D1", 1)} /><path d="M4 70 Q4 42 32 42 Q60 42 60 70Z" fill={pha(x, 0, B1, "#D6D3D1", 1)} /></svg></div>; })}</div>
+        <Pop at={w(b, 7, "3.200")} style={{ left: 1200, top: 250, font: `800 130px/1 ${DISPLAY}`, letterSpacing: "-.05em", color: pha(off, 0, C.ink, C.ink3, 0.6) }}>3.200</Pop>
         <Pop at={w(b, 8, "chín")} style={{ left: 1200, top: 410, font: `700 46px/1.3 ${FONT}`, color: C.bad }}>− 900 chỉ còn tài khoản</Pop>
         <Pop at={w(b, 8, "không")} style={{ left: 1200, top: 510, font: `800 190px/1 ${DISPLAY}`, letterSpacing: "-.05em" }}><Acc>2.300</Acc></Pop>
         <Note left={230} top={815}>mỗi hình 100 khách · số minh hoạ</Note>

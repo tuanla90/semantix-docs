@@ -177,7 +177,7 @@ const THANG = [["tháng", "tháng này", 5, 6, "1/6 – 30/6"], ["quý", "quý v
 const B02: React.FC = () => {
   const b = "02", f = useCurrentFrame();
   const n0 = w(b, 0, "ném"), bay = muot(f, n0 - 4, n0 + 16, 0, 1), doi = Math.max(0, f - n0 - 16) / 24, qua = muot(f, s(b, 1) + 16, s(b, 2) - 8, 0, 1);
-  const WX = [250, 575, 1000, 1390], WC = [C.acc, SKY, AMBER, ROSE], CAU = ["Doanh thu", "theo sản phẩm", "đơn đã giao", "tháng này"], NHAN = ["đo gì", "chia theo gì", "lọc gì", "khoảng nào"], KEY = ["đo", "chia", "lọc", "khoảng"];
+  const WX = [250, 575, 1026, 1390], WC = [C.acc, SKY, AMBER, ROSE], CAU = ["Doanh thu", "theo sản phẩm", "đơn đã giao", "tháng này"], NHAN = ["đo gì", "chia theo gì", "lọc gì", "khoảng nào"], KEY = ["đo", "chia", "lọc", "khoảng"];
   const mth = THANG.map((x) => w(b, 3, x[0])), it = f < mth[1] ? 0 : f < mth[2] ? 1 : 2, tw = 134;
   const L = it === 0 ? THANG[0][2] : it === 1 ? muot(f, mth[1], mth[1] + 14, 5, 0) : 0, R = it === 0 ? 6 : it === 1 ? muot(f, mth[1], mth[1] + 14, 6, 3) : muot(f, mth[2], mth[2] + 14, 3, 5.5);
   const rut = w(b, 5, "rút"), CHON = [43, 48, 53], TENB = ["đơn hàng", "sản phẩm", "ngày bán"];

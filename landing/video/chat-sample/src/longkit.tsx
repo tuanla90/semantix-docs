@@ -5,6 +5,7 @@ import { lerp } from "./ScenesV3";
 import { BRAND } from "./brand";
 import { Person } from "./illus";
 import FIT from "./fit.json";
+import TAN from "./tan.json";
 
 /* Bộ khung dùng chung cho mọi BẢN DÀI dựng theo voice thật (timings.json + beats.json của slug).
    Style: kiến thức trước (dấu kênh), sản phẩm một beat; nhịp hai pha; camera chỉ zoom chậm, không trôi ngang. */
@@ -319,17 +320,26 @@ export const OutroCard: React.FC<{ at: number }> = ({ at }) => (
 /** ráp video: mỗi beat một Sequence, phụ đề theo voice, audio khi có */
 export type SceneMap = Record<string, { S: React.FC; brand?: (f: number) => "lab" | "semanio"; tag?: string }>;
 const Do = React.createContext("");
+/* Tan cảnh: src/tan.json (sinh bằng tools/tan.py) ghi các khung mà hình đổi phụt (tô màu, làm mờ cả loạt ô, thay bảng).
+   Từ khung ấy, cảnh cũ đứng yên và cảnh mới tan vào nhau trong TAN_D nhịp. Khoá: composition → beat → khung trong beat (nhịp 30). */
+const TANS = TAN as Record<string, Record<string, number[]>>, TAN_D = 9;
+const TanCanh: React.FC<{ moc: number[]; children: React.ReactNode }> = ({ moc, children }) => {
+  const f = useCurrentFrame(), at = [...moc].reverse().find((n) => f > n - 1 && f < n - 1 + TAN_D);
+  const p = at === undefined ? 1 : muot(f, at - 1, at - 1 + TAN_D, 0, 1);
+  // cộng sáng (plus-lighter) trong nhóm riêng: phần giống nhau giữa hai cảnh giữ nguyên độ đậm, chỉ phần khác nhau mới tan
+  return <AbsoluteFill style={at === undefined ? undefined : { isolation: "isolate" }}><AbsoluteFill style={{ opacity: p }}>{children}</AbsoluteFill>{at !== undefined && <AbsoluteFill style={{ opacity: 1 - p, mixBlendMode: "plus-lighter" }}><Freeze frame={at - 1}>{children}</Freeze></AbsoluteFill>}</AbsoluteFill>;
+};
 export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCENES: SceneMap, fix: Record<string, string> = {}) => {
   const allFix = { ...BASE_FIX, ...fix };
   const BeatFrame: React.FC<{ id: string; dur: number; first: boolean; last: boolean }> = ({ id, dur, first, last }) => {
     const f = useCurrentFrame();
     const sc = SCENES[id];
-    const fit = FITS[useVideoConfig().id]?.[id] ?? {}, dodac = React.useContext(Do);
+    const comp = useVideoConfig().id, fit = FITS[comp]?.[id] ?? {}, tan = TANS[comp]?.[id] ?? [], dodac = React.useContext(Do);
     if (dodac) return <Canh.Provider value={{ fit: {}, id, do: dodac }}><AbsoluteFill style={{ background: "#0f0", fontFamily: FONT, color: C.ink, overflow: "hidden" }}><Drift><sc.S /></Drift></AbsoluteFill></Canh.Provider>;
     return (
       <Iris dur={dur} first={first} last={last}>
         <Backdrop brand={sc.brand ? sc.brand(f) : "lab"} tag={sc.tag}>
-          <Drift dur={dur}><Canh.Provider value={{ fit, id, do: "", x: fit.b }}><AbsoluteFill style={vua(fit.b)}><sc.S /></AbsoluteFill></Canh.Provider></Drift>
+          <Drift dur={dur}><Canh.Provider value={{ fit, id, do: "", x: fit.b }}><AbsoluteFill style={vua(fit.b)}><TanCanh moc={tan}><sc.S /></TanCanh></AbsoluteFill></Canh.Provider></Drift>
           <Subtitle sents={TM[id]} fix={allFix} />
         </Backdrop>
       </Iris>

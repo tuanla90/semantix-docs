@@ -2,11 +2,12 @@
 // sau khi duyệt sẽ chuyển vào engine blog2video (kit.tsx) và đọc timing từ voice.
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { BRAND } from "./brand";
 
 export const C = {
   bg: "#FAFAF9", bg2: "#F4F3F1", card: "#FFFFFF", line: "#E7E5E4",
   ink: "#0C0A09", ink2: "#57534E", ink3: "#A8A29E",
-  acc: "#783ABF", accSoft: "#F1EAFB", accInk: "#5B2A94",
+  acc: BRAND.color.acc, accSoft: BRAND.color.accSoft, accInk: BRAND.color.accInk,
   ok: "#059669", bad: "#DC2626",
 };
 export const FONT = "Inter, 'DejaVu Sans', sans-serif";
@@ -62,12 +63,12 @@ export const LogoMark: React.FC<{ size?: number }> = ({ size = 30 }) => (
 /** dấu kênh Tuấn LA Lab: dùng ở phần kiến thức, không gắn sản phẩm */
 export const LabMark: React.FC<{ size?: number }> = ({ size = 26 }) => (
   <div style={{ position: "absolute", left: 64, top: 52, font: `700 ${size}px ${FONT}`, display: "flex", gap: 10, alignItems: "center", color: C.ink }}>
-    <span>Tuấn <span style={{ color: C.acc }}>LA</span> Lab</span>
+    <span>{BRAND.channel.pre}<span style={{ color: C.acc }}>{BRAND.channel.accent}</span>{BRAND.channel.post}</span>
   </div>
 );
 const Wordmark = () => (
   <div style={{ position: "absolute", left: 64, top: 52, font: `700 26px ${FONT}`, display: "flex", gap: 12, alignItems: "center" }}>
-    <LogoMark />Semanio
+    <LogoMark />{BRAND.product}
   </div>
 );
 

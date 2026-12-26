@@ -1,7 +1,12 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { C, FONT, DISPLAY, Backdrop, Card, Chip, LogoMark, Motion, useSpring, fadeUp, UserBubble, Assistant, useTyped } from "./kit";
-import { lerp, ZoomCut, Word } from "./ScenesV3";
+import { useCurrentFrame } from "remotion";
+import { C, FONT, DISPLAY, Card, Chip, LogoMark, useSpring, fadeUp, UserBubble, Assistant, useTyped } from "./kit";
+import { lerp, Word } from "./ScenesV3";
+import { BRAND } from "./brand";
+import {
+  SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Title, Acc, Tag, Center, Num, Badge, Strike, Arrow,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est,
+} from "./longkit";
 import TJ from "../../videos/mot-nguon-su-that/timings.json";
 import BJ from "../../videos/mot-nguon-su-that/beats.json";
 import EST05b from "./est/mot-nguon-su-that-05b.json";
@@ -12,118 +17,8 @@ import EST05b from "./est/mot-nguon-su-that-05b.json";
    - Nhịp hai pha: bung ~300ms rồi giữ trong lúc voice giải thích; camera trôi 15px.
    - Không có file audio trong repo: render mặc định là bản câm có phụ đề. Có audio thì --props='{"audio":true}' (xem README).
    Con số theo đúng lời thoại (4,2 / 3,8 / 4,5 tỷ); số mới thêm (3,9 · 4,1 tỷ) là minh hoạ. */
-
-type Wd = { w: string; s: number; e: number };
-type Sent = { text: string; start: number; end: number; words: Wd[] };
-/* beat 05b (giới thiệu Semanio) chưa thu voice: dùng timings ước lượng (tools/estimate_timings.py) cho tới khi
-   timings.json/beats.json có 05b thật thì tự chuyển sang số thật. */
-const TM = { ...(TJ as unknown as Record<string, Sent[]>) };
-type BeatInfo = { id: string; audio: string; durationInFrames: number; real?: boolean };
-const BEATS: BeatInfo[] = (BJ as BeatInfo[]).map((x) => ({ ...x, real: true }));
-if (!TM["05b"]) TM["05b"] = EST05b.sentences as Sent[];
-if (!BEATS.find((x) => x.id === "05b")) {
-  BEATS.splice(BEATS.findIndex((x) => x.id === "05") + 1, 0, { id: "05b", audio: "audio/mot-nguon-su-that/beat-05b.mp3", durationInFrames: EST05b.durationInFrames, real: false });
-}
-const FPS = 30;
-/** frame bắt đầu câu i của beat b (+ lệch off giây) */
-const s = (b: string, i: number, off = 0) => Math.round((TM[b][i].start + off) * FPS);
-/** frame lúc voice bắt đầu đọc từ `word` (lần đầu) trong câu i */
-const w = (b: string, i: number, word: string) => {
-  const ws = TM[b][i].words;
-  const k = ws.findIndex((x) => x.w.toLowerCase().replace(/[.,:?!]/g, "").startsWith(word.toLowerCase()));
-  return Math.round((k >= 0 ? ws[k].s : TM[b][i].start) * FPS);
-};
-
-const SKY = "#0EA5E9", EMERALD = "#10B981", AMBER = "#F59E0B", ROSE = "#F43F5E", SLATE = "#64748B";
-/** camera: chỉ zoom vào rất chậm một chiều (1 → 1,02 suốt beat). Không trôi ngang: bản trước trôi qua lại 15px làm chữ "lắc". */
-const Drift: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
-  const f = useCurrentFrame();
-  const sc = 1 + 0.02 * Math.min(1, f / dur);
-  return <AbsoluteFill style={{ transform: `scale(${sc})` }}>{children}</AbsoluteFill>;
-};
-
-/* ---------- khung chung ---------- */
-/** một pha: bung vào ở from, mờ ra ở to */
-const Phase: React.FC<{ from: number; to?: number; children: React.ReactNode }> = ({ from, to, children }) => {
-  const f = useCurrentFrame();
-  const p = useSpring(from);
-  const out = to === undefined ? 0 : lerp(f, to - 8, to, 0, 1);
-  if (f < from - 1 || (to !== undefined && f > to)) return null;
-  return <AbsoluteFill style={{ opacity: Math.min(1, p * 1.6) * (1 - out), transform: `translateY(${(1 - Math.min(1, p)) * 16 - out * 12}px)` }}>{children}</AbsoluteFill>;
-};
-const Pop: React.FC<{ at: number; style?: React.CSSProperties; children: React.ReactNode; dist?: number }> = ({ at, style, children, dist = 18 }) => {
-  const p = useSpring(at);
-  return <div style={{ position: "absolute", ...style, opacity: Math.min(1, p * 1.6), transform: `${style?.transform ?? ""} translateY(${(1 - Math.min(1, p)) * dist}px) scale(${0.96 + 0.04 * Math.min(1, p)})` }}>{children}</div>;
-};
-const Title: React.FC<{ at?: number; top?: number; size?: number; children: React.ReactNode }> = ({ at = 0, top = 150, size = 64, children }) => (
-  <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `700 ${size}px/1.15 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}>{children}</Pop>
-);
-const Acc: React.FC<{ children: React.ReactNode; c?: string }> = ({ children, c = C.acc }) => <span style={{ color: c }}>{children}</span>;
-const Tag: React.FC<{ color?: string; bg?: string; children: React.ReactNode; size?: number }> = ({ color = C.accInk, bg = C.accSoft, children, size = 28 }) => (
-  <span style={{ display: "inline-block", font: `600 ${size}px ${FONT}`, color, background: bg, borderRadius: 999, padding: "10px 24px", whiteSpace: "nowrap" }}>{children}</span>
-);
-const Center: React.FC<{ top: number; children: React.ReactNode }> = ({ top, children }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center", gap: 24 }}>{children}</div>
-);
-
-/** phụ đề theo từng từ của voice: từ đã đọc đậm, từ sắp đọc nhạt */
-const Subtitle: React.FC<{ b: string }> = ({ b }) => {
-  const f = useCurrentFrame();
-  const t = f / FPS;
-  const cur = TM[b].find((x, i) => t >= x.start - 0.05 && (t < x.end + 0.25 || (TM[b][i + 1] === undefined && t < x.end + 0.8)));
-  if (!cur) return null;
-  return (
-    <div style={{ position: "absolute", left: 260, right: 260, bottom: 46, textAlign: "center", font: `500 30px/1.4 ${FONT}`, textWrap: "balance" as never }}>
-      <span style={{ background: "rgba(255,255,255,.88)", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone", padding: "4px 14px", borderRadius: 10 }}>
-        {cur.words.map((w, i) => <span key={i} style={{ color: t >= w.s ? C.ink : C.ink3 }}>{w.w}{" "}</span>)}
-      </span>
-    </div>
-  );
-};
-
-/** thẻ số đếm lên */
-const Num: React.FC<{ at: number; team: string; color: string; v: number; note?: string; style?: React.CSSProperties; big?: number }> = ({ at, team, color, v, note, style, big = 84 }) => {
-  const f = useCurrentFrame();
-  const p = useSpring(at);
-  const val = lerp(f, at + 2, at + 20, 0, v);
-  return (
-    <Card style={{ position: "absolute", padding: "34px 40px", opacity: Math.min(1, p * 1.6), transform: `translateY(${(1 - Math.min(1, p)) * 80}px)`, boxShadow: "0 12px 40px -12px rgba(12,10,9,.18)", ...style }}>
-      <div style={{ marginBottom: 20 }}><Chip color={color}>{team}</Chip></div>
-      <div style={{ font: `800 ${big}px ${FONT}`, letterSpacing: "-.03em", fontVariantNumeric: "tabular-nums" }}>{val.toFixed(1).replace(".", ",")} tỷ</div>
-      {note && <div style={{ font: `400 24px ${FONT}`, color: C.ink3, marginTop: 12 }}>{note}</div>}
-    </Card>
-  );
-};
-const Badge: React.FC<{ at: number; ok?: boolean; children: React.ReactNode; style?: React.CSSProperties }> = ({ at, ok, children, style }) => {
-  const f = useCurrentFrame();
-  const p = useSpring(at);
-  const wob = ok ? 0 : Math.sin((f - at) / 2.2) * 4 * Math.max(0, 1 - (f - at) / 30);
-  return (
-    <div style={{ position: "absolute", ...style, opacity: Math.min(1, p * 2), transform: `scale(${0.7 + 0.3 * Math.min(1, p)}) rotate(${wob}deg)` }}>
-      <span style={{ font: `700 26px ${FONT}`, color: ok ? C.ok : C.bad, background: ok ? "#ECFDF5" : "#FEF2F2", border: `1.5px solid ${ok ? "#A7F3D0" : "#FECACA"}`, borderRadius: 14, padding: "8px 16px", whiteSpace: "nowrap" }}>{children}</span>
-    </div>
-  );
-};
-const Strike: React.FC<{ at: number; children: React.ReactNode; color?: string }> = ({ at, children, color = C.bad }) => {
-  const f = useCurrentFrame();
-  const k = lerp(f, at, at + 8, 0, 1);
-  return (
-    <span style={{ position: "relative", display: "inline-block", opacity: 1 - 0.45 * k }}>
-      {children}
-      <span style={{ position: "absolute", left: -6, top: "54%", height: 5, width: `calc(${k * 100}% + 12px)`, background: color, borderRadius: 3 }} />
-    </span>
-  );
-};
-const Arrow: React.FC<{ at: number; x: number; y: number; w: number; color?: string; rot?: number }> = ({ at, x, y, w, color = C.ink3, rot = 0 }) => {
-  const f = useCurrentFrame();
-  const k = lerp(f, at, at + 10, 0, 1);
-  return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: 0, transform: `rotate(${rot}deg)`, transformOrigin: "left center" }}>
-      <div style={{ width: `${k * 100}%`, borderTop: `3px solid ${color}` }} />
-      <div style={{ position: "absolute", left: `calc(${k * 100}% - 14px)`, top: -9, width: 0, height: 0, borderLeft: `16px solid ${color}`, borderTop: "8px solid transparent", borderBottom: "8px solid transparent", opacity: k > 0.05 ? 1 : 0 }} />
-    </div>
-  );
-};
+/* beat 05b (giới thiệu sản phẩm) chưa thu voice: timings ước lượng cho tới khi có voice thật */
+const { TM, BEATS, s, w } = loadSlug(TJ, BJ, "mot-nguon-su-that", [{ est: EST05b as Est, after: "05" }]);
 
 /* ---------- 00. Ba con số ---------- */
 const B00: React.FC = () => {
@@ -539,8 +434,8 @@ const B05b: React.FC = () => {
     <>
       <Phase from={0} to={s(b, 1) - 2}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
-          <Pop at={2} style={{ position: "relative", display: "flex", alignItems: "center", gap: 26, font: `800 120px ${DISPLAY}`, letterSpacing: "-.03em" }}><LogoMark size={110} />Semanio</Pop>
-          <Pop at={w(b, 0, "Semanio") - 6} style={{ position: "relative", font: `500 40px ${FONT}`, color: C.ink2 }}>Hỏi dữ liệu công ty bằng tiếng Việt, theo đúng định nghĩa đã chốt.</Pop>
+          <Pop at={2} style={{ position: "relative", display: "flex", alignItems: "center", gap: 26, font: `800 120px ${DISPLAY}`, letterSpacing: "-.03em" }}><ProductLogo size={110} /></Pop>
+          <Pop at={w(b, 0, "Semanio") - 6} style={{ position: "relative", font: `500 40px ${FONT}`, color: C.ink2 }}>{BRAND.productTagline}</Pop>
         </div>
       </Phase>
 
@@ -561,7 +456,7 @@ const B05b: React.FC = () => {
           <div style={{ background: "#fff", borderRadius: 26, border: `1px solid ${C.line}`, overflow: "hidden", boxShadow: "0 18px 50px -14px rgba(12,10,9,.18)" }}>
             <div style={{ height: 54, borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", gap: 10, padding: "0 22px", color: C.ink3, font: `500 18px ${FONT}` }}>
               {[0, 1, 2].map((i) => <div key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: C.line }} />)}
-              <span style={{ marginLeft: 14 }}>semanio · Chỉ số</span>
+              <span style={{ marginLeft: 14 }}>{BRAND.productSlug} · Chỉ số</span>
             </div>
             <div style={{ padding: "16px 40px 26px" }}>
               {[
@@ -592,7 +487,7 @@ const B05b: React.FC = () => {
           <div style={{ background: "#fff", borderRadius: 26, border: `1px solid ${C.line}`, overflow: "hidden", height: 690, boxShadow: "0 18px 50px -14px rgba(12,10,9,.18)" }}>
             <div style={{ height: 54, borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", gap: 10, padding: "0 22px", color: C.ink3, font: `500 18px ${FONT}` }}>
               {[0, 1, 2].map((i) => <div key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: C.line }} />)}
-              <span style={{ marginLeft: 14 }}>semanio · Workspace Bán hàng</span>
+              <span style={{ marginLeft: 14 }}>{BRAND.productSlug} · Workspace Bán hàng</span>
             </div>
             <div style={{ padding: "28px 40px", display: "flex", flexDirection: "column", gap: 20 }}>
               {q.shown && <UserBubble delay={w(b, 3, "doanh")}>{q.shown}</UserBubble>}
@@ -662,20 +557,14 @@ const B06: React.FC = () => {
         <Pop at={s(b, 3, 3.0)} style={{ left: 1010, top: 330, width: 680 }}><Card style={{ padding: 44, borderColor: "#FECACA", background: "#FFF5F5" }}><div style={{ font: `800 90px ${FONT}`, color: C.bad }}>5</div><div style={{ font: `600 38px/1.3 ${FONT}` }}>định nghĩa → năm nguồn chờ va vào nhau</div></Card></Pop>
       </Phase>
       <Phase from={s(b, 4)}>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center" }}>
-          <Pop at={s(b, 4)} style={{ position: "relative", font: `800 110px ${DISPLAY}`, letterSpacing: "-.03em" }}>Tuấn <Acc>LA</Acc> Lab</Pop>
-          <Pop at={s(b, 4, 0.6)} style={{ position: "relative", font: `500 40px ${FONT}`, color: C.ink2, marginTop: 20 }}>Mỗi tuần gỡ một khái niệm data, trong vài phút.</Pop>
-        </div>
-        <Pop at={s(b, 4, 1.6)} style={{ left: 0, right: 0, top: 700, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, font: `500 28px ${FONT}`, color: C.ink3 }}>
-          <LogoMark size={30} /> Thử Semanio miễn phí · link ở mô tả
-        </Pop>
+        <OutroCard at={s(b, 4)} />
       </Phase>
     </>
   );
 };
 
 /* ---------- ráp theo beats.json ---------- */
-const SCENES: Record<string, { S: React.FC; brand?: (f: number) => "lab" | "semanio"; tag?: string }> = {
+const SCENES: import("./longkit").SceneMap = {
   "00": { S: B00, tag: "Sáng thứ Hai · giao ban" },
   "01": { S: B01, tag: "Một nguồn sự thật" },
   "02": { S: B02, tag: "Số liệu minh hoạ" },
@@ -685,36 +574,6 @@ const SCENES: Record<string, { S: React.FC; brand?: (f: number) => "lab" | "sema
   "05b": { S: B05b, brand: () => "semanio", tag: "Dữ liệu minh hoạ" },
   "06": { S: B06 },
 };
-const BeatFrame: React.FC<{ id: string; dur: number; first: boolean; last: boolean }> = ({ id, dur, first, last }) => {
-  const f = useCurrentFrame();
-  const sc = SCENES[id];
-  const brand = sc.brand ? sc.brand(f) : "lab";
-  return (
-    <ZoomCut dur={dur} first={first} last={last}>
-      <Backdrop brand={brand} tag={sc.tag}>
-        <Drift dur={dur}><sc.S /></Drift>
-        <Subtitle b={id} />
-      </Backdrop>
-    </ZoomCut>
-  );
-};
-
-export const TOTAL_LONG = BEATS.reduce((a, x) => a + x.durationInFrames, 0);
-export const LongMotNguon: React.FC<{ audio?: boolean }> = ({ audio = false }) => {
-  let at = 0;
-  return (
-    <Motion.Provider value="snap">
-      <AbsoluteFill style={{ background: C.bg }}>
-        {BEATS.map((x, i) => {
-          const from = at; at += x.durationInFrames;
-          return (
-            <Sequence key={x.id} from={from} durationInFrames={x.durationInFrames}>
-              <BeatFrame id={x.id} dur={x.durationInFrames} first={i === 0} last={i === BEATS.length - 1} />
-              {audio && x.real && <Audio src={staticFile(x.audio)} />}
-            </Sequence>
-          );
-        })}
-      </AbsoluteFill>
-    </Motion.Provider>
-  );
-};
+const LV = makeLongVideo(TM, BEATS, SCENES);
+export const TOTAL_LONG = LV.total;
+export const LongMotNguon = LV.Video;

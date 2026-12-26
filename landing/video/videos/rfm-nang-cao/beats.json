@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/rfm-nang-cao/beat-00.mp3",
+    "durationSec": 16.0,
+    "durationInFrames": 480,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/rfm-nang-cao/beat-01.mp3",
+    "durationSec": 29.33,
+    "durationInFrames": 880,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/rfm-nang-cao/beat-02.mp3",
+    "durationSec": 28.83,
+    "durationInFrames": 865,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/rfm-nang-cao/beat-03.mp3",
+    "durationSec": 26.9,
+    "durationInFrames": 807,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/rfm-nang-cao/beat-04.mp3",
+    "durationSec": 29.5,
+    "durationInFrames": 885,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/rfm-nang-cao/beat-04b.mp3",
+    "durationSec": 22.9,
+    "durationInFrames": 687,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/rfm-nang-cao/beat-05.mp3",
+    "durationSec": 13.5,
+    "durationInFrames": 405,
+    "estimated": true
+  }
+]

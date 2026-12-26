@@ -44,7 +44,9 @@
     "render:hippo": "remotion render src/index.ts LongHippo out/hippo-vs-thu-nghiem.mp4",
     "render:giohang": "remotion render src/index.ts LongGioHang out/market-basket-ban-kem.mp4",
     "render:lech": "remotion render src/index.ts LongLech out/do-lech-chuan.mp4",
-    "render:bieudo": "remotion render src/index.ts LongBieuDo out/chon-dung-bieu-do.mp4"
+    "render:bieudo": "remotion render src/index.ts LongBieuDo out/chon-dung-bieu-do.mp4",
+    "render:rfm": "remotion render src/index.ts LongRfm out/rfm-nang-cao.mp4",
+    "render:cohort": "remotion render src/index.ts LongCohort out/cohort-analysis.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

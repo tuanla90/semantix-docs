@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/base-rate-xac-suat-nguoc/beat-00.mp3",
+    "durationSec": 32.23,
+    "durationInFrames": 967,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/base-rate-xac-suat-nguoc/beat-01.mp3",
+    "durationSec": 35.2,
+    "durationInFrames": 1056,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/base-rate-xac-suat-nguoc/beat-02.mp3",
+    "durationSec": 36.6,
+    "durationInFrames": 1098,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/base-rate-xac-suat-nguoc/beat-03.mp3",
+    "durationSec": 31.87,
+    "durationInFrames": 956,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/base-rate-xac-suat-nguoc/beat-04.mp3",
+    "durationSec": 26.03,
+    "durationInFrames": 781,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/base-rate-xac-suat-nguoc/beat-04b.mp3",
+    "durationSec": 26.77,
+    "durationInFrames": 803,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/base-rate-xac-suat-nguoc/beat-05.mp3",
+    "durationSec": 18.67,
+    "durationInFrames": 560,
+    "estimated": true
+  }
+]

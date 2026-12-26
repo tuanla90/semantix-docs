@@ -24,12 +24,14 @@ import { LongCorrReg, TOTAL_CORRREG } from "./LongCorrReg";
 import { LongRag, TOTAL_RAG } from "./LongRag";
 import { LongTextSql, TOTAL_TEXTSQL } from "./LongTextSql";
 import { Long7Cau, TOTAL_7CAU } from "./Long7Cau";
+import { LongBaseRate, TOTAL_BASERATE } from "./LongBaseRate";
 import { IllusGallery } from "./IllusGallery";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LongBaseRate" component={LongBaseRate} durationInFrames={TOTAL_BASERATE} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="Long7Cau" component={Long7Cau} durationInFrames={TOTAL_7CAU} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongTextSql" component={LongTextSql} durationInFrames={TOTAL_TEXTSQL} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongRag" component={LongRag} durationInFrames={TOTAL_RAG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

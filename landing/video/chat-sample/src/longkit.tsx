@@ -103,6 +103,17 @@ export const Arrow: React.FC<{ at: number; x: number; y: number; w: number; colo
   );
 };
 
+/** chữ to / chữ vừa căn giữa, và ghi chú nhỏ "số minh hoạ" góc dưới */
+export const Big: React.FC<{ at: number; top: number; size?: number; color?: string; children: React.ReactNode }> = ({ at, top, size = 72, color = C.ink, children }) => (
+  <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `800 ${size}px/1.2 ${DISPLAY}`, letterSpacing: "-.03em", color }}>{children}</Pop>
+);
+export const Mid: React.FC<{ at: number; top: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, top, children, size = 40, color = C.ink }) => (
+  <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}>{children}</Pop>
+);
+export const Note: React.FC<{ at?: number; left?: number; top?: number; children?: React.ReactNode }> = ({ at = 0, left = 160, top = 860, children = "tình huống & số minh hoạ" }) => (
+  <Pop at={at} style={{ left, top, font: `500 22px ${FONT}`, color: C.ink3 }}>{children}</Pop>
+);
+
 /** s(b,i,off): frame câu i của beat b bắt đầu (+off giây). w(b,i,"từ"): frame voice đọc tới từ đó. */
 export const makeTiming = (TM: Record<string, Sent[]>) => ({
   s: (b: string, i: number, off = 0) => Math.round((TM[b][i].start + off) * FPS),

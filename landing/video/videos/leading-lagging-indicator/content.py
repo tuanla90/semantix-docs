@@ -4,7 +4,7 @@
 # "\n" = nhịp ngắt nghỉ. [tag] = delivery cue ElevenLabs v3, đặt ngay trước câu cần đổi giọng (gen_audio strip trước caption; xem BLOG-TO-VIDEO.md §B4).
 # CHƯA render, CHƯA gen audio.
 
-ORDER = ["00", "01", "02", "03", "04", "05"]
+ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 
 BEATS = {
 "00":
@@ -45,7 +45,16 @@ BEATS = {
 }
 
 # Phát âm cho TTS — caption/màn hình giữ chính tả gốc.
+# 04b: beat sản phẩm (thêm 2026-12-26, chưa thu voice), đặt trước phần chốt 05. Claim dựa vi/notifications/README.md
+# (Threshold Alert khi metric vượt ngưỡng; kênh Telegram, Zalo, Teams) + vi/notifications/scheduled-reports.md (lịch gửi hằng tuần).
+BEATS["04b"] = (
+"[warm] Ở Semanio, tụi mình làm cho cái quy tắc nếu thì đó tự chạy.\n"
+"Bạn đặt chỉ số báo trước, ví dụ tỷ lệ khách quay lại, rồi gắn một ngưỡng cảnh báo. Số tụt dưới ngưỡng là tin nhắn bắn về Zalo, Telegram hay Teams của người cần làm.\n"
+"Còn báo cáo tuần thì hẹn lịch gửi sáng thứ Hai, để không ai phải nhớ mở dashboard mới biết khúc cua đang tới."
+)
+
 PRON = {
+"Semanio": "Xê-ma-ni-ô",
 "dashboard": "đát-bo",
 "menu": "mê-nu",
 }

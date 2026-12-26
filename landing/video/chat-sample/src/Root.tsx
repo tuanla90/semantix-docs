@@ -15,10 +15,12 @@ import { LongPhanTram, TOTAL_PHANTRAM } from "./LongPhanTram";
 import { LongAiSql, TOTAL_AISQL } from "./LongAiSql";
 import { LongFactDim, TOTAL_FACTDIM } from "./LongFactDim";
 import { LongHanhTrinh, TOTAL_HANHTRINH } from "./LongHanhTrinh";
+import { LongLeadLag, TOTAL_LEADLAG } from "./LongLeadLag";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="LongLeadLag" component={LongLeadLag} durationInFrames={TOTAL_LEADLAG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongHanhTrinh" component={LongHanhTrinh} durationInFrames={TOTAL_HANHTRINH} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongFactDim" component={LongFactDim} durationInFrames={TOTAL_FACTDIM} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongAiSql" component={LongAiSql} durationInFrames={TOTAL_AISQL} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

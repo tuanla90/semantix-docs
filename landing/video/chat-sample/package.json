@@ -18,7 +18,8 @@
     "render:phantram": "remotion render src/index.ts LongPhanTram out/phan-tram-vs-diem-phan-tram.mp4",
     "render:aisql": "remotion render src/index.ts LongAiSql out/ai-viet-sql-nghe-data.mp4",
     "render:factdim": "remotion render src/index.ts LongFactDim out/data-modeling-fact-dimension.mp4",
-    "render:hanhtrinh": "remotion render src/index.ts LongHanhTrinh out/hanh-trinh-cong-cu.mp4"
+    "render:hanhtrinh": "remotion render src/index.ts LongHanhTrinh out/hanh-trinh-cong-cu.mp4",
+    "render:leadlag": "remotion render src/index.ts LongLeadLag out/leading-lagging-indicator.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

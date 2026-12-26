@@ -39,7 +39,7 @@ const B00: React.FC = () => {
       </Phase>
       <Phase from={t6} to={t9 - 2}>
         {([["Quán cũ", 500, C.acc, 200, 25, s(b, 7)], ["Quán mới", 20, SKY, 1200, 5, s(b, 8)]] as [string, number, string, number, number, number][]).map(([n, k, c, x, cols, at]) => <Pop key={n} at={at} style={{ left: x, top: 130 }}><div style={{ font: `700 50px ${FONT}` }}>{n}</div><div style={{ font: `800 120px/1.1 ${DISPLAY}`, letterSpacing: "-.05em", color: c === SKY ? "#0369A1" : C.accInk }}>{k}<span style={{ font: `600 42px ${FONT}`, letterSpacing: 0, color: C.ink3 }}> lượt chấm</span></div><div style={{ display: "grid", gridTemplateColumns: `repeat(${cols}, 24px)`, columnGap: 9, rowGap: 6, marginTop: 24 }}>{Array.from({ length: k }, (_, i) => <span key={i} style={{ width: 24, height: 24, borderRadius: 14, background: c, opacity: f >= at + 6 + i * (n === "Quán cũ" ? 0.07 : 0.6) ? 1 : 0 }} />)}</div></Pop>)}
-        <Note left={200} top={850}>mỗi chấm một lượt</Note>
+        <Note left={1200} top={500}>mỗi chấm một lượt</Note>
       </Phase>
       <Phase from={t9}>
         <Pop at={t9} style={{ left: 0, right: 0, top: 130, textAlign: "center", font: `800 260px/1 ${DISPLAY}`, letterSpacing: "-.06em" }}><Acc>4,73</Acc></Pop><Pop at={s(b, 10)} style={{ left: 0, right: 0, top: 440, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={42}>máy tính không sai</Tag></Pop>

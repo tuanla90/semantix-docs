@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/doc-tang-truong-mom-yoy/beat-00.mp3",
+    "durationSec": 20.27,
+    "durationInFrames": 608,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/doc-tang-truong-mom-yoy/beat-01.mp3",
+    "durationSec": 21.37,
+    "durationInFrames": 641,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/doc-tang-truong-mom-yoy/beat-02.mp3",
+    "durationSec": 27.5,
+    "durationInFrames": 825,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/doc-tang-truong-mom-yoy/beat-03.mp3",
+    "durationSec": 26.87,
+    "durationInFrames": 806,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/doc-tang-truong-mom-yoy/beat-04.mp3",
+    "durationSec": 26.07,
+    "durationInFrames": 782,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/doc-tang-truong-mom-yoy/beat-04b.mp3",
+    "durationSec": 25.17,
+    "durationInFrames": 755,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/doc-tang-truong-mom-yoy/beat-05.mp3",
+    "durationSec": 12.67,
+    "durationInFrames": 380,
+    "estimated": true
+  }
+]

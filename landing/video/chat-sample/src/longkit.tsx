@@ -88,7 +88,7 @@ export const Strike: React.FC<{ at: number; children: React.ReactNode; color?: s
   return (
     <span style={{ position: "relative", display: "inline-block", opacity: 1 - 0.45 * k }}>
       {children}
-      <span style={{ position: "absolute", left: -6, top: "54%", height: 5, width: `calc(${k * 100}% + 12px)`, background: color, borderRadius: 3 }} />
+      <span style={{ position: "absolute", opacity: k > 0 ? 1 : 0, left: -6, top: "54%", height: 5, width: `calc(${k * 100}% + 12px)`, background: color, borderRadius: 3 }} />
     </span>
   );
 };

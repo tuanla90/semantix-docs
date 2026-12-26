@@ -119,7 +119,7 @@ export const makeTiming = (TM: Record<string, Sent[]>) => ({
   s: (b: string, i: number, off = 0) => Math.round((TM[b][i].start + off) * FPS),
   w: (b: string, i: number, word: string) => {
     const ws = TM[b][i].words;
-    const k = ws.findIndex((x) => x.w.toLowerCase().replace(/[.,:?!]/g, "").startsWith(word.toLowerCase()));
+    const k = ws.findIndex((x) => x.w.toLowerCase().replace(/^["“]+|[.,:?!”"]+$/g, "").startsWith(word.toLowerCase()));
     return Math.round((k >= 0 ? ws[k].s : TM[b][i].start) * FPS);
   },
 });

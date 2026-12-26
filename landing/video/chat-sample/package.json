@@ -37,7 +37,8 @@
     "render:embedding": "remotion render src/index.ts LongEmbedding out/embedding-vector-search.mp4",
     "render:antoan": "remotion render src/index.ts LongAnToan out/data-cho-ai-an-toan.mp4",
     "render:hoilai": "remotion render src/index.ts LongHoiLai out/ai-biet-hoi-lai.mp4",
-    "render:churn": "remotion render src/index.ts LongChurn out/churn-prediction.mp4"
+    "render:churn": "remotion render src/index.ts LongChurn out/churn-prediction.mp4",
+    "render:chuoi": "remotion render src/index.ts LongChuoi out/time-series-forecast.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

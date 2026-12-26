@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/time-series-forecast/beat-00.mp3",
+    "durationSec": 16.7,
+    "durationInFrames": 501,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/time-series-forecast/beat-01.mp3",
+    "durationSec": 26.87,
+    "durationInFrames": 806,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/time-series-forecast/beat-02.mp3",
+    "durationSec": 29.03,
+    "durationInFrames": 871,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/time-series-forecast/beat-03.mp3",
+    "durationSec": 26.53,
+    "durationInFrames": 796,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/time-series-forecast/beat-04.mp3",
+    "durationSec": 22.33,
+    "durationInFrames": 670,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/time-series-forecast/beat-04b.mp3",
+    "durationSec": 25.13,
+    "durationInFrames": 754,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/time-series-forecast/beat-05.mp3",
+    "durationSec": 13.07,
+    "durationInFrames": 392,
+    "estimated": true
+  }
+]

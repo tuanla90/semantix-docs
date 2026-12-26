@@ -7,10 +7,12 @@ import { ChatSampleV4, TOTAL_V4 } from "./ScenesV4";
 import { LongMotNguon, TOTAL_LONG } from "./LongMotNguon";
 import { LongMetricKpi, TOTAL_METRIC } from "./LongMetricKpi";
 import { LongGoogleSheets, TOTAL_SHEETS } from "./LongGoogleSheets";
+import { LongThangDo, TOTAL_THANGDO } from "./LongThangDo";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
+    <Composition id="LongThangDo" component={LongThangDo} durationInFrames={TOTAL_THANGDO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongGoogleSheets" component={LongGoogleSheets} durationInFrames={TOTAL_SHEETS} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongMetricKpi" component={LongMetricKpi} durationInFrames={TOTAL_METRIC} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongMotNguon" component={LongMotNguon} durationInFrames={TOTAL_LONG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

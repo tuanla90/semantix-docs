@@ -4,7 +4,7 @@
 # [tag] = delivery cue ElevenLabs v3, đặt ngay trước câu cần đổi giọng (gen_audio strip trước caption; xem BLOG-TO-VIDEO.md §B4).
 # Giọng: Lê Anh Tuấn, ngôi "mình/bạn".
 
-ORDER = ["00", "01", "02", "03", "04", "05"]
+ORDER = ["00", "01", "02", "03", "04", "05", "05b"]
 
 BEATS = {
 "00":
@@ -42,7 +42,17 @@ BEATS = {
 
 # Phát âm cho TTS: gen_audio THAY các từ này trong text gửi TTS (AI đọc đúng),
 # nhưng caption/hiển thị giữ CHÍNH TẢ GỐC. Thêm khi AI đọc sai tên riêng/ngoại.
+# 05b: beat sản phẩm (thêm 2026-12-26, chưa thu voice). Claim dựa vi/studio/data-models.md (Data Type TEXT: lọc/nhóm/đếm; Description) + vi/studio/metrics.md (Aggregation SUM/COUNT_DISTINCT).
+BEATS["05b"] = (
+"[warm] Ở Semanio, tụi mình gắn câu hỏi đó vào từng cột, làm một lần.\n"
+"Mã đơn, mã tỉnh được khai là kiểu chữ, nên chỉ dùng để lọc, nhóm và đếm, không ai lỡ tay lấy trung bình được. Mỗi cột còn có một dòng mô tả, ghi rõ nó nghĩa là gì, có những giá trị nào.\n"
+"Còn chỉ số thì chọn phép tính ngay lúc định nghĩa: số đơn là đếm không trùng, doanh thu là cộng tổng.\n"
+"Nên khi ai đó hỏi AI, câu trả lời đi theo đúng phép tính đã chọn, chứ không phải cứ thấy số là chia.\n"
+"Theo dõi kênh nhé. Mỗi tuần mình gỡ một khái niệm data, gọn trong vài phút."
+)
+
 PRON = {
     "AVERAGE": "ơ vơ rịt",   # tránh đọc rời từng chữ cái
     "Excel": "ếch xeo",
+    "Semanio": "Xê-ma-ni-ô",
 }

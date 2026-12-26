@@ -10,7 +10,8 @@
     "render:v4": "remotion render src/index.ts ChatSampleV4 out/chat-sample-v4.mp4",
     "render:long": "remotion render src/index.ts LongMotNguon out/mot-nguon-su-that.mp4",
     "render:metric": "remotion render src/index.ts LongMetricKpi out/metric-dimension-kpi.mp4",
-    "render:sheets": "remotion render src/index.ts LongGoogleSheets out/google-sheets-dung-tran.mp4"
+    "render:sheets": "remotion render src/index.ts LongGoogleSheets out/google-sheets-dung-tran.mp4",
+    "render:thangdo": "remotion render src/index.ts LongThangDo out/4-loai-thang-do-du-lieu.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

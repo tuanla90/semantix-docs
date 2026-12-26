@@ -69,3 +69,22 @@ v3 bị nhận xét "quảng cáo quá": ~80% thời lượng là ô chat Semani
 
 Tỉ lệ: kiến thức ~73%, sản phẩm ~17%, outro ~10%. Số đo: static_pct 46,4% (giữa AI 36% và SaaS 57%), đứng yên lâu nhất 2,3s.
 Camera trôi 15px/đoạn: 10px làm static_pct vọt lên 69% (ngưỡng phát hiện), 20px tụt còn 13% vì cảnh chữ to có nhiều cạnh.
+
+## Bản dài: "Một nguồn sự thật" (`src/LongMotNguon.tsx`, 3 phút 20 giây)
+
+Long-form 16:9 đầu tiên theo style v4, dựng theo **voice thật** của slug `mot-nguon-su-that`:
+- Thời lượng từng beat lấy từ `landing/video/videos/mot-nguon-su-that/beats.json`. Mọi hiệu ứng neo vào giây bắt đầu của câu trong `timings.json`, nên hình khớp lời.
+- Phụ đề chạy theo từng từ của voice (từ đã đọc thì đậm).
+- Phần kiến thức (beat 00–05a) mang dấu kênh Tuấn LA Lab. Semanio chỉ xuất hiện ở đoạn cuối beat 05 ("Cần đổi định nghĩa thì sửa đúng một chỗ…"): bật một công tắc trong định nghĩa, ba báo cáo cập nhật theo. Thêm một dòng nhỏ ở outro.
+- Lời thoại hiện **không nhắc tên Semanio** (nói "Semantic Layer"). Muốn beat sản phẩm có lời thì re-voice câu cuối beat 05, ví dụ thêm "Ở Semanio, tụi mình làm đúng việc này".
+
+### Ghép voice thật (trên máy anh, nơi có file audio)
+File audio không nằm trong repo. Chép thư mục audio của slug sang `public/` của project này, rồi render với `audio: true`:
+
+```
+mkdir public\audio
+xcopy /E /I <blog2video>\public\audio\mot-nguon-su-that public\audio\mot-nguon-su-that
+npx remotion render src/index.ts LongMotNguon out/mot-nguon-su-that.mp4 --props="{\"audio\":true}"
+```
+
+Tên file phải đúng như `beats.json`: `audio/mot-nguon-su-that/beat-00.mp3` … `beat-06.mp3`. Render mặc định (`npm run render:long`) là bản câm có phụ đề, để duyệt hình.

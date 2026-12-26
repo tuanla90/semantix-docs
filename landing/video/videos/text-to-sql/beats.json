@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/text-to-sql/beat-00.mp3",
+    "durationSec": 25.77,
+    "durationInFrames": 773,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/text-to-sql/beat-01.mp3",
+    "durationSec": 35.57,
+    "durationInFrames": 1067,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/text-to-sql/beat-02.mp3",
+    "durationSec": 42.8,
+    "durationInFrames": 1284,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/text-to-sql/beat-03.mp3",
+    "durationSec": 24.9,
+    "durationInFrames": 747,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/text-to-sql/beat-04.mp3",
+    "durationSec": 19.63,
+    "durationInFrames": 589,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/text-to-sql/beat-04b.mp3",
+    "durationSec": 25.0,
+    "durationInFrames": 750,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/text-to-sql/beat-05.mp3",
+    "durationSec": 17.53,
+    "durationInFrames": 526,
+    "estimated": true
+  }
+]

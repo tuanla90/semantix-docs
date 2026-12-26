@@ -25,7 +25,8 @@
     "render:vanity": "remotion render src/index.ts LongVanity out/vanity-metrics.mp4",
     "render:pareto": "remotion render src/index.ts LongPareto out/pareto-80-20.mp4",
     "render:corrreg": "remotion render src/index.ts LongCorrReg out/correlation-regression.mp4",
-    "render:rag": "remotion render src/index.ts LongRag out/rag-la-gi.mp4"
+    "render:rag": "remotion render src/index.ts LongRag out/rag-la-gi.mp4",
+    "render:textsql": "remotion render src/index.ts LongTextSql out/text-to-sql.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

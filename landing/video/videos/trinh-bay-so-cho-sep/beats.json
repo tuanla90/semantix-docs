@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/trinh-bay-so-cho-sep/beat-00.mp3",
+    "durationSec": 22.63,
+    "durationInFrames": 679,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/trinh-bay-so-cho-sep/beat-01.mp3",
+    "durationSec": 20.4,
+    "durationInFrames": 612,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/trinh-bay-so-cho-sep/beat-02.mp3",
+    "durationSec": 33.87,
+    "durationInFrames": 1016,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/trinh-bay-so-cho-sep/beat-03.mp3",
+    "durationSec": 23.63,
+    "durationInFrames": 709,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/trinh-bay-so-cho-sep/beat-04.mp3",
+    "durationSec": 25.73,
+    "durationInFrames": 772,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/trinh-bay-so-cho-sep/beat-04b.mp3",
+    "durationSec": 26.53,
+    "durationInFrames": 796,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/trinh-bay-so-cho-sep/beat-05.mp3",
+    "durationSec": 17.97,
+    "durationInFrames": 539,
+    "estimated": true
+  }
+]

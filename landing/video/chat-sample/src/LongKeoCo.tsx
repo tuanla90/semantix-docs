@@ -10,7 +10,7 @@ import { Icon, Person } from "./illus";
 import { Noi } from "./LongMoHinh";
 import TJ from "../../videos/why-analysis/timings.json";
 import BJ from "../../videos/why-analysis/beats.json";
-import { Moc } from "./mem";
+import { Moc, ti } from "./mem";
 
 /* BẢN DÀI "Kéo co" (slug why-analysis). Kịch bản mới viết từ blog, CHƯA thu voice: timings ước lượng.
    Số minh hoạ: 1.000 khách x 2 món x 50k = 100 triệu; 800 x 2,25 x 45k = 81 triệu. Bóc lần lượt khách, món, giá: -20, +10, -9.
@@ -116,7 +116,7 @@ const B02: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t6 - 2}><Mid at={0} top={110} size={60}><Swap at={0} base={<>Người thứ nhất: <Acc>số khách</Acc></>} steps={[[s(b, 4), <>Giá mỗi món: 50 → <Acc c={DO}>45 nghìn</Acc></>], [s(b, 3), <>Người thứ hai: <Acc>giá</Acc></>], [s(b, 1), <>Khách: 1.000 → <Acc c={DO}>800</Acc></>]]} /></Mid><KeoCo off={off} ai={[["khach", 0, a], ["gia", s(b, 3), g]]} /><Note left={130} top={800}>triệu đồng · số minh hoạ</Note></Phase>
-      <Phase from={t6} to={t9 - 2}><Pop at={t6} style={{ left: 0, right: 0, top: 210, textAlign: "center", font: `800 150px ${DISPLAY}`, letterSpacing: "-.04em" }}><span style={{ color: DO }}>20 + 9</span> {f >= w(b, 7, "20") && <>= 29</>}</Pop><Pop at={s(b, 8)} style={{ left: 0, right: 0, top: 440, textAlign: "center", font: `800 150px ${DISPLAY}`, letterSpacing: "-.04em" }}>mà chỉ mất <Acc>19?</Acc></Pop></Phase>
+      <Phase from={t6} to={t9 - 2}><Pop at={t6} style={{ left: 0, right: 0, top: 210, textAlign: "center", font: `800 150px ${DISPLAY}`, letterSpacing: "-.04em" }}><span style={{ color: DO }}>20 + 9</span> <span style={{ opacity: ti(f, w(b, 7, "20")) }}>= 29</span></Pop><Pop at={s(b, 8)} style={{ left: 0, right: 0, top: 440, textAlign: "center", font: `800 150px ${DISPLAY}`, letterSpacing: "-.04em" }}>mà chỉ mất <Acc>19?</Acc></Pop></Phase>
       <Phase from={t9} to={t12 - 2}><Mid at={t9} top={110} size={60}><Swap at={t9} base={<>Có người <Acc c={C.ok}>kéo ngược lên</Acc></>} steps={[[s(b, 10), <>Mỗi khách: 2 → <Acc c={C.ok}>2,25 món</Acc></>]]} /></Mid><KeoCo off={lerp(f, len, len + 18, -261, -171)} ai={[["khach", t9 - 20, t9 - 20], ["gia", t9 - 20, t9 - 20], ["mon", t9, len]]} /><Note left={130} top={800}>triệu đồng · số minh hoạ</Note></Phase>
       <Phase from={t12} to={t13 - 2}>
         <Mid at={t12} top={80} size={56}>Tin vui <Acc c={C.ok}>bị che mất</Acc></Mid>

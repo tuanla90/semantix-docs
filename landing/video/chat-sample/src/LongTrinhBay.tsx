@@ -7,6 +7,7 @@ import { Swap,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
 import { Icon, Person } from "./illus";
+import { pha, ti } from "./mem";
 import TJ from "../../videos/trinh-bay-so-cho-sep/timings.json";
 import BJ from "../../videos/trinh-bay-so-cho-sep/beats.json";
 
@@ -72,7 +73,7 @@ const B00: React.FC = () => {
   const b = "00";
   const f = useCurrentFrame();
   const t0 = w(b, 1, "dựng"), n = Math.round(lerp(f, t0, s(b, 2) - 20, 0, 20));
-  const slideNo = Math.min(20, 1 + Math.floor(lerp(f, s(b, 2), s(b, 3), 0, 19.9)));
+  const deu = Math.min(1, Math.max(0, (f - s(b, 2)) / (s(b, 3) - s(b, 2)))), slideNo = Math.min(20, 1 + Math.floor(deu * 20));
   return (
     <>
       <Phase from={0} to={s(b, 2) - 2}>
@@ -87,9 +88,10 @@ const B00: React.FC = () => {
       </Phase>
       <Phase from={s(b, 2)} to={s(b, 4) - 2}>
         <Pop at={s(b, 2)} style={{ left: 210, top: 150 }}>
-          <div style={{ width: 760, height: 480, borderRadius: 20, background: "#fff", border: "14px solid #44403C", boxSizing: "border-box", padding: 40 }}><div style={{ display: "flex", justifyContent: "space-between", font: `600 26px ${FONT}`, color: C.ink3, marginBottom: 20 }}><span>Báo cáo quý II</span><span>{slideNo}/20</span></div><div style={{ width: 560, margin: "0 auto" }}><Mini t={slideNo} /></div></div>
+          <div style={{ width: 760, height: 480, borderRadius: 20, background: "#fff", border: "14px solid #44403C", boxSizing: "border-box", padding: 40 }}><div style={{ display: "flex", justifyContent: "space-between", font: `600 26px ${FONT}`, color: C.ink3, marginBottom: 20 }}><span>Báo cáo quý II</span><span>{slideNo}/20</span></div><div style={{ width: 560, height: 280, margin: "0 auto", position: "relative", isolation: "isolate" }}>{[5, 6, 7, 9].map((k, i, A) => { const g = (j: number) => ti(f, s(b, 2) + ((s(b, 3) - s(b, 2)) * j) / A.length, 8); return <div key={k} style={{ position: "absolute", inset: 0, mixBlendMode: "plus-lighter", opacity: (i ? g(i) : 1) - (i < A.length - 1 ? g(i + 1) : 0) }}><Mini t={k} /></div>; })}</div>
+            <div style={{ display: "flex", justifyContent: "space-between", marginTop: 18 }}>{Array.from({ length: 20 }, (_, i) => <div key={i} style={{ width: 22, height: 14, borderRadius: 4, background: pha(f, s(b, 2) + ((s(b, 3) - s(b, 2)) * i) / 20, C.line, C.acc, 6) }} />)}</div></div>
         </Pop>
-        <Pop at={s(b, 2, 0.4)} style={{ left: 310, top: 650, font: `700 34px ${FONT}`, color: C.ink2, width: 560, textAlign: "center" }}>{Math.round(lerp(f, s(b, 2), s(b, 3), 1, 25))} phút</Pop>
+        <Pop at={s(b, 2, 0.4)} style={{ left: 310, top: 650, font: `700 34px ${FONT}`, color: C.ink2, width: 560, textAlign: "center" }}>{Math.round(1 + 24 * deu)} phút</Pop>
         <Pop at={s(b, 2, 0.6)} style={{ left: 1220, top: 440 }}><Person size={340} tie shirt="#334155" mood={f >= w(b, 3, "rồi") ? "neutral" : "blank"} /></Pop>
         <Pop at={w(b, 3, "ờ")} style={{ left: 1060, top: 230, width: 660 }}><div style={{ background: "#fff", border: `3px solid ${C.ink}`, borderRadius: 32, padding: "34px 40px", font: `800 58px/1.2 ${DISPLAY}`, letterSpacing: "-.03em", textAlign: "center" }}>“Ờ, vậy nên làm gì?”</div></Pop>
         <Note />

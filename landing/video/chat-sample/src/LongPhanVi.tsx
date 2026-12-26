@@ -32,7 +32,7 @@ const B00: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t3 - 2}>
-        <Pop at={0} style={{ left: 300, top: 220 }}><To size={600} /></Pop><Pop at={w(b, 0, "giao")} style={{ left: 1000, top: 210 }}><div style={{ width: 640, background: C.acc, color: "#fff", borderRadius: 32, padding: "44px 50px", boxSizing: "border-box", transform: `rotate(${f >= s(b, 2) ? -3 : 0}deg)` }}><div style={{ font: `700 44px ${FONT}`, opacity: 0.85 }}>Giao tận nơi, trung bình</div><div style={{ font: `800 160px/1.1 ${DISPLAY}`, letterSpacing: "-.05em" }}>30 phút</div></div></Pop><Pop at={s(b, 1)} style={{ left: 1000, top: 590 }}><Tag color={C.ok} bg="#ECFDF5" size={46}>nghe ổn</Tag></Pop>
+        <Pop at={0} style={{ left: 300, top: 220 }}><To size={600} /></Pop><Pop at={w(b, 0, "giao")} style={{ left: 1000, top: 210 }}><div style={{ width: 640, background: C.acc, color: "#fff", borderRadius: 32, padding: "44px 50px", boxSizing: "border-box", transform: `rotate(${-3 * ti(f, s(b, 2))}deg)` }}><div style={{ font: `700 44px ${FONT}`, opacity: 0.85 }}>Giao tận nơi, trung bình</div><div style={{ font: `800 160px/1.1 ${DISPLAY}`, letterSpacing: "-.05em" }}>30 phút</div></div></Pop><Pop at={s(b, 1)} style={{ left: 1000, top: 590 }}><Tag color={C.ok} bg="#ECFDF5" size={46}>nghe ổn</Tag></Pop>
         <Note left={300} top={790}>tình huống & số minh hoạ</Note>
       </Phase>
       <Phase from={t3} to={t5 - 2}>

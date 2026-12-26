@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tính src/fit.json: phép phóng cố định để hình mỗi cảnh lấp khung thay vì lép ở nửa trên.
 Dùng: python3 tools/fit.py <thư mục tạm> <Comp> [<Comp>...]   (chạy lại khi đổi cảnh hoặc đổi voice)
-Cảnh tràn mép (đường, đồng cỏ), cảnh đã đầy, cảnh cần phóng dưới 8% thì giữ nguyên."""
+REUSE=1: dùng lại ảnh đo cũ. Cảnh tràn mép (đường, đồng cỏ), cảnh đã đầy, cảnh cần phóng dưới 8% thì giữ nguyên."""
 import json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -28,6 +28,12 @@ def fit(masks):
     x0, x1, y0, y1 = xs.min() / Z, (xs.max() + 1) / Z, ys.min() / Z, (ys.max() + 1) / Z
     if x0 <= 6 or x1 >= 1914 or y1 >= 1040: return None, "tràn mép"
     s = min((X1 - X0) / (x1 - x0), (Y1 - Y0) / (y1 - y0), SMAX)
+    if y1 > 868:                  # hình lấn xuống phụ đề: thu lại cho vừa
+        s = min(1, (X1 - X0) / (x1 - x0), (850 - 96) / (y1 - y0))
+        nx, ny = x0 + (x1 - x0) * (1 - s) / 2, 850 - (y1 - y0) * s
+        ny = min(ny, max(y0, 96))
+        st = lambda x: (x - 960) / 0.96 + 960
+        return [round(s, 3), round(st(nx) - s * st(x0), 1), round(ny / 0.96 - s * y0 / 0.96, 1)], f"lấn phụ đề (đáy {y1:.0f}), thu {s:.2f}"
     if s < SMIN: return None, f"đã đầy ({s:.2f})"
     w, h = (x1 - x0) * s, (y1 - y0) * s
     nx, ny = (1920 - w) / 2, Y0 + (Y1 - Y0 - h) * 0.42      # góc trái trên mới, tính trên màn hình
@@ -42,7 +48,7 @@ def giong(a, b):
 
 def one(comp, tmp):
     d = f"{tmp}/{comp}"
-    subprocess.run(["rm", "-rf", d]); subprocess.run(["node", "tools/fit.mjs", f"{tmp}/bundle", comp, d], cwd=R, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if not (os.environ.get("REUSE") and os.path.exists(f"{d}/phases.txt")): subprocess.run(["rm", "-rf", d]); subprocess.run(["node", "tools/fit.mjs", f"{tmp}/bundle", comp, d], cwd=R, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     src = open(f"{R}/src/{comp}.tsx").read()
     slug = re.search(r"videos/([\w-]+)/beats\.json", src).group(1)
     beats = json.load(open(f"{R}/../videos/{slug}/beats.json"))

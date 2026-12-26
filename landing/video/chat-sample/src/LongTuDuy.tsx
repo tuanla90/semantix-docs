@@ -101,9 +101,9 @@ const B02: React.FC = () => {
     <>
       <Reason at={0} n={2} label="Làn sóng AI" />
       <Phase from={0} to={s(b, 6) - 2}>
-        <Pop at={s(b, 1)} style={{ left: 160, right: 160, top: 280, height: 260, overflow: "hidden" }}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 18, transform: `translateX(${-((f - s(b, 1)) * 6) % 1200}px)` }}>
-            {[...items, ...items, ...items].map((t, i) => <div key={i} style={{ flexShrink: 0, padding: "18px 26px", borderRadius: 14, background: [SKY, EMERALD, AMBER, ROSE][i % 4] + "22", border: `2px solid ${[SKY, EMERALD, AMBER, ROSE][i % 4]}`, font: `700 30px ${FONT}`, marginTop: (i % 3) * 70 }}>{t}</div>)}
+        <Pop at={s(b, 1)} style={{ left: 160, right: 160, top: 280, height: 260, overflow: "hidden", maskImage: "linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)" }}>
+          <div style={{ display: "flex", alignItems: "flex-start", gap: 18, transform: `translateX(${-(f - s(b, 1)) * 5}px)` }}>
+            {[...items, ...items, ...items, ...items, ...items].map((t, i) => <div key={i} style={{ flexShrink: 0, padding: "18px 26px", borderRadius: 14, background: [SKY, EMERALD, AMBER, ROSE][i % 4] + "22", border: `2px solid ${[SKY, EMERALD, AMBER, ROSE][i % 4]}`, font: `700 30px ${FONT}`, marginTop: (i % 3) * 70 }}>{t}</div>)}
           </div>
         </Pop>
         <Pop at={s(b, 2)} style={{ left: 0, right: 0, top: 580, textAlign: "center", font: `600 34px ${FONT}` }}>Chưa ngừng cập nhật · nhưng <span style={{ color: C.bad }}>không tài nào theo kịp</span></Pop>

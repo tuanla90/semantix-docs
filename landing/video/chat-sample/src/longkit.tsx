@@ -244,7 +244,7 @@ export const Note: React.FC<{ at?: number; left?: number; top?: number; children
   // ghi chú nhỏ không tính vào vùng hình; cảnh được phóng thì chữ giữ cỡ 26px và nằm ngay trên phụ đề
   const { x, do: dodac } = React.useContext(Canh), [k, tx, ty] = x ?? [1, 0, 0];
   if (dodac) return null;
-  return <Pop at={at} style={{ left: x ? Math.max(left, (90 - tx) / k) : left, top: x && top >= 600 ? Math.min(top, (838 - ty) / k) : top, font: `500 ${26 / k}px ${FONT}`, color: "#8A837D" }}>{children}</Pop>;
+  return <Pop at={at} style={{ left: x ? Math.max(left, (90 - tx) / k) : left, top: x && top >= 600 ? Math.min(top, (852 - ty) / k) : top, font: `500 ${26 / k}px ${FONT}`, color: "#8A837D" }}>{children}</Pop>;
 };
 
 /** s(b,i,off): frame câu i của beat b bắt đầu (+off giây). w(b,i,"từ"): frame voice đọc tới từ đó. */

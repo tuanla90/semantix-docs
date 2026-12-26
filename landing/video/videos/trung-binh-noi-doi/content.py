@@ -5,7 +5,7 @@
 #   (gen_audio STRIP tag trước khi gửi + trước khi lên caption; xem BLOG-TO-VIDEO.md §B4.)
 # CHỈ là kịch bản voiceover: CHƯA render, CHƯA gen audio, chưa có scenes.json.
 
-ORDER = ["00", "01", "02", "03", "04", "05"]
+ORDER = ["00", "01", "02", "03", "04", "05", "05b"]
 
 BEATS = {
 "00":
@@ -47,7 +47,18 @@ BEATS = {
 
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS (AI đọc đúng),
 # caption/hiển thị giữ CHÍNH TẢ GỐC. Thêm khi AI đọc sai tên riêng/ngoại.
+# 05b: beat sản phẩm (thêm 2026-12-26, chưa thu voice). Claim dựa vi/dashboards/charts.md §13 (Reference Lines: Average, Median)
+# + vi/ai-chat/metric-diagnostics.md (/metric-diagnostics: Concentration, Mix Shift).
+BEATS["05b"] = (
+"[warm] Ở Semanio, tụi mình cài sẵn mấy câu hỏi đó vào công cụ.\n"
+"Trên biểu đồ, bạn bật đường tham chiếu trung bình và trung vị cùng lúc. Hai đường lệch xa nhau là thấy ngay có đuôi dài.\n"
+"Khi một chỉ số nhảy vọt, gõ lệnh chẩn đoán chỉ số ngay trong khung chat. AI xem có phải vài khách cá biệt đang kéo, hay do cơ cấu từng nhóm dịch chuyển.\n"
+"Tức là thay vì một con số phẳng, bạn được xem tiếp lớp bên dưới.\n"
+"Theo dõi kênh nhé. Mỗi tuần mình gỡ một khái niệm data, gọn trong vài phút."
+)
+
 PRON = {
+    "Semanio": "Xê-ma-ni-ô",
     "median": "mê đi ừn",     # tránh đọc "mê đi an" kiểu tiếng Việt sai nhịp
     "mean": "min",            # đọc như tiếng Anh, không thành "mê an"
     "Simpson": "xim sần",     # nghịch lý Simpson

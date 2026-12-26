@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/thien-kien-trong-doc-so/beat-00.mp3",
+    "durationSec": 17.57,
+    "durationInFrames": 527,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/thien-kien-trong-doc-so/beat-01.mp3",
+    "durationSec": 27.67,
+    "durationInFrames": 830,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/thien-kien-trong-doc-so/beat-02.mp3",
+    "durationSec": 25.8,
+    "durationInFrames": 774,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/thien-kien-trong-doc-so/beat-03.mp3",
+    "durationSec": 26.57,
+    "durationInFrames": 797,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/thien-kien-trong-doc-so/beat-04.mp3",
+    "durationSec": 24.93,
+    "durationInFrames": 748,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/thien-kien-trong-doc-so/beat-04b.mp3",
+    "durationSec": 22.9,
+    "durationInFrames": 687,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/thien-kien-trong-doc-so/beat-05.mp3",
+    "durationSec": 10.63,
+    "durationInFrames": 319,
+    "estimated": true
+  }
+]

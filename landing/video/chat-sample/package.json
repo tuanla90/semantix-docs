@@ -57,7 +57,8 @@
     "render:momyoy": "remotion render src/index.ts LongMomYoy out/doc-tang-truong-mom-yoy.mp4",
     "render:pvalue": "remotion render src/index.ts LongPValue out/do-tin-cay-p-value.mp4",
     "render:hinhdang": "remotion render src/index.ts LongHinhDang out/doc-hinh-dang-phan-phoi.mp4",
-    "render:conroi": "remotion render src/index.ts LongConRoi out/tuong-quan-nhan-qua.mp4"
+    "render:conroi": "remotion render src/index.ts LongConRoi out/tuong-quan-nhan-qua.mp4",
+    "render:denpin": "remotion render src/index.ts LongDenPin out/thien-kien-trong-doc-so.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

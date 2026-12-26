@@ -16,7 +16,7 @@ import BJ from "../../videos/why-analysis/beats.json";
    Theo kênh: quầy 40 -> 42, TikTok 20 -> 20, Shopee 40 -> 19. */
 const { TM, BEATS, s, w } = loadSlug(TJ, BJ, "why-analysis");
 ([
-  ["mười chín phần trăm", "19%"], ["một trăm triệu", "100 triệu"], ["tám mươi mốt", "81"], ["Một nghìn người,", "1.000 người,"], ["còn tám trăm", "còn 800"],
+  ["mười chín phần trăm", "19%"], ["một trăm triệu", "100 triệu"], ["tám mươi mốt", "81"], ["Một nghìn người", "1.000 người"], ["còn tám trăm", "còn 800"],
   ["Hai mươi với chín, là hai mươi chín", "20 với 9, là 29"], ["mất mười chín", "mất 19"], ["hai mươi triệu", "20 triệu"], ["năm mươi nghìn, còn bốn mươi lăm", "50 nghìn, còn 45"], ["thêm chín triệu", "thêm 9 triệu"], ["Được mười triệu", "Được 10 triệu"],
   ["bốn mươi lên bốn mươi hai", "40 lên 42"], ["vẫn hai mươi", "vẫn 20"], ["bốn mươi, còn mười chín", "40, còn 19"],
 ] as [string, string][]).forEach(([p, t]) => joinPhrase(TM, p.split(" "), t));

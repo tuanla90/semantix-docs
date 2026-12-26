@@ -62,7 +62,9 @@
     "render:doinon": "remotion render src/index.ts LongDoiNon out/de-dup-khach-hang-truoc-khi-tinh-ltv.mp4",
     "render:condoc": "remotion render src/index.ts LongConDoc out/mua-vu-tet-seasonality.mp4",
     "render:keoco": "remotion render src/index.ts LongKeoCo out/why-analysis.mp4",
-    "render:danhba": "remotion render src/index.ts LongDanhBa out/schema-linking.mp4"
+    "render:danhba": "remotion render src/index.ts LongDanhBa out/schema-linking.mp4",
+    "render:xang": "remotion render src/index.ts LongXang out/du-bao-ton-kho-thuc-chien.mp4",
+    "render:dicho": "remotion render src/index.ts LongDiCho out/bat-dau-tu-cau-hoi.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

@@ -4,6 +4,8 @@ import { ChatSample, TOTAL } from "./Scenes";
 import { ChatSampleV2, TOTAL_V2 } from "./ScenesV2";
 import { ChatSampleV3, TOTAL_V3 } from "./ScenesV3";
 import { ChatSampleV4, TOTAL_V4 } from "./ScenesV4";
+import { LongDiCho, TOTAL_DICHO } from "./LongDiCho";
+import { LongXang, TOTAL_XANG } from "./LongXang";
 import { LongDanhBa, TOTAL_DANHBA } from "./LongDanhBa";
 import { LongKeoCo, TOTAL_KEOCO } from "./LongKeoCo";
 import { LongConDoc, TOTAL_CONDOC } from "./LongConDoc";
@@ -66,6 +68,8 @@ export const Root: React.FC = () => (
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="PeopleGallery" component={PeopleGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LongDiCho" component={LongDiCho} durationInFrames={TOTAL_DICHO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
+      <Composition id="LongXang" component={LongXang} durationInFrames={TOTAL_XANG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongDanhBa" component={LongDanhBa} durationInFrames={TOTAL_DANHBA} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongKeoCo" component={LongKeoCo} durationInFrames={TOTAL_KEOCO} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongConDoc" component={LongConDoc} durationInFrames={TOTAL_CONDOC} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

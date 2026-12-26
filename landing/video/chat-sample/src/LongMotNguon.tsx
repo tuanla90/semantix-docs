@@ -1,9 +1,10 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { C, FONT, DISPLAY, Backdrop, Card, Chip, LogoMark, Motion, useSpring, fadeUp } from "./kit";
-import { lerp, Drift as Drift3, ZoomCut, Word } from "./ScenesV3";
+import { C, FONT, DISPLAY, Backdrop, Card, Chip, LogoMark, Motion, useSpring, fadeUp, UserBubble, Assistant, useTyped } from "./kit";
+import { lerp, ZoomCut, Word } from "./ScenesV3";
 import TJ from "../../videos/mot-nguon-su-that/timings.json";
 import BJ from "../../videos/mot-nguon-su-that/beats.json";
+import EST05b from "./est/mot-nguon-su-that-05b.json";
 
 /* BẢN DÀI "Một nguồn sự thật" (blog kt-009), dựng theo voice thật.
    - Thời lượng mỗi beat = beats.json; mọi hiệu ứng neo vào giây bắt đầu của câu trong timings.json.
@@ -14,14 +15,32 @@ import BJ from "../../videos/mot-nguon-su-that/beats.json";
 
 type Wd = { w: string; s: number; e: number };
 type Sent = { text: string; start: number; end: number; words: Wd[] };
-const TM = TJ as unknown as Record<string, Sent[]>;
-const BEATS = BJ as { id: string; audio: string; durationInFrames: number }[];
+/* beat 05b (giới thiệu Semanio) chưa thu voice: dùng timings ước lượng (tools/estimate_timings.py) cho tới khi
+   timings.json/beats.json có 05b thật thì tự chuyển sang số thật. */
+const TM = { ...(TJ as unknown as Record<string, Sent[]>) };
+type BeatInfo = { id: string; audio: string; durationInFrames: number; real?: boolean };
+const BEATS: BeatInfo[] = (BJ as BeatInfo[]).map((x) => ({ ...x, real: true }));
+if (!TM["05b"]) TM["05b"] = EST05b.sentences as Sent[];
+if (!BEATS.find((x) => x.id === "05b")) {
+  BEATS.splice(BEATS.findIndex((x) => x.id === "05") + 1, 0, { id: "05b", audio: "audio/mot-nguon-su-that/beat-05b.mp3", durationInFrames: EST05b.durationInFrames, real: false });
+}
 const FPS = 30;
 /** frame bắt đầu câu i của beat b (+ lệch off giây) */
 const s = (b: string, i: number, off = 0) => Math.round((TM[b][i].start + off) * FPS);
+/** frame lúc voice bắt đầu đọc từ `word` (lần đầu) trong câu i */
+const w = (b: string, i: number, word: string) => {
+  const ws = TM[b][i].words;
+  const k = ws.findIndex((x) => x.w.toLowerCase().replace(/[.,:?!]/g, "").startsWith(word.toLowerCase()));
+  return Math.round((k >= 0 ? ws[k].s : TM[b][i].start) * FPS);
+};
 
 const SKY = "#0EA5E9", EMERALD = "#10B981", AMBER = "#F59E0B", ROSE = "#F43F5E", SLATE = "#64748B";
-const Drift: typeof Drift3 = (p) => <Drift3 amp={15} {...p} />;
+/** camera: chỉ zoom vào rất chậm một chiều (1 → 1,02 suốt beat). Không trôi ngang: bản trước trôi qua lại 15px làm chữ "lắc". */
+const Drift: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, children }) => {
+  const f = useCurrentFrame();
+  const sc = 1 + 0.02 * Math.min(1, f / dur);
+  return <AbsoluteFill style={{ transform: `scale(${sc})` }}>{children}</AbsoluteFill>;
+};
 
 /* ---------- khung chung ---------- */
 /** một pha: bung vào ở from, mờ ra ở to */
@@ -452,12 +471,12 @@ const B05Inner: React.FC = () => {
         <Pop at={s(b, 3, 6.6)} style={{ left: 0, right: 0, top: 800, textAlign: "center" }}><Tag>Hỏi định nghĩa trước, rồi mới chạm vào dữ liệu</Tag></Pop>
       </Phase>
       <Phase from={s(b, 4)}>
-        <Pop at={s(b, 4)} style={{ left: 0, right: 0, top: 120, textAlign: "center" }}><Tag size={32}>Ở Semanio: sửa một chỗ, mọi báo cáo theo</Tag></Pop>
+        <Pop at={s(b, 4)} style={{ left: 0, right: 0, top: 120, textAlign: "center" }}><Tag size={32}>Sửa một chỗ, mọi báo cáo theo</Tag></Pop>
         <Pop at={s(b, 4, 0.2)} style={{ left: 150, top: 240, width: 900 }}>
           <div style={{ background: "#fff", borderRadius: 26, border: `1px solid ${C.line}`, overflow: "hidden", boxShadow: "0 18px 50px -14px rgba(12,10,9,.18)" }}>
             <div style={{ height: 54, borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", gap: 10, padding: "0 22px", color: C.ink3, font: `500 18px ${FONT}` }}>
               {[0, 1, 2].map((i) => <div key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: C.line }} />)}
-              <span style={{ marginLeft: 14 }}>semanio · Định nghĩa chỉ số</span>
+              <span style={{ marginLeft: 14 }}>Từ điển chỉ số · semantic layer</span>
             </div>
             <div style={{ padding: "30px 40px" }}>
               <div style={{ font: `700 38px ${FONT}`, color: C.accInk, marginBottom: 14 }}>◆ Doanh thu</div>
@@ -480,6 +499,140 @@ const B05Inner: React.FC = () => {
         <Report at={s(b, 4, 0.7)} name="Báo cáo Finance" c={EMERALD} top={420} flip={flip + 26} />
         <Report at={s(b, 4, 0.9)} name="Báo cáo Marketing" c={AMBER} top={580} flip={flip + 34} />
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 790, textAlign: "center", font: `600 40px ${FONT}` }}>Không còn cảnh <Acc>mỗi phòng tự sửa một kiểu</Acc>.</Pop>
+      </Phase>
+    </>
+  );
+};
+
+/* ---------- 05b. Ở Semanio (voice mới, chưa thu: đang chạy theo timings ước lượng) ---------- */
+const Src: React.FC<{ at: number; name: string; sub: string; icon: string; left: number }> = ({ at, name, sub, icon, left }) => (
+  <Pop at={at} style={{ left, top: 330, width: 340 }}>
+    <Card style={{ padding: 30, textAlign: "center" }}>
+      <div style={{ font: `400 64px ${FONT}` }}>{icon}</div>
+      <div style={{ font: `700 32px ${FONT}`, marginTop: 10 }}>{name}</div>
+      <div style={{ font: `500 22px ${FONT}`, color: C.ink3, marginTop: 6 }}>{sub}</div>
+    </Card>
+  </Pop>
+);
+const Step: React.FC<{ at: number; n: string; t: string; top: number; on: boolean }> = ({ at, n, t, top, on }) => (
+  <Pop at={at} style={{ left: 130, top, width: 380, display: "flex", gap: 16, alignItems: "center", font: `600 30px/1.25 ${FONT}`, color: on ? C.ink : C.ink3 }}>
+    <span style={{ flex: "none", width: 52, height: 52, borderRadius: 99, display: "grid", placeItems: "center", background: on ? C.acc : C.bg2, color: on ? "#fff" : C.ink3, font: `700 26px ${FONT}` }}>{n}</span>{t}
+  </Pop>
+);
+const bars5b = [{ k: "TikTok Shop", v: 1.5 }, { k: "Shopee", v: 1.1 }, { k: "Cửa hàng", v: 0.75 }, { k: "Website", v: 0.55 }];
+const B05b: React.FC = () => {
+  const b = "05b";
+  const f = useCurrentFrame();
+  const q = useTyped("Doanh thu tháng 11 theo kênh là bao nhiêu?", w(b, 3, "doanh"), 45);
+  const ans = s(b, 4), evid = w(b, 4, "xem"), sqlAt = w(b, 4, "truy");
+  const chart = useSpring(ans + 12);
+  return (
+    <>
+      <Phase from={0} to={s(b, 1) - 2}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 330, display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
+          <Pop at={2} style={{ position: "relative", display: "flex", alignItems: "center", gap: 26, font: `800 120px ${DISPLAY}`, letterSpacing: "-.03em" }}><LogoMark size={110} />Semanio</Pop>
+          <Pop at={w(b, 0, "Semanio") - 6} style={{ position: "relative", font: `500 40px ${FONT}`, color: C.ink2 }}>Hỏi dữ liệu công ty bằng tiếng Việt, theo đúng định nghĩa đã chốt.</Pop>
+        </div>
+      </Phase>
+
+      {/* bước 1–2: danh sách bước bên trái giữ nguyên */}
+      <Phase from={s(b, 1)} to={s(b, 3) - 2}>
+        <Step at={s(b, 1)} n="1" t="Kết nối nguồn dữ liệu đang có" top={320} on={f < s(b, 2)} />
+        <Step at={s(b, 2) - 4} n="2" t="Định nghĩa mỗi chỉ số một lần" top={460} on={f >= s(b, 2)} />
+        <Step at={s(b, 2) - 4} n="3" t="Ai cũng hỏi bằng tiếng Việt" top={600} on={false} />
+      </Phase>
+      <Phase from={s(b, 1)} to={s(b, 2) - 2}>
+        <Src at={w(b, 1, "google")} icon="📊" name="Google Sheets" sub="bảng tính" left={620} />
+        <Src at={w(b, 1, "postgresql")} icon="🐘" name="PostgreSQL" sub="cơ sở dữ liệu" left={1000} />
+        <Src at={w(b, 1, "bigquery")} icon="☁️" name="BigQuery" sub="kho dữ liệu" left={1380} />
+        <Pop at={w(b, 1, "không")} style={{ left: 620, width: 1100, top: 640, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={30}>Truy vấn chạy trên nguồn gốc · không chép dữ liệu đi đâu</Tag></Pop>
+      </Phase>
+      <Phase from={s(b, 2)} to={s(b, 3) - 2}>
+        <Pop at={s(b, 2)} style={{ left: 620, top: 250, width: 1150 }}>
+          <div style={{ background: "#fff", borderRadius: 26, border: `1px solid ${C.line}`, overflow: "hidden", boxShadow: "0 18px 50px -14px rgba(12,10,9,.18)" }}>
+            <div style={{ height: 54, borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", gap: 10, padding: "0 22px", color: C.ink3, font: `500 18px ${FONT}` }}>
+              {[0, 1, 2].map((i) => <div key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: C.line }} />)}
+              <span style={{ marginLeft: 14 }}>semanio · Chỉ số</span>
+            </div>
+            <div style={{ padding: "16px 40px 26px" }}>
+              {[
+                { at: w(b, 2, "doanh"), n: "Doanh thu", d: "Đơn đã giao − huỷ − hoàn − chiết khấu" },
+                { at: w(b, 2, "khách"), n: "Khách quay lại", d: "Có ≥ 2 đơn đã giao trong 90 ngày" },
+              ].map((r, i) => {
+                const p = useSpring(r.at);
+                const ok = f >= w(b, 2, "một") + i * 6;
+                return (
+                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 24, padding: "22px 0", borderBottom: `1px solid ${C.line}`, ...fadeUp(p, 12) }}>
+                    <div style={{ flex: 1 }}>
+                      <div style={{ font: `700 34px ${FONT}`, color: C.accInk }}>◆ {r.n}</div>
+                      <div style={{ font: `400 26px ${FONT}`, color: C.ink2, marginTop: 6 }}>{r.d}</div>
+                    </div>
+                    <span style={{ font: `600 22px ${FONT}`, color: ok ? C.ok : C.ink3, background: ok ? "#ECFDF5" : C.bg2, borderRadius: 12, padding: "6px 14px", whiteSpace: "nowrap" }}>{ok ? "✓ Đã duyệt" : "Bản nháp"}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </Pop>
+      </Phase>
+
+      {/* bước 3: hỏi bằng tiếng Việt */}
+      <Phase from={s(b, 3)}>
+        <Pop at={s(b, 3)} style={{ left: 150, top: 110 }}><Tag size={30}>3 · Ai cũng hỏi bằng tiếng Việt</Tag></Pop>
+        <Pop at={s(b, 3) + 2} style={{ left: 150, top: 190, width: 1080 }}>
+          <div style={{ background: "#fff", borderRadius: 26, border: `1px solid ${C.line}`, overflow: "hidden", height: 690, boxShadow: "0 18px 50px -14px rgba(12,10,9,.18)" }}>
+            <div style={{ height: 54, borderBottom: `1px solid ${C.line}`, display: "flex", alignItems: "center", gap: 10, padding: "0 22px", color: C.ink3, font: `500 18px ${FONT}` }}>
+              {[0, 1, 2].map((i) => <div key={i} style={{ width: 12, height: 12, borderRadius: "50%", background: C.line }} />)}
+              <span style={{ marginLeft: 14 }}>semanio · Workspace Bán hàng</span>
+            </div>
+            <div style={{ padding: "28px 40px", display: "flex", flexDirection: "column", gap: 20 }}>
+              {q.shown && <UserBubble delay={w(b, 3, "doanh")}>{q.shown}</UserBubble>}
+              {f >= ans && (
+                <Assistant start={ans} wps={12} segs={["Theo định nghĩa đã chốt, doanh thu tháng 11 là", { t: "3,9 tỷ.", k: "b" }]}>
+                  <div style={{ display: "flex", gap: 20, marginTop: 14 }}>
+                    <Card style={{ flex: 1.2, padding: 24, ...fadeUp(chart, 16) }}>
+                      <div style={{ display: "flex", alignItems: "flex-end", gap: 18, height: 190, borderBottom: `1.5px solid ${C.line}`, marginTop: 26 }}>
+                        {bars5b.map((x, i) => {
+                          const g = useSpring(ans + 16 + i * 3);
+                          return (
+                            <div key={i} style={{ flex: 1, height: `${(x.v / 1.6) * 100 * g}%`, borderRadius: "8px 8px 0 0", background: i === 0 ? C.acc : "#E9E3F3", position: "relative" }}>
+                              <span style={{ position: "absolute", top: -30, left: 0, right: 0, textAlign: "center", font: `600 20px ${FONT}`, color: C.ink2, opacity: Math.min(1, g) }}>{x.v.toLocaleString("vi-VN")}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div style={{ display: "flex", gap: 18, marginTop: 8 }}>{bars5b.map((x) => <span key={x.k} style={{ flex: 1, textAlign: "center", font: `500 17px ${FONT}`, color: C.ink3 }}>{x.k}</span>)}</div>
+                    </Card>
+                    <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
+                      <Pop at={evid} style={{ position: "relative" }}>
+                        <Card style={{ padding: 22, borderColor: "#D9C8F2", background: "#FBF8FF" }}>
+                          <div style={{ font: `600 22px ${FONT}`, color: C.accInk }}>◆ Định nghĩa đã dùng: Doanh thu</div>
+                          <div style={{ font: `400 20px/1.5 ${FONT}`, color: C.ink2, marginTop: 6 }}>Đơn đã giao − huỷ − hoàn − chiết khấu · ✓ đã duyệt</div>
+                        </Card>
+                      </Pop>
+                      <Pop at={sqlAt} style={{ position: "relative" }}>
+                        <div style={{ font: `400 18px/1.55 'DejaVu Sans Mono', monospace`, background: "#1C1917", color: "#E7E5E4", borderRadius: 14, padding: "14px 18px" }}>
+                          <b style={{ color: "#C4A5F0", fontWeight: 400 }}>SELECT</b> kenh, <b style={{ color: "#C4A5F0", fontWeight: 400 }}>SUM</b>(doanh_thu)<br />
+                          <b style={{ color: "#C4A5F0", fontWeight: 400 }}>FROM</b> don_hang <b style={{ color: "#C4A5F0", fontWeight: 400 }}>WHERE</b> …<br />
+                          <span style={{ color: "#A8A29E" }}>-- câu truy vấn đã chạy</span>
+                        </div>
+                      </Pop>
+                    </div>
+                  </div>
+                </Assistant>
+              )}
+            </div>
+          </div>
+        </Pop>
+        {[{ t: "Sales", c: SKY, k: "sales" }, { t: "Finance", c: EMERALD, k: "finance" }, { t: "Marketing", c: AMBER, k: "marketing" }].map((x, i) => (
+          <Pop key={i} at={w(b, 5, x.k)} style={{ left: 1300, top: 250 + i * 160, width: 470 }}>
+            <Card style={{ padding: "22px 28px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div><Chip color={x.c}>{x.t}</Chip><div style={{ font: `500 20px ${FONT}`, color: C.ink3, marginTop: 8 }}>hỏi cùng câu</div></div>
+              <span style={{ font: `800 50px ${FONT}`, letterSpacing: "-.03em" }}>3,9 tỷ</span>
+            </Card>
+          </Pop>
+        ))}
+        <Pop at={w(b, 5, "cũng")} style={{ left: 1300, top: 740, width: 470, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={30}>✓ Một con số</Tag></Pop>
       </Phase>
     </>
   );
@@ -526,7 +679,8 @@ const SCENES: Record<string, { S: React.FC; brand?: (f: number) => "lab" | "sema
   "02": { S: B02, tag: "Số liệu minh hoạ" },
   "03": { S: B03 },
   "04": { S: B04, tag: "Số liệu minh hoạ" },
-  "05": { S: B05Inner, brand: (f) => (f >= s("05", 4) ? "semanio" : "lab") },
+  "05": { S: B05Inner },
+  "05b": { S: B05b, brand: () => "semanio", tag: "Dữ liệu minh hoạ" },
   "06": { S: B06 },
 };
 const BeatFrame: React.FC<{ id: string; dur: number; first: boolean; last: boolean }> = ({ id, dur, first, last }) => {
@@ -554,7 +708,7 @@ export const LongMotNguon: React.FC<{ audio?: boolean }> = ({ audio = false }) =
           return (
             <Sequence key={x.id} from={from} durationInFrames={x.durationInFrames}>
               <BeatFrame id={x.id} dur={x.durationInFrames} first={i === 0} last={i === BEATS.length - 1} />
-              {audio && <Audio src={staticFile(x.audio)} />}
+              {audio && x.real && <Audio src={staticFile(x.audio)} />}
             </Sequence>
           );
         })}

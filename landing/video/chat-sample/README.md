@@ -88,3 +88,8 @@ npx remotion render src/index.ts LongMotNguon out/mot-nguon-su-that.mp4 --props=
 ```
 
 Tên file phải đúng như `beats.json`: `audio/mot-nguon-su-that/beat-00.mp3` … `beat-06.mp3`. Render mặc định (`npm run render:long`) là bản câm có phụ đề, để duyệt hình.
+
+### Cập nhật 2026-12-26: bỏ "lắc chữ", thêm beat 05b giới thiệu Semanio
+- Camera bản dài **không trôi ngang nữa** (bản trước trôi qua lại 15px làm chữ lắc). Giờ chỉ zoom vào rất chậm, một chiều, 1 → 1,02 suốt mỗi beat.
+- Beat 05 trở lại trung tính (từ điển chỉ số, không logo). Semanio có beat riêng **05b (~29s)** ngay sau: kết nối nguồn (Google Sheets, PostgreSQL, BigQuery) → định nghĩa chỉ số một lần → ai cũng hỏi bằng tiếng Việt, câu trả lời kèm định nghĩa đã dùng và câu truy vấn → Sales, Finance, Marketing ra một con số. Mọi tính năng nêu ra đều có trong docs `vi/connections`, `vi/ai-chat`.
+- **Lời thoại 05b đã viết trong `videos/mot-nguon-su-that/content.py`, chưa thu voice.** Hình đang chạy theo timings ước lượng (`src/est/mot-nguon-su-that-05b.json`, tạo bằng `tools/estimate_timings.py` theo tốc độ giọng 3,95 từ/giây của chính slug này). Thu voice 05b + align xong thì code tự dùng số thật, không phải sửa gì.

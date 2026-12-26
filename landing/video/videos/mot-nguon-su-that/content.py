@@ -2,7 +2,7 @@
 # "\n" = nhịp ngắt nghỉ. [tag] = delivery cue ElevenLabs v3 (giữ cho audio v3, strip khỏi caption).
 # Single source of truth: audio + caption timing không lệch nhau.
 
-ORDER = ["00", "01", "02", "03", "04", "05", "06"]
+ORDER = ["00", "01", "02", "03", "04", "05", "05b", "06"]  # 05b: beat Semanio, thêm 2026-12-26, CHƯA thu voice
 
 BEATS = {
 "00":
@@ -42,6 +42,12 @@ BEATS = {
 "Bạn định nghĩa doanh thu, lợi nhuận sau phí, khách quay lại, mỗi thứ một lần, kèm đúng quy tắc gồm gì trừ gì. Từ đó, báo cáo nào nối vào nó, chạy trên Looker Studio hay Power BI, đều hỏi qua cùng một định nghĩa gốc rồi mới chạm vào dữ liệu.\n"
 "Cần đổi định nghĩa thì sửa đúng một chỗ, các báo cáo nối vào đều cập nhật theo. Không còn cảnh mỗi phòng tự sửa một kiểu.",
 
+"05b":
+"[warm] Đó cũng là việc tụi mình làm ở Semanio.\n"
+"Bạn kết nối nguồn dữ liệu đang có, Google Sheets, PostgreSQL hay BigQuery, không phải chép dữ liệu đi đâu. Rồi định nghĩa doanh thu, khách quay lại, mỗi chỉ số một lần, ngay trong Semanio.\n"
+"Từ đó, ai trong công ty cũng hỏi được bằng tiếng Việt: doanh thu tháng mười một theo kênh là bao nhiêu?\n"
+"Semanio trả lời theo đúng định nghĩa đã chốt, và cho bạn xem nó đã dùng định nghĩa nào, chạy câu truy vấn gì. Sales, Finance hay Marketing hỏi, cũng ra một con số.",
+
 "06":
 "Lần tới khi hai báo cáo lệch nhau, đừng vội đi tìm lỗi cộng trừ.\n"
 "Hỏi một câu thôi: chữ doanh thu trong công ty mình có đúng một định nghĩa, hay năm?\n"
@@ -51,4 +57,15 @@ BEATS = {
 "short-outro":
 "Một nguồn sự thật không phải cái kho, mà là một định nghĩa chung.\n"
 "Xem đầy đủ trên YouTube, và theo dõi để không bỏ lỡ.",
+}
+
+# Phát âm cho TTS (gen_audio thay từ khi gửi TTS, caption giữ chính tả gốc). Phỏng đoán: nghe thử rồi chỉnh.
+PRON = {
+    "Semanio": "Xê-ma-ni-ô",
+    "PostgreSQL": "Pốt-gờ-rét",
+}
+
+# Ghi chú đạo diễn
+TONE = {
+"05b": "Ấm, thẳng, không brochure. Câu mở 'Đó cũng là việc tụi mình làm ở Semanio' nói tự nhiên như kể tiếp; câu hỏi mẫu đọc như người dùng thật; câu chốt 'cũng ra một con số' chắc, chậm.",
 }

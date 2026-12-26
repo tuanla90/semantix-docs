@@ -54,7 +54,9 @@
     "render:cainhau": "remotion render src/index.ts LongCaiNhau out/dual-agent-debate.mp4",
     "render:phanvi": "remotion render src/index.ts LongPhanVi out/phan-vi-percentile.mp4",
     "render:trongso": "remotion render src/index.ts LongTrongSo out/trung-binh-co-trong-so.mp4",
-    "render:momyoy": "remotion render src/index.ts LongMomYoy out/doc-tang-truong-mom-yoy.mp4"
+    "render:momyoy": "remotion render src/index.ts LongMomYoy out/doc-tang-truong-mom-yoy.mp4",
+    "render:pvalue": "remotion render src/index.ts LongPValue out/do-tin-cay-p-value.mp4",
+    "render:hinhdang": "remotion render src/index.ts LongHinhDang out/doc-hinh-dang-phan-phoi.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

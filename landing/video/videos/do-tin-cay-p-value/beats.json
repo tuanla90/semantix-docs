@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/do-tin-cay-p-value/beat-00.mp3",
+    "durationSec": 18.33,
+    "durationInFrames": 550,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/do-tin-cay-p-value/beat-01.mp3",
+    "durationSec": 28.33,
+    "durationInFrames": 850,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/do-tin-cay-p-value/beat-02.mp3",
+    "durationSec": 20.57,
+    "durationInFrames": 617,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/do-tin-cay-p-value/beat-03.mp3",
+    "durationSec": 25.37,
+    "durationInFrames": 761,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/do-tin-cay-p-value/beat-04.mp3",
+    "durationSec": 33.7,
+    "durationInFrames": 1011,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/do-tin-cay-p-value/beat-04b.mp3",
+    "durationSec": 25.47,
+    "durationInFrames": 764,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/do-tin-cay-p-value/beat-05.mp3",
+    "durationSec": 14.83,
+    "durationInFrames": 445,
+    "estimated": true
+  }
+]

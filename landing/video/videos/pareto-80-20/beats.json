@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/pareto-80-20/beat-00.mp3",
+    "durationSec": 27.17,
+    "durationInFrames": 815,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/pareto-80-20/beat-01.mp3",
+    "durationSec": 30.63,
+    "durationInFrames": 919,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/pareto-80-20/beat-02.mp3",
+    "durationSec": 31.83,
+    "durationInFrames": 955,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/pareto-80-20/beat-03.mp3",
+    "durationSec": 28.67,
+    "durationInFrames": 860,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/pareto-80-20/beat-04.mp3",
+    "durationSec": 15.33,
+    "durationInFrames": 460,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/pareto-80-20/beat-04b.mp3",
+    "durationSec": 22.17,
+    "durationInFrames": 665,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/pareto-80-20/beat-05.mp3",
+    "durationSec": 14.67,
+    "durationInFrames": 440,
+    "estimated": true
+  }
+]

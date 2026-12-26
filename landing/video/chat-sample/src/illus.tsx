@@ -16,7 +16,7 @@ const sw = { stroke: INK, strokeWidth: 2.6, strokeLinecap: "round" as const, str
 type IconName =
   | "target" | "mask" | "key" | "lock" | "wrench" | "brain" | "toolbox" | "handMirror" | "doc" | "clock"
   | "laptop" | "db" | "ear" | "cup" | "receipt" | "heart" | "hand" | "box" | "tools" | "stopwatch"
-  | "money" | "monitor" | "spool" | "stethoscope" | "ship" | "sheet" | "cloud" | "window" | "rearview" | "play" | "clap" | "phoneLive" | "odometer";
+  | "money" | "monitor" | "spool" | "stethoscope" | "ship" | "sheet" | "cloud" | "window" | "rearview" | "play" | "clap" | "phoneLive" | "odometer" | "lipstick" | "serum" | "scissors";
 
 const ICONS: Record<IconName, (c: string) => React.ReactNode> = {
   target: (c) => (<>
@@ -113,6 +113,24 @@ const ICONS: Record<IconName, (c: string) => React.ReactNode> = {
     <rect x={6} y={30} width={88} height={40} rx={8} fill={INK} />
     {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={12 + i * 16} y={36} width={13} height={28} rx={2} fill={i === 4 ? c : "#F5F5F4"} />)}
     {["0", "4", "8", "2", "7"].map((d, i) => <text key={i} x={18.5 + i * 16} y={56} textAnchor="middle" style={{ font: "800 18px 'DejaVu Sans Mono', monospace", fill: i === 4 ? "#fff" : INK }}>{d}</text>)}
+  </>),
+  lipstick: (c) => (<>
+    <path d="M38 36 L38 20 L58 8 L62 36 Z" fill={c} {...sw} />
+    <rect x={32} y={36} width={36} height={14} rx={2} fill="#E7E5E4" {...sw} />
+    <rect x={28} y={50} width={44} height={42} rx={5} fill={INK} />
+    <path d="M36 58 V84" stroke="#57534E" strokeWidth={4} strokeLinecap="round" />
+  </>),
+  serum: (c) => (<>
+    <path d="M42 8 h16 v14 h-16 Z" fill={INK} /><ellipse cx={50} cy={8} rx={10} ry={5} fill={INK} />
+    <path d="M44 22 h12 v6 h-12 Z" fill="#A8A29E" {...sw} strokeWidth={2} />
+    <path d="M30 40 Q30 28 44 28 H56 Q70 28 70 40 V84 Q70 92 62 92 H38 Q30 92 30 84 Z" fill={c} opacity={0.85} {...sw} />
+    <rect x={36} y={50} width={28} height={22} rx={3} fill="#fff" /><path d="M41 58 H59 M41 64 H54" stroke="#D6D3D1" strokeWidth={3} strokeLinecap="round" />
+  </>),
+  scissors: (c) => (<>
+    <path d="M46 52 L86 14 M54 52 L14 14" stroke="#A8A29E" strokeWidth={9} strokeLinecap="round" />
+    <path d="M46 52 L86 14 M54 52 L14 14" stroke="#E7E5E4" strokeWidth={4} strokeLinecap="round" />
+    <circle cx={34} cy={74} r={14} fill="none" stroke={c} strokeWidth={8} /><circle cx={66} cy={74} r={14} fill="none" stroke={c} strokeWidth={8} />
+    <circle cx={50} cy={52} r={4} fill={INK} />
   </>),
   heart: (c) => (<path d="M50 86 C20 64 10 48 12 34 C14 20 28 12 40 16 C46 18 50 24 50 24 C50 24 54 18 60 16 C72 12 86 20 88 34 C90 48 80 64 50 86 Z" fill={c} {...sw} />),
   hand: (c) => (<>

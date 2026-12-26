@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/tuong-quan-nhan-qua/beat-00.mp3",
+    "durationSec": 19.77,
+    "durationInFrames": 593,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/tuong-quan-nhan-qua/beat-01.mp3",
+    "durationSec": 18.33,
+    "durationInFrames": 550,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/tuong-quan-nhan-qua/beat-02.mp3",
+    "durationSec": 21.2,
+    "durationInFrames": 636,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/tuong-quan-nhan-qua/beat-03.mp3",
+    "durationSec": 27.7,
+    "durationInFrames": 831,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/tuong-quan-nhan-qua/beat-04.mp3",
+    "durationSec": 26.5,
+    "durationInFrames": 795,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/tuong-quan-nhan-qua/beat-04b.mp3",
+    "durationSec": 21.5,
+    "durationInFrames": 645,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/tuong-quan-nhan-qua/beat-05.mp3",
+    "durationSec": 10.43,
+    "durationInFrames": 313,
+    "estimated": true
+  }
+]

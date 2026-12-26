@@ -4,6 +4,7 @@ import { ChatSample, TOTAL } from "./Scenes";
 import { ChatSampleV2, TOTAL_V2 } from "./ScenesV2";
 import { ChatSampleV3, TOTAL_V3 } from "./ScenesV3";
 import { ChatSampleV4, TOTAL_V4 } from "./ScenesV4";
+import { LongConRoi, TOTAL_CONROI } from "./LongConRoi";
 import { LongHinhDang, TOTAL_HINHDANG } from "./LongHinhDang";
 import { LongPValue, TOTAL_PVALUE } from "./LongPValue";
 import { LongMomYoy, TOTAL_MOMYOY } from "./LongMomYoy";
@@ -60,6 +61,7 @@ export const Root: React.FC = () => (
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="PeopleGallery" component={PeopleGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LongConRoi" component={LongConRoi} durationInFrames={TOTAL_CONROI} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongHinhDang" component={LongHinhDang} durationInFrames={TOTAL_HINHDANG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongPValue" component={LongPValue} durationInFrames={TOTAL_PVALUE} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="LongMomYoy" component={LongMomYoy} durationInFrames={TOTAL_MOMYOY} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

@@ -6,7 +6,7 @@ if f"import {{ {comp}," not in t:
     m = re.search(r"^import \{ Long", t, re.M)
     t = t[:m.start()] + f'import {{ {comp}, TOTAL_{total} }} from "./{comp}";\n' + t[m.start():]
     i = t.index('      <Composition id="Long')
-    t = t[:i] + f'      <Composition id="{comp}" component={{{comp}}} durationInFrames={{TOTAL_{total}}} fps={{30}} width={{1920}} height={{1080}} defaultProps={{{{ audio: false }}}} />\n' + t[i:]
+    t = t[:i] + f'      <Composition id="{comp}" component={{{comp}}} durationInFrames={{TOTAL_{total}}} fps={{30}} width={{1920}} height={{1080}} defaultProps={{{{ audio: false, fps60: false }}}} calculateMetadata={{khung60(TOTAL_{total})}} />\n' + t[i:]
     open(p, "w").write(t)
 p = "package.json"; t = open(p).read()
 if f'"render:{key}"' not in t:

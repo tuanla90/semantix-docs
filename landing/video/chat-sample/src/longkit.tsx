@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Easing, Freeze, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, DISPLAY, Backdrop, Card, Chip, LogoMark, Motion, useSpring } from "./kit";
 import { lerp } from "./ScenesV3";
 import { BRAND } from "./brand";
@@ -12,23 +12,25 @@ export type Wd = { w: string; s: number; e: number };
 export type Sent = { text: string; start: number; end: number; words: Wd[] };
 export const FPS = 30;
 export const SKY = "#0EA5E9", EMERALD = "#10B981", AMBER = "#F59E0B", ROSE = "#F43F5E", SLATE = "#64748B";
+/** đi êm: khởi động và dừng đều từ từ (lerp thường lao đi ngay khung đầu) */
+export const muot = (f: number, a: number, b: number, from: number, to: number) => interpolate(f, [a, b], [from, to], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.sin) });
 /** sân khấu đứng yên (không zoom, không trôi). Thu 96% về phía trên để chừa chỗ cho phụ đề */
 export const Drift: React.FC<{ dur?: number; children: React.ReactNode }> = ({ children }) => <AbsoluteFill style={{ transform: "scale(.96)", transformOrigin: "50% 0" }}>{children}</AbsoluteFill>;
 /** chuyển beat: màn tím nhạt khép lại thành vòng tròn rồi mở ra ở beat sau (thay cho zoom) */
 export const Iris: React.FC<{ dur: number; first: boolean; last: boolean; children: React.ReactNode }> = ({ dur, first, last, children }) => {
   const f = useCurrentFrame();
-  const k = Math.min(first ? 1 : lerp(f, 0, 12, 0, 1), last ? 1 : lerp(f, dur - 9, dur, 1, 0));
-  const R = 1120 * k * k;
-  return <AbsoluteFill>{children}{k < 1 && <div style={{ position: "absolute", left: 960 - R, top: 500 - R, width: 2 * R, height: 2 * R, borderRadius: "50%", boxShadow: `0 0 0 ${10 + 14 * (1 - k)}px ${C.acc}, 0 0 0 2600px ${C.accSoft}` }} />}</AbsoluteFill>;
+  const k = Math.min(first ? 1 : muot(f, 0, 17, 0, 1), last ? 1 : muot(f, dur - 14, dur, 1, 0));
+  const R = 1130 * k;
+  return <AbsoluteFill>{children}{k < 1 && <div style={{ position: "absolute", left: 960 - R, top: 500 - R, width: 2 * R, height: 2 * R, borderRadius: "50%", boxShadow: `0 0 0 ${(10 + 14 * (1 - k)) * Math.min(1, k * 8)}px ${C.acc}, 0 0 0 2600px ${C.accSoft}` }} />}</AbsoluteFill>;
 };
 
 /* ---------- khung chung ---------- */
 /** một pha: bung vào ở from, mờ ra ở to */
 export const Phase: React.FC<{ from: number; to?: number; children: React.ReactNode }> = ({ from, to, children }) => {
   const f = useCurrentFrame();
-  const p = lerp(f, from - 1, from + 5, 0, 1);
-  const out = to === undefined ? 0 : lerp(f, to - 8, to, 0, 1);
-  if (f < from - 1 || (to !== undefined && f > to)) return null;
+  const p = muot(f, from - 1, from + 8, 0, 1);
+  const out = to === undefined ? 0 : muot(f, to - 8, to + 3, 0, 1);
+  if (f < from - 1 || (to !== undefined && f > to + 3)) return null;
   return <AbsoluteFill style={{ opacity: p * (1 - out) }}>{children}</AbsoluteFill>;
 };
 /* ---------- chữ hiện theo từng từ ---------- */
@@ -61,7 +63,11 @@ export const Words: React.FC<{ at: number; step?: number; children: React.ReactN
 export const Swap: React.FC<{ at: number; base?: React.ReactNode; steps: [number, React.ReactNode][] }> = ({ at, base = null, steps }) => {
   const f = useCurrentFrame();
   const hit = steps.find(([a]) => f >= a);
-  return <Words key={hit ? hit[0] : "base"} at={hit ? Math.max(at, hit[0]) : at}>{hit ? hit[1] : base}</Words>;
+  // chưa tới mốc mà chưa có chữ: giữ sẵn chỗ trống, để lúc chữ hiện ra dòng căn giữa không bị xô ngang
+  if (!hit && (base === null || base === "")) return <span style={{ visibility: "hidden" }}>{steps[steps.length - 1][1]}</span>;
+  // chữ cũ mờ dần ngay trước mốc đổi, không tắt phụt
+  const sau = Math.min(...steps.map(([a]) => a).filter((a) => a > f), Infinity), mo = sau === Infinity ? 1 : muot(f, sau - 6, sau, 1, 0);
+  return <span style={{ opacity: mo }}><Words key={hit ? hit[0] : "base"} at={hit ? Math.max(at, hit[0]) : at}>{hit ? hit[1] : base}</Words></span>;
 };
 const isHeadline = (st: React.CSSProperties | undefined, ch: React.ReactNode) => st?.left === 0 && st?.right === 0 && st?.textAlign === "center" && !st?.display && React.Children.toArray(ch).some((x) => typeof x === "string" && x.trim());
 /** đung đưa: lò xo ít cản, dùng cho bảng treo, kim đồng hồ, vật rơi */
@@ -308,19 +314,20 @@ export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCE
   };
   const total = BEATS.reduce((a, x) => a + x.durationInFrames, 0);
   const Video: React.FC<{ audio?: boolean }> = ({ audio = false }) => {
-    let at = 0;
+    let at = 0, am = 0;
+    // cảnh viết theo nhịp 30; xuất 60 khung/giây thì mỗi khung đi nửa nhịp nên vật di chuyển êm hơn
+    const k = useVideoConfig().fps / FPS, f = useCurrentFrame() / k;
     return (
       <Motion.Provider value="snap">
         <AbsoluteFill style={{ background: C.bg }}>
-          {BEATS.map((x, i) => {
-            const from = at; at += x.durationInFrames;
-            return (
-              <Sequence key={x.id} from={from} durationInFrames={x.durationInFrames}>
-                <BeatFrame id={x.id} dur={x.durationInFrames} first={i === 0} last={i === BEATS.length - 1} />
-                {audio && x.real && <Audio src={staticFile(x.audio)} />}
-              </Sequence>
-            );
-          })}
+          <Freeze frame={f}>
+            {BEATS.map((x, i) => {
+              const from = at; at += x.durationInFrames;
+              // +1: nửa khung cuối của beat vẫn còn hình; beat sau nằm đè lên trên
+              return <Sequence key={x.id} from={from} durationInFrames={x.durationInFrames + 1}><BeatFrame id={x.id} dur={x.durationInFrames} first={i === 0} last={i === BEATS.length - 1} /></Sequence>;
+            })}
+          </Freeze>
+          {audio && BEATS.map((x) => { const from = am; am += x.durationInFrames; return x.real && <Sequence key={x.id} from={from * k} durationInFrames={x.durationInFrames * k}><Audio src={staticFile(x.audio)} /></Sequence>; })}
         </AbsoluteFill>
       </Motion.Provider>
     );

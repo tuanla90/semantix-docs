@@ -1,7 +1,7 @@
 // Kit style "chat-first" cho video Semanio. Các component ở đây là bản mẫu,
 // sau khi duyệt sẽ chuyển vào engine blog2video (kit.tsx) và đọc timing từ voice.
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { interpolate, spring, useCurrentFrame, Easing } from "remotion";
 import { BRAND } from "./brand";
 
 export const C = {
@@ -19,7 +19,7 @@ const SHADOW = "0 1px 2px rgba(12,10,9,.04), 0 12px 40px -12px rgba(12,10,9,.14)
 export const Motion = React.createContext<"soft" | "snap">("soft");
 export const useSpring = (delay = 0, damping = 200) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const fps = 30; // mọi mốc thời gian tính theo nhịp 30; bản xuất 60 khung/giây chia đôi số khung (xem makeLongVideo)
   const mode = React.useContext(Motion);
   const config = mode === "snap" ? { damping: 20, stiffness: 240, mass: 0.6 } : { damping };
   return spring({ frame: f - delay, fps, config });
@@ -30,14 +30,14 @@ export const fadeUp = (p: number, dist = 24): React.CSSProperties => ({
 /** gõ từng ký tự: cps = ký tự/giây */
 export const useTyped = (text: string, start: number, cps = 22) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const fps = 30; // mọi mốc thời gian tính theo nhịp 30; bản xuất 60 khung/giây chia đôi số khung (xem makeLongVideo)
   const n = Math.max(0, Math.floor(((f - start) / fps) * cps));
   return { shown: text.slice(0, n), done: n >= text.length };
 };
 /** chảy chữ theo từ: wps = từ/giây (sau này thay bằng word timings của align) */
 export const useStreamWords = (start: number, wps = 7) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const fps = 30; // mọi mốc thời gian tính theo nhịp 30; bản xuất 60 khung/giây chia đôi số khung (xem makeLongVideo)
   return Math.max(0, Math.floor(((f - start) / fps) * wps));
 };
 

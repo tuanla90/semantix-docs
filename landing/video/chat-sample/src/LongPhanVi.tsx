@@ -58,7 +58,7 @@ const B01: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t11 - 2}>
-        <Mid at={0} top={100} size={50}>{f >= s(b, 7) && f < s(b, 8) ? <>Cứ 10 người, <Acc c="#C2410C">một người đợi từ 55 phút</Acc></> : <>1.000 đơn, <Acc>xếp thành một hàng</Acc></>}</Mid>
+        <Mid at={0} top={100} size={50}><Swap at={0} base={<>1.000 đơn, <Acc>xếp thành một hàng</Acc></>} steps={[[s(b, 8), <>1.000 đơn, <Acc>xếp thành một hàng</Acc></>], [s(b, 7), <>Cứ 10 người, <Acc c="#C2410C">một người đợi từ 55 phút</Acc></>]]} /></Mid>
         <div style={{ position: "absolute", left: X, top: Y - 460 }}><Hang at={0} lit={lit} /></div>
         <Pop at={s(b, 1)} style={{ left: X, top: 776, font: `600 32px ${FONT}`, color: C.ink3 }}>nhanh nhất</Pop><Pop at={s(b, 1)} style={{ left: X + 1310, top: 776, width: 190, textAlign: "right", font: `600 32px ${FONT}`, color: C.ink3 }}>chậm nhất</Pop>
         {M.map(([n, k, p, at, c], i) => { const x = X + (k - 1) * STEP + 5, top = Y - (p / 112) * 460; return <React.Fragment key={n}><Pop at={at} style={{ left: x - 200, top: top - 130, width: 220, textAlign: "right" }}><Pop at={PH[i]} style={{ position: "relative", font: `800 60px/1 ${DISPLAY}`, letterSpacing: "-.03em", color: c, whiteSpace: "nowrap" }}>{p} phút</Pop><Pop at={NAME[i]} style={{ position: "relative", font: `800 40px/1.2 ${DISPLAY}`, color: C.ink }}>{n}</Pop></Pop><Pop at={at} style={{ left: x - 11, top: top - 34 }}><svg width={24} height={28}><path d="M2 2 H22 L12 26Z" fill={c} /></svg></Pop></React.Fragment>; })}

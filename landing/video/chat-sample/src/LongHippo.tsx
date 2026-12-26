@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -123,7 +123,7 @@ const B02: React.FC = () => {
         <Pop at={s(b, 6)} style={{ left: 0, right: 0, top: 800, textAlign: "center" }}><Tag size={36}>còn lại y hệt nhau</Tag></Pop>
       </Phase>
       <Phase from={t7} to={t12 - 2}>
-        <Mid at={t7} top={110} size={48}>{f >= s(b, 10) ? <>Chỉ khác cái nút. <Acc>Chênh là do cái nút</Acc></> : "Mỗi bên 11.000 khách"}</Mid>
+        <Mid at={t7} top={110} size={48}><Swap at={t7} base={"Mỗi bên 11.000 khách"} steps={[[s(b, 10), <>Chỉ khác cái nút. <Acc>Chênh là do cái nút</Acc></>]]} /></Mid>
         {RES.map(([t, c, v, n, at, l], i) => <React.Fragment key={t}><Pop at={t7 + i * 4} style={{ left: 250, top: 270 + i * 230, width: 330, textAlign: "right" }}><Btn c={c} size={40} /></Pop><div style={{ position: "absolute", left: 640, top: 262 + i * 230, height: 100, borderRadius: 22, background: c, width: v * 200 * lerp(f, at, at + 18, 0, 1) }} /><Pop at={at + 6} style={{ left: 660 + v * 200, top: 250 + i * 230 }}><div style={{ font: `800 84px/1 ${DISPLAY}`, letterSpacing: "-.04em" }}>{l}</div><div style={{ font: `600 30px ${FONT}`, color: C.ink3, marginTop: 6 }}>{n} người mua</div></Pop></React.Fragment>)}
         <Note left={640} top={760}>số minh hoạ · thanh vẽ từ 0</Note>
       </Phase>
@@ -160,7 +160,7 @@ const B03: React.FC = () => {
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 730, textAlign: "center" }}><Tag size={42}>chênh lớn thì cần ít khách hơn</Tag></Pop>
       </Phase>
       <Phase from={t6}>
-        <Mid at={t6} top={120} size={50}>{f >= s(b, 7) ? <>Tính trước cần bao nhiêu, <Acc>chờ cho đủ</Acc></> : <>Hai ngày đầu, <Acc c={C.bad}>đừng vội dừng</Acc></>}</Mid>
+        <Mid at={t6} top={120} size={50}><Swap at={t6} base={<>Hai ngày đầu, <Acc c={C.bad}>đừng vội dừng</Acc></>} steps={[[s(b, 7), <>Tính trước cần bao nhiêu, <Acc>chờ cho đủ</Acc></>]]} /></Mid>
         <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}>
           <rect x={300} y={240} width={150} height={545} rx={16} fill={C.bad} opacity={0.08} />
           <line x1={300} x2={1640} y1={785} y2={785} stroke="#A8A29E" strokeWidth={4} />

@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -59,7 +59,7 @@ const B01: React.FC = () => {
         <Pop at={w(b, 4, "gần")} style={{ left: 0, right: 0, top: 735, textAlign: "center" }}><Tag color={C.bad} bg="#FEF2F2" size={42}>gần 3 trên 10 lần ra toàn một màu</Tag></Pop>
       </Phase>
       <Phase from={t6} to={t10 - 2}>
-        <Mid at={t6} top={105} size={50}>{f >= s(b, 8) ? <>Bốc nhiều thì <Acc>tụm lại quanh 60%</Acc></> : <>Bốc 10 viên: <Acc>vẫn còn nhảy</Acc></>}</Mid>
+        <Mid at={t6} top={105} size={50}><Swap at={t6} base={<>Bốc 10 viên: <Acc>vẫn còn nhảy</Acc></>} steps={[[s(b, 8), <>Bốc nhiều thì <Acc>tụm lại quanh 60%</Acc></>]]} /></Mid>
         <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d="M330 230 V700 H1640" fill="none" stroke="#A8A29E" strokeWidth={5} />{[0, 0.5, 1].map((v) => <text key={v} x={310} y={Y(v) + 10} textAnchor="end" style={{ font: `600 30px ${FONT}` }} fill={C.ink3}>{v * 100}%</text>)}<line x1={330} x2={1640} y1={Y(0.6)} y2={Y(0.6)} stroke={RED} strokeWidth={4} strokeDasharray="14 10" /><text x={1655} y={Y(0.6) + 11} style={{ font: `800 34px ${DISPLAY}` }} fill={RED}>60%</text>
           {cols.map(([d, n, t, a], c) => <g key={n} opacity={f >= a ? 1 : 0}><text x={560 + c * 430} y={750} textAnchor="middle" style={{ font: `700 36px ${FONT}` }}>{t}</text>{d.map((k, i) => <circle key={i} cx={560 + c * 430 + (i - 4.5) * 32} cy={Y(k / n)} r={15} fill={[AMBER, SKY, C.acc][c]} opacity={0.9 * lerp(f, a + i * 2, a + 6 + i * 2, 0, 1)} stroke="#fff" strokeWidth={3} />)}</g>)}</svg>
         <Note left={330} top={790}>tỷ lệ đỏ mỗi lần bốc · mỗi chấm một lần · mô phỏng</Note>
@@ -79,7 +79,7 @@ const B02: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 0, right: 0, top: 270, textAlign: "center", font: `800 100px ${DISPLAY}`, letterSpacing: "-.04em" }}>Càng nhiều <Acc>càng tốt?</Acc></Pop><Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 460, textAlign: "center", font: `700 54px ${FONT}`, color: C.ink2 }}>đúng, nhưng càng về sau càng ít lời</Pop></Phase>
       <Phase from={t2} to={t6 - 2}>
-        <Mid at={t2} top={110} size={50}>{f >= s(b, 5) ? <>Chính xác <Acc>gấp đôi</Acc>, tốn công <Acc c={C.bad}>gấp bốn</Acc></> : "Có thể lệch bao nhiêu?"}</Mid>
+        <Mid at={t2} top={110} size={50}><Swap at={t2} base={"Có thể lệch bao nhiêu?"} steps={[[s(b, 5), <>Chính xác <Acc>gấp đôi</Acc>, tốn công <Acc c={C.bad}>gấp bốn</Acc></>]]} /></Mid>
         {R.map(([n, l, e, et, at, ae], i) => <React.Fragment key={n}><Pop at={at} style={{ left: 210, top: 235 + i * 175, width: 560, height: 140, display: "flex", alignItems: "center", gap: 26 }}><span style={{ width: 170, textAlign: "right", font: `800 58px ${DISPLAY}`, letterSpacing: "-.03em" }}>{l}</span><svg width={350} height={130}>{Array.from({ length: n / 20 }, (_, k) => <circle key={k} cx={10 + Math.floor(k / 6) * 24} cy={12 + (k % 6) * 21} r={8.5} fill={["#A78BFA", "#8B5CF6", C.acc][i]} />)}</svg></Pop><Pop at={ae} style={{ left: 810, top: 235 + i * 175 }}><svg width={900} height={140}><line x1={0} x2={640} y1={70} y2={70} stroke="#D6D3D1" strokeWidth={5} strokeLinecap="round" /><rect x={320 - e * 28 * lerp(f, ae, ae + 14, 0, 1)} y={44} width={e * 56 * lerp(f, ae, ae + 14, 0, 1)} height={52} rx={14} fill={["#FCA5A5", "#FCD34D", "#6EE7B7"][i]} /><circle cx={320} cy={70} r={11} fill={C.ink} /><text x={670} y={90} style={{ font: `800 58px ${DISPLAY}`, letterSpacing: "-.03em" }}>{et}</text></svg></Pop></React.Fragment>)}
         <Note left={384} top={775}>mỗi chấm = 20 người · sai số ở mức tin cậy 95%, chọn ngẫu nhiên, tỷ lệ quanh 50% · điểm phần trăm</Note>
       </Phase>
@@ -111,7 +111,7 @@ const B03: React.FC = () => {
         <Note left={220} top={790}>mỗi chấm = 5 người · số minh hoạ</Note>
       </Phase>
       <Phase from={t5} to={t8 - 2}>
-        <Mid at={t5} top={90} size={48}>{f >= s(b, 7) ? <>Cửa quay vô hẻm: <Acc c={C.bad}>to cỡ nào cũng là hẻm</Acc></> : f >= s(b, 6) ? <>Cửa to: <Acc>thấy rộng hơn</Acc></> : "Nhìn thành phố qua cửa sổ"}</Mid>
+        <Mid at={t5} top={90} size={48}><Swap at={t5} base={"Nhìn thành phố qua cửa sổ"} steps={[[s(b, 7), <>Cửa quay vô hẻm: <Acc c={C.bad}>to cỡ nào cũng là hẻm</Acc></>], [s(b, 6), <>Cửa to: <Acc>thấy rộng hơn</Acc></>]]} /></Mid>
         <Pop at={t5} style={{ left: 210, top: 190 }}><Pho win={f < s(b, 7) ? 230 + 330 * lerp(f, s(b, 6), s(b, 6) + 16, 0, 1) : 560 + 210 * lerp(f, w(b, 7, "phóng"), w(b, 7, "phóng") + 22, 0, 1)} turn={lerp(f, s(b, 7), s(b, 7) + 14, 0, 1)} /></Pop>
       </Phase>
       <Phase from={t8}>

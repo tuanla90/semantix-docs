@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -38,7 +38,7 @@ const B00: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t6 - 2}>
-        <Mid at={0} top={110} size={54}>{f >= s(b, 4) ? <>Một tháng sau</> : f >= s(b, 2) ? <>Khách <Acc>y như nhau</Acc>?</> : <>Bốn quán gửi <Acc>báo cáo</Acc></>}</Mid>
+        <Mid at={0} top={110} size={54}><Swap at={0} base={<>Bốn quán gửi <Acc>báo cáo</Acc></>} steps={[[s(b, 4), <>Một tháng sau</>], [s(b, 2), <>Khách <Acc>y như nhau</Acc>?</>]]} /></Mid>
         {MAU.map((c, i) => <Pop key={i} at={4 + i * 6} style={{ left: 160 + i * 410, top: 220, width: 380 }}><Card style={{ height: 540, display: "flex", flexDirection: "column", alignItems: "center", paddingTop: 34, boxSizing: "border-box" }}><Quan c={c} size={270} /><div style={{ font: `600 34px ${FONT}`, color: C.ink3, marginTop: 14 }}>đơn trung bình</div><Pop at={w(b, 1, "250") + i * 4} style={{ position: "relative", font: `800 100px/1.1 ${DISPLAY}`, letterSpacing: "-.05em" }}>250k</Pop><div style={{ height: 80, marginTop: 14 }}>{(i === 0 || i === 2) && <Pop at={i ? s(b, 5) : s(b, 4) + 24} style={{ position: "relative" }}><Tag size={34} color={i ? C.bad : C.ok} bg={i ? "#FEF2F2" : "#ECFDF5"}>{i ? "hàng còn nguyên" : "bán hết"}</Tag></Pop>}</div></Card></Pop>)}
         <Note left={160} top={820} />
       </Phase>
@@ -56,7 +56,7 @@ const B01: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Mid at={0} top={150} size={56}>Như <Acc>xếp gạch</Acc></Mid><Pop at={s(b, 1)} style={{ left: 560, top: 370, width: 300 }}><Card style={{ height: 240, padding: "28px 36px", boxSizing: "border-box" }}><div style={{ font: `600 38px ${FONT}`, color: C.ink3 }}>đơn DH-107</div><div style={{ font: `800 84px/1.3 ${DISPLAY}`, letterSpacing: "-.04em" }}>150k</div></Card></Pop><Pop at={s(b, 1) + 10} style={{ left: 910, top: 440, font: `800 90px ${DISPLAY}`, color: C.ink3 }}>=</Pop><Pop at={s(b, 1) + 14} style={{ left: 1040, top: 430 }}><div style={{ width: 320, height: 120, borderRadius: 16, background: SKY, boxShadow: "inset 0 -14px 0 rgba(0,0,0,.14), inset 0 10px 0 rgba(255,255,255,.25)" }} /></Pop></Phase>
       <Phase from={t2}>
-        <Mid at={t2} top={95} size={52}>{f >= t7 ? <>Khách tụ ở đâu, <Acc>ai đứng lạc</Acc></> : f >= s(b, 6) ? <Acc>histogram</Acc> : f >= t4 ? <>Giá nào, <Acc>thả vô ô đó</Acc></> : <>Kẻ ô <Acc>theo giá</Acc></>}</Mid>
+        <Mid at={t2} top={95} size={52}><Swap at={t2} base={<>Kẻ ô <Acc>theo giá</Acc></>} steps={[[t7, <>Khách tụ ở đâu, <Acc>ai đứng lạc</Acc></>], [s(b, 6), <Acc>histogram</Acc>], [t4, <>Giá nào, <Acc>thả vô ô đó</Acc></>]]} /></Mid>
         <div style={{ position: "absolute", left: 260, top: 230 }}>{Array.from({ length: 23 }, (_, i) => <div key={i} style={{ position: "absolute", left: i * (1400 / 23) + 2, top: 504 - 40, width: 1400 / 23 - 4, height: 40, border: `3px dashed ${i < 3 && f >= s(b, 3) && f < t4 ? C.acc : "#D6D3D1"}`, borderBottom: "none", boxSizing: "border-box", opacity: f >= t2 + i ? 1 : 0 }} />)}<Dang q={Q2} at={t4 + 8} c={SKY} seq={2.2} ticks={[50, 150, 250, 500, 750, 1000]} /></div>
         <Pop at={w(b, 7, "khách")} style={{ left: 420, top: 400 }}><Tag color="#0369A1" bg="#E0F2FE" size={44}>tụ ở đây</Tag></Pop><Pop at={w(b, 7, "ai")} style={{ left: 1420, top: 600 }}><Tag color={C.bad} bg="#FEF2F2" size={44}>lạc ngoài này</Tag></Pop><Note left={260} top={830}>40 đơn, mỗi viên một đơn · số minh hoạ</Note>
       </Phase>
@@ -71,8 +71,8 @@ const B02: React.FC = () => {
   const t5 = s(b, 5), L = 260, T = 230;
   return (
     <>
-      <Phase from={0} to={t5 - 2}><Mid at={0} top={95} size={52}>{f >= s(b, 1) ? <>Quán một: <Acc>cái chuông</Acc></> : <>Quán một</>}</Mid><div style={{ position: "absolute", left: L, top: T }}><Dang q={Q1} at={2} c={C.acc} /></div><Vach at={w(b, 3, "hai")} x={L + xV(250)} top={T + 60} h={444} c={C.ink} t="trung bình 250k" /><Pop at={s(b, 4)} style={{ left: 1000, top: 440 }}><Tag color={C.ok} bg="#ECFDF5" size={50}>cứ theo đó mà nhập</Tag></Pop><Note left={L} top={830}>40 đơn · số minh hoạ</Note></Phase>
-      <Phase from={t5}><Mid at={t5} top={95} size={52}>{f >= s(b, 6) ? <>Quán hai: <Acc c="#0369A1">bị lệch</Acc></> : <>Quán hai</>}</Mid><div style={{ position: "absolute", left: L, top: T }}><Dang q={Q2} at={t5 + 2} c={(v) => (f >= s(b, 7) && f < s(b, 8) ? (v === 150 || v === 200 ? SKY : "#BAE6FD") : f >= s(b, 8) && f < s(b, 9) ? (v > 350 ? SKY : "#BAE6FD") : SKY)} /></div>
+      <Phase from={0} to={t5 - 2}><Mid at={0} top={95} size={52}><Swap at={0} base={<>Quán một</>} steps={[[s(b, 1), <>Quán một: <Acc>cái chuông</Acc></>]]} /></Mid><div style={{ position: "absolute", left: L, top: T }}><Dang q={Q1} at={2} c={C.acc} /></div><Vach at={w(b, 3, "hai")} x={L + xV(250)} top={T + 60} h={444} c={C.ink} t="trung bình 250k" /><Pop at={s(b, 4)} style={{ left: 1000, top: 440 }}><Tag color={C.ok} bg="#ECFDF5" size={50}>cứ theo đó mà nhập</Tag></Pop><Note left={L} top={830}>40 đơn · số minh hoạ</Note></Phase>
+      <Phase from={t5}><Mid at={t5} top={95} size={52}><Swap at={t5} base={<>Quán hai</>} steps={[[s(b, 6), <>Quán hai: <Acc c="#0369A1">bị lệch</Acc></>]]} /></Mid><div style={{ position: "absolute", left: L, top: T }}><Dang q={Q2} at={t5 + 2} c={(v) => (f >= s(b, 7) && f < s(b, 8) ? (v === 150 || v === 200 ? SKY : "#BAE6FD") : f >= s(b, 8) && f < s(b, 9) ? (v > 350 ? SKY : "#BAE6FD") : SKY)} /></div>
         <Pop at={w(b, 8, "kéo")} style={{ left: L + xV(420), top: T + 380 }}><svg width={720} height={50}><path d="M10 25 H690 M664 6 L692 25 L664 44" fill="none" stroke={C.ink3} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" /></svg></Pop>
         <Vach at={w(b, 9, "hai")} x={L + xV(200)} top={T + 60} h={444} c="#0369A1" t="trung vị 200k" left /><Vach at={s(b, 10)} x={L + xV(250)} top={T + 60} h={444} c={C.bad} t="trung bình 250k: hơi cao" /><Note left={L} top={830}>40 đơn · số minh hoạ</Note></Phase>
     </>
@@ -87,14 +87,14 @@ const B03: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t6 - 2}>
-        <Mid at={0} top={95} size={52}>{f >= s(b, 5) ? <>Bỏ một đơn, trung bình còn <Acc>81k</Acc></> : f >= s(b, 4) ? <>Một đơn <Acc c={C.bad}>gần 7 triệu</Acc></> : f >= s(b, 2) ? <>Còn <Acc c={C.bad}>viên cuối</Acc> đâu?</> : <>Quán ba: <Acc c="#B45309">39 đơn</Acc> quanh 100k</>}</Mid>
+        <Mid at={0} top={95} size={52}><Swap at={0} base={<>Quán ba: <Acc c="#B45309">39 đơn</Acc> quanh 100k</>} steps={[[s(b, 5), <>Bỏ một đơn, trung bình còn <Acc>81k</Acc></>], [s(b, 4), <>Một đơn <Acc c={C.bad}>gần 7 triệu</Acc></>], [s(b, 2), <>Còn <Acc c={C.bad}>viên cuối</Acc> đâu?</>]]} /></Mid>
         <div style={{ position: "absolute", left: L, top: T, transform: `scale(${sc}, 1)`, transformOrigin: "left top" }}><Dang q={Q3} at={4} c={AMBER} ticks={z > 0 ? [] : undefined} /></div>
         {z > 0 && <><div style={{ position: "absolute", left: L, top: T + 504, width: 1460, height: 5, background: "#A8A29E" }} />{[1, 2, 3, 4, 5, 6, 7].map((m) => <div key={m} style={{ position: "absolute", left: L + xV(m * 1000, Wn) - 80, top: T + 518, width: 160, textAlign: "center", font: `600 32px ${FONT}`, color: C.ink3, opacity: zz }}>{m} triệu</div>)}
           <Pop at={t3 + 24} style={{ left: far - 7, top: T + 480 }}><div style={{ width: 14, height: 22, borderRadius: 3, background: C.bad, opacity: f >= s(b, 5) ? 0.2 : 1 }} /></Pop><Pop at={s(b, 4)} style={{ left: far - 300, top: T + 330, width: 340, textAlign: "right" }}><Tag color={C.bad} bg="#FEF2F2" size={44}>6,85 triệu</Tag><div style={{ height: 60, position: "relative" }}><svg width={40} height={70} style={{ position: "absolute", right: 20, top: 6 }}><path d="M20 4 V62 M6 46 L20 64 L34 46" fill="none" stroke={C.bad} strokeWidth={6} strokeLinecap="round" /></svg></div></Pop></>}
         <Pop at={w(b, 5, "trung")} style={{ left: 700, top: 330, font: `800 110px ${DISPLAY}`, letterSpacing: "-.05em" }}><span style={{ color: C.ink3 }}>250k</span> → <Acc>81k</Acc></Pop><Note left={L} top={830}>40 đơn · số minh hoạ · trục đúng tỷ lệ</Note>
       </Phase>
       <Phase from={t6}>
-        <Mid at={t6} top={95} size={52}>{f >= s(b, 13) ? <>Hai nhóm khách <Acc>bị trộn chung</Acc></> : f >= s(b, 10) ? <>Trung bình rơi <Acc c={C.bad}>đúng chỗ trống</Acc></> : f >= s(b, 7) ? <>Quán bốn: <Acc c="#BE123C">hai cái bướu</Acc></> : <>Quán bốn</>}</Mid>
+        <Mid at={t6} top={95} size={52}><Swap at={t6} base={<>Quán bốn</>} steps={[[s(b, 13), <>Hai nhóm khách <Acc>bị trộn chung</Acc></>], [s(b, 10), <>Trung bình rơi <Acc c={C.bad}>đúng chỗ trống</Acc></>], [s(b, 7), <>Quán bốn: <Acc c="#BE123C">hai cái bướu</Acc></>]]} /></Mid>
         <div style={{ position: "absolute", left: L, top: T }}><Dang q={Q4} at={t6 + 2} c={(v) => (f >= s(b, 14) ? (v < 300 ? SKY : C.acc) : ROSE)} /></div>
         <Vach at={s(b, 10)} x={L + xV(250)} top={T + 60} h={444} c={C.ink} t="250k: không một ai" />
         <Phase from={s(b, 8)} to={s(b, 14) - 2}><Pop at={s(b, 8)} style={{ left: L - 30, top: T + 120, width: 260, textAlign: "center", font: `800 50px ${DISPLAY}` }}>~100k</Pop><Pop at={s(b, 9)} style={{ left: L + xV(600) - 130, top: T + 290, width: 260, textAlign: "center", font: `800 50px ${DISPLAY}` }}>~600k</Pop></Phase>
@@ -119,7 +119,7 @@ const B04: React.FC = () => {
         <Note left={180} top={835}>hình minh hoạ</Note>
       </Phase>
       <Phase from={t6}>
-        <Mid at={t6} top={110} size={54}>{f >= s(b, 10) ? <>Bướu thật, <Acc>đổi cỡ vẫn còn</Acc></> : f >= s(b, 9) ? <>Thử <Acc>vài cỡ ô</Acc></> : <>Cùng 40 đơn, <Acc>đổi cỡ ô</Acc></>}</Mid>
+        <Mid at={t6} top={110} size={54}><Swap at={t6} base={<>Cùng 40 đơn, <Acc>đổi cỡ ô</Acc></>} steps={[[s(b, 10), <>Bướu thật, <Acc>đổi cỡ vẫn còn</Acc></>], [s(b, 9), <>Thử <Acc>vài cỡ ô</Acc></>]]} /></Mid>
         {([["ô 800k", "một cục", 800, s(b, 7), "#A8A29E"], ["ô 50k", "hai bướu", 50, s(b, 9), ROSE], ["ô 10k", "lởm chởm", 10, s(b, 8), "#A8A29E"]] as [string, string, number, number, string][]).map(([t, d, bn, at, c], i) => <Pop key={t} at={at} style={{ left: 150 + i * 545, top: 220, width: 530 }}><Card style={{ height: 520, padding: "30px 25px", boxSizing: "border-box", outline: i === 1 ? `6px solid ${ROSE}` : undefined }}><div style={{ display: "flex", justifyContent: "space-between", font: `700 40px ${FONT}`, marginBottom: 34 }}><span>{t}</span><span style={{ color: i === 1 ? "#BE123C" : C.ink3 }}>{d}</span></div><Bin bin={bn} at={at} c={c} hmax={350} /></Card></Pop>)}<Note left={150} top={790}>số minh hoạ</Note>
       </Phase>
     </>

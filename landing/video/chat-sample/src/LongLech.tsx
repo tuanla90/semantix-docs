@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -73,7 +73,7 @@ const B01: React.FC = () => {
   const mix = (d: number[]) => d.map((v) => v + (5 - v) * flat);
   return (
     <>
-      <Mid at={0} top={100} size={48}>{f >= s(b, 7) ? <>Nhưng <Acc>văng xa cỡ nào</Acc>?</> : f >= s(b, 6) ? "Trung bình chỉ nói cái tâm" : f >= s(b, 5) ? <>Trung bình <Acc>san phẳng hết</Acc></> : "Mở sổ từng ngày"}</Mid>
+      <Mid at={0} top={100} size={48}><Swap at={0} base={"Mở sổ từng ngày"} steps={[[s(b, 7), <>Nhưng <Acc>văng xa cỡ nào</Acc>?</>], [s(b, 6), "Trung bình chỉ nói cái tâm"], [s(b, 5), <>Trung bình <Acc>san phẳng hết</Acc></>]]} /></Mid>
       {([["Quán A", DA, EMERALD, aA, 200], ["Quán B", DB, ROSE, aB, 990]] as [string, number[], string, number[], number][]).map(([t, d, c, a, x], i) => <React.Fragment key={t}><Pop at={i ? s(b, 3) : 4} style={{ left: x, top: 190, width: 730, height: 580, background: "#fff", border: `2px solid ${C.line}`, borderRadius: 28 }}><div style={{ position: "absolute", right: 34, top: 24, font: `800 40px ${DISPLAY}`, color: c }}>{t}</div></Pop><Phase from={i ? s(b, 3) : 4}><Dots d={mix(d)} c={c} x={x + 30} W={670} top={260} H={440} at={(k) => a[k]} mean={s(b, 4)} lab={flat < 0.05} /></Phase></React.Fragment>)}
       <Pop at={w(b, 4, "5")} style={{ left: 860, top: 440 }}><Tag color="#fff" bg={C.ink} size={36}>đều là 5</Tag></Pop>
       <Note left={200} top={790}>triệu đồng mỗi ngày · số minh hoạ</Note>

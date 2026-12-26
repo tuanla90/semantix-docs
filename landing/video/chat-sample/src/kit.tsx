@@ -50,7 +50,7 @@ export const Backdrop: React.FC<{ tag?: string; brand?: "semanio" | "lab"; child
   <div style={{ position: "absolute", inset: 0, background: C.bg, fontFamily: FONT, color: C.ink, overflow: "hidden" }}>
     <div style={{ position: "absolute", inset: 0, background: `radial-gradient(1200px 700px at ${gx}% ${gy}%,#EFE7FA 0%,transparent 60%),radial-gradient(900px 600px at ${-10 + Math.sin(drift / 70) * 8}% 110%,#F3EEE6 0%,transparent 60%)` }} />
     {brand === "lab" ? <LabMark /> : <Wordmark />}
-    {tag && <div style={{ position: "absolute", right: 64, top: 56, font: `500 20px ${FONT}`, color: C.ink3 }}>{tag}</div>}
+    {tag && <div style={{ position: "absolute", right: 64, top: 54, font: `500 24px ${FONT}`, color: "#8A837D" }}>{tag}</div>}
     {children}
   </div>
   );

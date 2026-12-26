@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Big, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -103,7 +103,7 @@ const B01: React.FC = () => {
         <Note left={1330} top={790}>ngày giữa hai lần mua · số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 7)}>
-        <Mid at={s(b, 7)} top={130} size={48}>{f >= s(b, 8) ? <>Gộp lại: <Acc c={C.bad}>một con dốc</Acc></> : "Từng chuyện một thì chẳng có gì"}</Mid>
+        <Mid at={s(b, 7)} top={130} size={48}><Swap at={s(b, 7)} base={"Từng chuyện một thì chẳng có gì"} steps={[[s(b, 8), <>Gộp lại: <Acc c={C.bad}>một con dốc</Acc></>]]} /></Mid>
         <svg width={1920} height={900} style={{ position: "absolute", left: 0, top: 0 }}>
           <path d="M260 330 C700 340 1000 460 1660 760 H260 Z" fill="#FEE2E2" opacity={lerp(f, s(b, 8), s(b, 8) + 16, 0, 1)} />
           <path d="M260 330 C700 340 1000 460 1660 760" fill="none" stroke={C.bad} strokeWidth={9} strokeLinecap="round" strokeDasharray={1520} strokeDashoffset={lerp(f, s(b, 8), s(b, 8) + 26, 1520, 0)} />
@@ -123,7 +123,7 @@ const B02: React.FC = () => {
   return (
     <>
       <Phase from={0} to={s(b, 9) - 2}>
-        <Mid at={0} top={120} size={50}>{f >= t5 ? <>Chị Hà: nhịp <Acc>30 ngày</Acc></> : <>Đặt chuông theo <Acc>nhịp của chính họ</Acc></>}</Mid>
+        <Mid at={0} top={120} size={50}><Swap at={0} base={<>Đặt chuông theo <Acc>nhịp của chính họ</Acc></>} steps={[[t5, <>Chị Hà: nhịp <Acc>30 ngày</Acc></>]]} /></Mid>
         <svg width={1920} height={900} style={{ position: "absolute", left: 0, top: 0 }}>
           {band.map(([a, z, c, t, at], i) => { const k = lerp(f, at, at + 12, 0, 1); return <g key={t}><rect x={X(a) + (i ? 4 : 0)} y={430} width={X(z) - X(a) - 4} height={110} rx={20} fill={c} opacity={0.16 + 0.84 * k} /><text x={(X(a) + X(z)) / 2} y={502} textAnchor="middle" style={{ font: `800 46px ${DISPLAY}` }} fill="#fff" opacity={k}>{t}</text></g>; })}
           {([[1, "nhịp quen", 0], [1.3, "1,3 lần", w(b, 2, "1,3")], [2, "2 lần", w(b, 3, "hai")]] as [number, string, number][]).map(([r, t, at]) => <g key={t} opacity={lerp(f, at, at + 10, 0, 1)}><line x1={X(r)} x2={X(r)} y1={550} y2={584} stroke={C.ink2} strokeWidth={5} /><text x={X(r)} y={628} textAnchor={r === 1 ? "end" : "middle"} style={{ font: `700 32px ${FONT}` }} fill={C.ink2}>{f >= t5 ? `${Math.round(r * 30)} ngày` : t}</text></g>)}
@@ -134,7 +134,7 @@ const B02: React.FC = () => {
         <Note left={260} top={820}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 9)}>
-        <Mid at={s(b, 9)} top={120} size={48}>{f >= s(b, 11) ? <>1,3 và 2: <Acc>chỉ để bắt đầu</Acc></> : <><Strike at={s(b, 9, 0.8)}>Máy học</Strike> &nbsp;Một phép chia</>}</Mid>
+        <Mid at={s(b, 9)} top={120} size={48}><Swap at={s(b, 9)} base={<><Strike at={s(b, 9, 0.8)}>Máy học</Strike> &nbsp;Một phép chia</>} steps={[[s(b, 11), <>1,3 và 2: <Acc>chỉ để bắt đầu</Acc></>]]} /></Mid>
         <Pop at={s(b, 10)} style={{ left: 260, top: 240, width: 1400 }}><Card style={{ padding: "10px 44px 20px" }}>
           {[["Khách", "Im bao lâu", "Nhịp quen", "Chia ra"], ["Chị Hà", "62 ngày", "30", "2,1"], ["Anh Bình", "26 ngày", "28", "0,9"], ["Chị Oanh", "33 ngày", "21", "1,6"], ["Anh Lộc", "95 ngày", "90", "1,1"]].map((r, i) => { const v = parseFloat(r[3].replace(",", ".")), c = v > 2 ? C.bad : v > 1.3 ? YELLOW : EMERALD, at = i ? w(b, 10, "chia") + i * 4 : 0; return <div key={i} style={{ display: "flex", alignItems: "center", height: i ? 92 : 80, borderTop: i ? `1px solid ${C.line}` : undefined, font: `${i ? 700 : 600} ${i ? 38 : 32}px ${FONT}`, color: i ? C.ink : C.ink3 }}>{r.map((x, j) => <span key={j} style={{ flex: 1, textAlign: j ? "right" : "left" }}>{i && j === 3 ? <span style={{ background: c, color: "#fff", padding: "8px 26px", borderRadius: 40, opacity: lerp(f, at, at + 8, 0, 1) }}>{x}</span> : x}</span>)}</div>; })}</Card></Pop>
         <Pop at={s(b, 12)} style={{ left: 0, right: 0, top: 780, textAlign: "center" }}><Tag size={38}>dùng rồi chỉnh theo shop mình</Tag></Pop>
@@ -151,7 +151,7 @@ const B03: React.FC = () => {
   return (
     <>
       <Phase from={0} to={s(b, 4) - 2}>
-        <Mid at={0} top={120} size={50}>{f >= s(b, 1) ? <>Cùng im <Acc>60 ngày</Acc></> : <>Đừng mượn <Acc c={C.bad}>ngưỡng của người khác</Acc></>}</Mid>
+        <Mid at={0} top={120} size={50}><Swap at={0} base={<>Đừng mượn <Acc c={C.bad}>ngưỡng của người khác</Acc></>} steps={[[s(b, 1), <>Cùng im <Acc>60 ngày</Acc></>]]} /></Mid>
         <Pop at={s(b, 2)} style={{ left: 200, top: 240, width: 730 }}><Card style={{ padding: 40, height: 540, boxSizing: "border-box", textAlign: "center", border: f >= w(b, 2, "đi") ? `4px solid ${C.bad}` : undefined }}><Icon name="cup" size={200} color={AMBER} /><div style={{ font: `800 46px ${DISPLAY}`, marginTop: 18 }}>Quán cà phê</div><div style={{ font: `600 32px ${FONT}`, color: C.ink3, marginTop: 6 }}>sáng nào cũng ghé</div><Pop at={w(b, 2, "đi")} style={{ position: "relative", marginTop: 34 }}><Tag color="#fff" bg={C.bad} size={44}>đi hẳn rồi</Tag></Pop></Card></Pop>
         <Pop at={s(b, 3)} style={{ left: 990, top: 240, width: 730 }}><Card style={{ padding: 40, height: 540, boxSizing: "border-box", textAlign: "center", border: f >= w(b, 3, "hoàn") ? `4px solid ${EMERALD}` : undefined }}>
           <svg width={290} height={200} viewBox="0 0 290 200"><rect x={40} y={30} width={210} height={100} rx={30} fill="#0EA5E9" /><rect x={10} y={76} width={60} height={86} rx={24} fill="#0284C7" /><rect x={220} y={76} width={60} height={86} rx={24} fill="#0284C7" /><rect x={62} y={100} width={82} height={50} rx={14} fill="#38BDF8" /><rect x={148} y={100} width={82} height={50} rx={14} fill="#38BDF8" /><rect x={50} y={142} width={190} height={26} rx={8} fill="#0369A1" /><path d="M36 162 v22 M254 162 v22" stroke="#78350F" strokeWidth={12} strokeLinecap="round" /></svg>

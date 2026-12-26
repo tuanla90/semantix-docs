@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note, Strike,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -53,7 +53,7 @@ const B00: React.FC = () => {
         <Pop at={w(b, 3, "đem")} style={{ left: 0, right: 0, top: 590, display: "flex", justifyContent: "center", gap: 50 }}>{([["#44403C", "short"], [ROSE, "bun"], [EMERALD, "glasses"], [AMBER, "curly"]] as [string, "short" | "bun" | "glasses" | "curly"][]).map(([c, l]) => <Person key={l} size={230} shirt={c} look={l} mood="neutral" />)}</Pop>
       </Phase>
       <Phase from={t4} to={t6 - 2}>
-        <Mid at={t4} top={110} size={54}>{f >= s(b, 5) ? <>Hai tháng, so với <Acc c={C.bad}>ba tháng</Acc></> : <>Quý này <Acc>mới chạy hai tháng</Acc></>}</Mid>
+        <Mid at={t4} top={110} size={54}><Swap at={t4} base={<>Quý này <Acc>mới chạy hai tháng</Acc></>} steps={[[s(b, 5), <>Hai tháng, so với <Acc c={C.bad}>ba tháng</Acc></>]]} /></Mid>
         <Khung><HaiQuy at={t4} x={580} /></Khung><Note left={620} top={835}>triệu đồng · số minh hoạ</Note>
       </Phase>
       <Phase from={t6}>
@@ -81,14 +81,14 @@ const B01: React.FC = () => {
         <Pop at={w(b, 3, "chấm")} style={{ left: 960, top: 690 }}><Tag color={C.bad} bg="#FEF2F2" size={44}>nghĩ sai, chấm cũng sai</Tag></Pop>
       </Phase>
       <Phase from={t4} to={t8 - 2}>
-        <Mid at={t4} top={110} size={54}>{f >= s(b, 7) ? <>Được trả công <Acc>để nghi</Acc></> : <>Ngoài đời, <Acc>hai người</Acc></>}</Mid>
+        <Mid at={t4} top={110} size={54}><Swap at={t4} base={<>Ngoài đời, <Acc>hai người</Acc></>} steps={[[s(b, 7), <>Được trả công <Acc>để nghi</Acc></>]]} /></Mid>
         {([["kế toán", "lập sổ", SKY, "bun", w(b, 5, "Kế")], ["kiểm toán", "cầm bút đỏ", "#44403C", "glasses", w(b, 5, "kiểm")]] as [string, string, string, "bun" | "glasses", number][]).map(([t, d, c, l, at], i) => <Pop key={t} at={at} style={{ left: i ? 1270 : 200, top: 290 }}><Person size={380} shirt={c} look={l} mood={i ? "neutral" : "happy"} /><div style={{ textAlign: "center", font: `800 50px ${DISPLAY}`, marginTop: 14 }}>{t}</div><div style={{ textAlign: "center", font: `600 38px ${FONT}`, color: C.ink3 }}>{d}</div></Pop>)}
         <Pop at={w(b, 5, "lập")} style={{ left: 660, top: 290 }}><div style={{ width: 540, height: 430, background: "#FFFBEB", border: "4px solid #D6D3D1", borderRadius: 18, padding: "30px 40px", boxSizing: "border-box", position: "relative" }}>{["1.250", "860", "2.400", "315", "980"].map((v, i) => <div key={v} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 74, borderBottom: "2px solid #E7E5E4", font: `700 38px ${FONT}` }}><span style={{ width: [210, 160, 230, 190, 170][i], height: 18, borderRadius: 9, background: "#D6D3D1" }} /><span>{v}</span></div>)}<svg width={540} height={430} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><path d="M372 218 C370 176 512 172 516 214 C518 256 376 262 372 218" fill="none" stroke={C.bad} strokeWidth={8} strokeLinecap="round" pathLength={1} strokeDasharray={`${lerp(f, w(b, 5, "bút"), w(b, 5, "bút") + 16, 0, 1)} 1`} opacity={f >= w(b, 5, "bút") ? 1 : 0} /></svg><Pop at={w(b, 5, "bút") + 14} style={{ left: 545, top: 150, font: `800 100px ${DISPLAY}`, color: C.bad }}>?</Pop></div></Pop>
       </Phase>
       <Phase from={t8}>
         <Pop at={w(b, 9, "một")} style={{ left: 330, top: 220 }}><May size={400} c={B1} /><div style={{ textAlign: "center", font: `800 54px ${DISPLAY}`, marginTop: 16 }}>trả lời</div></Pop>
         <Pop at={w(b, 9, "chuyên")} style={{ left: 1190, top: 220 }}><Soi size={400} /><div style={{ textAlign: "center", font: `800 54px ${DISPLAY}`, marginTop: 16, color: B2 }}>tìm chỗ sai</div></Pop>
-        <Mid at={t8} top={110} size={54}>{f >= s(b, 10) ? <>Tiếng Anh: <Acc>dual agent debate</Acc></> : <>Với AI <Acc>cũng vậy</Acc></>}</Mid>
+        <Mid at={t8} top={110} size={54}><Swap at={t8} base={<>Với AI <Acc>cũng vậy</Acc></>} steps={[[s(b, 10), <>Tiếng Anh: <Acc>dual agent debate</Acc></>]]} /></Mid>
         {[0, 1, 2].map((i) => <Pop key={i} at={w(b, 9, "chuyên") + 8 + i * 5} style={{ left: 820 + i * 100, top: 400 + (i % 2) * 40 }}><div style={{ width: 70, height: 50, borderRadius: 18, background: i % 2 ? "#FFEDD5" : C.accSoft, transform: `translateY(${Math.sin(f / 6 + i) * 8}px)` }} /></Pop>)}
       </Phase>
     </>
@@ -151,7 +151,7 @@ const B03: React.FC = () => {
         <Pop at={hop} style={{ left: 0, right: 0, top: 240, textAlign: "center" }}><Noi>“Vậy thống nhất 25%!”</Noi></Pop><Pop at={w(b, 1, "sai")} style={{ left: 0, right: 0, top: 795, textAlign: "center" }}><Tag color={C.bad} bg="#FEF2F2" size={46}>vẫn sai, chỉ là dõng dạc hơn</Tag></Pop>
       </Phase>
       <Phase from={t2} to={t5 - 2}>
-        <Mid at={t2} top={105} size={54}>{f >= s(b, 3) ? <>Luật của dữ liệu: <Acc>định nghĩa</Acc></> : <>Cãi được là <Acc>nhờ có luật</Acc></>}</Mid>
+        <Mid at={t2} top={105} size={54}><Swap at={t2} base={<>Cãi được là <Acc>nhờ có luật</Acc></>} steps={[[s(b, 3), <>Luật của dữ liệu: <Acc>định nghĩa</Acc></>]]} /></Mid>
         <Pop at={t2} style={{ left: 130, top: 330 }}><May size={300} c={B1} /></Pop><Pop at={t2} style={{ left: 1440, top: 330 }}><Soi size={300} mood="ok" /></Pop>
         <Pop at={w(b, 2, "luật")} style={{ left: 510, top: 210 }}><Luat W={860} at={[w(b, 4, "Doanh"), w(b, 4, "khách"), w(b, 4, "viết")]} /></Pop>
       </Phase>

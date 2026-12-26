@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   EMERALD, Phase, Pop, Acc, Tag, Strike, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -73,7 +73,7 @@ const B01: React.FC = () => {
     <>
       <Phase from={0} to={t6 - 2}>
         <svg width={1040} height={560} style={{ position: "absolute", left: 230, top: 200 }}>{Array.from({ length: N }, (_, i) => { const c = Math.floor(i / 20), r = i % 20, o = lerp(f, s(b, 1) - 14 + c * 0.5, s(b, 1) - 6 + c * 0.5, 0, 1); return <rect key={i} x={c * (1040 / cols)} y={r * 27} width={16} height={22} rx={3} fill={on3 && i < 80 ? "#EC4899" : on2 && i < 200 ? "#FB923C" : "#D6D3D1"} opacity={o} />; })}</svg>
-        <Mid at={0} top={110} size={46}>{f >= t4 ? <><Acc>80 trên 1.000</Acc> = 8%</> : f >= s(b, 1) ? <>Đếm <Acc>1.000 đơn</Acc> cũ</> : "Mở đống hoá đơn cũ ra"}</Mid>
+        <Mid at={0} top={110} size={46}><Swap at={0} base={"Mở đống hoá đơn cũ ra"} steps={[[t4, <><Acc>80 trên 1.000</Acc> = 8%</>], [s(b, 1), <>Đếm <Acc>1.000 đơn</Acc> cũ</>]]} /></Mid>
         <Pop at={s(b, 2)} style={{ left: 1340, top: 230, display: "flex", alignItems: "center", gap: 24 }}><It k="kem" size={100} /><div><div style={{ font: `800 80px/1 ${DISPLAY}`, letterSpacing: "-.04em", color: "#EA580C" }}>200</div><div style={{ font: `600 30px ${FONT}` }}>có kem chống nắng</div></div></Pop>
         <Pop at={w(b, 3, "80")} style={{ left: 1340, top: 430, display: "flex", alignItems: "center", gap: 24 }}><It k="tay" size={100} /><div><div style={{ font: `800 80px/1 ${DISPLAY}`, letterSpacing: "-.04em", color: "#DB2777" }}>80</div><div style={{ font: `600 30px ${FONT}` }}>có cả tẩy trang</div></div></Pop>
         <Pop at={s(b, 5)} style={{ left: 1340, top: 640 }}><Tag color={C.ok} bg="#ECFDF5" size={36}>đủ nhiều để quan tâm</Tag></Pop>
@@ -126,7 +126,7 @@ const B03: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t4 - 2}>
-        <Mid at={0} top={120} size={48}>{f >= s(b, 1) ? <>So với <Acc>lúc bình thường</Acc></> : "So thêm một bước"}</Mid>
+        <Mid at={0} top={120} size={48}><Swap at={0} base={"So thêm một bước"} steps={[[s(b, 1), <>So với <Acc>lúc bình thường</Acc></>]]} /></Mid>
         <HB y={290} at={w(b, 2, "12,5%")} v={12.5} max={50} c="#CBD5E1" l="12,5%" t={<>tẩy trang<br />trong mọi đơn</>} />
         <HB y={480} at={w(b, 3, "40")} v={40} max={50} c="#EC4899" l="40%" t={<>trong đơn có<br />kem chống nắng</>} />
         <Note left={660} top={700}>125 trên 1.000 đơn, 80 trên 200 đơn · số minh hoạ</Note>
@@ -172,7 +172,7 @@ const B04: React.FC = () => {
         <Pop at={s(b, 7)} style={{ left: 0, right: 0, top: 745, textAlign: "center" }}><Tag size={42}>giỏ có to lên thật không?</Tag></Pop>
       </Phase>
       <Phase from={t8} to={t10 - 2}>
-        <Mid at={t8} top={120} size={48}>{f >= s(b, 9) ? <>Đặt cạnh nhau, <Acc>khách tự lấy</Acc></> : "Đừng chỉ nghĩ tới combo giảm giá"}</Mid>
+        <Mid at={t8} top={120} size={48}><Swap at={t8} base={"Đừng chỉ nghĩ tới combo giảm giá"} steps={[[s(b, 9), <>Đặt cạnh nhau, <Acc>khách tự lấy</Acc></>]]} /></Mid>
         <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}><rect x={300} y={220} width={1320} height={560} rx={20} fill="#D6A56B" /><rect x={326} y={246} width={1268} height={230} rx={10} fill="#FEF3E2" /><rect x={326} y={506} width={1268} height={230} rx={10} fill="#FEF3E2" /></svg>
         {(["mi", "mi", "bim", "sua", "sua", "tui"] as K[]).map((k, i) => <div key={i} style={{ position: "absolute", left: 380 + i * 200, top: 290 }}><It k={k} size={150} /></div>)}
         {[0, 1].map((i) => <div key={i} style={{ position: "absolute", left: 620 + i * 170, top: 550 }}><It k="kem" size={150} /></div>)}

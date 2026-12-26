@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Big, Mid, Note, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -132,7 +132,7 @@ const B03: React.FC = () => {
   return (
     <>
       <Phase from={0} to={s(b, 4) - 2}>
-        <Mid at={0} top={130} size={48}>{f >= s(b, 1) ? <>1. Tính theo <Acc>ngày nào?</Acc></> : "Còn hai chỗ hay bị bỏ qua"}</Mid>
+        <Mid at={0} top={130} size={48}><Swap at={0} base={"Còn hai chỗ hay bị bỏ qua"} steps={[[s(b, 1), <>1. Tính theo <Acc>ngày nào?</Acc></>]]} /></Mid>
         <Cal x={330} at={w(b, 2, "đơn")} m="Tháng này" d="30" c={ROSE} t="ngày đặt" />
         <Arrow at={w(b, 2, "giao")} x={760} y={450} w={400} color={C.ink3} />
         <div style={{ position: "absolute", left: 760 + lerp(f, w(b, 2, "giao"), w(b, 2, "giao") + 30, 0, 280), top: 330, opacity: lerp(f, w(b, 2, "giao"), w(b, 2, "giao") + 4, 0, 1) }}><Icon name="box" size={110} color={AMBER} /></div>
@@ -170,7 +170,7 @@ const B04: React.FC = () => {
       </Phase>
       <Phase from={s(b, 5)} to={s(b, 9) - 2}>
         <Pop at={s(b, 6)} style={{ left: 220, top: 360 }}><Person size={370} look="short" shirt={SKY} mood="happy" /></Pop>
-        <Mid at={s(b, 5)} top={120} size={48}>{f >= s(b, 6) ? <>Nhân viên mới <Acc>mà giỏi</Acc></> : "Hỏi hoài thì cũng bực"}</Mid>
+        <Mid at={s(b, 5)} top={120} size={48}><Swap at={s(b, 5)} base={"Hỏi hoài thì cũng bực"} steps={[[s(b, 6), <>Nhân viên mới <Acc>mà giỏi</Acc></>]]} /></Mid>
         <Say at={w(b, 6, "doanh")} x={330} y={220} size={36}>Doanh thu mình tính trước hay sau phí?</Say>
         <Pop at={wr - 6} style={{ left: 1010, top: 330 }}>
           <svg width={680} height={440} viewBox="0 0 680 440" style={{ overflow: "visible" }}><path d="M340 40 C260 6 110 6 20 30 V410 C110 386 260 386 340 420 C420 386 570 386 660 410 V30 C570 6 420 6 340 40 Z" fill="#FFFBEB" stroke="#D6B36A" strokeWidth={6} /><path d="M340 40 V420" stroke="#D6B36A" strokeWidth={4} />{[110, 170, 230, 290, 340].map((y) => <path key={y} d={`M60 ${y} H300 M380 ${y} H620`} stroke="#F3E3B8" strokeWidth={3} />)}</svg>

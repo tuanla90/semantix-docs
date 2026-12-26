@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -95,7 +95,7 @@ const B01: React.FC = () => {
           <path d={path(Y, (i) => 250 + i * 61, (v) => 560 - (v - 4.1) * 200)} fill="none" stroke={C.ink} strokeWidth={8} strokeLinejoin="round" opacity={lerp(f, s(b, 9), s(b, 9) + 14, 1, 0.15)} />
           {L.map(([t, , c, v], i) => { const g = lerp(f, s(b, 9), s(b, 9) + 24, 0, 1); return <path key={t} d={path(v, (q) => 250 + q * 61, (q) => (i === 0 ? 400 - (q - 4.83) * 200 : 410 - q * (i === 1 ? 130 : 240)) + g * (i - 1) * 190)} fill="none" stroke={c} strokeWidth={7} strokeLinejoin="round" opacity={g} />; })}
         </svg>
-        <Mid at={t8} top={110} size={48}>{f >= s(b, 9) ? <>Tách ra, <Acc>mỗi lớp nói một chuyện</Acc></> : "Nhìn chung một đường: loạn xạ"}</Mid>
+        <Mid at={t8} top={110} size={48}><Swap at={t8} base={"Nhìn chung một đường: loạn xạ"} steps={[[s(b, 9), <>Tách ra, <Acc>mỗi lớp nói một chuyện</Acc></>]]} /></Mid>
       </Phase>
     </>
   );
@@ -111,7 +111,7 @@ const B02: React.FC = () => {
   return (
     <>
       <Phase from={0} to={s(b, 5) - 2}>
-        <Mid at={0} top={120} size={48}>{f >= s(b, 1) ? <>So với <Acc>đúng tháng này năm ngoái</Acc></> : <Strike at={w(b, 0, "đừng")}>So với tháng trước</Strike>}</Mid>
+        <Mid at={0} top={120} size={48}><Swap at={0} base={<Strike at={w(b, 0, "đừng")}>So với tháng trước</Strike>} steps={[[s(b, 1), <>So với <Acc>đúng tháng này năm ngoái</Acc></>]]} /></Mid>
         <Phase from={0} to={s(b, 1) - 2}><Bar x={640} at={0} v="5,0" h={290} c="#D6D3D1" t="tháng trước" /><Bar x={1000} at={4} v="5,6" h={325} c={EMERALD} t="tháng này" tet /></Phase>
         <Phase from={s(b, 1)}><Bar x={500} at={s(b, 3)} v="5,49 tỷ" h={318} c="#FCD34D" t="giáp Tết năm ngoái" tet /><Bar x={900} at={s(b, 2)} v="5,6 tỷ" h={325} c={EMERALD} t="giáp Tết năm nay" tet /><Pop at={s(b, 4)} style={{ left: 1290, top: 380, font: `800 170px ${DISPLAY}`, letterSpacing: "-.05em" }}><Acc>+2%</Acc></Pop></Phase>
         <Note left={200} top={820}>số minh hoạ</Note>
@@ -157,7 +157,7 @@ const B03: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t3 - 2}>
-        <Mid at={0} top={120} size={50}>{f >= s(b, 1) ? <><Strike at={s(b, 1)}>Bói</Strike> &nbsp;Kéo dài <Acc>xu hướng + mùa vụ</Acc></> : "Dự báo"}</Mid>
+        <Mid at={0} top={120} size={50}><Swap at={0} base={"Dự báo"} steps={[[s(b, 1), <><Strike at={s(b, 1)}>Bói</Strike> &nbsp;Kéo dài <Acc>xu hướng + mùa vụ</Acc></>]]} /></Mid>
         <Fan at={0} cone={s(b, 2)} />
         <Note left={250} top={780}>chuỗi số minh hoạ</Note>
       </Phase>
@@ -175,7 +175,7 @@ const B03: React.FC = () => {
       </Phase>
       <Phase from={t5} to={t6 - 2}><Mid at={t5} top={120} size={50}>Càng xa, <Acc>càng loe ra</Acc></Mid><Fan at={t5 - 40} cone={t5 + 4} /></Phase>
       <Phase from={t6}>
-        <Mid at={t6} top={110} size={50}>{f >= s(b, 8) ? <>Vẽ hẹp mãi mới <Acc c={C.bad}>đáng ngờ</Acc></> : "Giống dự báo bão"}</Mid>
+        <Mid at={t6} top={110} size={50}><Swap at={t6} base={"Giống dự báo bão"} steps={[[s(b, 8), <>Vẽ hẹp mãi mới <Acc c={C.bad}>đáng ngờ</Acc></>]]} /></Mid>
         <Pop at={t6} style={{ left: 260, top: 210 }}><svg width={1400} height={570} style={{ overflow: "visible" }}>
           <defs><clipPath id="bao"><rect width={1400} height={570} rx={30} /></clipPath></defs>
           <g clipPath="url(#bao)"><rect width={1400} height={570} fill="#BAE6FD" />{[90, 200, 310, 420, 520].map((y, i) => <path key={y} d={`M${-80 + ((f * 0.6 + i * 40) % 120)} ${y} ${Array.from({ length: 13 }, () => "q30 -14 60 0 t60 0").join(" ")}`} fill="none" stroke="#7DD3FC" strokeWidth={4} />)}
@@ -209,7 +209,7 @@ const B04: React.FC = () => {
         {([["Thuê dài hạn", "nhìn xu hướng", C.acc, t4, "short", SKY], ["Làm thêm mùa Tết", "nhìn mùa vụ", "#B45309", s(b, 5), "bun", ROSE]] as [string, string, string, number, "short" | "bun", string][]).map(([t, d, c, at, l, sh], i) => <Pop key={t} at={at} style={{ left: 200 + i * 790, top: 200, width: 730 }}><Card style={{ padding: 40, height: 580, boxSizing: "border-box", textAlign: "center" }}><div style={{ display: "grid", placeItems: "center" }}><Person size={260} look={l} shirt={sh} mood="happy" /></div><div style={{ font: `700 42px ${FONT}`, marginTop: 14 }}>{t}</div><svg width={500} height={100} style={{ marginTop: 10 }}>{i ? <path d="M10 80 H120 C150 80 155 16 180 16 S210 80 240 80 H350 C380 80 385 16 410 16 S440 80 470 80" fill="none" stroke={AMBER} strokeWidth={9} strokeLinecap="round" /> : <path d="M20 84 L480 20" stroke={C.acc} strokeWidth={9} strokeLinecap="round" />}</svg><div style={{ font: `800 44px ${DISPLAY}`, color: c }}>{d}</div></Card></Pop>)}
       </Phase>
       <Phase from={t6}>
-        <Mid at={t6} top={130} size={50}>Một cú nhảy lạ: {f >= s(b, 7) ? <Acc>chờ xem có lặp lại</Acc> : "đừng vội"}</Mid>
+        <Mid at={t6} top={130} size={50}>Một cú nhảy lạ: <Swap at={t6} base={"đừng vội"} steps={[[s(b, 7), <Acc>chờ xem có lặp lại</Acc>]]} /></Mid>
         <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}>{Array.from({ length: 21 }, (_, i) => { const j = i === 10, h = j ? 380 : 150 + ((i * 37) % 50); const later = i > 10, k = later ? lerp(f, s(b, 7) + (i - 10) * 3, s(b, 7) + 8 + (i - 10) * 3, 0, 1) : lerp(f, t6 + i, t6 + 10 + i, 0, 1); return <rect key={i} x={270 + i * 67} y={700 - h * k} width={48} height={h * k} rx={10} fill={j ? ROSE : "#D6D3D1"} />; })}<line x1={240} x2={1690} y1={702} y2={702} stroke="#A8A29E" strokeWidth={4} /></svg>
         <Note left={270} top={760}>doanh thu theo ngày · số minh hoạ</Note>
       </Phase>

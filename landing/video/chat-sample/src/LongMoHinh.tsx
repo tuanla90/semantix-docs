@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note, Strike, Arrow,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -104,7 +104,7 @@ const B01: React.FC = () => {
         <Pop at={w(b, 6, "rác")} style={{ left: 250, top: 390, font: `800 110px ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink3 }}>rác vào</Pop><Pop at={t6} style={{ left: 780, top: 260 }}><May size={380} mood="ok" /></Pop><Pop at={w(b, 6, "ra")} style={{ left: 1260, top: 390, font: `800 110px ${DISPLAY}`, letterSpacing: "-.04em", color: C.bad }}>rác ra</Pop>
       </Phase>
       <Phase from={t7}>
-        <Mid at={t7} top={130} size={56}>Sách hay hư ở <Acc>{f >= s(b, 8) ? "bốn chỗ" : "đâu?"}</Acc></Mid>
+        <Mid at={t7} top={130} size={56}>Sách hay hư ở <Acc><Swap at={t7} base={"đâu?"} steps={[[s(b, 8), "bốn chỗ"]]} /></Acc></Mid>
         {Hs.map(([t, k], i) => <Pop key={t} at={s(b, 8) + i * 5} style={{ left: 200 + i * 390, top: 270, width: 350 }}><Card style={{ padding: 30, height: 380, boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-around" }}><Lo k={k} size={190} /><div style={{ font: `700 44px ${FONT}` }}>{t}</div></Card></Pop>)}
       </Phase>
     </>
@@ -129,7 +129,7 @@ const B02: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 420, top: 270 }}><Lo k="huy" size={380} /></Pop><Pop at={0} style={{ left: 900, top: 290, font: `800 150px ${DISPLAY}`, letterSpacing: "-.04em" }}>1. Lộ đề</Pop><Pop at={s(b, 1)} style={{ left: 910, top: 500 }}><Tag color={C.bad} bg="#FEF2F2" size={48}>nguy nhất: làm điểm đẹp lên</Tag></Pop></Phase>
       <Phase from={t2} to={t6 - 2}>
-        <Mid at={t2} top={105} size={50}>{f >= s(b, 3) ? <>Lỡ để cột <Acc c={C.bad}>ngày huỷ</Acc></> : <>Đoán ai <Acc>sắp huỷ</Acc></>}</Mid>
+        <Mid at={t2} top={105} size={50}><Swap at={t2} base={<>Đoán ai <Acc>sắp huỷ</Acc></>} steps={[[s(b, 3), <>Lỡ để cột <Acc c={C.bad}>ngày huỷ</Acc></>]]} /></Mid>
         <Bang at={t2} hot={w(b, 3, "ngày")} doan={w(b, 4, "ô")} />
         <Pop at={s(b, 4)} style={{ left: 1480, top: 230 }}><May size={300} /></Pop><Pop at={s(b, 5)} style={{ left: 1470, top: 550, width: 320, textAlign: "center", font: `800 130px/1 ${DISPLAY}`, letterSpacing: "-.04em", color: C.ok }}>94%</Pop>
         <Note left={170} top={760}>khách & số minh hoạ</Note>

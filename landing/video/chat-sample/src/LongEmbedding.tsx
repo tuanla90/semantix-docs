@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Big, Mid, Note, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -154,7 +154,7 @@ const B02: React.FC = () => {
   return (
     <>
       <Phase from={0} to={s(b, 8) - 2}>
-        <Mid at={0} top={96} size={46}>{f >= s(b, 7) ? <Acc>vector search</Acc> : <>Gần nghĩa → <Acc>nằm gần nhau</Acc></>}</Mid>
+        <Mid at={0} top={96} size={46}><Swap at={0} base={<>Gần nghĩa → <Acc>nằm gần nhau</Acc></>} steps={[[s(b, 7), <Acc>vector search</Acc>]]} /></Mid>
         <Pop at={0} style={{ left: 180, top: 190 }}>
           <MapBox W={1560} H={660} regions={[{ x: 560, y: 310, rx: 300, ry: 165, c: C.acc, t: "khách chi nhiều", at: w(b, 2, "tụm") }, { x: 1220, y: 530, rx: 250, ry: 105, c: ROSE, t: "khách rời đi", at: w(b, 3, "tụm") }]}>
             {A.map(([t, x, y]) => <Link key={t} at={nb} a={Q} b={[x, y - 10]} c={EMERALD} />)}
@@ -246,7 +246,7 @@ const B04: React.FC = () => {
           <div style={{ font: `600 34px ${FONT}`, color: C.ink3, marginTop: 20 }}>Bước sau</div><div style={{ font: `800 56px ${DISPLAY}`, letterSpacing: "-.02em", marginTop: 8 }}>luật rõ ràng</div></Card></Pop>
       </Phase>
       <Phase from={s(b, 7)}>
-        <Mid at={s(b, 7)} top={130} size={46}>{f >= s(b, 8) ? <>Mô hình <Acc c={C.bad}>học ít tiếng Việt</Acc></> : <>Mô hình <Acc c="#047857">rành tiếng Việt</Acc></>}</Mid>
+        <Mid at={s(b, 7)} top={130} size={46}><Swap at={s(b, 7)} base={<>Mô hình <Acc c="#047857">rành tiếng Việt</Acc></>} steps={[[s(b, 8), <>Mô hình <Acc c={C.bad}>học ít tiếng Việt</Acc></>]]} /></Mid>
         <Pop at={s(b, 7)} style={{ left: 310, top: 230 }}><MapBox W={1300} H={570}>
           <line x1={580 - far * 400} y1={320 + far * 150} x2={720 + far * 330} y2={300 - far * 130} stroke={far > 0.1 ? C.bad : EMERALD} strokeWidth={6} strokeDasharray="12 9" />
           <Pin at={s(b, 7) + 6} x={580 - far * 400} y={320 + far * 150} t="sộp" c={C.acc} side={far > 0.3 ? 1 : -1} size={38} /><Pin at={s(b, 7) + 10} x={720 + far * 330} y={300 - far * 130} t="VIP" c={EMERALD} size={38} />
@@ -313,7 +313,7 @@ const B05: React.FC = () => {
           {P.map(([t, x, y, sd], i) => <Pin key={t} at={6 + i * 5} x={x} y={y} t={t} c={C.acc} side={sd} size={32} />)}
           {f >= drop && <circle cx={620} cy={310 - (1 - lerp(f, drop, drop + 10, 0, 1)) * 200} r={20} fill={AMBER} stroke="#fff" strokeWidth={6} />}
         </MapBox></Pop>
-        <Mid at={2} top={110} size={44}>{f >= s(b, 2) ? <>Phép màu ở đó, <Acc>giới hạn cũng ở đó</Acc></> : f >= s(b, 1) ? <>Câu của bạn → <Acc>một điểm</Acc> → hàng xóm</> : "“cho xem mấy ông mua dữ nhất đi”"}</Mid>
+        <Mid at={2} top={110} size={44}><Swap at={2} base={"“cho xem mấy ông mua dữ nhất đi”"} steps={[[s(b, 2), <>Phép màu ở đó, <Acc>giới hạn cũng ở đó</Acc></>], [s(b, 1), <>Câu của bạn → <Acc>một điểm</Acc> → hàng xóm</>]]} /></Mid>
         <Note left={310} top={780}>vị trí minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 3)}><OutroCard at={s(b, 3)} /></Phase>

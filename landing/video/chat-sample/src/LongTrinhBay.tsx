@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Big, Mid, Note, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -249,7 +249,7 @@ const B04: React.FC = () => {
         <Pop at={s(b, 6)} style={{ left: 990, top: 290, width: 660 }}><Card style={{ padding: 50, height: 460, boxSizing: "border-box", textAlign: "center", border: `3px solid ${EMERALD}` }}><Icon name="wrench" size={170} color={EMERALD} /><div style={{ font: `700 42px ${FONT}`, marginTop: 24 }}>Giá combo</div><div style={{ font: `600 34px ${FONT}`, color: "#047857", marginTop: 10 }}>sửa được chiều nay</div></Card></Pop>
       </Phase>
       <Phase from={s(b, 7)}>
-        <Mid at={s(b, 7)} top={120} size={46}>{f >= s(b, 10) ? <>Khó nhất là <Acc>dám cắt</Acc></> : "Mười mấy slide còn lại?"}</Mid>
+        <Mid at={s(b, 7)} top={120} size={46}><Swap at={s(b, 7)} base={"Mười mấy slide còn lại?"} steps={[[s(b, 10), <>Khó nhất là <Acc>dám cắt</Acc></>]]} /></Mid>
         <div style={{ position: "absolute", left: 1190, top: 560, width: 460, height: 220 }}>
           <svg width={460} height={220} style={{ position: "absolute", overflow: "visible" }}><path d="M0 30 H150 L180 60 H460 V210 Q460 220 450 220 H10 Q0 220 0 210 Z" fill="#F5C06A" /><path d="M0 84 H460 V206 Q460 220 446 220 H14 Q0 220 0 206 Z" fill="#FBD38D" /></svg>
           <div style={{ position: "absolute", left: 0, right: 0, top: 126, textAlign: "center", font: `800 40px ${FONT}`, color: "#92400E" }}>Phụ lục</div>

@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -55,7 +55,7 @@ const B01: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t5 - 2}>
-        <Mid at={0} top={110} size={48}>{f >= s(b, 3) ? <>Mắt so <Acc>chiều cao</Acc>: giỏi</> : <>Mắt so <Acc c={C.bad}>góc</Acc>: dở</>}</Mid>
+        <Mid at={0} top={110} size={48}><Swap at={0} base={<>Mắt so <Acc c={C.bad}>góc</Acc>: dở</>} steps={[[s(b, 3), <>Mắt so <Acc>chiều cao</Acc>: giỏi</>]]} /></Mid>
         <Pop at={0} style={{ left: 260, top: 230 }}><Pie d={CH} size={500} dim={f >= s(b, 1) ? 2 : undefined} /></Pop>
         <Pop at={s(b, 2)} style={{ left: 390, top: 750 }}><Tag color={C.bad} bg="#FEF2F2" size={38}>miếng nào to hơn?</Tag></Pop>
         <svg width={1920} height={860} style={{ position: "absolute", left: 0, top: 0 }}>{f >= s(b, 3) && <line x1={1040} x2={1640} y1={730} y2={730} stroke="#A8A29E" strokeWidth={5} />}{CH.slice(0, 2).map(([t, v, c], i) => { const h = v * 18 * lerp(f, s(b, 4) + i * 6, s(b, 4) + 18 + i * 6, 0, 1); return <rect key={t} x={1100 + i * 260} y={727 - h} width={200} height={h} rx={16} fill={c} />; })}{f >= s(b, 4, 1.8) && <><path d="M1300 259 H1600" stroke={C.bad} strokeWidth={5} strokeDasharray="12 10" /><path d="M1590 262 V310 M1574 296 L1590 312 L1606 296 M1574 276 L1590 260 L1606 276" stroke={C.bad} strokeWidth={6} fill="none" strokeLinecap="round" /></>}</svg>
@@ -85,7 +85,7 @@ const B02: React.FC = () => {
         <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><line x1={300} x2={1620} y1={720} y2={720} stroke="#A8A29E" strokeWidth={5} />{CH.map(([t, v, c], i) => { const p0 = mess.indexOf(i), x = 350 + (p0 + (i - p0) * srt) * 210, a = s(b, 1) + p0 * 3, h = v * 17.5 * lerp(f, a, a + 14, 0, 1); return <g key={t} opacity={f < a ? 0 : 1}><rect x={x} y={717 - h} width={150} height={h} rx={14} fill={c} /><text x={x + 75} y={700 - h} textAnchor="middle" style={{ font: `800 40px ${DISPLAY}` }} fill={C.ink}>{v}%</text><text x={x + 75} y={764} textAnchor="middle" style={{ font: `700 30px ${FONT}` }} fill={C.ink}>{t}</text></g>; })}</svg>
       </Phase>
       <Phase from={t3} to={t6 - 2}>
-        <Mid at={t3} top={105} size={48}>{f >= s(b, 4) ? <>Tên dài: <Acc>xoay ngang</Acc></> : "Tên dài thì sao?"}</Mid>
+        <Mid at={t3} top={105} size={48}><Swap at={t3} base={"Tên dài thì sao?"} steps={[[s(b, 4), <>Tên dài: <Acc>xoay ngang</Acc></>]]} /></Mid>
         <Phase from={t3} to={s(b, 4) - 2}><svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><line x1={420} x2={1560} y1={560} y2={560} stroke="#A8A29E" strokeWidth={5} />{LONG.map(([t, v], i) => <g key={t}><rect x={480 + i * 220} y={557 - v * 3.3} width={130} height={v * 3.3} rx={12} fill={SKY} /><text transform={`translate(${565 + i * 220} 590) rotate(-42)`} textAnchor="end" style={{ font: `600 28px ${FONT}` }} fill={C.ink2}>{t}</text></g>)}</svg></Phase>
         <Phase from={s(b, 4)}>{LONG.map(([t, v], i) => <React.Fragment key={t}><Pop at={s(b, 4) + i * 3} style={{ left: 220, top: 232 + i * 108, width: 520, textAlign: "right", font: `700 38px ${FONT}` }}>{t}</Pop><div style={{ position: "absolute", left: 780, top: 220 + i * 108, height: 76, borderRadius: 14, background: i ? "#7DD3FC" : SKY, width: v * 7.6 * lerp(f, s(b, 4) + i * 3, s(b, 4) + 16 + i * 3, 0, 1) }} /><Pop at={s(b, 4) + 12 + i * 3} style={{ left: 800 + v * 7.6, top: 230 + i * 108, font: `800 42px ${DISPLAY}` }}>{v}</Pop></React.Fragment>)}</Phase>
         {f >= s(b, 4) && <Note left={780} top={800}>số đơn minh hoạ</Note>}
@@ -122,7 +122,7 @@ const B03: React.FC = () => {
         <Note left={480} top={790}>mỗi chấm một sản phẩm · số minh hoạ</Note>
       </Phase>
       <Phase from={t5} to={t8 - 2}>
-        <Mid at={t5} top={110} size={48}>{f >= s(b, 7) ? <>Dính nhau, <Acc>chưa chắc cái này gây ra cái kia</Acc></> : "Nhìn hình dạng đám chấm"}</Mid>
+        <Mid at={t5} top={110} size={48}><Swap at={t5} base={"Nhìn hình dạng đám chấm"} steps={[[s(b, 7), <>Dính nhau, <Acc>chưa chắc cái này gây ra cái kia</Acc></>]]} /></Mid>
         <Sc x={220} W={680} at={t5} k={1} c={EMERALD} band={t5 + 24} /><Phase from={s(b, 6)}><Sc x={1020} W={680} at={s(b, 6)} k={2} c="#94A3B8" /></Phase>
         <Pop at={t5 + 20} style={{ left: 220, top: 730, width: 680, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={40}>có dính</Tag></Pop><Pop at={s(b, 6) + 20} style={{ left: 1020, top: 730, width: 680, textAlign: "center" }}><Tag color={C.ink2} bg={C.bg2} size={40}>chưa thấy gì</Tag></Pop>
       </Phase>
@@ -145,13 +145,13 @@ const B04: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t5 - 2}>
-        <Mid at={0} top={110} size={48}>{f >= s(b, 2) ? <>Bánh tròn: <Acc>2–3 miếng, nói “đa số”</Acc></> : "Bỏ hẳn bánh tròn?"}</Mid>
+        <Mid at={0} top={110} size={48}><Swap at={0} base={"Bỏ hẳn bánh tròn?"} steps={[[s(b, 2), <>Bánh tròn: <Acc>2–3 miếng, nói “đa số”</Acc></>]]} /></Mid>
         <Pop at={s(b, 2)} style={{ left: 380, top: 230 }}><Pie d={[["Khách cũ", 70, C.acc], ["Khách mới", 30, "#D6D3D1"]]} size={520} k={lerp(f, s(b, 2), s(b, 2) + 24, 0.02, 1)} /></Pop>
         <Pop at={w(b, 3, "70%")} style={{ left: 1030, top: 310 }}><div style={{ font: `800 210px/1 ${DISPLAY}`, letterSpacing: "-.05em" }}><Acc>70%</Acc></div><div style={{ font: `700 44px ${FONT}`, marginTop: 16 }}>từ khách cũ</div></Pop>
         <Note left={380} top={790}>số minh hoạ</Note>
       </Phase>
       <Phase from={t5} to={t10 - 2}>
-        <Mid at={t5} top={110} size={48}>{f >= s(b, 6) ? <>Trục cột phải <Acc>bắt đầu từ 0</Acc></> : "Một cái bẫy nữa"}</Mid>
+        <Mid at={t5} top={110} size={48}><Swap at={t5} base={"Một cái bẫy nữa"} steps={[[s(b, 6), <>Trục cột phải <Acc>bắt đầu từ 0</Acc></>]]} /></Mid>
         <Phase from={s(b, 7)}><svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}><path d="M560 230 V710 H1400" fill="none" stroke="#A8A29E" strokeWidth={5} /><text x={536} y={722} textAnchor="end" style={{ font: `800 44px ${DISPLAY}` }} fill={z > 0.5 ? C.ok : C.bad}>{Math.round(lo)}</text><text x={536} y={292} textAnchor="end" style={{ font: `700 34px ${FONT}` }} fill={C.ink3}>100</text>{([[98, SKY, 690], [100, C.acc, 1030]] as [number, string, number][]).map(([v, c, x], i) => { const h = H(v) * lerp(f, s(b, 7) + i * 6, s(b, 7) + 16 + i * 6, 0, 1); return <g key={v}><rect x={x} y={707 - h} width={230} height={h} rx={12} fill={c} /><text x={x + 115} y={690 - h} textAnchor="middle" style={{ font: `800 50px ${DISPLAY}` }} fill={C.ink}>{v}</text></g>; })}</svg></Phase>
         <Phase from={w(b, 8, "cột")} to={s(b, 9) - 2}><Pop at={w(b, 8, "cột")} style={{ left: 1430, top: 400 }}><Tag color="#fff" bg={C.bad} size={42}>cao gấp 3?</Tag></Pop></Phase>
         <Pop at={s(b, 9) + 20} style={{ left: 1430, top: 400 }}><Tag color="#fff" bg={EMERALD} size={42}>gần bằng nhau</Tag></Pop>

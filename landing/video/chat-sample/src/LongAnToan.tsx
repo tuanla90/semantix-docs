@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Big, Mid, Note, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap,
 } from "./longkit";
@@ -262,7 +262,7 @@ const B05: React.FC = () => {
         <div style={{ position: "absolute", left: 0, right: 0, top: 430, display: "flex", justifyContent: "center", gap: 60 }}>{(["Có", "Không"] as const).map((t, i) => <Pop key={t} at={w(b, 1, i ? "hay" : "có")} style={{ position: "relative" }}><Tag color={C.ink3} bg={C.bg2} size={64}><Strike at={w(b, 1, i ? "hay" : "có") + 10}>{t}</Strike></Tag></Pop>)}</div>
       </Phase>
       <Phase from={s(b, 2)} to={s(b, 8) - 2}>
-        <Mid at={s(b, 2)} top={140} size={54}>{f >= s(b, 7) ? <>Trả lời rõ cả bốn, <Acc c="#047857">hãy nói chuyện tiếp</Acc></> : <>Hỏi lại <Acc>bốn câu</Acc></>}</Mid>
+        <Mid at={s(b, 2)} top={140} size={54}><Swap at={s(b, 2)} base={<>Hỏi lại <Acc>bốn câu</Acc></>} steps={[[s(b, 7), <>Trả lời rõ cả bốn, <Acc c="#047857">hãy nói chuyện tiếp</Acc></>]]} /></Mid>
         {QS.map(([t, c], i) => { const at = s(b, 3 + i), k = lerp(f, s(b, 7) + i * 5, s(b, 7) + 14 + i * 5, 0, 1); return <Pop key={t} at={at} style={{ left: 160 + i * 410, top: 300, width: 370 }}><Card style={{ padding: "54px 20px 40px", height: 400, boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: "center", gap: 36, border: k > 0.5 ? `3px solid ${EMERALD}` : undefined }}><Padlock c={c} k={k} size={130} /><div style={{ font: `800 42px ${DISPLAY}`, letterSpacing: "-.02em" }}>{t}</div></Card></Pop>; })}
       </Phase>
       <Phase from={s(b, 8)}><OutroCard at={s(b, 8)} /></Phase>

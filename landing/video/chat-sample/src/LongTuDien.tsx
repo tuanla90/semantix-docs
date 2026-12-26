@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note, Strike,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -41,7 +41,7 @@ const B00: React.FC = () => {
         <Note left={640} top={700}>tình huống & số minh hoạ</Note>
       </Phase>
       <Phase from={t5} to={t7 - 2}>
-        <Mid at={t5} top={120} size={54}>{f >= s(b, 6) ? <>Hôm nay <Acc c={C.bad}>nghỉ phép</Acc></> : <>Cả công ty, <Acc>một người biết</Acc></>}</Mid>
+        <Mid at={t5} top={120} size={54}><Swap at={t5} base={<>Cả công ty, <Acc>một người biết</Acc></>} steps={[[s(b, 6), <>Hôm nay <Acc c={C.bad}>nghỉ phép</Acc></>]]} /></Mid>
         <div style={{ position: "absolute", left: 210, top: 260, display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "30px 60px" }}>{(["bob", "short", "long", "curly", "bun", "short", "bun", "glasses", "bob", "long"] as const).map((l, i) => { const him = i === 7, off = him && f >= s(b, 6) + 6; return <Pop key={i} at={t5 + i * 2} style={{ position: "relative", width: 240, height: 250 }}>{off ? <div style={{ width: 220, height: 220, borderRadius: 120, border: "6px dashed #A8A29E", display: "grid", placeItems: "center", font: `700 36px/1.2 ${FONT}`, color: C.bad, textAlign: "center" }}>nghỉ<br />phép</div> : <><Person size={230} shirt={him && f >= w(b, 5, "một") ? C.acc : "#D6D3D1"} look={l} mood={f >= s(b, 6) ? "worried" : "neutral"} />{him && <Pop at={w(b, 5, "một")} style={{ left: 180, top: -20 }}><Icon name="brain" size={90} color={C.acc} /></Pop>}</>}</Pop>; })}</div>
       </Phase>
       <Phase from={t7}>
@@ -73,7 +73,7 @@ const B01: React.FC = () => {
         <Pop at={w(b, 6, "anh")} style={{ left: 1530, top: 640, font: `700 46px ${FONT}` }}>anh Minh</Pop>
       </Phase>
       <Phase from={t7} to={t9 - 2}>
-        <Mid at={t7} top={120} size={54}>{f >= s(b, 8) ? <>Tiếng Anh gọi là <Acc>bus factor</Acc></> : <>Mấy người vắng, thì <Acc>đứng lại?</Acc></>}</Mid>
+        <Mid at={t7} top={120} size={54}><Swap at={t7} base={<>Mấy người vắng, thì <Acc>đứng lại?</Acc></>} steps={[[s(b, 8), <>Tiếng Anh gọi là <Acc>bus factor</Acc></>]]} /></Mid>
         <Pop at={t7} style={{ left: 460, top: 250, width: 1000 }}><div style={{ height: 96, borderRadius: 18, background: C.acc, color: "#fff", display: "grid", placeItems: "center", font: `800 46px ${DISPLAY}` }}>công ty đọc được số của mình</div></Pop>
         {(["bob", "short", "glasses", "bun"] as const).map((l, i) => <Pop key={l} at={t7 + 4 + i * 3} style={{ left: 480 + i * 252, top: 370 }}><div style={{ opacity: i === 1 || i === 3 ? 1 - hide * 0.85 : 1 }}><Person size={220} shirt={[ROSE, SKY, EMERALD, AMBER][i]} look={l} mood="neutral" /></div></Pop>)}
         <Pop at={w(b, 7, "vắng") + 10} style={{ left: 0, right: 0, top: 650, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={44}>vắng hai, vẫn còn đứng</Tag></Pop>
@@ -120,7 +120,7 @@ const B03: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 380, top: 240 }}><Person size={460} shirt={SKY} look="bob" mood={f >= s(b, 1) ? "worried" : "neutral"} /></Pop><Pop at={s(b, 1)} style={{ left: 960, top: 340, font: `800 130px ${DISPLAY}`, letterSpacing: "-.04em" }}>thì mình <Acc c={C.bad}>đoán</Acc></Pop></Phase>
       <Phase from={t2} to={t7 - 2}>
-        <Mid at={t2} top={110} size={52}>{f >= s(b, 6) ? <>Thừa <Acc c={C.bad}>3.300 tin</Acc></> : <>Hai bảng khách, <Acc>bảng nào?</Acc></>}</Mid>
+        <Mid at={t2} top={110} size={52}><Swap at={t2} base={<>Hai bảng khách, <Acc>bảng nào?</Acc></>} steps={[[s(b, 6), <>Thừa <Acc c={C.bad}>3.300 tin</Acc></>]]} /></Mid>
         {([["dim_cust", "bảng cũ", 8400, old, "#A8A29E", s(b, 3)], ["dim_cust_v2", "đã gộp người trùng số", 5100, nw, EMERALD, s(b, 4)]] as [string, string, number, number, string, number][]).map(([m, t, n, g, c, at], i) => <React.Fragment key={m}><Pop at={at} style={{ left: 170, top: 250 + i * 210, width: 370 }}><div style={{ font: `800 40px ${MONO}` }}>{m}</div><div style={{ font: `600 32px ${FONT}`, color: C.ink3, marginTop: 8 }}>{t}</div></Pop><div style={{ position: "absolute", left: x0, top: 240 + i * 210, width: n * K * g, height: 110, borderRadius: 16, background: c, outline: i === 0 && f >= w(b, 5, "bảng") ? `7px solid ${C.bad}` : undefined, outlineOffset: 5 }} /><Pop at={at + 14} style={{ left: x0 + 30, top: 240 + i * 210, font: `800 56px/110px ${DISPLAY}`, color: "#fff" }}>{i ? "5.100" : "8.400"}</Pop></React.Fragment>)}
         {f >= s(b, 6) && <div style={{ position: "absolute", left: x0 + 5100 * K, top: 240, width: 3300 * K * lerp(f, s(b, 6), s(b, 6) + 14, 0, 1), height: 110, background: C.bad, borderRadius: "0 16px 16px 0", display: "grid", placeItems: "center", font: `800 50px ${DISPLAY}`, color: "#fff", overflow: "hidden", whiteSpace: "nowrap" }}>3.300 thừa</div>}
         <Pop at={w(b, 5, "rồi")} style={{ left: x0, top: 650, display: "flex", alignItems: "center", gap: 30 }}><div style={{ background: C.acc, color: "#fff", borderRadius: 24, padding: "24px 50px", font: `700 44px ${FONT}` }}>Gửi khuyến mãi</div></Pop>
@@ -152,12 +152,12 @@ const B04: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t2 - 2}>
-        <Mid at={0} top={115} size={54}>{f >= s(b, 1) ? <>Mở <Acc>một cái sheet</Acc></> : <Strike at={14}>mua phần mềm</Strike>}</Mid>
+        <Mid at={0} top={115} size={54}><Swap at={0} base={<Strike at={14}>mua phần mềm</Strike>} steps={[[s(b, 1), <>Mở <Acc>một cái sheet</Acc></>]]} /></Mid>
         <Pop at={s(b, 1)} style={{ left: 210, top: 240 }}><SheetT rows={RW} ats={[0, 1, 2].map((i) => w(b, 1, "tên") + 8 + i * 6)} heads={[w(b, 1, "tên"), w(b, 1, "nghĩa"), w(b, 1, "ai"), w(b, 1, "sửa")]} /></Pop>
         <Note left={210} top={660}>ví dụ minh hoạ</Note>
       </Phase>
       <Phase from={t2} to={t4 - 2}>
-        <Mid at={t2} top={115} size={54}>{f >= s(b, 3) ? <>Ghi <Acc>mười con số</Acc> hay bị hỏi</> : <>Đừng ghi <Acc c={C.bad}>hết mấy trăm cột</Acc></>}</Mid>
+        <Mid at={t2} top={115} size={54}><Swap at={t2} base={<>Đừng ghi <Acc c={C.bad}>hết mấy trăm cột</Acc></>} steps={[[s(b, 3), <>Ghi <Acc>mười con số</Acc> hay bị hỏi</>]]} /></Mid>
         <div style={{ position: "absolute", left: 300, top: 240, width: 1320, display: "grid", gridTemplateColumns: "repeat(24,1fr)", gap: 12 }}>{Array.from({ length: 240 }, (_, i) => { const k = (i * 53) % 240 < 10, on = k && f >= s(b, 3) + ((i * 53) % 240) * 2; return <span key={i} style={{ height: 42, borderRadius: 9, background: on ? C.acc : f >= s(b, 3) ? "#EFEDEB" : "#D6D3D1", opacity: f >= t2 + (i % 24) * 0.6 ? 1 : 0, transform: on ? "scale(1.18)" : undefined }} />; })}</div>
         <Note left={300} top={800}>mỗi ô một cột dữ liệu · minh hoạ</Note>
       </Phase>
@@ -168,7 +168,7 @@ const B04: React.FC = () => {
         <Pop at={w(b, 5, "chép")} style={{ left: 210, top: 575 }}><SheetT rows={[[<Ma key="m" size={34}>rev_net</Ma>, "doanh thu trừ phí sàn", "anh Minh", "hôm nay"]]} ats={[w(b, 5, "chép") + 8]} heads={[0, 0, 0, 0]} /></Pop>
       </Phase>
       <Phase from={t6}>
-        <Mid at={t6} top={115} size={54}>{f >= s(b, 8) ? <>Mỗi dòng, <Acc>tên một người</Acc></> : f >= s(b, 7) ? <>Ba tháng sau: <Acc c={C.bad}>nghĩa đổi, sheet chưa</Acc></> : <>Viết thì dễ</>}</Mid>
+        <Mid at={t6} top={115} size={54}><Swap at={t6} base={<>Viết thì dễ</>} steps={[[s(b, 8), <>Mỗi dòng, <Acc>tên một người</Acc></>], [s(b, 7), <>Ba tháng sau: <Acc c={C.bad}>nghĩa đổi, sheet chưa</Acc></>]]} /></Mid>
         <Pop at={t6} style={{ left: 210, top: 240 }}><SheetT rows={RW} ats={[t6, t6 + 2, t6 + 4]} heads={[0, 0, 0, 0]} hotCol={2} hot={s(b, 8)} /></Pop>
         <Pop at={w(b, 7, "nghĩa")} style={{ left: 540, top: 680, display: "flex", gap: 24, alignItems: "center", font: `700 42px ${FONT}` }}><Tag color={C.bad} bg="#FEF2F2" size={38}>ngoài đời</Tag>doanh thu nay trừ thêm phí sàn</Pop>
         <Pop at={w(b, 7, "sheet")} style={{ left: 1476, top: 166 }}><Tag color={C.bad} bg="#FEF2F2" size={34}>vẫn 03/11</Tag></Pop>

@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note, Strike,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -69,7 +69,7 @@ const B01: React.FC = () => {
         <Pop at={w(b, 3, "giật")} style={{ left: 1545, top: 200 }}><Tag color={C.bad} bg="#FEF2F2" size={46}>kẻ giật dây</Tag></Pop>
       </Phase>
       <Phase from={t4}>
-        <Mid at={t4} top={110} size={54}>{f >= s(b, 7) ? <>Cái sau, <Acc c={C.bad}>đầu mình tự thêm</Acc></> : f >= s(b, 6) ? <>Biểu đồ <Acc>chỉ cho thấy cái đầu</Acc></> : <>Hai chữ <Acc>dễ lẫn</Acc></>}</Mid>
+        <Mid at={t4} top={110} size={54}><Swap at={t4} base={<>Hai chữ <Acc>dễ lẫn</Acc></>} steps={[[s(b, 7), <>Cái sau, <Acc c={C.bad}>đầu mình tự thêm</Acc></>], [s(b, 6), <>Biểu đồ <Acc>chỉ cho thấy cái đầu</Acc></>]]} /></Mid>
         {[0, 1].map((i) => <Pop key={i} at={i ? s(b, 5) : t4} style={{ left: 230 + i * 750, top: 230, width: 710 }}><div style={{ opacity: i && f >= s(b, 6) && f < s(b, 7) ? 0.35 : 1 }}><Card style={{ height: 500, padding: "36px 44px", boxSizing: "border-box", outline: (i ? f >= s(b, 7) : f >= s(b, 6) && f < s(b, 7)) ? `6px ${i ? "dashed" : "solid"} ${i ? C.bad : C.acc}` : undefined }}>{i ? <svg width={620} height={250} viewBox="0 0 620 250"><circle cx={110} cy={125} r={84} fill={C.acc} /><circle cx={510} cy={125} r={84} fill={SKY} /><path d="M214 125 H400 M368 92 L404 125 L368 158" fill="none" stroke={C.ink} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /></svg> : <svg width={620} height={250} viewBox="0 0 620 250"><path d="M10 240 H610" stroke="#D6D3D1" strokeWidth={5} /><path d="M20 196 L120 150 L220 172 L320 100 L420 118 L520 50 L600 28" fill="none" stroke={C.acc} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" /><path d="M20 224 L120 184 L220 204 L320 138 L420 152 L520 92 L600 68" fill="none" stroke={SKY} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" /></svg>}<div style={{ font: `800 76px ${DISPLAY}`, letterSpacing: "-.04em", marginTop: 26 }}>{i ? "nhân quả" : "tương quan"}</div><div style={{ font: `600 42px ${FONT}`, color: C.ink2, marginTop: 8 }}>{i ? "cái này làm ra cái kia" : "đi cùng nhau"}</div></Card></div></Pop>)}
       </Phase>
     </>
@@ -118,14 +118,14 @@ const B03: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 0, right: 0, top: 220, textAlign: "center", font: `800 90px ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink3 }}>Làm sao biết chắc?</Pop><Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 380, textAlign: "center", font: `800 130px/1.15 ${DISPLAY}`, letterSpacing: "-.05em" }}><Acc>Đụng thử</Acc> một cái</Pop></Phase>
       <Phase from={t2} to={t9 - 2}>
-        <Mid at={t2} top={90} size={52}>{f >= s(b, 6) ? <>Hai bên <Acc>giống nhau từ đầu</Acc></> : f >= s(b, 3) ? <>Tung đồng xu, <Acc>chia hai bên</Acc></> : <>200 khách <Acc>chưa có app</Acc></>}</Mid>
+        <Mid at={t2} top={90} size={52}><Swap at={t2} base={<>200 khách <Acc>chưa có app</Acc></>} steps={[[s(b, 6), <>Hai bên <Acc>giống nhau từ đầu</Acc></>], [s(b, 3), <>Tung đồng xu, <Acc>chia hai bên</Acc></>]]} /></Mid>
         <Pop at={s(b, 3)} style={{ left: 885, top: 180 }}><Xu size={150} flip={lerp(f, s(b, 3), sp + 20, 1.5, 0)} /></Pop>
         {[0, 1].map((i) => <Pop key={i} at={s(b, 4 + i)} style={{ left: 200 + i * 810, top: 200, width: 710, textAlign: "center" }}><Tag size={46} color={i ? C.ink2 : C.accInk} bg={i ? "#F5F5F4" : C.accSoft}>{i ? "để yên" : "mời cài app"}</Tag></Pop>)}
         {Array.from({ length: 200 }, (_, i) => { const g = cua[i], j = n[g]++, x0 = 260 + (i % 25) * 57, y0 = 360 + Math.floor(i / 25) * 55, x1 = 220 + g * 810 + (j % 14) * 49, y1 = 360 + Math.floor(j / 14) * 55, ruot = i % 20 === 3 || i % 20 === 8, x = x0 + (x1 - x0) * k, y = y0 + (y1 - y0) * k, show = f >= t2 + i * 0.12; return show && <svg key={i} width={40} height={46} style={{ position: "absolute", left: x, top: y }}><circle cx={20} cy={11} r={10} fill={ruot && f >= s(b, 7) ? AMBER : f >= s(b, 4) && !g ? C.acc : f >= s(b, 5) && g ? "#78716C" : XAM} /><path d="M2 45 Q2 25 20 25 Q38 25 38 45Z" fill={ruot && f >= s(b, 7) ? AMBER : f >= s(b, 4) && !g ? C.acc : f >= s(b, 5) && g ? "#78716C" : XAM} /></svg>; })}
         <Pop at={s(b, 7)} style={{ left: 200, top: 822 }}><Tag size={36} color="#B45309" bg="#FEF3C7">vàng: người ghiền, bên nào cũng có</Tag></Pop><Pop at={s(b, 8)} style={{ left: 1010, top: 822 }}><Tag size={36} color="#B45309" bg="#FEF3C7">trời nóng, cũng nóng đều</Tag></Pop>
       </Phase>
       <Phase from={t9}>
-        <Mid at={t9} top={100} size={54}>{f >= s(b, 12) ? <>App gần như <Acc c={C.bad}>không làm ai mua thêm</Acc></> : <>Một tháng sau</>}</Mid>
+        <Mid at={t9} top={100} size={54}><Swap at={t9} base={<>Một tháng sau</>} steps={[[s(b, 12), <>App gần như <Acc c={C.bad}>không làm ai mua thêm</Acc></>]]} /></Mid>
         {([["được mời cài", 2.1, "2,1", C.acc, s(b, 10)], ["để yên", 2, "2,0", "#78716C", s(b, 11)]] as [string, number, string, string, number][]).map(([t, v, l, c, at], i) => <React.Fragment key={t}><div style={{ position: "absolute", left: 330 + i * 360, top: 730 - v * 200 * lerp(f, at, at + 18, 0, 1), width: 260, height: v * 200 * lerp(f, at, at + 18, 0, 1), background: c, borderRadius: "18px 18px 0 0" }} /><Pop at={at + 8} style={{ left: 330 + i * 360, top: 730 - v * 200 - 96, width: 260, textAlign: "center", font: `800 80px ${DISPLAY}`, letterSpacing: "-.04em" }}>{l}</Pop><Pop at={at} style={{ left: 310 + i * 360, top: 746, width: 300, textAlign: "center", font: `600 42px ${FONT}`, color: C.ink2 }}>{t}</Pop></React.Fragment>)}<div style={{ position: "absolute", left: 270, top: 730, width: 740, height: 5, background: XAM }} />
         <Pop at={s(b, 13)} style={{ left: 1130, top: 300, width: 560 }}><Card style={{ height: 330, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 20 }}><Icon name="box" size={140} color={AMBER} /><div style={{ font: `800 56px ${DISPLAY}`, letterSpacing: "-.03em" }}><Strike at={s(b, 13) + 18}>1.000 phần quà</Strike></div></Card></Pop><Note left={270} top={830}>ly mỗi tháng · số minh hoạ</Note>
       </Phase>
@@ -143,7 +143,7 @@ const B04: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 0, right: 0, top: 240, textAlign: "center", font: `800 90px ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink3 }}>Không chia được thì sao?</Pop><Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 390, textAlign: "center", font: `800 120px ${DISPLAY}`, letterSpacing: "-.05em" }}>So <Acc>trong cùng một nhóm</Acc></Pop></Phase>
       <Phase from={t2} to={t8 - 2}>
-        <Mid at={t2} top={95} size={54}>{f >= s(b, 7) ? <>Cái gấp ba <Acc c={C.bad}>biến mất tiêu</Acc></> : f >= s(b, 5) ? <>Vãng lai với <Acc>vãng lai</Acc></> : <>Khách ruột với <Acc>khách ruột</Acc></>}</Mid>
+        <Mid at={t2} top={95} size={54}><Swap at={t2} base={<>Khách ruột với <Acc>khách ruột</Acc></>} steps={[[s(b, 7), <>Cái gấp ba <Acc c={C.bad}>biến mất tiêu</Acc></>], [s(b, 5), <>Vãng lai với <Acc>vãng lai</Acc></>]]} /></Mid>
         <CotDoi x={280} t="khách ruột" a={6.1} k={6} la="6,1" lk="6,0" at={t2} aa={s(b, 3)} ak={s(b, 4)} /><CotDoi x={1000} t="khách vãng lai" a={2.1} k={1.9} la="2,1" lk="1,9" at={s(b, 5)} aa={s(b, 6)} ak={w(b, 6, "với")} /><div style={{ position: "absolute", left: 260, top: 725, width: 1360, height: 5, background: XAM }} />
         <Pop at={s(b, 3)} style={{ left: 1130, top: 230, display: "flex", gap: 40, font: `600 40px ${FONT}` }}>{[["có app", C.acc], ["không app", XAM]].map(([n, c]) => <span key={n} style={{ display: "flex", alignItems: "center", gap: 14 }}><span style={{ width: 38, height: 38, borderRadius: 8, background: c }} />{n}</span>)}</Pop><Note left={260} top={830}>ly mỗi tháng · số minh hoạ</Note>
       </Phase>

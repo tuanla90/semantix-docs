@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -92,7 +92,7 @@ const B02: React.FC = () => {
   const seq = [w(b, 4, "100%"), w(b, 5, "45"), w(b, 6, "ba"), w(b, 6, "25"), w(b, 6, "25") + 4, w(b, 6, "25") + 8];
   return (
     <>
-      <Mid at={0} top={95} size={48}>{f >= s(b, 12) ? <>Khách vào sau <Acc c={C.bad}>không ở lại lâu hơn</Acc></> : f >= s(b, 9) ? <>Đọc dọc: <Acc>cùng một tuổi</Acc></> : f >= t3 ? <>Đọc ngang: <Acc>tốc độ rỉ</Acc></> : "Mỗi hàng một nhóm, mỗi cột một tuổi"}</Mid>
+      <Mid at={0} top={95} size={48}><Swap at={0} base={"Mỗi hàng một nhóm, mỗi cột một tuổi"} steps={[[s(b, 12), <>Khách vào sau <Acc c={C.bad}>không ở lại lâu hơn</Acc></>], [s(b, 9), <>Đọc dọc: <Acc>cùng một tuổi</Acc></>], [t3, <>Đọc ngang: <Acc>tốc độ rỉ</Acc></>]]} /></Mid>
       <Bang rows={A} at={at} on={row ? (r, c) => r === 0 && f >= seq[c] : col ? (_r, c) => c === 1 : undefined} />
       <Pop at={t10} style={{ left: 696, top: 246 }}><div style={{ width: 178, height: 450, borderRadius: 20, border: `6px solid ${C.acc}`, boxSizing: "border-box" }} /></Pop>
       <Pop at={s(b, 11, 2)} style={{ left: 885, top: 624 }}><Tag color="#fff" bg={C.bad} size={38}>45, 45, vẫn 45</Tag></Pop>
@@ -111,7 +111,7 @@ const B03: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t9 - 2}>
-        <Mid at={0} top={95} size={48}>{f >= s(b, 8) ? <>Cái lỗ <Acc>đang nhỏ lại</Acc></> : "Một shop khác"}</Mid>
+        <Mid at={0} top={95} size={48}><Swap at={0} base={"Một shop khác"} steps={[[s(b, 8), <>Cái lỗ <Acc>đang nhỏ lại</Acc></>]]} /></Mid>
         <Bang rows={R2} x={200} rh={100} cw={190} at={(r, c) => c === 1 ? Math.max(8, Math.min(at[r] ?? 0, 99999)) : 8 + r * 4 + c * 3} on={f >= t2 ? (_r, c) => c === 1 : undefined} c="5,150,105" />
         <Pop at={t2} style={{ left: 576, top: 246 }}><div style={{ width: 188, height: 412, borderRadius: 20, border: `6px solid ${EMERALD}`, boxSizing: "border-box" }} /></Pop>
         <Phase from={s(b, 1)} to={t2 - 2}><Pop at={s(b, 1)} style={{ left: 1400, top: 300 }}><Tag color={C.ink2} bg={C.bg2} size={38}>tổng tăng chậm hơn</Tag></Pop></Phase>
@@ -136,7 +136,7 @@ const B04: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t6 - 2}>
-        <Mid at={0} top={95} size={48}>{f >= s(b, 5) ? <>Nó <Acc>mới một tháng tuổi</Acc></> : f >= s(b, 1) ? <>Nhầm 1: <Acc c={C.bad}>so lệch tuổi</Acc></> : "Hai chỗ hay đọc nhầm"}</Mid>
+        <Mid at={0} top={95} size={48}><Swap at={0} base={"Hai chỗ hay đọc nhầm"} steps={[[s(b, 5), <>Nó <Acc>mới một tháng tuổi</Acc></>], [s(b, 1), <>Nhầm 1: <Acc c={C.bad}>so lệch tuổi</Acc></>]]} /></Mid>
         <Bang rows={A} on={f >= s(b, 2) ? (r, c) => (r === 0 && c === 5) || (r === 4 && c === 1 && f >= w(b, 2, "năm")) : undefined} />
         <Pop at={w(b, 2, "20%")} style={{ left: 1430, top: 345 }}><Tag color={C.bad} bg="#FEF2F2" size={36}>5 tháng tuổi</Tag></Pop><Pop at={w(b, 2, "45")} style={{ left: 890, top: 616 }}><Tag color={C.bad} bg="#FEF2F2" size={36}>1 tháng tuổi</Tag></Pop>
         <Note left={330} top={810}>số minh hoạ</Note>
@@ -148,7 +148,7 @@ const B04: React.FC = () => {
         <Pop at={w(b, 6, "sáu")} style={{ left: 545, top: 230 }}><Tag color="#0369A1" bg="#E0F2FE" size={42}>6 tuổi</Tag></Pop><Pop at={w(b, 6, "một")} style={{ left: 1130, top: 460 }}><Tag color="#BE123C" bg="#FFE4E6" size={42}>1 tuổi</Tag></Pop>
       </Phase>
       <Phase from={t8}>
-        <Mid at={t8} top={120} size={48}>{f >= s(b, 11) ? <>Cạnh % luôn để <Acc>số người</Acc></> : <>Nhầm 2: <Acc c={C.bad}>nhóm quá nhỏ</Acc></>}</Mid>
+        <Mid at={t8} top={120} size={48}><Swap at={t8} base={<>Nhầm 2: <Acc c={C.bad}>nhóm quá nhỏ</Acc></>} steps={[[s(b, 11), <>Cạnh % luôn để <Acc>số người</Acc></>]]} /></Mid>
         <Pop at={t8} style={{ left: 330, top: 260, display: "flex", gap: 20 }}>{[0, 1, 2, 3, 4].map((i) => { const gone = (i === 4 && f >= w(b, 9, "còn")) || (i === 3 && f >= s(b, 10)); return <div key={i} style={{ opacity: gone ? 0.18 : 1 }}><Person size={236} shirt={COL[i]} look={(["short", "bob", "glasses", "bun", "curly"] as const)[i]} mood={gone ? "blank" : "happy"} /></div>; })}</Pop>
         <Phase from={w(b, 9, "80%")}><Pop at={w(b, 9, "80%")} style={{ left: 0, right: 0, top: 530, textAlign: "center", font: `800 170px ${DISPLAY}`, letterSpacing: "-.05em", color: f >= s(b, 10) ? C.bad : C.ink }}>{f >= s(b, 10) ? "60%" : "80%"}<span style={{ font: `700 60px ${FONT}`, letterSpacing: 0, color: C.ink3 }}>{f >= s(b, 11) ? "  (3 trên 5 người)" : ""}</span></Pop></Phase>
       </Phase>

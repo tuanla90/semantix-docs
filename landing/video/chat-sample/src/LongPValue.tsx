@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note, Strike,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -55,7 +55,7 @@ const B01: React.FC = () => {
       </Phase>
       <Phase from={t5} to={t8 - 2}><Pop at={t5} style={{ left: 0, right: 0, top: 190, textAlign: "center", font: `800 84px/1.25 ${DISPLAY}`, letterSpacing: "-.04em" }}>Nếu đồng xu <Acc>bình thường</Acc>,<br />có khi nào ra vậy không?</Pop><Pop at={s(b, 6)} style={{ left: 560, top: 540, font: `800 130px ${DISPLAY}`, letterSpacing: "-.05em", color: C.ok }}>Có.</Pop><Pop at={s(b, 7)} style={{ left: 860, top: 540, font: `800 130px ${DISPLAY}`, letterSpacing: "-.05em", color: C.bad }}>Mà hiếm.</Pop></Phase>
       <Phase from={t8} to={t12 - 2}>
-        <Mid at={t8} top={90} size={50}>{f >= t9 ? <><Acc c={C.bad}>Chừng 11 người</Acc> ra từ 9 ngửa trở lên</> : <>1.000 người, mỗi người <Acc>tung 10 lần</Acc></>}</Mid>
+        <Mid at={t8} top={90} size={50}><Swap at={t8} base={<>1.000 người, mỗi người <Acc>tung 10 lần</Acc></>} steps={[[t9, <><Acc c={C.bad}>Chừng 11 người</Acc> ra từ 9 ngửa trở lên</>]]} /></Mid>
         <svg width={1200} height={650} style={{ position: "absolute", left: 160, top: 190 }}>{Array.from({ length: 1000 }, (_, i) => { const x = (i % 40) * 30 + 15, y = Math.floor(i / 40) * 26 + 13, on = f >= t8 + 6 + i * 0.05, hot = TRUNG.has(i) && f >= t9 + 6; return on && <g key={i} opacity={f >= t9 + 6 && !hot ? 0.45 : 1}><circle cx={x} cy={y - 5} r={hot ? 8 : 4.6} fill={hot ? C.bad : XAM_()} /><path d={`M${x - (hot ? 13 : 8)} ${y + (hot ? 15 : 9)} q${hot ? 13 : 8} ${hot ? -22 : -14} ${hot ? 26 : 16} 0Z`} fill={hot ? C.bad : XAM_()} /></g>; })}</svg>
         <Pop at={s(b, 10)} style={{ left: 1410, top: 250, width: 440, font: `800 110px/1.1 ${DISPLAY}`, letterSpacing: "-.05em" }}><Acc c={C.bad}>11</Acc><br /><span style={{ fontSize: 70, color: C.ink3 }}>/ 1.000</span></Pop><Pop at={s(b, 11)} style={{ left: 1410, top: 520, font: `800 90px ${DISPLAY}`, letterSpacing: "-.04em" }}>p = <Acc>0,011</Acc></Pop>
       </Phase>
@@ -93,7 +93,7 @@ const B03: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 0, right: 0, top: 230, textAlign: "center", font: `800 84px ${DISPLAY}`, letterSpacing: "-.04em", color: C.ink3 }}>Chỗ hay mất tiền</Pop><Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 380, textAlign: "center", font: `800 160px ${DISPLAY}`, letterSpacing: "-.05em" }}>Thử <Acc c={C.bad}>nhiều quá</Acc></Pop></Phase>
       <Phase from={t2} to={t7 - 2}>
-        <Mid at={t2} top={95} size={50}>{f >= win ? <>Dễ có một nút, <Acc c={C.bad}>tự nhiên thắng</Acc></> : f >= s(b, 5) ? <>20 lần, <Acc>hên trúng 1</Acc></> : f >= t4 ? <>So từng cái, mốc <Acc>p &lt; 0,05</Acc></> : f >= s(b, 3) ? <>Thật ra <Acc>nút nào cũng như nhau</Acc></> : <>20 cái nút, <Acc>đủ màu</Acc></>}</Mid>
+        <Mid at={t2} top={95} size={50}><Swap at={t2} base={<>20 cái nút, <Acc>đủ màu</Acc></>} steps={[[win, <>Dễ có một nút, <Acc c={C.bad}>tự nhiên thắng</Acc></>], [s(b, 5), <>20 lần, <Acc>hên trúng 1</Acc></>], [t4, <>So từng cái, mốc <Acc>p &lt; 0,05</Acc></>], [s(b, 3), <>Thật ra <Acc>nút nào cũng như nhau</Acc></>]]} /></Mid>
         {Array.from({ length: 20 }, (_, i) => { const p = ["0,62", "0,31", "0,88", "0,17", "0,45", "0,73", "0,09", "0,54", "0,96", "0,28", "0,40", "0,67", "0,22", "0,03", "0,81", "0,36", "0,12", "0,59", "0,48", "0,75"][i], at = t4 + 8 + i * 5, hot = i === W && f >= win; return <Pop key={i} at={t2 + i * 1.5} style={{ left: 180 + (i % 5) * 320, top: 200 + Math.floor(i / 5) * 150 }}><div style={{ width: 280, height: 76, borderRadius: 20, background: MAU[i % 10], opacity: f >= win && !hot ? 0.3 : 1, filter: i > 9 ? "brightness(.8)" : undefined, color: "#fff", font: `700 36px/76px ${FONT}`, textAlign: "center", boxShadow: hot ? `0 0 0 8px #FECACA, 0 0 0 14px ${C.bad}` : undefined }}>Mua ngay</div><div style={{ opacity: f >= at ? 1 : 0, textAlign: "center", font: `700 32px ${FONT}`, marginTop: hot ? 16 : 6, color: hot ? C.bad : C.ink3 }}>p = {p}</div></Pop>; })}
         <Note left={180} top={825}>số minh hoạ</Note>
       </Phase>

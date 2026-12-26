@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card } from "./kit";
 import { lerp } from "./ScenesV3";
-import {
+import { Swap,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -67,7 +67,7 @@ const B01: React.FC = () => {
         <Pop at={s(b, 3)} style={{ left: 0, right: 0, top: 750, textAlign: "center" }}><Tag color={C.ok} bg="#ECFDF5" size={40}>nghe hợp lý</Tag></Pop>
       </Phase>
       <Phase from={t4} to={t10 - 2}>
-        <Mid at={t4} top={120} size={50}>{f >= s(b, 7) ? <>Ba khúc đầu: <Acc c={C.bad}>toàn khách mua 1 lần</Acc></> : f >= s(b, 5) ? <><Acc>620</Acc> người chỉ mua một lần</> : "1.000 khách, xếp theo số lần mua"}</Mid>
+        <Mid at={t4} top={120} size={50}><Swap at={t4} base={"1.000 khách, xếp theo số lần mua"} steps={[[s(b, 7), <>Ba khúc đầu: <Acc c={C.bad}>toàn khách mua 1 lần</Acc></>], [s(b, 5), <><Acc>620</Acc> người chỉ mua một lần</>]]} /></Mid>
         <Hang at={t4 - 40} color={s(b, 5)} cut={(g) => t6 + g * 3} />
         <Pop at={s(b, 5)} style={{ left: 250, top: 215, display: "flex", gap: 40, font: `700 34px ${FONT}` }}>{[[ONE, "mua 1 lần"], [TWO, "2 lần"], [C.acc, "3 lần trở lên"]].map(([c, t]) => <span key={t} style={{ display: "flex", alignItems: "center", gap: 14 }}><span style={{ width: 28, height: 28, borderRadius: 20, background: c }} />{t}</span>)}</Pop>
         {[7, 8, 9].map((i, k) => <Pop key={i} at={s(b, i)} style={{ left: 238 + k * 294, top: 735, width: 282, textAlign: "center" }}><Tag color={C.bad} bg="#FEF2F2" size={32}>mua 1 lần</Tag></Pop>)}
@@ -93,7 +93,7 @@ const B02: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t4 - 2}>
-        <Mid at={0} top={120} size={50}>{f >= s(b, 2) ? <>Lát cắt đầu tiên: <Acc>có quay lại không?</Acc></> : <>Nhìn cái hàng <Acc>trước khi cắt</Acc></>}</Mid>
+        <Mid at={0} top={120} size={50}><Swap at={0} base={<>Nhìn cái hàng <Acc>trước khi cắt</Acc></>} steps={[[s(b, 2), <>Lát cắt đầu tiên: <Acc>có quay lại không?</Acc></>]]} /></Mid>
         <Hang at={0} color={0} split={s(b, 2) + 6} />
         <Pop at={w(b, 2, "một")} style={{ left: 250, top: 680, width: 860, textAlign: "center" }}><Tag color={C.ink2} bg={C.bg2} size={42}>mua một lần: 620</Tag></Pop><Pop at={w(b, 2, "quay")} style={{ left: 1150, top: 680, width: 520, textAlign: "center" }}><Tag size={42}>có quay lại: 380</Tag></Pop>
         <Note left={250} top={790}>mỗi hình = 10 khách · số minh hoạ</Note>
@@ -125,7 +125,7 @@ const B03: React.FC = () => {
   return (
     <>
       <Phase from={0} to={t4 - 2}>
-        <Mid at={0} top={110} size={50}>{f >= s(b, 3) ? <>Nhìn ảnh thì <Acc c={C.bad}>không phân biệt được</Acc></> : <>Một <Acc>tấm ảnh</Acc> hôm nay</>}</Mid>
+        <Mid at={0} top={110} size={50}><Swap at={0} base={<>Một <Acc>tấm ảnh</Acc> hôm nay</>} steps={[[s(b, 3), <>Nhìn ảnh thì <Acc c={C.bad}>không phân biệt được</Acc></>]]} /></Mid>
         <svg width={1920} height={880} style={{ position: "absolute", left: 0, top: 0 }}>{STEP.map((t, i) => <g key={t}><rect x={320 + i * 256} y={700 - i * 70} width={250} height={70 + i * 70} rx={12} fill={["#E7E5E4", "#FDE68A", "#DDD6FE", "#C4B5FD", "#A78BFA"][i]} /><text x={445 + i * 256} y={752} textAnchor="middle" style={{ font: `700 34px ${FONT}` }} fill={C.ink}>{t}</text></g>)}
           {f >= w(b, 2, "có") && <path d="M600 470 Q700 330 850 372" fill="none" stroke={EMERALD} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - mv} />}{f >= w(b, 2, "vừa") && <path d="M1440 226 Q1180 226 1080 360" fill="none" stroke={C.bad} strokeWidth={9} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - mv2} />}</svg>
         <Pop at={s(b, 1)} style={{ left: 838, top: 400 }}><Person size={140} shirt={SKY} look="glasses" mood="neutral" /></Pop><Pop at={s(b, 1) + 5} style={{ left: 958, top: 400 }}><Person size={140} shirt={ROSE} look="curly" mood="neutral" /></Pop>
@@ -161,7 +161,7 @@ const B04: React.FC = () => {
     <>
       <Phase from={0} to={t2 - 2}><Pop at={0} style={{ left: 0, right: 0, top: 260, textAlign: "center", font: `800 110px ${DISPLAY}`, letterSpacing: "-.04em" }}>Gọi <Acc>ai trước</Acc>?</Pop><Pop at={s(b, 1)} style={{ left: 0, right: 0, top: 450, textAlign: "center", font: `700 56px ${FONT}`, color: C.ink3 }}><Strike at={s(b, 1, 1.1)}>nhóm đông nhất</Strike></Pop></Phase>
       <Phase from={t2} to={t7 - 2}>
-        <Mid at={t2} top={110} size={48}>{f >= s(b, 5) ? <>Tiền gần bằng, <Acc>khác số cuộc gọi</Acc></> : f >= t4 ? <>Tiền đang treo: <Acc>gần bằng nhau</Acc></> : "Hai nhóm khách"}</Mid>
+        <Mid at={t2} top={110} size={48}><Swap at={t2} base={"Hai nhóm khách"} steps={[[s(b, 5), <>Tiền gần bằng, <Acc>khác số cuộc gọi</Acc></>], [t4, <>Tiền đang treo: <Acc>gần bằng nhau</Acc></>]]} /></Mid>
         {R.map(([t, n, v, m, ml, c, at, ac], i) => <Pop key={t} at={at} style={{ left: 200, top: 200 + i * 300, width: 1520 }}><Card style={{ padding: "26px 44px", height: 272, boxSizing: "border-box" }}><div style={{ display: "flex", alignItems: "baseline", gap: 40 }}><span style={{ font: `800 50px ${DISPLAY}`, width: 260 }}>{t}</span><span style={{ font: `700 42px ${FONT}` }}>{n} khách × {v}</span></div>
           <div style={{ height: 76, marginTop: 14, display: "flex", alignItems: "center", gap: 24, opacity: f >= t4 ? 1 : 0 }}><div style={{ height: 54, width: m * 0.85 * lerp(f, t4 + i * 6, t4 + 18 + i * 6, 0, 1), borderRadius: 12, background: c }} /><span style={{ font: `800 42px ${DISPLAY}` }}>{ml}</span></div>
           <Pop at={ac} style={{ position: "relative", display: "flex", alignItems: "center", gap: 16, marginTop: 8 }}><div style={{ display: "flex", flexWrap: "wrap", gap: 5, width: 1050 }}>{Array.from({ length: n / 10 }, (_, k) => <span key={k} style={{ width: 17, height: 17, borderRadius: 4, background: i ? EMERALD : C.bad, opacity: 0.75 }} />)}</div><Tag color={i ? C.ok : C.bad} bg={i ? "#ECFDF5" : "#FEF2F2"} size={34}>{n} cuộc gọi</Tag></Pop></Card></Pop>)}

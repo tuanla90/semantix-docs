@@ -50,7 +50,7 @@ const Chip: React.FC<{ size?: number; t?: string }> = ({ size = 200, t = "AI" })
 const Head: React.FC<{ i: number; children: React.ReactNode }> = ({ i, children }) => {
   const f = useCurrentFrame();
   return (
-    <Pop at={0} style={{ left: 160, top: 100, display: "flex", alignItems: "center", gap: 26 }}>
+    <Pop at={0} style={{ left: 0, right: 0, top: 96, display: "flex", alignItems: "center", justifyContent: "center", gap: 26 }}>
       <Padlock c={QS[i][1]} k={lerp(f, 14, 30, 0, 1)} size={62} /><span style={{ font: `800 58px ${DISPLAY}`, letterSpacing: "-.03em" }}>{children}</span>
     </Pop>
   );

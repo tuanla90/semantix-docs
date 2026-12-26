@@ -78,7 +78,7 @@ const B01: React.FC = () => {
 };
 
 /* ---------- 02. Trung bình ---------- */
-const Bag: React.FC<{ c: string; s?: number }> = ({ c, s: z = 40 }) => <svg width={z} height={z} viewBox="0 0 40 40" style={{ display: "block" }}><path d="M13 14 V11 A7 7 0 0 1 27 11 V14" fill="none" stroke={c} strokeWidth={3} /><path d="M6 14 H34 L36 37 H4 Z" fill={c} /></svg>;
+const Bag: React.FC<{ c: string; s?: number }> = ({ c, s: z = 40 }) => <svg width={z} height={z} viewBox="0 0 40 40" style={{ display: "block" }}><path d="M13 16 V11 A7 7 0 0 1 27 11 V16" fill="none" stroke={c} strokeWidth={3} /><path d="M13 16 V11 A7 7 0 0 1 27 11 V16" fill="none" stroke="#1C1008" strokeWidth={3} opacity={0.22} /><path d="M6 13 H34 L36.4 35.4 Q36.6 38 34 38 H6 Q3.4 38 3.6 35.4Z" fill={c} /><path d="M27 13 H34 L36.4 35.4 Q36.6 38 34 38 H27 Q31 26 27 13Z M6 13 H34 L34.4 17 H5.6Z" fill="#1C1008" opacity={0.13} /><path d="M9 20 L8 33" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" opacity={0.6} /></svg>;
 const B02: React.FC = () => {
   const b = "02";
   const f = useCurrentFrame();

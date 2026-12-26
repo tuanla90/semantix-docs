@@ -101,7 +101,7 @@ const B01: React.FC = () => {
       <Phase from={t3} to={t4 - 2}>
         <Pop at={t3} style={{ left: 260, top: 250 }}>
           <svg width={1400} height={540} style={{ overflow: "visible" }}>
-            <path d="M0 30 L460 0 L930 40 L1400 6 V500 L930 535 L460 498 L0 530 Z" fill="#FEF9E7" stroke="#E7D9A8" strokeWidth={4} /><path d="M460 0 V498 M930 40 V535" stroke="#E7D9A8" strokeWidth={4} />
+            <path d="M0 30 L460 0 L930 40 L1400 6 V500 L930 535 L460 498 L0 530 Z" fill="#FEF6DC" /><path d="M460 0 L930 40 V535 L460 498Z" fill="#92400E" opacity={0.07} /><path d="M430 2 L460 0 V498 L430 501Z M1370 8 L1400 6 V500 L1370 503Z M900 37 L930 40 V535 L900 533Z" fill="#92400E" opacity={0.08} /><path d="M40 440 Q160 380 300 430 T460 420 M960 90 Q1100 150 1220 96 T1396 110 M520 470 Q640 420 760 470 T926 478" fill="none" stroke="#D6B98A" strokeWidth={5} strokeLinecap="round" opacity={0.6} /><path d="M1290 400 l26 -74 26 74 -26 -14Z" fill="#DC2626" opacity={0.75} />
             <path d="M330 250 C480 200 560 330 640 250 S900 190 1010 270" fill="none" stroke={C.bad} strokeWidth={6} strokeDasharray="16 14" />
           </svg>
         </Pop>
@@ -135,7 +135,7 @@ const B01: React.FC = () => {
 /* ---------- 02. Gửi đi đâu ---------- */
 const Door: React.FC<{ c: string; open: number; t: string }> = ({ c, open, t }) => (
   <div style={{ width: 300, textAlign: "center" }}>
-    <svg width={300} height={360} viewBox="0 0 300 360" style={{ overflow: "visible", display: "block" }}><rect x={30} y={10} width={240} height={340} rx={10} fill="#1C1917" opacity={0.85} /><path d={`M30 10 L${270 - open * 90} ${10 + open * 34} V${350 + open * 18} L30 350 Z`} fill={c} /><circle cx={240 - open * 84} cy={190} r={10} fill="#FEF3C7" /><rect x={14} y={-6} width={272} height={18} rx={6} fill="#78716C" /></svg>
+    <svg width={300} height={360} viewBox="0 0 300 360" style={{ overflow: "visible", display: "block" }}>{(() => { const r = 256 - open * 90, d = (u: number, v: number) => { const x = 44 + (r - 44) * u, y0 = 12 + open * 34 * u, y1 = 350 + open * 18 * u; return `${x} ${y0 + (y1 - y0) * v}`; }, o = (u0: number, v0: number, u1: number, v1: number) => `M${d(u0, v0)} L${d(u1, v0)} L${d(u1, v1)} L${d(u0, v1)}Z`; return <><path d="M24 350 V4 a10 10 0 0 1 10 -10 H266 a10 10 0 0 1 10 10 V350Z" fill="#B98350" /><path d="M31 342 V8 a8 8 0 0 1 8 -8 H258" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.4} /><rect x={44} y={12} width={212} height={338} fill="#1E1B2E" /><path d={o(0, 0, 1, 1)} fill={c} /><path d={o(0.14, 0.07, 0.86, 0.44) + o(0.14, 0.55, 0.86, 0.93)} fill="#1C1008" opacity={0.17} /><path d={`M${d(0.14, 0.44)} L${d(0.86, 0.44)} L${d(0.86, 0.07)} M${d(0.14, 0.93)} L${d(0.86, 0.93)} L${d(0.86, 0.55)}`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.35} strokeLinejoin="round" /><path d={o(0.97, 0, 1, 1)} fill="#1C1008" opacity={0.25} /><circle cx={44 + (r - 44) * 0.9} cy={190 + open * 12} r={11} fill="#FBBF24" /><circle cx={41 + (r - 44) * 0.9} cy={186 + open * 12} r={4} fill="#FEF3C7" /></>; })()}</svg>
     <div style={{ font: `700 36px ${FONT}`, marginTop: 30 }}>{t}</div>
   </div>
 );

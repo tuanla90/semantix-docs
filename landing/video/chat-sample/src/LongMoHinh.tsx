@@ -20,13 +20,14 @@ type RM = "ok" | "sad" | "blank";
 /** cái máy học: màn hình có mặt, hai ăng-ten */
 export const May: React.FC<{ size?: number; mood?: RM; c?: string; big?: boolean }> = ({ size = 300, mood = "ok", c = C.acc, big }) => (
   <svg width={size} height={size} viewBox="0 0 200 200">
-    <path d="M100 40 V20" stroke="#57534E" strokeWidth={6} strokeLinecap="round" /><circle cx={100} cy={15} r={9} fill={mood === "ok" ? EMERALD : mood === "sad" ? ROSE : "#A8A29E"} />
-    {big && <><path d="M56 42 L44 24 M144 42 L156 24" stroke="#57534E" strokeWidth={6} strokeLinecap="round" /><circle cx={42} cy={20} r={7} fill={AMBER} /><circle cx={158} cy={20} r={7} fill={AMBER} /></>}
-    <rect x={14} y={78} width={18} height={44} rx={8} fill="#A8A29E" /><rect x={168} y={78} width={18} height={44} rx={8} fill="#A8A29E" />
-    <rect x={28} y={40} width={144} height={112} rx={26} fill={c} /><rect x={28} y={120} width={144} height={32} rx={16} fill="#000" opacity={0.12} />
-    <rect x={44} y={56} width={112} height={76} rx={16} fill="#1C1917" />
-    {mood === "blank" ? <text x={100} y={112} textAnchor="middle" style={{ font: `800 54px ${DISPLAY}` }} fill="#A8A29E">?</text> : <><circle cx={76} cy={86} r={9} fill="#A7F3D0" /><circle cx={124} cy={86} r={9} fill="#A7F3D0" /><path d={mood === "ok" ? "M80 108 Q100 124 120 108" : "M80 118 Q100 102 120 118"} fill="none" stroke="#A7F3D0" strokeWidth={6} strokeLinecap="round" /></>}
-    <rect x={64} y={152} width={72} height={16} fill="#78716C" /><rect x={44} y={166} width={112} height={20} rx={10} fill="#57534E" />
+    <ellipse cx={100} cy={190} rx={70} ry={6} fill="#1C1008" opacity={0.13} />
+    <path d="M100 44 V22" stroke="#94A3B8" strokeWidth={7} strokeLinecap="round" /><circle cx={100} cy={14} r={10} fill={mood === "ok" ? EMERALD : mood === "sad" ? ROSE : "#A8A29E"} /><circle cx={96.6} cy={10.6} r={3} fill="#fff" opacity={0.7} />
+    {big && <><path d="M56 44 L44 24 M144 44 L156 24" stroke="#94A3B8" strokeWidth={6} strokeLinecap="round" /><circle cx={42} cy={20} r={7.5} fill={AMBER} /><circle cx={158} cy={20} r={7.5} fill={AMBER} /></>}
+    {[10, 170].map((x) => <g key={x}><rect x={x} y={74} width={20} height={50} rx={9} fill="#94A3B8" /><rect x={x + 3} y={80} width={5} height={38} rx={2.5} fill="#fff" opacity={0.45} /></g>)}
+    <path d="M70 150 H130 L136 174 H64Z" fill="#64748B" /><path d="M46 178 a14 14 0 0 1 14 -12 H140 a14 14 0 0 1 14 12 a8 8 0 0 1 -8 9 H54 a8 8 0 0 1 -8 -9Z" fill="#94A3B8" /><path d="M56 171 H138" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+    <rect x={26} y={38} width={148} height={118} rx={30} fill={c} /><path d="M150 40 A30 30 0 0 1 174 68 V126 a30 30 0 0 1 -30 30 H56 A30 30 0 0 1 28 136 Q88 150 128 138 T150 40Z" fill="#1C1008" opacity={0.17} /><path d="M40 62 Q44 46 62 45 H122" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.45} />
+    <rect x={42} y={56} width={116} height={80} rx={19} fill="#1E1B2E" /><path d="M42 75 a19 19 0 0 1 19 -19 H104 L62 136 H61 a19 19 0 0 1 -19 -19Z" fill="#fff" opacity={0.07} />
+    {mood === "blank" ? <text x={100} y={115} textAnchor="middle" style={{ font: `800 54px ${DISPLAY}` }} fill="#CBD5E1">?</text> : <>{[76, 124].map((x) => <g key={x}><ellipse cx={x} cy={88} rx={9.5} ry={mood === "ok" ? 11 : 9} fill="#A7F3D0" /><circle cx={x + 3} cy={84} r={3} fill="#fff" /></g>)}{mood === "sad" && <path d="M64 80 L82 74 M136 80 L118 74" stroke="#A7F3D0" strokeWidth={5} strokeLinecap="round" />}<path d={mood === "ok" ? "M82 108 Q100 124 118 108" : "M82 119 Q100 105 118 119"} fill="none" stroke="#A7F3D0" strokeWidth={6} strokeLinecap="round" />{mood === "ok" && <><circle cx={62} cy={104} r={5} fill="#F472B6" opacity={0.55} /><circle cx={138} cy={104} r={5} fill="#F472B6" opacity={0.55} /></>}</>}
   </svg>
 );
 export const Noi: React.FC<{ children: React.ReactNode; c?: string; size?: number }> = ({ children, c = C.ink, size = 50 }) => <div style={{ display: "inline-block", background: "#fff", border: `4px solid ${c}`, borderRadius: 30, padding: "18px 34px", font: `800 ${size}px ${DISPLAY}`, color: c, whiteSpace: "nowrap" }}>{children}</div>;

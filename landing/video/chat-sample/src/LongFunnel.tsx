@@ -32,12 +32,12 @@ const Bucket: React.FC<{ level: number; flow?: number; hole?: number; patch?: nu
   return (
     <svg viewBox="0 0 420 420" width={size} height={size} style={{ overflow: "visible", display: "block" }}>
       <defs><clipPath id={id}><path d="M84 110 L108 346 Q110 360 124 360 H276 Q290 360 292 346 L316 110 Z" /></clipPath></defs>
-      <path d="M-30 -10 H150 Q206 -10 206 46 V56 H176 V46 Q176 20 150 20 H-30 Z" fill="#94A3B8" /><rect x={168} y={52} width={46} height={14} rx={5} fill="#64748B" /><rect x={70} y={-36} width={14} height={30} fill="#64748B" /><rect x={48} y={-48} width={58} height={16} rx={8} fill={ROSE} />
+      <path d="M-30 -10 H150 Q206 -10 206 46 V56 H176 V46 Q176 20 150 20 H-30 Z" fill="#94A3B8" /><path d="M-30 8 H150 Q190 8 190 46 V56 H176 V46 Q176 20 150 20 H-30Z" fill="#1C1008" opacity={0.2} /><path d="M-24 -3 H148 Q190 -3 197 30" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.55} /><rect x={168} y={52} width={46} height={14} rx={5} fill="#64748B" /><rect x={70} y={-36} width={14} height={30} fill="#64748B" /><rect x={48} y={-48} width={58} height={16} rx={8} fill={ROSE} /><path d="M56 -43 H94" stroke="#fff" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
       {flow > 0 && <g><rect x={191 - 6 - flow * 7} y={66} width={12 + flow * 14} height={Math.max(0, top - 60)} rx={6} fill="#38BDF8" /><rect x={191 - 3} y={66} width={5} height={Math.max(0, top - 62)} rx={2} fill="#BAE6FD" opacity={0.8} /></g>}
       <path d="M84 110 L108 346 Q110 360 124 360 H276 Q290 360 292 346 L316 110 Z" fill="#E2E8F0" />
       <g clipPath={`url(#${id})`}><path d={`M${wave(0)} L360 380 L60 380 Z`} fill="#38BDF8" /><path d={`M${wave(2)} L360 380 L60 380 Z`} fill="#0EA5E9" opacity={0.55} /></g>
       <path d="M84 110 L108 346 Q110 360 124 360 H276 Q290 360 292 346 L316 110" fill="none" stroke="#64748B" strokeWidth={9} strokeLinejoin="round" />
-      <ellipse cx={200} cy={110} rx={118} ry={13} fill="none" stroke="#64748B" strokeWidth={9} />
+      <path d="M286 124 L264 356 H276 Q290 360 292 346 L313 124Z" fill="#0F172A" opacity={0.13} /><path d="M108 138 L126 326" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.6} /><ellipse cx={200} cy={110} rx={118} ry={13} fill="none" stroke="#64748B" strokeWidth={9} />
       {hole > 0 && <g>
         <ellipse cx={299} cy={holeY} rx={6} ry={13} fill="#1E293B" />
         <path d={`M300 ${holeY - 9} C${340 + hole * 22} ${holeY - 6} ${356 + hole * 30} 340 ${362 + hole * 34} 412 L${340 + hole * 22} 412 C${340 + hole * 18} 350 ${326 + hole * 14} ${holeY + 16} 300 ${holeY + 9} Z`} fill="#38BDF8" />
@@ -194,11 +194,11 @@ const B03: React.FC = () => {
       <Phase from={t8}>
         <Pop at={t8} style={{ left: 330, top: 190 }}>
           <svg width={760} height={620} viewBox="0 0 760 620" style={{ overflow: "visible" }}>
-            <path d="M60 250 L380 40 L700 250 Z" fill="#B45309" /><path d="M40 262 L380 40 L720 262" fill="none" stroke="#78350F" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
+            <ellipse cx={380} cy={596} rx={330} ry={14} fill="#1C1008" opacity={0.12} /><path d="M60 254 L380 40 L700 254 Z" fill="#D9694A" /><g stroke="#A8452B" strokeWidth={6} opacity={0.6} fill="none">{[0, 1, 2, 3].map((r) => <path key={r} d={`M${300 - r * 66} ${104 + r * 44} ` + Array.from({ length: 4 + r * 3 }, () => { const n = 4 + r * 3, l = (160 + r * 132) / n; return `q${l / 2} 18 ${l} 0`; }).join(" ")} />)}</g><path d="M380 40 L700 254 H560Z" fill="#1C1008" opacity={0.12} /><path d="M40 264 L380 40 L720 264" fill="none" stroke="#8C3A22" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
             <path d="M440 96 l30 -8 22 26 -20 30 -34 -10 Z" fill="#1C1917" />
-            <rect x={110} y={250} width={540} height={340} fill="#FEF3C7" /><rect x={110} y={250} width={lerp(f, t8 + 6, t8 + 60, 20, 330)} height={340} fill="#86EFAC" />
-            <rect x={320} y={400} width={120} height={190} rx={8} fill="#92400E" /><circle cx={420} cy={500} r={8} fill="#FDE68A" />
-            <rect x={160} y={330} width={110} height={100} rx={8} fill="#BAE6FD" stroke="#fff" strokeWidth={10} /><rect x={500} y={330} width={110} height={100} rx={8} fill="#BAE6FD" stroke="#fff" strokeWidth={10} />
+            <rect x={110} y={250} width={540} height={340} fill="#FEF3C7" /><rect x={110} y={250} width={lerp(f, t8 + 6, t8 + 60, 20, 330)} height={340} fill="#86EFAC" /><path d="M110 250 H650 V282 H110Z" fill="#1C1008" opacity={0.13} /><rect x={110} y={568} width={540} height={24} fill="#1C1008" opacity={0.12} />
+            <rect x={310} y={390} width={140} height={202} rx={8} fill="#6B4123" /><rect x={320} y={400} width={120} height={192} rx={6} fill="#A8703C" /><rect x={336} y={418} width={88} height={62} rx={6} fill="#1C1008" opacity={0.17} /><rect x={336} y={514} width={88} height={62} rx={6} fill="#1C1008" opacity={0.17} /><circle cx={422} cy={498} r={8} fill="#FBBF24" />
+            {[160, 500].map((x) => <g key={x}><rect x={x} y={330} width={110} height={100} rx={8} fill="#BAE6FD" stroke="#fff" strokeWidth={12} /><path d={`M${x + 14} 420 L${x + 54} 340 H${x + 74} L${x + 34} 420Z`} fill="#fff" opacity={0.55} /><path d={`M${x + 55} 336 V424 M${x + 6} 380 H${x + 104}`} stroke="#fff" strokeWidth={7} /><rect x={x - 12} y={432} width={134} height={14} rx={5} fill="#D9BE9A" /></g>)}
             {Array.from({ length: 6 }, (_, i) => { const t = ((f + i * 9) % 54) / 54; return <path key={i} d={`M${462 + (i % 3) * 14} ${150 + t * 420} q-9 16 0 22 q9 -6 0 -22`} fill="#38BDF8" />; })}
             <ellipse cx={476} cy={596} rx={70} ry={10} fill="#38BDF8" opacity={0.6} />
           </svg>

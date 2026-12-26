@@ -217,7 +217,7 @@ export const Windshield: React.FC<{ w?: number }> = ({ w = 600 }) => {
 /** đồng hồ đo có vùng rung quen màu xanh; kim rung nhẹ hoặc lệch theo `swing`. */
 export const Gauge: React.FC<{ w?: number; swing?: number }> = ({ w = 500, swing = 0 }) => {
   const f = useCurrentFrame();
-  const rot = Math.sin(f * 0.9) * 3.5 + swing;
+  const rot = Math.sin(f * 0.32) * 2.6 + Math.sin(f * 0.13) * 1.6 + swing;
   const R = 200, cx = 250, cy = 250;
   const arc = (a0: number, a1: number) => {
     const p = (a: number) => [cx + R * Math.cos(((a - 180) * Math.PI) / 180), cy + R * Math.sin(((a - 180) * Math.PI) / 180)];
@@ -233,7 +233,7 @@ export const Gauge: React.FC<{ w?: number; swing?: number }> = ({ w = 500, swing
         return <line key={i} x1={cx + r0 * Math.cos(a)} y1={cy + r0 * Math.sin(a)} x2={cx + 178 * Math.cos(a)} y2={cy + 178 * Math.sin(a)} stroke={INK} strokeWidth={i % 3 ? 2 : 4} strokeLinecap="round" />;
       })}
       <g transform={`rotate(${rot} ${cx} ${cy})`}>
-        <path d={`M ${cx - 9} ${cy} L ${cx} ${cy - 175} L ${cx + 9} ${cy} Z`} fill={C.bad} />
+        <path d={`M ${cx - 9} ${cy} L ${cx} ${cy - 175} L ${cx + 9} ${cy} Z`} fill={C.bad} /><path d={`M ${cx} ${cy} L ${cx} ${cy - 175} L ${cx + 9} ${cy} Z`} fill="#1C1008" opacity={0.2} />
       </g>
       <circle cx={cx} cy={cy} r={22} fill={INK} /><circle cx={cx} cy={cy} r={8} fill="#fff" />
     </svg>
@@ -285,7 +285,7 @@ export const Server: React.FC<{ at: number; size?: number }> = ({ at, size = 200
     <svg viewBox="0 0 120 140" width={(size * 120) / 140} height={size}>
       {[0, 1, 2].map((i) => (
         <g key={i} transform={`translate(10 ${10 + i * 42})`}>
-          <rect width={100} height={36} rx={6} fill="#44403C" {...sw} />
+          <rect width={100} height={36} rx={6} fill="#475569" /><path d="M0 26 H100 V30 a6 6 0 0 1 -6 6 H6 a6 6 0 0 1 -6 -6Z" fill="#1C1008" opacity={0.3} /><path d="M6 4 H92" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" opacity={0.4} />
           {[0, 1, 2, 3].map((j) => <rect key={j} x={10 + j * 9} y={10} width={5} height={16} rx={1.5} fill="#78716C" />)}
           <circle cx={84} cy={18} r={4.5} fill={full && (f % 16 < 8) ? C.bad : i === 0 ? EMERALD : "#A8A29E"} />
         </g>

@@ -52,10 +52,10 @@ const Xo: React.FC<{ lvl: number; pour: number; layers?: number }> = ({ lvl, pou
   const wave = `M0 ${top} ${Array.from({ length: 13 }, (_, i) => `L${i * 50} ${top + Math.sin(f / 7 + i) * 5}`).join(" ")} L600 680 L0 680 Z`;
   return <svg width={600} height={840} viewBox="0 0 600 840" style={{ overflow: "visible" }}>
     <defs><clipPath id="xo"><path d="M66 260 L118 660 H482 L534 260 Z" /></clipPath></defs>
-    {pour > 0 && <><path d="M380 60 L560 20 L580 90 L440 140 Z" fill="#94A3B8" /><path d={`M388 104 Q330 110 326 200 V${top} h${18 + pour * 26} V210 Q350 140 420 128 Z`} fill="#38BDF8" opacity={0.85} /></>}
-    <path d="M54 250 L110 670 H490 L546 250 Z" fill="#F8FAFC" stroke="#64748B" strokeWidth={10} strokeLinejoin="round" />
+    {pour > 0 && <><path d="M380 60 L560 20 L580 90 L440 140 Z" fill="#94A3B8" /><path d="M428 118 L574 70 L580 90 L440 140Z" fill="#1C1008" opacity={0.18} /><path d="M402 64 L546 32" stroke="#fff" strokeWidth={7} strokeLinecap="round" opacity={0.5} /><path d={`M388 104 Q330 110 326 200 V${top} h${18 + pour * 26} V210 Q350 140 420 128 Z`} fill="#38BDF8" opacity={0.85} /></>}
+    <path d="M54 250 L110 670 H490 L546 250 Z" fill="#EEF4F9" stroke="#64748B" strokeWidth={10} strokeLinejoin="round" />
     <g clipPath="url(#xo)"><path d={wave} fill="#38BDF8" />{layers > 0 && COL.slice(0, 5).map((c, i) => { const h = (640 - top + 20) / 5; return <rect key={c} x={0} y={660 - (i + 1) * h} width={600} height={h + 1} fill={c} opacity={0.85 * lerp(layers * 5, i, i + 1, 0, 1)} />; })}</g>
-    <path d="M54 250 Q300 292 546 250" fill="none" stroke="#64748B" strokeWidth={10} strokeLinecap="round" /><path d={`M${54 + wx(0) * 0} 250 Q300 -20 546 250`} fill="none" stroke="#CBD5E1" strokeWidth={8} />
+    <path d="M478 262 L438 660 H482 L534 260Z" fill="#0F172A" opacity={0.12} /><path d="M100 300 L138 610" stroke="#fff" strokeWidth={16} strokeLinecap="round" opacity={0.6} /><path d="M106 640 H494 L490 670 H110Z" fill="#64748B" /><path d="M54 250 Q300 292 546 250" fill="none" stroke="#64748B" strokeWidth={12} strokeLinecap="round" /><path d={`M${54 + wx(0) * 0} 250 Q300 -20 546 250`} fill="none" stroke="#94A3B8" strokeWidth={9} strokeLinecap="round" /><rect x={262} y={104} width={76} height={24} rx={12} fill="#E0554A" /><path d="M272 111 H322" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.5} />
     {[200, 300, 400].map((x, i) => <g key={x}><ellipse cx={x} cy={668} rx={15} ry={9} fill="#334155" />{[0, 1, 2].map((k) => { const p = ((f * 2.4 + k * 38 + i * 17) % 114) / 114; return <path key={k} d="M0 -14 Q10 2 0 10 Q-10 2 0 -14 Z" transform={`translate(${x} ${690 + p * 130}) scale(1.3)`} fill="#38BDF8" opacity={1 - p} />; })}</g>)}
   </svg>;
 };

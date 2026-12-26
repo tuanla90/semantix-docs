@@ -62,7 +62,7 @@ import { Long7Cau, TOTAL_7CAU } from "./Long7Cau";
 import { LongBaseRate, TOTAL_BASERATE } from "./LongBaseRate";
 import { LongDongTien, TOTAL_DONGTIEN } from "./LongDongTien";
 import { LongOutlier, TOTAL_OUTLIER } from "./LongOutlier";
-import { IllusGallery, PeopleGallery } from "./IllusGallery";
+import { DoGallery, IllusGallery, PeopleGallery } from "./IllusGallery";
 
 /** bản nháp chạy 30 khung/giây; xuất bản đẹp: thêm --props='{"fps60":true}' */
 const khung60 = (total: number) => ({ props }: { props: { audio?: boolean; fps60?: boolean } }) => (props.fps60 ? { fps: 60, durationInFrames: total * 2 } : {});
@@ -70,6 +70,7 @@ export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="VatGallery" component={VatGallery} durationInFrames={90} fps={30} width={1920} height={1080} />
+    <Composition id="DoGallery" component={DoGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="PeopleGallery" component={PeopleGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
       <Composition id="LongDiCho" component={LongDiCho} durationInFrames={TOTAL_DICHO} fps={30} width={1920} height={1080} defaultProps={{ audio: false, fps60: false }} calculateMetadata={khung60(TOTAL_DICHO)} />

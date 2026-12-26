@@ -29,7 +29,8 @@
     "render:textsql": "remotion render src/index.ts LongTextSql out/text-to-sql.mp4",
     "render:7cau": "remotion render src/index.ts Long7Cau out/7-cau-hoi-sai-voi-ai.mp4",
     "render:baserate": "remotion render src/index.ts LongBaseRate out/base-rate-xac-suat-nguoc.mp4",
-    "render:outlier": "remotion render src/index.ts LongOutlier out/outlier-rac-hay-mo-vang.mp4"
+    "render:outlier": "remotion render src/index.ts LongOutlier out/outlier-rac-hay-mo-vang.mp4",
+    "render:dongtien": "remotion render src/index.ts LongDongTien out/dong-tien-vs-loi-nhuan.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

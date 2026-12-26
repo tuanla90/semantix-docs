@@ -1,7 +1,10 @@
 #!/bin/bash
 # Dùng: tools/stills_grid.sh <Comp> <outdir> <frame...>  -> outdir/grid0.png (12 ô / ảnh)
-comp=$1; out=$2; shift 2; mkdir -p "$out"; rm -f "$out"/f*.png
-for fr in "$@"; do npx remotion still src/index.ts "$comp" "$out/f$(printf %05d $fr).png" --frame=$fr --scale=0.5 --log=error >/dev/null 2>&1 || echo "fail $fr"; done
+# Bundle một lần rồi chụp song song (JOBS, mặc định 2) cho nhanh.
+comp=$1; out=$2; shift 2; mkdir -p "$out"; rm -f "$out"/f*.png "$out"/grid*.png
+npx remotion bundle src/index.ts --out-dir "$out/bundle" --log=error >/dev/null || exit 1
+export comp out
+printf '%s\n' "$@" | xargs -P "${JOBS:-2}" -I{} bash -c 'npx remotion still "$out/bundle" "$comp" "$out/f$(printf %05d {}).png" --frame={} --scale=0.5 --log=error >/dev/null 2>&1 || echo "fail {}"'
 python3 - "$out" <<'PY'
 import sys,glob
 from PIL import Image

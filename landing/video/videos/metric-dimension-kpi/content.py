@@ -2,7 +2,7 @@
 # Nguồn blog: landing/src/content/blog/metric-dimension-kpi.md. Tông: quán cafe, dàn anh gỡ rối cho đàn em.
 # "\n" = nhịp ngắt nghỉ. [tag] = delivery cue ElevenLabs v3 (giữ cho audio v3, strip khỏi caption).
 
-ORDER = ["00", "01", "02", "03", "04", "05", "06"]
+ORDER = ["00", "01", "02", "03", "04", "05", "05b", "06"]  # 05b: beat Semanio, thêm 2026-12-26, CHƯA thu voice
 
 BEATS = {
 "00":
@@ -43,6 +43,12 @@ BEATS = {
 "Metric doanh thu thì chưa ai thống nhất, gồm ship hay không mỗi người hiểu một kiểu. Dimension thì mỗi phòng neo vào một cột ngày khác nhau, nên tháng cứ lệch. Còn KPI thì vô định, chẳng ai chốt mục tiêu, nên chả biết con số đấy là tốt hay tệ.\n"
 "Ba thứ lẫn lộn với nhau, thế là thành mười lăm phút cãi vã. Trong khi đáng ra chỉ cần hỏi đúng một câu: mình đang nói metric nào, cắt theo dimension nào, so với KPI nào?",
 
+"05b":
+"[warm] Ở Semanio, tụi mình khai báo ba từ này một lần cho cả công ty.\n"
+"Metric doanh thu có tên, có công thức, có điều kiện lọc, có cả ghi chú tính theo ngày nào. Ai gõ doanh số hay tiền thu, AI cũng hiểu là đúng metric đó.\n"
+"Hỏi trong khung chat hay mở dashboard, đều dùng chung một định nghĩa. Còn KPI thì gắn đường mục tiêu ngay trên biểu đồ.\n"
+"Nên sáng thứ Hai, Sales với kế toán nhìn vào cùng một con số.",
+
 "06":
 "Lần tới khi hai báo cáo lệch nhau, đừng vội tìm lỗi cộng trừ.\n"
 "Hỏi trước: metric nào, dimension nào, KPI nào? Chín trên mười lần, sai số tan biến ngay khi ba từ này được gọi đúng tên.\n"
@@ -55,4 +61,4 @@ BEATS = {
 }
 
 # Phát âm cho TTS: gen_audio THAY từ trong text gửi TTS, caption giữ CHÍNH TẢ GỐC.
-PRON = {}
+PRON = {"Semanio": "Xê-ma-ni-ô"}  # phỏng đoán, nghe thử rồi chỉnh

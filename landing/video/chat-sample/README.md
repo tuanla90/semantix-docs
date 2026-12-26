@@ -93,3 +93,15 @@ Tên file phải đúng như `beats.json`: `audio/mot-nguon-su-that/beat-00.mp3`
 - Camera bản dài **không trôi ngang nữa** (bản trước trôi qua lại 15px làm chữ lắc). Giờ chỉ zoom vào rất chậm, một chiều, 1 → 1,02 suốt mỗi beat.
 - Beat 05 trở lại trung tính (từ điển chỉ số, không logo). Semanio có beat riêng **05b (~29s)** ngay sau: kết nối nguồn (Google Sheets, PostgreSQL, BigQuery) → định nghĩa chỉ số một lần → ai cũng hỏi bằng tiếng Việt, câu trả lời kèm định nghĩa đã dùng và câu truy vấn → Sales, Finance, Marketing ra một con số. Mọi tính năng nêu ra đều có trong docs `vi/connections`, `vi/ai-chat`.
 - **Lời thoại 05b đã viết trong `videos/mot-nguon-su-that/content.py`, chưa thu voice.** Hình đang chạy theo timings ước lượng (`src/est/mot-nguon-su-that-05b.json`, tạo bằng `tools/estimate_timings.py` theo tốc độ giọng 3,95 từ/giây của chính slug này). Thu voice 05b + align xong thì code tự dùng số thật, không phải sửa gì.
+
+## Khung bản dài dùng chung + thương hiệu một chỗ (2026-12-26)
+- **`src/brand.ts`**: tên sản phẩm, slug hiện trên cửa sổ app, tagline, lời mời dùng thử, tên kênh, màu nhấn. Chốt thương hiệu xong chỉ sửa file này, mọi bản dài đổi theo (video mẫu v1–v4 giữ nguyên để so sánh).
+- **`src/longkit.tsx`**: khung chung cho bản dài: nạp timings/beats (`loadSlug`, tự chèn beat chưa thu voice bằng timings ước lượng), `Phase`/`Pop`/thẻ số/huy hiệu/mũi tên, phụ đề theo từng từ, cửa sổ app, outro chuẩn, `makeLongVideo` ráp các beat + audio.
+- Mỗi video mới = một file `Long<Slug>.tsx` chỉ chứa hình của từng beat.
+
+| Video | File | Thời lượng | Render |
+|---|---|---|---|
+| Một nguồn sự thật | `LongMotNguon.tsx` | 3:50 (05b ước lượng) | `npm run render:long` |
+| Metric, Dimension, KPI | `LongMetricKpi.tsx` | ~4:28 (05b ước lượng) | `npm run render:metric` |
+
+Cả hai đều có beat **05b** giới thiệu Semanio, lời mới đã viết trong `content.py` của slug, **chưa thu voice**. Ghép audio: chép `public/audio/<slug>` từ blog2video sang `public/audio/<slug>` của project này rồi render với `--props="{\"audio\":true}"`.

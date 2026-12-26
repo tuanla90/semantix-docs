@@ -3,9 +3,10 @@ import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase, Note, muot, SLATE,
 } from "./longkit";
 import { Icon, Person } from "./illus";
+import { May } from "./LongMoHinh";
 import TJ from "../../videos/7-cau-hoi-sai-voi-ai/timings.json";
 import BJ from "../../videos/7-cau-hoi-sai-voi-ai/beats.json";
 
@@ -25,38 +26,38 @@ const Mid: React.FC<{ at: number; top: number; children: React.ReactNode; size?:
 
 /** 7 chấm tiến độ ở đầu khung */
 const Dots: React.FC<{ cur: number }> = ({ cur }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, top: 70, display: "flex", justifyContent: "center", gap: 14 }}>
+  <div style={{ position: "absolute", left: 0, right: 0, top: 62, display: "flex", justifyContent: "center", gap: 14 }}>
     {Array.from({ length: 7 }, (_, i) => (
-      <div key={i} style={{ width: i === cur ? 54 : 34, height: 34, borderRadius: 99, display: "grid", placeItems: "center", font: `800 18px ${FONT}`, background: i < cur ? "#D6D3D1" : i === cur ? C.acc : "#F5F5F4", color: i === cur ? "#fff" : C.ink3 }}>{i + 1}</div>
+      <div key={i} style={{ width: i === cur ? 64 : 38, height: 38, borderRadius: 99, display: "grid", placeItems: "center", font: `800 22px ${FONT}`, background: i < cur ? "#D6D3D1" : i === cur ? C.acc : "#EDEAE7", color: i === cur ? "#fff" : C.ink2 }}>{i + 1}</div>
     ))}
   </div>
 );
-/** Một lỗi: câu hỏi tồi (đỏ) · lý do · câu hỏi lại (xanh) */
+/** Một lỗi: người hỏi câu tồi (đỏ), máy ngơ ra vì thiếu gì, rồi câu hỏi lại (xanh) làm máy hiểu. ket = tag chốt */
 const Err: React.FC<{
   n: number; title: string; at: number; bad: string; badAt: number;
-  why: [string, number][]; good: string; goodAt: number; children?: React.ReactNode;
-}> = ({ n, title, at, bad, badAt, why, good, goodAt, children }) => {
+  why: [string, number][]; good: string; goodAt: number; ket?: string[]; ketAt?: number;
+}> = ({ n, title, at, bad, badAt, why, good, goodAt, ket, ketAt = 0 }) => {
   const f = useCurrentFrame();
-  const fixed = f >= goodAt;
+  const g = muot(f, goodAt - 4, goodAt + 14, 0, 1), hoi = f >= badAt, xong = f >= goodAt + 14, ngo = hoi && !xong && f >= why[0][1];
+  const lac = ngo ? Math.sin((f - why[0][1]) / 5) * 5 * Math.max(0, 1 - (f - why[0][1]) / 50) : 0, gat = xong ? Math.sin((f - goodAt - 14) / 3.4) * -10 * Math.max(0, 1 - (f - goodAt - 14) / 34) : 0;
   return (
     <>
       <Dots cur={n - 1} />
-      <Pop at={at} style={{ left: 160, top: 150, font: `800 46px ${DISPLAY}`, letterSpacing: "-.02em" }}><span style={{ color: C.acc }}>Lỗi {n}</span> · {title}</Pop>
-      <Pop at={badAt} style={{ left: 160, top: 250, width: 760 }}>
-        <div style={{ display: "inline-block", padding: "20px 28px", borderRadius: 24, background: "#FEF2F2", border: `2px solid ${fixed ? "#FCA5A5" : C.bad}`, font: `600 34px/1.4 ${FONT}`, color: fixed ? C.ink3 : C.ink }}>
-          {fixed ? <Strike at={goodAt}>“{bad}”</Strike> : <>“{bad}”</>}
+      <Pop at={at} style={{ left: 0, right: 0, top: 128, textAlign: "center", font: `800 62px ${DISPLAY}`, letterSpacing: "-.03em" }}><Acc>Lỗi {n}:</Acc> {title}</Pop>
+      <Pop at={at + 4} kieu="moc" style={{ left: 90, top: 500 }}><Person size={330} shirt={SKY} look="bob" mood={xong ? "happy" : ngo ? "worried" : "neutral"} /></Pop>
+      <Pop at={at + 8} kieu="moc" style={{ left: 1500, top: 490 }}><div style={{ transform: `translateY(${gat}px) rotate(${lac}deg)`, transformOrigin: "50% 100%" }}><May size={340} c={SLATE} mood={xong ? "ok" : hoi ? "blank" : "ok"} /></div></Pop>
+      <Pop at={badAt} style={{ left: 0, top: 0 }} kieu="quet">
+        <div style={{ position: "absolute", left: 440, top: 0, transform: `translateY(${400 - 145 * g}px) scale(${1 - 0.3 * g})`, transformOrigin: "0 0", width: 980, opacity: 1 - 0.35 * g }}>
+          <div style={{ display: "inline-block", padding: "26px 40px", borderRadius: "36px 36px 36px 8px", background: "#FEF2F2", border: `4px solid ${C.bad}`, font: `700 54px/1.3 ${DISPLAY}`, letterSpacing: "-.02em", color: C.ink }}><span style={{ textDecoration: "line-through", textDecorationThickness: 5, textDecorationColor: `rgba(220,38,38,${g})` }}>“{bad}”</span></div>
         </div>
       </Pop>
-      <div style={{ position: "absolute", left: 1000, top: 250, width: 760, display: "flex", flexDirection: "column", gap: 14 }}>
-        {why.map(([t, a]) => <Pop key={t} at={a} style={{ position: "relative" }}><Tag color="#92400E" bg="#FFFBEB" size={28}>? {t}</Tag></Pop>)}
-      </div>
-      <Pop at={goodAt} style={{ left: 160, top: 560, right: 160 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <Tag color="#fff" bg={C.ok} size={28}>Hỏi lại</Tag>
-          <div style={{ padding: "20px 28px", borderRadius: 24, background: "#ECFDF5", border: `2px solid ${C.ok}`, font: `700 34px/1.4 ${FONT}` }}>“{good}”</div>
-        </div>
+      {f < goodAt + 14 && <div style={{ position: "absolute", left: 440, top: 640, width: 1020, display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 16, opacity: 1 - g }}>
+        {why.map(([t, a]) => <Pop key={t} at={a} style={{ position: "relative" }}><Tag color="#92400E" bg="#FEF3C7" size={42}>{t}</Tag></Pop>)}
+      </div>}
+      <Pop at={goodAt + 6} style={{ left: 440, top: 410, width: 1020 }}>
+        <div style={{ padding: "28px 42px", borderRadius: "36px 36px 36px 8px", background: "#ECFDF5", border: `4px solid ${C.ok}`, font: `700 ${good.length > 62 ? 46 : 54}px/1.28 ${DISPLAY}`, letterSpacing: "-.02em", display: "inline-block" }}>“{good}”</div>
       </Pop>
-      {children}
+      {ket && <div style={{ position: "absolute", left: 440, top: 680, width: 1040, display: "flex", flexWrap: "wrap", gap: 16 }}>{ket.map((k, i) => <Pop key={k} at={ketAt + i * 8} style={{ position: "relative" }}><Tag color={C.ok} bg="#D1FAE5" size={40}>{k}</Tag></Pop>)}</div>}
     </>
   );
 };
@@ -88,7 +89,7 @@ const B00: React.FC = () => {
         <Pop at={s(b, 4)} style={{ left: 1160, top: 520, display: "flex", alignItems: "center", gap: 18 }}>
           <Person size={130} shirt={SKY} mood="worried" /><span style={{ font: `700 34px ${FONT}` }}>“AI này dở rồi.”</span>
         </Pop>
-        <Pop at={s(b, 1)} style={{ left: 260, top: 860, font: `500 22px ${FONT}`, color: C.ink3 }}>tình huống minh hoạ</Pop>
+        <Note at={s(b, 1)} left={260} top={860}>tình huống minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 5)}>
         <Big at={s(b, 5)} top={180} size={58}>AI <Strike at={s(b, 5, 1.5)}>dốt</Strike></Big>
@@ -113,18 +114,12 @@ const B01: React.FC = () => {
       <Phase from={0} to={s(b, 6) - 2}>
         <Err n={1} title="Thiếu mốc thời gian" at={0} bad="Doanh thu bao nhiêu?" badAt={s(b, 1)}
           why={[["trọn tháng hay tới hôm nay?", s(b, 2)], ["ngày đặt hay ngày giao?", s(b, 3)]]}
-          good="Doanh thu tháng 6 so với tháng 5, theo ngày giao?" goodAt={s(b, 4)}>
-          <Pop at={s(b, 5)} style={{ left: 160, top: 720, display: "flex", gap: 16 }}>
-            <Tag color={C.ok} bg="#ECFDF5" size={26}>✓ có kỳ</Tag><Tag color={C.ok} bg="#ECFDF5" size={26}>✓ có mốc đối chiếu</Tag><Tag color={C.ok} bg="#ECFDF5" size={26}>✓ biết tốt hay xấu</Tag>
-          </Pop>
-        </Err>
+          good="Doanh thu tháng 6 so với tháng 5, theo ngày giao?" goodAt={s(b, 4)} ket={["có kỳ", "có mốc so", "biết tốt hay xấu"]} ketAt={s(b, 5)} />
       </Phase>
       <Phase from={s(b, 6)}>
         <Err n={2} title="Khái niệm mơ hồ" at={s(b, 6)} bad="Khách tốt của tôi là ai?" badAt={s(b, 7)}
           why={[["với bạn: người chi nhiều", s(b, 8)], ["với AI: một khoảng trống", s(b, 9)]]}
-          good="Khách mua ≥ 3 lần trong 6 tháng và chi > 5 triệu là ai?" goodAt={s(b, 10)}>
-          <Pop at={s(b, 11)} style={{ left: 160, top: 720 }}><Tag color={C.ink} bg={C.bg2} size={26}>định nghĩa trước · đừng để AI tự dựng tiêu chí rồi giấu bạn</Tag></Pop>
-        </Err>
+          good="Khách mua ≥ 3 lần trong 6 tháng và chi > 5 triệu là ai?" goodAt={s(b, 10)} ket={["định nghĩa trước, khỏi để AI tự dựng"]} ketAt={s(b, 11)} />
       </Phase>
     </>
   );
@@ -138,15 +133,12 @@ const B02: React.FC = () => {
       <Phase from={0} to={s(b, 5) - 2}>
         <Err n={3} title="Hai ý trong một câu" at={0} bad="Sản phẩm nào bán chạy, và vì sao khách bỏ giỏ?" badAt={s(b, 1)}
           why={[["trả lời nửa vời cả hai", s(b, 2)], ["hoặc quên mất một vế", w(b, 2, "hoặc")]]}
-          good="① Sản phẩm nào bán chạy nhất tháng này?   ② Rồi mới: vì sao khách bỏ giỏ?" goodAt={s(b, 3)}>
-          <Pop at={s(b, 4)} style={{ left: 160, top: 720 }}><Tag color={C.ink} bg={C.bg2} size={28}>một câu · một ý</Tag></Pop>
-        </Err>
+          good="Sản phẩm nào bán chạy nhất tháng này?” Xong rồi mới hỏi: “Vì sao khách bỏ giỏ?" goodAt={s(b, 3)} ket={["một câu, một ý"]} ketAt={s(b, 4)} />
       </Phase>
       <Phase from={s(b, 5)}>
         <Err n={4} title="Tiếng lóng nội bộ" at={s(b, 5)} bad="Đơn ‘bom’ tháng này nhiều không?" badAt={s(b, 6)}
           why={[["bom hàng · khách ruột · hàng xác", s(b, 7)], ["AI không lớn lên ở văn phòng bạn", s(b, 8)]]}
           good="Đơn bị huỷ sau khi giao (khách không nhận) tháng này nhiều không?" goodAt={s(b, 9)} />
-        <Pop at={s(b, 8)} style={{ left: 1540, top: 420 }}><Icon name="brain" size={110} color={C.ink3} /></Pop>
       </Phase>
     </>
   );
@@ -160,9 +152,7 @@ const B03: React.FC = () => {
       <Phase from={0} to={s(b, 5) - 2}>
         <Err n={5} title="Hỏi nhân quả từ tương quan" at={0} bad="Gửi email nhiều có làm khách mua thêm không?" badAt={s(b, 1)}
           why={[["khách vốn thích bạn → vừa mở email vừa mua", s(b, 2)]]}
-          good="Nhóm nhận email và nhóm không nhận khác nhau thế nào về tỷ lệ mua lại?" goodAt={s(b, 3)}>
-          <Pop at={s(b, 4)} style={{ left: 160, top: 720 }}><Tag color={C.ink} bg={C.bg2} size={26}>chứng minh nguyên nhân → cần thử nghiệm có nhóm đối chứng</Tag></Pop>
-        </Err>
+          good="Nhóm nhận email và nhóm không nhận khác nhau thế nào về tỷ lệ mua lại?" goodAt={s(b, 3)} ket={["muốn chắc nguyên nhân: thử nghiệm có đối chứng"]} ketAt={s(b, 4)} />
       </Phase>
       <Phase from={s(b, 5)} to={s(b, 9) - 2}>
         <Err n={6} title="Không nêu bộ lọc" at={s(b, 5)} bad="Lợi nhuận đơn này bao nhiêu?" badAt={s(b, 6)}
@@ -172,9 +162,7 @@ const B03: React.FC = () => {
       <Phase from={s(b, 9)}>
         <Err n={7} title="Hỏi mở quá" at={s(b, 9)} bad="Phân tích giúp tôi tình hình kinh doanh." badAt={s(b, 10)}
           why={[["tóm tắt đẹp mà vô dụng", s(b, 11)], ["không gắn với quyết định nào", s(b, 11, 1.2)]]}
-          good="3 sản phẩm nào sụt doanh thu mạnh nhất tháng này so tháng trước, và vì sao?" goodAt={s(b, 12)}>
-          <Pop at={s(b, 13)} style={{ left: 160, top: 720 }}><Tag color={C.ok} bg="#ECFDF5" size={28}>câu hỏi tốt → dẫn tới một hành động</Tag></Pop>
-        </Err>
+          good="3 sản phẩm nào sụt doanh thu mạnh nhất tháng này so tháng trước, và vì sao?" goodAt={s(b, 12)} ket={["câu hỏi tốt dẫn tới một hành động"]} ketAt={s(b, 13)} />
       </Phase>
     </>
   );

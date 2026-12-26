@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Acc, Tag, Arrow,
-  loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap, joinPhrase, Note,
 } from "./longkit";
 import { Icon, Person, BrickWall, Server } from "./illus";
 import TJ from "../../videos/hanh-trinh-cong-cu/timings.json";
@@ -132,7 +132,7 @@ const B02: React.FC = () => {
       <Phase from={0} to={s(b, 5) - 2}>
         <Pop at={0} style={{ left: 200, top: 170, display: "flex", gap: 18 }}><ToolChip name="Power BI" c={AMBER} /><ToolChip name="Data Studio" c={SKY} /></Pop>
         <Pop at={s(b, 1)} style={{ left: 200, top: 290, width: 820 }}><Dash at={s(b, 1)} /></Pop>
-        <Pop at={s(b, 1, 2)} style={{ left: 200, top: 720, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 1, 2)} left={200} top={720}>số minh hoạ</Note>
         <div style={{ position: "absolute", left: 1100, top: 320, display: "flex", flexDirection: "column", gap: 20 }}>
           {[[2, "🖱 Bấm vào là lọc"], [3, "🌅 Sáng ra số đã mới"], [4, "🔗 Một link, cả công ty xem"]].map(([i, t]) => <Pop key={i as number} at={s(b, i as number)} style={{ position: "relative" }}><Tag color={C.ink} bg={C.bg2} size={32}>{t}</Tag></Pop>)}
         </div>

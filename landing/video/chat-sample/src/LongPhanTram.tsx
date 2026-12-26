@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, Phase, Pop, Acc, Tag, Strike, Arrow,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, Note,
 } from "./longkit";
 import { Icon } from "./illus";
 import TJ from "../../videos/phan-tram-vs-diem-phan-tram/timings.json";
@@ -139,7 +139,7 @@ const B02: React.FC = () => {
           </Card>
         </Pop>
         <Big at={s(b, 5)} top={520} size={66} color={C.bad}>Sai gấp 10 lần thực tế.</Big>
-        <Pop at={s(b, 4)} style={{ left: 260, top: 470, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 4)} left={260} top={470}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 6)}>
         <Pop at={s(b, 6)} style={{ left: 560, top: 250, width: 800 }}>

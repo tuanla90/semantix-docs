@@ -4,6 +4,7 @@ import { C, FONT, DISPLAY, Backdrop, Card, Chip, LogoMark, Motion, useSpring } f
 import { lerp } from "./ScenesV3";
 import { BRAND } from "./brand";
 import { Person } from "./illus";
+import FIT from "./fit.json";
 
 /* Bộ khung dùng chung cho mọi BẢN DÀI dựng theo voice thật (timings.json + beats.json của slug).
    Style: kiến thức trước (dấu kênh), sản phẩm một beat; nhịp hai pha; camera chỉ zoom chậm, không trôi ngang. */
@@ -26,12 +27,22 @@ export const Iris: React.FC<{ dur: number; first: boolean; last: boolean; childr
 
 /* ---------- khung chung ---------- */
 /** một pha: bung vào ở from, mờ ra ở to */
+/* Vừa khung: src/fit.json (sinh bằng tools/fit.py) ghi cho từng cảnh một phép phóng CỐ ĐỊNH [s, tx, ty] để hình lấp khung, không phải zoom theo thời gian.
+   Khoá: tên composition → beat → mốc from của Phase ("b" = cả beat, khi beat có hình nằm ngoài Phase). Đổi lời/voice thì chạy lại tools/fit.py. */
+type Fit = [number, number, number];
+const FITS = FIT as unknown as Record<string, Record<string, Record<string, Fit>>>;
+/** do: "" chạy thường · "trong" đo cả cảnh · "ngoai" đo phần nằm ngoài Phase */
+const Canh = React.createContext<{ fit: Record<string, Fit>; id: string; do: string; x?: Fit }>({ fit: {}, id: "", do: "" });
+const vua = (x?: Fit): React.CSSProperties | undefined => (x ? { transform: `translate(${x[1]}px, ${x[2]}px) scale(${x[0]})`, transformOrigin: "0 0" } : undefined);
 export const Phase: React.FC<{ from: number; to?: number; children: React.ReactNode }> = ({ from, to, children }) => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame(), canh = React.useContext(Canh);
+  if (canh.do && canh.id) { if (canh.do === "ngoai") return null; console.log(`FIT|${canh.id}|${Math.round(from)}|${to === undefined ? "" : Math.round(to)}`); }
   const p = muot(f, from - 1, from + 8, 0, 1);
   const out = to === undefined ? 0 : muot(f, to - 8, to + 3, 0, 1);
   if (f < from - 1 || (to !== undefined && f > to + 3)) return null;
-  return <AbsoluteFill style={{ opacity: p * (1 - out) }}>{children}</AbsoluteFill>;
+  const x = canh.fit[String(Math.round(from))], trong = <AbsoluteFill style={x && vua(x)}>{children}</AbsoluteFill>;
+  // Phase lồng trong Phase thì không phóng thêm lần nữa
+  return <AbsoluteFill style={{ opacity: p * (1 - out) }}>{canh.id ? <Canh.Provider value={{ fit: {}, id: "", do: canh.do, x: x ?? canh.x }}>{trong}</Canh.Provider> : trong}</AbsoluteFill>;
 };
 /* ---------- chữ hiện theo từng từ ---------- */
 /** độ hiện của một từ: bật lên từ dưới, hơi nảy */
@@ -229,9 +240,12 @@ export const Big: React.FC<{ at: number; top: number; size?: number; color?: str
 export const Mid: React.FC<{ at: number; top: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, top, children, size = 40, color = C.ink }) => (
   <div style={{ zIndex: 5, position: "absolute", left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}><Words at={at}>{children}</Words></div>
 );
-export const Note: React.FC<{ at?: number; left?: number; top?: number; children?: React.ReactNode }> = ({ at = 0, left = 160, top = 860, children = "tình huống & số minh hoạ" }) => (
-  <Pop at={at} style={{ left, top, font: `500 26px ${FONT}`, color: "#8A837D" }}>{children}</Pop>
-);
+export const Note: React.FC<{ at?: number; left?: number; top?: number; children?: React.ReactNode }> = ({ at = 0, left = 160, top = 860, children = "tình huống & số minh hoạ" }) => {
+  // ghi chú nhỏ không tính vào vùng hình; cảnh được phóng thì chữ giữ cỡ 26px và nằm ngay trên phụ đề
+  const { x, do: dodac } = React.useContext(Canh), [k, tx, ty] = x ?? [1, 0, 0];
+  if (dodac) return null;
+  return <Pop at={at} style={{ left: x ? Math.max(left, (90 - tx) / k) : left, top: x && top >= 600 ? Math.min(top, (838 - ty) / k) : top, font: `500 ${26 / k}px ${FONT}`, color: "#8A837D" }}>{children}</Pop>;
+};
 
 /** s(b,i,off): frame câu i của beat b bắt đầu (+off giây). w(b,i,"từ"): frame voice đọc tới từ đó. */
 export const makeTiming = (TM: Record<string, Sent[]>) => ({
@@ -304,27 +318,30 @@ export const OutroCard: React.FC<{ at: number }> = ({ at }) => (
 
 /** ráp video: mỗi beat một Sequence, phụ đề theo voice, audio khi có */
 export type SceneMap = Record<string, { S: React.FC; brand?: (f: number) => "lab" | "semanio"; tag?: string }>;
+const Do = React.createContext("");
 export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCENES: SceneMap, fix: Record<string, string> = {}) => {
   const allFix = { ...BASE_FIX, ...fix };
   const BeatFrame: React.FC<{ id: string; dur: number; first: boolean; last: boolean }> = ({ id, dur, first, last }) => {
     const f = useCurrentFrame();
     const sc = SCENES[id];
+    const fit = FITS[useVideoConfig().id]?.[id] ?? {}, dodac = React.useContext(Do);
+    if (dodac) return <Canh.Provider value={{ fit: {}, id, do: dodac }}><AbsoluteFill style={{ background: "#0f0", fontFamily: FONT, color: C.ink, overflow: "hidden" }}><Drift><sc.S /></Drift></AbsoluteFill></Canh.Provider>;
     return (
       <Iris dur={dur} first={first} last={last}>
         <Backdrop brand={sc.brand ? sc.brand(f) : "lab"} tag={sc.tag}>
-          <Drift dur={dur}><sc.S /></Drift>
+          <Drift dur={dur}><Canh.Provider value={{ fit, id, do: "", x: fit.b }}><AbsoluteFill style={vua(fit.b)}><sc.S /></AbsoluteFill></Canh.Provider></Drift>
           <Subtitle sents={TM[id]} fix={allFix} />
         </Backdrop>
       </Iris>
     );
   };
   const total = BEATS.reduce((a, x) => a + x.durationInFrames, 0);
-  const Video: React.FC<{ audio?: boolean }> = ({ audio = false }) => {
+  const Video: React.FC<{ audio?: boolean; do?: string }> = ({ audio = false, do: dodac = "" }) => {
     let at = 0, am = 0;
     // cảnh viết theo nhịp 30; xuất 60 khung/giây thì mỗi khung đi nửa nhịp nên vật di chuyển êm hơn
     const k = useVideoConfig().fps / FPS, f = useCurrentFrame() / k;
     return (
-      <Motion.Provider value="snap">
+      <Do.Provider value={dodac}><Motion.Provider value="snap">
         <AbsoluteFill style={{ background: C.bg }}>
           <Freeze frame={f}>
             {BEATS.map((x, i) => {
@@ -335,7 +352,7 @@ export const makeLongVideo = (TM: Record<string, Sent[]>, BEATS: BeatInfo[], SCE
           </Freeze>
           {audio && BEATS.map((x) => { const from = am; am += x.durationInFrames; return x.real && <Sequence key={x.id} from={from * k} durationInFrames={x.durationInFrames * k}><Audio src={staticFile(x.audio)} /></Sequence>; })}
         </AbsoluteFill>
-      </Motion.Provider>
+      </Motion.Provider></Do.Provider>
     );
   };
   return { Video, total };

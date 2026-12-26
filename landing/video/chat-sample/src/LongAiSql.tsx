@@ -3,7 +3,7 @@ import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble, useTyped } from "./kit";
 import {
   SKY, EMERALD, AMBER, Phase, Pop, Acc, Tag, Strike, Arrow,
-  loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap,
+  loadSlug, makeLongVideo, ProductLogo, OutroCard, SceneMap, Note,
 } from "./longkit";
 import { Icon } from "./illus";
 import TJ from "../../videos/ai-viet-sql-nghe-data/timings.json";
@@ -73,7 +73,7 @@ const B01: React.FC = () => {
             <Card style={{ padding: "22px 30px", font: `700 34px ${FONT}` }}>📰 {t}</Card>
           </Pop>
         ))}
-        <Pop at={s(b, 1)} style={{ left: 300, top: 660, font: `500 22px ${FONT}`, color: C.ink3 }}>tiêu đề minh hoạ</Pop>
+        <Note at={s(b, 1)} left={300} top={660}>tiêu đề minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 3)}>
         <Mid at={s(b, 3)} top={170} size={40} color={C.ink2}>Mình không né. Thừa nhận thẳng:</Mid>

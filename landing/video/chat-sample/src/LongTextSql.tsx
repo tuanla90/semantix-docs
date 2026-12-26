@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase, Note,
 } from "./longkit";
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/text-to-sql/timings.json";
@@ -64,7 +64,7 @@ const B00: React.FC = () => {
           <Person size={150} shirt={C.acc} tie mood="neutral" /><Icon name="monitor" size={130} color={C.ink2} /><Person size={150} shirt={AMBER} mood="neutral" />
           <Tag color={C.ink} bg={C.bg2} size={26}>→ phòng họp · ra quyết định</Tag>
         </Pop>
-        <Pop at={s(b, 5)} style={{ left: 330, top: 600, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 5)} left={330} top={600}>số minh hoạ</Note>
       </Phase>
     </>
   );
@@ -114,7 +114,7 @@ const B01: React.FC = () => {
           <Pop at={s(b, 6)} style={{ position: "relative", font: `800 76px ${DISPLAY}`, marginTop: 14 }}>1,92 tỷ</Pop>
         </Pop>
         <Pop at={s(b, 6, 1)} style={{ left: 0, right: 0, top: 790, textAlign: "center" }}><Tag color={C.bad} bg="#FEF2F2" size={32}>cả hai đều chạy · chênh ~17%</Tag></Pop>
-        <Pop at={s(b, 6)} style={{ left: 170, top: 860, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 6)} left={170} top={860}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 7)}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 280, display: "flex", justifyContent: "center", gap: 60 }}>
@@ -324,7 +324,7 @@ const B04b: React.FC = () => {
             </Card>
           </Pop>
         ))}
-        <Pop at={s(b, 3, 1)} style={{ left: 260, top: 700, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 3, 1)} left={260} top={700}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 4)}>
         <Pop at={s(b, 4)} style={{ left: 310, top: 200, width: 1300 }}>

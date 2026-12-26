@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase, Note,
 } from "./longkit";
 import { Person } from "./illus";
 import TJ from "../../videos/correlation-regression/timings.json";
@@ -28,9 +28,6 @@ const Big: React.FC<{ at: number; top: number; size?: number; color?: string; ch
 );
 const Mid: React.FC<{ at: number; top: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, top, children, size = 40, color = C.ink }) => (
   <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}>{children}</Pop>
-);
-const Note: React.FC<{ at: number; left: number; top: number; children: React.ReactNode }> = ({ at, left, top, children }) => (
-  <Pop at={at} style={{ left, top, font: `500 22px ${FONT}`, color: C.ink3 }}>{children}</Pop>
 );
 
 /* ---------- biểu đồ phân tán dùng chung ---------- */

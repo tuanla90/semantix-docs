@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase, Note,
 } from "./longkit";
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/base-rate-xac-suat-nguoc/timings.json";
@@ -100,7 +100,7 @@ const B00: React.FC = () => {
         <Pop at={s(b, 4)} style={{ left: 820, top: 530, display: "flex", gap: 14 }}>
           <Tag color="#fff" bg={C.bad} size={28}>Huỷ đơn</Tag><Tag color="#fff" bg={C.bad} size={28}><span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>Khoá tài khoản</span></Tag>
         </Pop>
-        <Pop at={0} style={{ left: 200, top: 860, font: `500 22px ${FONT}`, color: C.ink3 }}>tình huống & số minh hoạ</Pop>
+        <Note at={0} left={200} top={860}>tình huống & số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 5)}>
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 150, textAlign: "center", font: `900 70px ${DISPLAY}`, color: C.bad }}>Sai.</Pop>
@@ -169,7 +169,7 @@ const B02: React.FC = () => {
       <Phase from={0} to={s(b, 9) - 2}>
         <Pop at={0} style={{ left: 120, top: 120, font: `800 40px ${DISPLAY}` }}>Bỏ phần trăm · <Acc>đếm đầu người</Acc></Pop>
         <Pop at={s(b, 1)} style={{ left: 120, top: 210 }}><Grid stage={stage} fpProg={fpProg} /></Pop>
-        <Pop at={s(b, 1)} style={{ left: 120, top: 870, font: `500 22px ${FONT}`, color: C.ink3 }}>1.000 đơn · số minh hoạ</Pop>
+        <Note at={s(b, 1)} left={120} top={870}>1.000 đơn · số minh hoạ</Note>
         <div style={{ position: "absolute", left: 1240, top: 230, display: "flex", flexDirection: "column", gap: 26 }}>
           <Legend at={s(b, 2)} c={C.bad} n="10" t="gian lận thật (1%)" />
           <Legend at={s(b, 2, 1)} c="#E7E5E4" n="990" t="đơn sạch" />
@@ -282,7 +282,7 @@ const B04b: React.FC = () => {
             </div>
           </AppWindow>
         </Pop>
-        <Pop at={s(b, 2, 3)} style={{ left: 310, top: 720, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 2, 3)} left={310} top={720}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 3)} to={s(b, 5) - 2}>
         <Pop at={s(b, 3)} style={{ left: 360, top: 200, width: 1200 }}>

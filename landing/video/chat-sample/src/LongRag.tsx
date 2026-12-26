@@ -5,7 +5,7 @@ import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Arrow,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
-  muot,
+  muot, Note,
 } from "./longkit";
 import { Icon, Person } from "./illus";
 import TJ from "../../videos/rag-la-gi/timings.json";
@@ -23,9 +23,6 @@ const Big: React.FC<{ at: number; top: number; size?: number; color?: string; ch
 );
 const Mid: React.FC<{ at: number; top: number; children: React.ReactNode; size?: number; color?: string }> = ({ at, top, children, size = 40, color = C.ink }) => (
   <Pop at={at} style={{ left: 120, right: 120, top, textAlign: "center", font: `600 ${size}px/1.35 ${FONT}`, color }}>{children}</Pop>
-);
-const Note: React.FC<{ at: number; left: number; top: number; children: React.ReactNode }> = ({ at, left, top, children }) => (
-  <Pop at={at} style={{ left, top, font: `500 22px ${FONT}`, color: C.ink3 }}>{children}</Pop>
 );
 /** chữ hiện dần như AI đang gõ */
 const Typed: React.FC<{ text: string; at: number; cps?: number }> = ({ text, at, cps = 40 }) => {

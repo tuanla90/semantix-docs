@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike, Arrow,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, joinPhrase, Note,
 } from "./longkit";
 import { Icon, Person as Figure } from "./illus";
 import TJ from "../../videos/trung-binh-noi-doi/timings.json";
@@ -175,7 +175,7 @@ const B03: React.FC = () => {
         <Mid at={s(b, 1)} top={210} size={44}>Đừng nhìn mean một mình: <Acc>xem cạnh median</Acc></Mid>
         <Pair at={s(b, 3)} x={280} mean="480k" med="470k" ok note="Sát nhau → dữ liệu cân, mean ổn" />
         <Pair at={s(b, 4)} x={1000} mean="1tr" med="150k" ok={false} note="🚨 Lệch xa → có đuôi dài, có ngoại lai" />
-        <Pop at={s(b, 3)} style={{ left: 280, top: 600, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 3)} left={280} top={600}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 6)}>
         <Mid at={s(b, 6)} top={160} size={38} color={C.ink2}>Kẻ nói dối thứ hai: <b style={{ color: C.ink }}>phần trăm trên nền nhỏ</b></Mid>

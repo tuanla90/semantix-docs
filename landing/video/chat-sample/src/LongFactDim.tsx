@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, Est, SceneMap, joinPhrase, Note,
 } from "./longkit";
 import TJ from "../../videos/data-modeling-fact-dimension/timings.json";
 import BJ from "../../videos/data-modeling-fact-dimension/beats.json";
@@ -85,7 +85,7 @@ const B00: React.FC = () => {
         </Pop>
         <Pop at={s(b, 3)} style={{ left: 1120, top: 220 }}><Tag color={C.ok} bg="#ECFDF5" size={30}>✓ Từng đơn, từng đồng</Tag></Pop>
         <Pop at={s(b, 4)} style={{ left: 1120, top: 320, width: 560 }}><Card style={{ padding: 28 }}><div style={{ font: `700 32px ${FONT}` }}>🕐 Lọc tay cả buổi</div><div style={{ font: `600 28px ${FONT}`, color: C.bad, marginTop: 8 }}>…vẫn không chắc đúng</div></Card></Pop>
-        <Pop at={s(b, 2)} style={{ left: 260, top: 640, font: `500 22px ${FONT}`, color: C.ink3 }}>dữ liệu minh hoạ</Pop>
+        <Note at={s(b, 2)} left={260} top={640}>dữ liệu minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 5)}>
         <Mid at={s(b, 5)} top={250} size={40} color={C.ink2}>Đủ số, đủ công cụ rồi. Hỏi được câu nào nằm ở…</Mid>

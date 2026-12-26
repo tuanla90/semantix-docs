@@ -4,7 +4,7 @@ import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
 import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Strike,
-  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase,
+  loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase, Note,
 } from "./longkit";
 import { Icon, Person, Car } from "./illus";
 import TJ from "../../videos/outlier-rac-hay-mo-vang/timings.json";
@@ -81,7 +81,7 @@ const B00: React.FC = () => {
         <Pop at={s(b, 4)} style={{ left: 1260, top: 180, display: "flex", alignItems: "center", gap: 16 }}>
           <Person size={130} shirt={AMBER} mood="neutral" /><Tag color="#fff" bg={C.bad} size={30}>Xoá cho đẹp số?</Tag>
         </Pop>
-        <Pop at={s(b, 1)} style={{ left: 160, top: 860, font: `500 22px ${FONT}`, color: C.ink3 }}>tình huống & số minh hoạ</Pop>
+        <Note at={s(b, 1)} left={160} top={860}>tình huống & số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 5)}>
         <div style={{ position: "absolute", left: 0, right: 0, top: 200, display: "flex", justifyContent: "center", gap: 70 }}>
@@ -299,7 +299,7 @@ const B04b: React.FC = () => {
             </div>
           </AppWindow>
         </Pop>
-        <Pop at={s(b, 3, 2)} style={{ left: 160, top: 640, font: `500 22px ${FONT}`, color: C.ink3 }}>số minh hoạ</Pop>
+        <Note at={s(b, 3, 2)} left={160} top={640}>số minh hoạ</Note>
       </Phase>
       <Phase from={s(b, 5)}>
         <Pop at={s(b, 5)} style={{ left: 0, right: 0, top: 300, display: "flex", justifyContent: "center", alignItems: "center", gap: 40 }}>

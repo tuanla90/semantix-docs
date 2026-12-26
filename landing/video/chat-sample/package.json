@@ -52,7 +52,8 @@
     "render:mohinh": "remotion render src/index.ts LongMoHinh out/du-lieu-ban-giet-model.mp4",
     "render:tudien": "remotion render src/index.ts LongTuDien out/data-catalog-tu-dien-du-lieu.mp4",
     "render:cainhau": "remotion render src/index.ts LongCaiNhau out/dual-agent-debate.mp4",
-    "render:phanvi": "remotion render src/index.ts LongPhanVi out/phan-vi-percentile.mp4"
+    "render:phanvi": "remotion render src/index.ts LongPhanVi out/phan-vi-percentile.mp4",
+    "render:trongso": "remotion render src/index.ts LongTrongSo out/trung-binh-co-trong-so.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

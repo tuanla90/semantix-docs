@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Ghi src/tan.json: những khung hình đổi phụt để lõi video tự hoà cảnh cũ sang cảnh mới (xem TanCanh trong longkit.tsx).
-Dùng: python3 tools/tan.py <Comp> <số đo của find_jumps.py, video 30 fps CHƯA hoà> [ngưỡng=1.4] [--bo khung,khung]
+Dùng: python3 tools/tan.py <Comp> <số đo của find_jumps.py, video CHƯA hoà> [ngưỡng=1.4] [--bo khung,khung]
 Chỉ lấy khung đổi vọt trong đúng một khung và không nằm ở đoạn chuyển beat. Vật bay, vật rơi thì liệt vào --bo."""
 import json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +13,8 @@ est = dict(re.findall(r'import (\w+) from "\./est/([\w.-]+\.json)"', src))
 for ten, sau in re.findall(r'\{ est: (\w+) as Est, after: "(\w+)" \}', src):
     e = json.load(open(f"{R}/src/est/{est[ten]}"))
     if not any(x["id"] == e["id"] for x in beats): beats.insert([x["id"] for x in beats].index(sau) + 1, e)
-kh = [int(m[1]) for m in re.finditer(r"khung +(\d+) +đổi +[\d.]+ +hơn kề +([\d.]+)", open(do).read()) if float(m[2]) >= ng]
+so = open(do).read(); k60 = round(float(re.search(r"khung, ([\d.]+) fps", so)[1]) / 30)   # số đo 60 fps cũng dùng được, đổi về nhịp 30
+kh = sorted({-(-int(m[1]) // k60) for m in re.finditer(r"khung +(\d+) +đổi +[\d.]+ +hơn kề +([\d.]+)", so) if float(m[2]) >= ng})
 ra, at, tc = {}, 0, []
 for x in beats:
     d = x["durationInFrames"]

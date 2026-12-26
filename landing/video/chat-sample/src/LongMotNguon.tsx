@@ -520,6 +520,15 @@ const Step: React.FC<{ at: number; n: string; t: string; top: number; on: boolea
   </Pop>
 );
 const bars5b = [{ k: "TikTok Shop", v: 1.5 }, { k: "Shopee", v: 1.1 }, { k: "Cửa hàng", v: 0.75 }, { k: "Website", v: 0.55 }];
+/** cột biểu đồ: tách thành component để hook không nằm trong nhánh điều kiện (lỗi React #310) */
+const Bar5b: React.FC<{ v: number; at: number; first: boolean }> = ({ v, at, first }) => {
+  const g = useSpring(at);
+  return (
+    <div style={{ flex: 1, height: `${(v / 1.6) * 100 * g}%`, borderRadius: "8px 8px 0 0", background: first ? C.acc : "#E9E3F3", position: "relative" }}>
+      <span style={{ position: "absolute", top: -30, left: 0, right: 0, textAlign: "center", font: `600 20px ${FONT}`, color: C.ink2, opacity: Math.min(1, g) }}>{v.toLocaleString("vi-VN")}</span>
+    </div>
+  );
+};
 const B05b: React.FC = () => {
   const b = "05b";
   const f = useCurrentFrame();
@@ -592,14 +601,7 @@ const B05b: React.FC = () => {
                   <div style={{ display: "flex", gap: 20, marginTop: 14 }}>
                     <Card style={{ flex: 1.2, padding: 24, ...fadeUp(chart, 16) }}>
                       <div style={{ display: "flex", alignItems: "flex-end", gap: 18, height: 190, borderBottom: `1.5px solid ${C.line}`, marginTop: 26 }}>
-                        {bars5b.map((x, i) => {
-                          const g = useSpring(ans + 16 + i * 3);
-                          return (
-                            <div key={i} style={{ flex: 1, height: `${(x.v / 1.6) * 100 * g}%`, borderRadius: "8px 8px 0 0", background: i === 0 ? C.acc : "#E9E3F3", position: "relative" }}>
-                              <span style={{ position: "absolute", top: -30, left: 0, right: 0, textAlign: "center", font: `600 20px ${FONT}`, color: C.ink2, opacity: Math.min(1, g) }}>{x.v.toLocaleString("vi-VN")}</span>
-                            </div>
-                          );
-                        })}
+                        {bars5b.map((x, i) => <Bar5b key={i} v={x.v} at={ans + 16 + i * 3} first={i === 0} />)}
                       </div>
                       <div style={{ display: "flex", gap: 18, marginTop: 8 }}>{bars5b.map((x) => <span key={x.k} style={{ flex: 1, textAlign: "center", font: `500 17px ${FONT}`, color: C.ink3 }}>{x.k}</span>)}</div>
                     </Card>

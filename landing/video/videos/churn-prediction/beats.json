@@ -1,0 +1,51 @@
+[
+  {
+    "id": "00",
+    "audio": "audio/churn-prediction/beat-00.mp3",
+    "durationSec": 21.5,
+    "durationInFrames": 645,
+    "estimated": true
+  },
+  {
+    "id": "01",
+    "audio": "audio/churn-prediction/beat-01.mp3",
+    "durationSec": 19.47,
+    "durationInFrames": 584,
+    "estimated": true
+  },
+  {
+    "id": "02",
+    "audio": "audio/churn-prediction/beat-02.mp3",
+    "durationSec": 31.03,
+    "durationInFrames": 931,
+    "estimated": true
+  },
+  {
+    "id": "03",
+    "audio": "audio/churn-prediction/beat-03.mp3",
+    "durationSec": 18.83,
+    "durationInFrames": 565,
+    "estimated": true
+  },
+  {
+    "id": "04",
+    "audio": "audio/churn-prediction/beat-04.mp3",
+    "durationSec": 28.17,
+    "durationInFrames": 845,
+    "estimated": true
+  },
+  {
+    "id": "04b",
+    "audio": "audio/churn-prediction/beat-04b.mp3",
+    "durationSec": 21.97,
+    "durationInFrames": 659,
+    "estimated": true
+  },
+  {
+    "id": "05",
+    "audio": "audio/churn-prediction/beat-05.mp3",
+    "durationSec": 17.53,
+    "durationInFrames": 526,
+    "estimated": true
+  }
+]

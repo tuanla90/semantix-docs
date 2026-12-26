@@ -21,7 +21,8 @@
     "render:hanhtrinh": "remotion render src/index.ts LongHanhTrinh out/hanh-trinh-cong-cu.mp4",
     "render:leadlag": "remotion render src/index.ts LongLeadLag out/leading-lagging-indicator.mp4",
     "render:tinhieu": "remotion render src/index.ts LongTinHieu out/tin-hieu-vs-nhieu.mp4",
-    "render:tuduy": "remotion render src/index.ts LongTuDuy out/tu-cong-cu-den-tu-duy.mp4"
+    "render:tuduy": "remotion render src/index.ts LongTuDuy out/tu-cong-cu-den-tu-duy.mp4",
+    "render:vanity": "remotion render src/index.ts LongVanity out/vanity-metrics.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",

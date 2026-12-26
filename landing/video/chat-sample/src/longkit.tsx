@@ -133,7 +133,8 @@ export type BeatInfo = { id: string; audio: string; durationInFrames: number; re
 export type Est = { id: string; durationInFrames: number; sentences: unknown[] };
 export const loadSlug = (tj: unknown, bj: unknown, slug: string, ests: { est: Est; after: string }[] = []) => {
   const TM = { ...(tj as Record<string, Sent[]>) };
-  const BEATS: BeatInfo[] = (bj as BeatInfo[]).map((x) => ({ ...x, real: true }));
+  delete (TM as Record<string, unknown>)._estimated;
+  const BEATS: BeatInfo[] = (bj as (BeatInfo & { estimated?: boolean })[]).map((x) => ({ ...x, real: !x.estimated }));
   for (const { est, after } of ests) {
     if (!TM[est.id]) TM[est.id] = est.sentences as Sent[];
     if (!BEATS.find((x) => x.id === est.id)) {

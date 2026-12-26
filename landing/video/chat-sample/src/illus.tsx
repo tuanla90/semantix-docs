@@ -16,7 +16,7 @@ const sw = { stroke: INK, strokeWidth: 2.6, strokeLinecap: "round" as const, str
 type IconName =
   | "target" | "mask" | "key" | "lock" | "wrench" | "brain" | "toolbox" | "handMirror" | "doc" | "clock"
   | "laptop" | "db" | "ear" | "cup" | "receipt" | "heart" | "hand" | "box" | "tools" | "stopwatch"
-  | "money" | "monitor" | "spool" | "stethoscope" | "ship" | "sheet" | "cloud" | "window" | "rearview" | "play";
+  | "money" | "monitor" | "spool" | "stethoscope" | "ship" | "sheet" | "cloud" | "window" | "rearview" | "play" | "clap" | "phoneLive" | "odometer";
 
 const ICONS: Record<IconName, (c: string) => React.ReactNode> = {
   target: (c) => (<>
@@ -96,6 +96,23 @@ const ICONS: Record<IconName, (c: string) => React.ReactNode> = {
     <rect x={22} y={8} width={56} height={12} fill={c} opacity={0.85} />
     <path d="M32 32 H68 M32 42 H60 M32 52 H64" {...sw} stroke="#A8A29E" strokeWidth={4} />
     <path d="M32 66 H50 M58 66 H68" {...sw} stroke={c} strokeWidth={5} />
+  </>),
+  clap: (c) => (<>
+    <path d="M18 10 l5 9 M34 4 v10 M50 10 l-5 9" stroke={c} strokeWidth={4} strokeLinecap="round" />
+    <path d="M30 40 L46 26 a5 5 0 0 1 7 7 L44 42 L60 28 a5 5 0 0 1 7 7 L56 46 L66 38 a5 5 0 0 1 7 7 L58 60 C48 72 34 74 26 66 C18 58 18 48 30 40 Z" fill={SKIN} {...sw} />
+    <path d="M44 52 L62 36 a5 5 0 0 1 7 7 L58 54 L74 42 a5 5 0 0 1 7 7 L66 62 L76 56 a5 5 0 0 1 6 8 L64 78 C54 90 40 92 32 84 C24 76 26 64 44 52 Z" fill={SKIN} {...sw} />
+  </>),
+  phoneLive: (c) => (<>
+    <rect x={26} y={6} width={48} height={88} rx={9} fill={INK} />
+    <rect x={30} y={14} width={40} height={72} rx={4} fill="#FDF2F8" />
+    <circle cx={50} cy={44} r={11} fill={SKIN} {...sw} strokeWidth={2} /><path d="M34 86 C34 66 66 66 66 86" fill={c} />
+    <rect x={33} y={18} width={17} height={8} rx={2} fill="#EF4444" /><text x={41.5} y={24.4} textAnchor="middle" style={{ font: "800 6px Inter, sans-serif", fill: "#fff" }}>LIVE</text>
+    <circle cx={64} cy={30} r={3} fill="#F43F5E" /><circle cx={60} cy={38} r={2.4} fill="#F43F5E" opacity={0.7} />
+  </>),
+  odometer: (c) => (<>
+    <rect x={6} y={30} width={88} height={40} rx={8} fill={INK} />
+    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={12 + i * 16} y={36} width={13} height={28} rx={2} fill={i === 4 ? c : "#F5F5F4"} />)}
+    {["0", "4", "8", "2", "7"].map((d, i) => <text key={i} x={18.5 + i * 16} y={56} textAnchor="middle" style={{ font: "800 18px 'DejaVu Sans Mono', monospace", fill: i === 4 ? "#fff" : INK }}>{d}</text>)}
   </>),
   heart: (c) => (<path d="M50 86 C20 64 10 48 12 34 C14 20 28 12 40 16 C46 18 50 24 50 24 C50 24 54 18 60 16 C72 12 86 20 88 34 C90 48 80 64 50 86 Z" fill={c} {...sw} />),
   hand: (c) => (<>

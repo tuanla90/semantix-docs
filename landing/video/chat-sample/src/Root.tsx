@@ -18,12 +18,14 @@ import { LongHanhTrinh, TOTAL_HANHTRINH } from "./LongHanhTrinh";
 import { LongLeadLag, TOTAL_LEADLAG } from "./LongLeadLag";
 import { LongTinHieu, TOTAL_TINHIEU } from "./LongTinHieu";
 import { LongTuDuy, TOTAL_TUDUY } from "./LongTuDuy";
+import { LongVanity, TOTAL_VANITY } from "./LongVanity";
 import { IllusGallery } from "./IllusGallery";
 
 export const Root: React.FC = () => (
   <>
     <Composition id="ChatSample" component={ChatSample} durationInFrames={TOTAL} fps={30} width={1920} height={1080} />
     <Composition id="IllusGallery" component={IllusGallery} durationInFrames={60} fps={30} width={1920} height={1080} />
+      <Composition id="LongVanity" component={LongVanity} durationInFrames={TOTAL_VANITY} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongTuDuy" component={LongTuDuy} durationInFrames={TOTAL_TUDUY} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongTinHieu" component={LongTinHieu} durationInFrames={TOTAL_TINHIEU} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />
     <Composition id="LongLeadLag" component={LongLeadLag} durationInFrames={TOTAL_LEADLAG} fps={30} width={1920} height={1080} defaultProps={{ audio: false }} />

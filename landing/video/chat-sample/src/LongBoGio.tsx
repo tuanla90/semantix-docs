@@ -7,7 +7,8 @@ import {
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
   muot, swing, nay,
 } from "./longkit";
-import { Icon, Person } from "./illus";
+import { Icon, namTay, Person } from "./illus";
+const GP: [number, number] = [-30, -92], PHAN0 = namTay(1, GP);
 import { XeTai } from "./hinh";
 import { It, Gio, Xu, Quan, Bien, Bong, Cua, Dat, Dau, Lac, Lup, Roi, Ten, Thung } from "./vat";
 import { DAT0, TO, Chu, Dau0, Ng, GiayMau, Lich, Mac, ToTien } from "./canh";
@@ -217,7 +218,7 @@ const B03: React.FC = () => {
   const b = "03", f = useCurrentFrame(), t2 = s(b, 2), t3 = s(b, 3), t4 = s(b, 4), t6 = s(b, 6), t7 = s(b, 7), t8 = s(b, 8), t9 = s(b, 9), t10 = s(b, 10), gui = w(b, 1, "gửi"), dep = w(b, 9, "dẹp");
   const di = muot(f, 6, gui - 6, 0, 420) - muot(f, gui + 14, gui + 44, 0, 110), dd = Math.sin(f / 11) * 5 + swing(f, gui + 12, 5, 60) * 3, tyle = Math.round(muot(f, t3 + 8, w(b, 3, "nhiều") + 22, 60, 75));
   const B: [string, number][] = [["bỏ vào giỏ", w(b, 5, "bỏ")], ["thoát ra", w(b, 5, "thoát")], ["chờ chút", w(b, 5, "chờ")], ["có mã", w(b, 5, "có")]], doc = muot(f, t7 - 4, t7 + 26, 0, 1);
-  const vung = muot(f, dep - 14, dep - 5, 0, -16) + muot(f, dep - 4, dep + 3, 0, 100), vo = dep + 3, cx = muot(f, vo + 10, vo + 44, 0, 330), dau = 1 + 0.13 * Math.sin(f / 3.4);
+  const vung = muot(f, dep - 14, dep - 5, 0, -16) + muot(f, dep - 4, dep + 3, 0, 100), vo = dep + 3, SX = 1100, GB: [number, number] = [-24 + vung * 0.3, -66 + vung * 0.45], bua = namTay(1, GB), cx = muot(f, vo + 10, vo + 44, 0, 330), dau = 1 + 0.13 * Math.sin(f / 3.4);
   return (
     <>
       {/* thả mồi −10% */}
@@ -251,8 +252,8 @@ const B03: React.FC = () => {
             <Pop at={a} kieu="quet" style={{ left: 4 + i * 332, top: 240, width: 332, textAlign: "center", ...TO(54, "#fff") }}>{t}</Pop>
             {i > 0 && <Pop at={a - 6} kieu="quet" style={{ left: -26 + i * 332, top: 98 }}><svg width={58} height={50}><path d="M4 25 H50 M32 7 L52 25 L32 43" stroke="#A7F3D0" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></Pop>}</React.Fragment>)}
         </div></Pop></Dc>
-        {/* thầy giáo lộ mặt */}
-        <Dc x={muot(f, t7 - 4, t7 + 28, -460, 0)} y={nhun(f, muot(f, t7 - 4, t7 + 4, 0, 1) * muot(f, t7 + 20, t7 + 28, 1, 0))} z={4}><Ng at={t7 - 6} x={70} size={450} shirt={CHU} tie mood="happy" moc={[[t8 + 6, "worried"]]} /><svg width={300} height={300} style={{ position: "absolute", left: 420, top: 470, overflow: "visible", opacity: ti(f, t7 - 2) }}><path d="M20 270 L122 104" stroke="#8A5A34" strokeWidth={15} strokeLinecap="round" /><path d="M108 126 L122 104" stroke="#FDE68A" strokeWidth={15} strokeLinecap="round" /><circle cx={30} cy={252} r={24} fill="#F2C6A4" /></svg></Dc>
+        {/* thầy giáo lộ mặt, tay cầm thước */}
+        <Dc x={muot(f, t7 - 4, t7 + 28, -460, 0)} y={nhun(f, muot(f, t7 - 4, t7 + 4, 0, 1) * muot(f, t7 + 20, t7 + 28, 1, 0))} z={4}><svg width={10} height={10} style={{ position: "absolute", left: 70 + PHAN0[0] * 450, top: DAT0 - 450 + PHAN0[1] * 450, overflow: "visible", opacity: ti(f, t7 - 2) }}><path d="M-14 34 L64 -156" stroke="#8A5A34" strokeWidth={15} strokeLinecap="round" /><path d="M56 -136 L64 -156" stroke="#FDE68A" strokeWidth={15} strokeLinecap="round" /></svg><Ng at={t7 - 6} x={70} size={450} shirt={CHU} tie cam={1} camG={GP} mood="happy" moc={[[t8 + 6, "worried"]]} /></Dc>
         {([[ROSE, "long"], [SKY, "bob"], [EMERALD, "curly"], [AMBER, "short"]] as const).map(([c, l], i) => { const X = 250 + i * 340; return <Dc key={c} x={doc * (330 - i * 34)} z={3}><Ng at={t4 + 3 + i * 4} x={X} size={300} shirt={c} look={l} mood="neutral" moc={i === 3 ? [[t6 + 8, "worried"], [t8 + 6, "happy"]] : [[B[i][1], "happy"]]} raise={false} />
           {i < 3 && <Pop at={B[3][1] + 10 + i * 5} kieu="xoay" style={{ left: X + 65, top: DAT0 - 104, zIndex: 4 }}><Mac size={176} chu="−10% " c={AMBER} /></Pop>}
           {i === 3 && <Khi tu={t6 + 4} den={t8 + 6}><Pop at={t6 + 4} kieu="xoay" style={{ left: X + 22, top: DAT0 - 100 }}><div style={{ width: 256, borderRadius: 18, background: C.bad, textAlign: "center", padding: "10px 0 14px", boxShadow: "inset 0 -9px 0 rgba(28,16,8,.16)", ...TO(54, "#fff") }}>giá gốc</div></Pop></Khi>}
@@ -264,10 +265,10 @@ const B03: React.FC = () => {
         <Dau0 at={t9} size={84} base={<>Người ta <Acc c={C.bad}>vấp phí ship</Acc></>} steps={[[dep, <>…thì <Acc>dẹp hòn đá đó</Acc></>]]} />
         <Moc at={t9} style={{ left: 1440, top: DAT0 - 494 }}><Quay w={380} /></Moc>
         <Dc x={cx} y={nhun(f, muot(f, vo + 10, vo + 16, 0, 1) * muot(f, vo + 38, vo + 44, 1, 0))} z={4}><Ng at={t9} x={110} size={430} shirt={ROSE} look="long" mood="worried" moc={[[vo + 4, "happy"]]} /></Dc>
-        <Ng at={t9 + 2} x={1010} size={430} shirt={CHU} tie mood="neutral" moc={[[vo + 6, "happy"]]} z={2} />
+        <div style={{ position: "absolute", left: SX, top: DAT0 - 430, width: 430, height: 430, transform: "scaleX(-1)", zIndex: 6 }}><Ng at={t9 + 2} x={0} y={0} size={430} shirt={CHU} tie cam={1} camG={GB} mood="neutral" moc={[[vo + 6, "happy"]]} /></div>
         {f < vo && <Moc at={t9 + 2} style={{ left: 600, top: DAT0 - 224 }}><Da size={362} chu="phí ship" /></Moc>}
         {Array.from({ length: 9 }, (_, i) => { const r = f - vo; if (r < 0) return null; const vx = (i - 4) * 2.3, y0 = 700 - (i % 3) * 40, h = DAT0 - 46 - y0, v0 = -13 - (i % 4) * 3, tt = (-v0 + Math.sqrt(v0 * v0 + 2 * 1.5 * h)) / 1.5, k = Math.min(r, tt); return <Dc key={i} z={1} o={muot(f, vo + 26, vo + 40, 1, 0)} x={650 + i * 27 + vx * k} y={y0 + v0 * k + 0.75 * k * k} r={k * (i % 2 ? 9 : -7)} goc="40px 30px"><svg width={96} height={72} viewBox="0 0 80 60" style={{ overflow: "visible" }}><path d={["M6 54 L14 14 L46 4 L74 26 L66 56Z", "M4 40 L26 6 L64 10 L76 44 L40 58Z", "M10 52 L20 10 L58 8 L72 50Z"][i % 3]} fill="#8B95A3" /><path d="M46 4 L74 26 L66 56 L44 56Z" fill="#1E293B" opacity={0.22} /></svg></Dc>; })}
-        <svg width={1920} height={850} style={{ position: "absolute", left: 0, top: 0, zIndex: 5, overflow: "visible", opacity: ti(f, t9 + 4) }}><g transform={`translate(1046 716) rotate(${8 - vung})`}><path d="M0 20 V-250" stroke="#A8703A" strokeWidth={22} strokeLinecap="round" /><rect x={-84} y={-300} width={168} height={92} rx={16} fill="#64748B" /><rect x={-84} y={-300} width={168} height={22} rx={11} fill="#fff" opacity={0.35} /><path d="M54 -300 H68 a16 16 0 0 1 16 16 V-224 a16 16 0 0 1 -16 16 H54Z" fill="#1C1008" opacity={0.2} /><circle cx={0} cy={0} r={28} fill="#F2C6A4" /></g>{f >= vo && <g opacity={muot(f, vo, vo + 12, 1, 0)}>{Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (1 + i / 8), r0 = 70 + (f - vo) * 12; return <path key={i} d={`M${780 + Math.cos(a) * r0} ${700 + Math.sin(a) * r0} l${Math.cos(a) * 54} ${Math.sin(a) * 54}`} stroke={AMBER} strokeWidth={13} strokeLinecap="round" />; })}</g>}</svg>
+        <svg width={1920} height={850} style={{ position: "absolute", left: 0, top: 0, zIndex: 5, overflow: "visible", opacity: ti(f, t9 + 4) }}><g transform={`translate(${SX + (1 - bua[0]) * 430} ${DAT0 - 430 + bua[1] * 430}) rotate(${8 - vung})`}><path d="M0 20 V-250" stroke="#A8703A" strokeWidth={22} strokeLinecap="round" /><rect x={-84} y={-300} width={168} height={92} rx={16} fill="#64748B" /><rect x={-84} y={-300} width={168} height={22} rx={11} fill="#fff" opacity={0.35} /><path d="M54 -300 H68 a16 16 0 0 1 16 16 V-224 a16 16 0 0 1 -16 16 H54Z" fill="#1C1008" opacity={0.2} /></g>{f >= vo && <g opacity={muot(f, vo, vo + 12, 1, 0)}>{Array.from({ length: 9 }, (_, i) => { const a = Math.PI * (1 + i / 8), r0 = 70 + (f - vo) * 12; return <path key={i} d={`M${780 + Math.cos(a) * r0} ${700 + Math.sin(a) * r0} l${Math.cos(a) * 54} ${Math.sin(a) * 54}`} stroke={AMBER} strokeWidth={13} strokeLinecap="round" />; })}</g>}</svg>
       </Phase>
       {/* đau ngón chân mà dán tiền lên gối */}
       <Phase from={t10}>

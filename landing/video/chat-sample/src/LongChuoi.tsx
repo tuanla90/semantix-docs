@@ -6,7 +6,8 @@ import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Acc, Tag, Strike, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase, muot, nay, swing,
 } from "./longkit";
-import { Icon, Person } from "./illus";
+import { Icon, namTay, Person } from "./illus";
+const GDAN: [number, number] = [40, -70], DAN = namTay(1, GDAN), DX = 1430 + (1 - DAN[0]) * 400, DY = 836 - 400 + DAN[1] * 400;
 import { Cay, XeTai } from "./hinh";
 import { Bong, Dat, Dau, Quan, Roi, Ten, Thung, ThungRac } from "./vat";
 import { comma, DAT0, TO, Chu, Dau0, Ng, May0, ToTien } from "./canh";
@@ -254,8 +255,8 @@ const B03: React.FC = () => {
           <g clipPath="url(#khan)"><rect x={90} y={300} width={1330} height={480} fill="#FCE7D2" /><g transform={`translate(${-dan} ${dan * 0.0692})`}><rect x={1370} y={-400} width={2000} height={1700} fill="#DDD6FE" /><path d={`M1370 100 V1000`} stroke={C.acc} strokeWidth={8} strokeDasharray="20 16" /></g><g transform={`translate(${-(dan % 26)} ${(dan % 26) * 0.0692})`}><rect x={60} y={280} width={1420} height={520} fill="url(#mui)" /></g>
             <polyline points={Array.from({ length: 220 }, (_, i) => { const x = 94 + i * 6; return `${x},${690 - (x - 100) * 0.0692 - 190 * G(x + dan - 200)}`; }).join(" ")} fill="none" stroke="#F59E0B" strokeWidth={24} strokeLinejoin="round" /><path d="M100 706 L1400 616" stroke={C.acc} strokeWidth={ti(f, xuh) * 8 + 14} strokeDasharray="44 14" strokeDashoffset={dan} /></g>
           <path d="M100 420 L1370 332 M100 750 L1370 662" stroke="#D9A066" strokeWidth={12} strokeDasharray="14 12" strokeDashoffset={dan} strokeLinecap="round" /></svg>
-        <Ng at={t2} x={1430} size={420} shirt={ROSE} look="bun" mood="happy" />
-        <svg width={1920} height={850} style={{ position: "absolute", left: 0, top: 0, zIndex: 3, overflow: "visible", opacity: ti(f, t2, 6) }}><path d={`M1240 790 Q1420 ${836 + Math.sin(f / 5) * 8} 1534 712`} stroke={ROSE} strokeWidth={8} fill="none" /><circle cx={1180} cy={772} r={62} fill={ROSE} /><path d="M1128 750 Q1180 700 1232 746 M1122 778 Q1190 730 1240 786 M1140 814 Q1200 770 1226 814" stroke="#fff" strokeWidth={7} opacity={0.4} fill="none" strokeLinecap="round" /><path d="M1200 713 A62 62 0 0 1 1180 834 Q1236 790 1200 713Z" fill="#1C1008" opacity={0.14} />{[["M1326 440 L1534 704", 1534, 704], ["M1326 706 L1516 640", 1516, 640]].map(([d, x, y], i) => <g key={i} transform={`rotate(${(i ? 1 : -1) * Math.sin(f / 3.4 + i) * 3} ${x} ${y})`}><path d={d as string} stroke="#8A5527" strokeWidth={16} strokeLinecap="round" /><circle cx={x as number} cy={y as number} r={27} fill="#F2C9A5" /></g>)}</svg>
+        <Ng at={t2} x={1430} size={400} shirt={ROSE} look="bun" camTrai={1} camTraiG={GDAN} mood="happy" z={4} />
+        <svg width={1920} height={850} style={{ position: "absolute", left: 0, top: 0, zIndex: 3, overflow: "visible", opacity: ti(f, t2, 6) }}><path d={`M1240 790 Q1420 ${836 + Math.sin(f / 5) * 8} 1534 712`} stroke={ROSE} strokeWidth={8} fill="none" /><circle cx={1180} cy={772} r={62} fill={ROSE} /><path d="M1128 750 Q1180 700 1232 746 M1122 778 Q1190 730 1240 786 M1140 814 Q1200 770 1226 814" stroke="#fff" strokeWidth={7} opacity={0.4} fill="none" strokeLinecap="round" /><path d="M1200 713 A62 62 0 0 1 1180 834 Q1236 790 1200 713Z" fill="#1C1008" opacity={0.14} />{[[`M1300 450 L${DX + 16} ${DY + 30}`, DX, DY], [`M1290 748 L${DX + 40} ${DY - 16}`, DX, DY]].map(([d, x, y], i) => <g key={i} transform={`rotate(${(i ? 1 : -1) * Math.sin(f / 3.4 + i) * 3} ${x} ${y})`}><path d={d as string} stroke="#8A5527" strokeWidth={16} strokeLinecap="round" /></g>)}</svg>
         <Chu trai at={t2 + 4} x={130} y={262} w={500} size={56} c="#92400E">đã qua</Chu><Chu trai at={xuh} x={1010} y={248} w={400} size={56} c="#6D28D9">đan tiếp</Chu>
       </Phase>
       {/* xiên một con số hay quăng lưới một khoảng */}

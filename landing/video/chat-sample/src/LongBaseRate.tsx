@@ -5,7 +5,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Acc, Tag, Strike, Swap, muot, swing, nay,
   loadSlug, makeLongVideo, AppWindow, ProductLogo, OutroCard, SceneMap, joinPhrase, Note,
 } from "./longkit";
-import { Icon, Person, Car, Coin } from "./illus";
+import { Icon, namTay, Person, Car, Coin } from "./illus";
 import { Bang, CanDia, Coi, Cua, Dat, Dau, Lup, Ten, Thung, ThungRac } from "./vat";
 import { Khi, pha, ti } from "./mem";
 import TJ from "../../videos/base-rate-xac-suat-nguoc/timings.json";
@@ -335,7 +335,7 @@ const B04b: React.FC = () => {
 
 /* ---------- 05. Kim trong đống rơm, con rối cắt dây + outro ---------- */
 const B05: React.FC = () => {
-  const b = "05", f = useCurrentFrame(), t1 = s(b, 1), t2 = s(b, 2), t3 = s(b, 3), t4 = s(b, 4), hoi = w(b, 1, "thứ"), cat = w(b, 3, "điều"), dut = muot(f, cat, cat + 16, 0, 1), giat = Math.sin(f / 5) * 34 * (1 - dut);
+  const b = "05", f = useCurrentFrame(), t1 = s(b, 1), t2 = s(b, 2), t3 = s(b, 3), t4 = s(b, 4), hoi = w(b, 1, "thứ"), cat = w(b, 3, "điều"), dut = muot(f, cat, cat + 16, 0, 1), giat = Math.sin(f / 5) * 34 * (1 - dut), gTr: [number, number] = [10 - giat * 0.6, -75], gPh: [number, number] = [10 + giat * 0.6, -75], tTr = namTay(1 - dut, gTr), tPh = namTay(1 - dut, gPh);
   return (
     <>
       <Phase from={0} to={t2 - 2}>
@@ -356,10 +356,10 @@ const B05: React.FC = () => {
         {/* con rối: tín hiệu kéo dây tay, rồi dây đứt */}
         <Dat y={DAT0} h={8} />
         <Tit size={78}>Đừng để tín hiệu <Acc c={C.bad}>giật dây</Acc></Tit>
-        <svg width={1920} height={850} style={{ position: "absolute", left: 0, top: 0, opacity: ti(f, t3 + 2) }}><g transform={`translate(0 ${-8 * dut})`}><path d="M560 262 H1360" stroke="#92592B" strokeWidth={34} strokeLinecap="round" transform={`rotate(${Math.sin(f / 5) * 3} 960 262)`} /><path d={`M700 280 V${430 - giat * 0.5}`} stroke="#57504A" strokeWidth={7} /><path d={`M1220 270 V${430 + giat * 0.5}`} stroke="#57504A" strokeWidth={7} /></g>
-          <path d={`M700 ${430 - giat * 0.5 + 60 * dut} V${600 - giat + 90 * dut}`} stroke="#57504A" strokeWidth={7} opacity={1 - dut} /><path d={`M1220 ${430 + giat * 0.5 + 60 * dut} V${600 + giat + 90 * dut}`} stroke="#57504A" strokeWidth={7} opacity={1 - dut} />
-          {/* hai tay */}<path d={`M838 748 Q760 760 700 ${612 - giat + 130 * dut}`} stroke={SKY} strokeWidth={62} fill="none" strokeLinecap="round" /><circle cx={700} cy={606 - giat + 130 * dut} r={36} fill="#F2C6A4" /><path d={`M1082 748 Q1160 760 1220 ${612 + giat + 130 * dut}`} stroke={SKY} strokeWidth={62} fill="none" strokeLinecap="round" /><circle cx={1220} cy={606 + giat + 130 * dut} r={36} fill="#F2C6A4" /></svg>
-        <Ng at={t3} x={750} y={DAT0 - 420} size={420} shirt={SKY} look="glasses" mood="worried" moc={[[cat + 10, "happy"]]} />
+        <svg width={1920} height={850} style={{ position: "absolute", left: 0, top: 0, opacity: ti(f, t3 + 2) }}><g transform={`translate(0 ${-8 * dut})`}><path d="M560 262 H1360" stroke="#92592B" strokeWidth={34} strokeLinecap="round" transform={`rotate(${Math.sin(f / 5) * 3} 960 262)`} /><path d={`M727 280 V${430 - giat * 0.5}`} stroke="#57504A" strokeWidth={7} /><path d={`M1193 270 V${430 + giat * 0.5}`} stroke="#57504A" strokeWidth={7} /></g>
+          <path d={`M727 ${430 - giat * 0.5 + 60 * dut} L${750 + (1 - tTr[0]) * 420} ${DAT0 - 420 + tTr[1] * 420}`} stroke="#57504A" strokeWidth={7} opacity={1 - dut} /><path d={`M1193 ${430 + giat * 0.5 + 60 * dut} L${750 + tPh[0] * 420} ${DAT0 - 420 + tPh[1] * 420}`} stroke="#57504A" strokeWidth={7} opacity={1 - dut} />
+          </svg>
+        <Ng at={t3} x={750} y={DAT0 - 420} size={420} shirt={SKY} look="glasses" cam={1 - dut} camG={gPh} camTrai={1 - dut} camTraiG={gTr} mood="worried" moc={[[cat + 10, "happy"]]} />
         <Pop at={t3 + 2} kieu="roi" style={{ left: 170, top: 250 }}><Coi size={330} sang f={f} /></Pop><Khi tu={cat - 20}><div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${1640 - 330 * muot(f, cat - 20, cat, 0, 1)}px, 340px) rotate(${-90 + Math.sin(f / 3) * 8 * (1 - dut)}deg)` }}><Icon name="scissors" size={230} /></div></Khi>
       </Phase>
       <Phase from={t4}><OutroCard at={t4} /></Phase>

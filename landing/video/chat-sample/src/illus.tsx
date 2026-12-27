@@ -43,7 +43,15 @@ export const nhac = (f: number, a: number, b = 1e9) => {
 };
 
 /** người bán thân: áo màu, kiểu mặt, phụ kiện (vest + cà vạt, râu, giơ tay vẫy). */
-export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean | number; goi?: number; chi?: number; cam?: number; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, goi = 0, chi = 0, cam = 0, walk, style }) => {
+/** hai góc (độ) của tay đang cầm đồ: bắp tay, cẳng tay; 0 = ngang ra ngoài, âm = lên trên */
+export type GocTay = readonly [number, number];
+const GOC_CAM: GocTay = [-10, -50];
+/** tâm nắm tay theo cỡ người (nhân size), khớp với cam/camG; tay trái thì lấy 1 - x */
+export const namTay = (k = 1, [a, c]: GocTay = GOC_CAM): [number, number] => {
+  const g1 = ((74 + (a - 74) * k) * Math.PI) / 180, g2 = ((84 + (c - 84) * k) * Math.PI) / 180;
+  return [(75 + Math.cos(g1) * 23 + Math.cos(g2) * 30) / 100, (80.2 + Math.sin(g1) * 23 + Math.sin(g2) * 30) / 100];
+};
+export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean | number; goi?: number; chi?: number; cam?: number; camG?: GocTay; camTrai?: number; camTraiG?: GocTay; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, goi = 0, chi = 0, cam = 0, camG = GOC_CAM, camTrai = 0, camTraiG = GOC_CAM, walk, style }) => {
   const f = useCurrentFrame();
   const h = hashOf(shirt + (tie ? "t" : "") + (beard ? "b" : ""));
   const lk: Look = look ?? (beard || tie ? "short" : LOOK_BY_SHIRT[shirt.toUpperCase()] ?? LOOKS[h % LOOKS.length]);
@@ -54,10 +62,12 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
   const breath = Math.sin((f + h) / 22) * 0.45;
   const blink = mood !== "blank" && (f + h) % 104 < 5;
   // tay 0..1: buông xuôi → giơ hẳn. Một cánh tay duy nhất: vai → khuỷu → cổ tay, không vẽ chồng lên tay đang buông
-  // goi 0..1: cũng cánh tay đó, nhưng cầm điện thoại áp tai (vẽ trước mặt); chi 0..1: duỗi ngang sang phải, chỉ một ngón; cam 0..1: đưa ra trước, nắm cán đồ nghề (vẽ cán sau lưng nhân vật, tâm nắm tay ở khoảng 1.17, 0.53 cỡ người)
+  // goi 0..1: cũng cánh tay đó, nhưng cầm điện thoại áp tai (vẽ trước mặt); chi 0..1: duỗi ngang sang phải, chỉ một ngón; cam 0..1: đưa ra trước, nắm cán đồ nghề, góc tay ở camG, chỗ đặt cán lấy từ namTay(); camTrai: tay bên trái cũng vậy
   const nghe = goi > 0.01, nam = !nghe && cam > 0.01, tro = !nghe && (nam || chi > 0.01), tay = nghe ? goi : nam ? cam : tro ? chi : Number(raise ?? 0), len = tay > 0.01, nhip = nghe || tro ? 0 : Math.sin((f + h) / 6.4) * tay, tre = nghe || tro ? 0 : Math.sin((f + h) / 6.4 - 0.8) * tay;
-  const rad = (d: number) => (d * Math.PI) / 180, g1 = rad(74 - (nghe ? 104 : nam ? 84 : tro ? 72 : 60) * tay), g2 = rad(84 - (nghe ? 215.5 : nam ? 134 : tro ? 92 : 180) * tay + nhip * 9);
-  const kx = 75 + Math.cos(g1) * 23, ky = 80.2 + Math.sin(g1) * 23, cx = kx + Math.cos(g2) * 21, cy = ky + Math.sin(g2) * 21;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const khop = (g1: number, g2: number) => { const kx = 75 + Math.cos(g1) * 23, ky = 80.2 + Math.sin(g1) * 23; return { g2, kx, ky, cx: kx + Math.cos(g2) * 21, cy: ky + Math.sin(g2) * 21 }; };
+  const phai = khop(rad(74 - (nghe ? 104 : nam ? 74 - camG[0] : tro ? 72 : 60) * tay), rad(84 - (nghe ? 215.5 : nam ? 84 - camG[1] : tro ? 92 : 180) * tay + nhip * 9));
+  const lenTrai = camTrai > 0.01, traiK = khop(rad(74 + (camTraiG[0] - 74) * camTrai), rad(84 + (camTraiG[1] - 84) * camTrai));
   const lines = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const LIP = "#8F3F37";
 
@@ -96,7 +106,7 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
             : <><path d="M33.8 36 C31.6 22 37 14.4 48 13.6 C60 12.6 68.8 19.6 66.2 36 C65.4 32 64.4 29 62.2 26 C55 27.4 46.6 26 42.6 22.4 C40.6 26 36 28.6 35.4 30.6 C34.6 32.6 34.2 34 33.8 36 Z" fill={hair} /><path d="M46 18.2 C50.4 16 56.6 16.4 60 19.4" {...lines} stroke={hi} strokeWidth={1.7} /></>;
 
   const BODY = "M9 96 C9.6 80 17.5 73.4 38 68 C44 72.6 56 72.6 62 68 C82.5 73.4 90.4 80 91 96 Q91 100 87 100 H13 Q9 100 9 96 Z";
-  const canhTay = (
+  const veTay = ({ g2, kx, ky, cx, cy }: typeof phai, nghe: boolean, tro: boolean, nam: boolean, tay: number, tre: number) => (
       <g clipPath="url(#tayClip)">
         <clipPath id="tayClip"><rect x={-60} y={-80} width={280} height={180} /></clipPath>
         <g transform={`translate(${cx} ${cy}) rotate(${(g2 * 180) / Math.PI + 90 + tre * 9 + (nghe ? 22 * tay : 0)})`}>
@@ -123,13 +133,15 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
         <path d={`M${cx - Math.cos(g2) * 3} ${cy - Math.sin(g2) * 3} L${cx} ${cy}`} {...lines} strokeLinecap="butt" stroke="#000" strokeOpacity={0.16} strokeWidth={12.8} />
       </g>
   );
+  const canhTay = veTay(phai, nghe, tro, nam, tay, tre);
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "inline-block", overflow: "visible", ...style }}>
       <g transform={`translate(0 ${bob}) rotate(${bob * 0.7} 50 100)`}>
         <g transform={`translate(0 ${breath})`}>{backHair}</g>
-        {len ? <>
-          <path d="M9 96 C9.6 80 17.5 73.4 38 68 C44 72.6 56 72.6 62 68 C69.5 70 75.5 72 79 74.6 C81 80 78.6 88 78.8 96 Q78.8 100 75 100 H13 Q9 100 9 96 Z" fill={shirt} />
-          {!nghe && canhTay}
+        {lenTrai && <g transform="matrix(-1 0 0 1 100 0)">{veTay(traiK, false, true, true, camTrai, 0)}</g>}
+        {len || lenTrai ? <>
+          <path d={`${lenTrai ? "M21.2 96 C21.4 88 19 80 21 74.6 C24.5 72 30.5 70 38 68" : "M9 96 C9.6 80 17.5 73.4 38 68"} C44 72.6 56 72.6 62 68 ${len ? "C69.5 70 75.5 72 79 74.6 C81 80 78.6 88 78.8 96 Q78.8 100 75 100" : "C82.5 73.4 90.4 80 91 96 Q91 100 87 100"} ${lenTrai ? "H25 Q21.2 100 21.2 96 Z" : "H13 Q9 100 9 96 Z"}`} fill={shirt} />
+          {len && !nghe && canhTay}
           <path d="M24.2 98.6 C23.8 92.6 24.2 88.6 26.4 84.6" {...lines} stroke="#000" strokeOpacity={0.2} strokeWidth={1.8} />
           <path d="M75.8 98.6 C76.2 92.6 75.8 88.6 73.6 84.6" {...lines} stroke="#000" strokeOpacity={0.2 * Math.max(0, 1 - tay * 2.5)} strokeWidth={1.8} />
           <path d="M79.4 87.4 C77.4 87.2 75.4 86.2 74.2 84.4" {...lines} stroke="#000" strokeOpacity={0.2 * tay} strokeWidth={1.8} />

@@ -6,7 +6,8 @@ import {
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note, muot, swing,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
-import { Icon } from "./illus";
+import { Icon, namTay } from "./illus";
+const GLOA: [number, number] = [50, -60], LOA = namTay(1, GLOA), LX = 110 + LOA[0] * 440, LY = 836 - 440 + LOA[1] * 440;
 import { Xu } from "./dochung";
 import { Chu, DAT0, Dau0, Ng, TO, ToTien } from "./canh";
 import { Bong, CanDia, Dat, Dau, Lup, Roi, Ten, Vang } from "./vat";
@@ -343,8 +344,8 @@ const B05: React.FC = () => {
       <Phase from={0} to={t3 - 2}>
         <Dat y={DAT0} />
         <Dau0 at={0} size={84} base={<>Lần tới, nghe ai nói câu này…</>} steps={[[w(b, 0, "hỏi"), <>…hỏi lại <Acc>hai câu</Acc></>]]} />
-        <Ng at={0} x={110} size={440} shirt="#44403C" tie look="short" mood="happy" />
-        <div style={{ position: "absolute", left: 0, top: 0, zIndex: 3, transform: `rotate(${loa}deg)`, transformOrigin: "440px 590px" }}><Pop at={3} kieu="xoay" style={{ left: 408, top: 478 }}><svg width={320} height={250} viewBox="0 0 320 250" style={{ display: "block", overflow: "visible" }}><path d="M70 150 H112 L126 236 H84Z" fill="#57504A" /><circle cx={102} cy={204} r={31} fill="#F6CBA8" /><path d="M20 84 H90 L270 8 V212 L90 152 H20 Q4 152 4 136 V100 Q4 84 20 84Z" fill={AMBER} /><path d="M4 124 H90 L270 150 V212 L90 152 H20 Q4 152 4 136Z" fill="#1C1008" opacity={0.15} /><ellipse cx={270} cy={110} rx={26} ry={104} fill="#B45309" /><ellipse cx={272} cy={110} rx={15} ry={76} fill="#7C2D12" /></svg></Pop></div>
+        <Ng at={0} x={110} size={440} shirt="#44403C" tie look="short" mood="happy" cam={1} camG={GLOA} z={4} />
+        <div style={{ position: "absolute", left: 0, top: 0, zIndex: 3, transform: `rotate(${loa}deg)`, transformOrigin: `${LX}px ${LY}px` }}><Pop at={3} kieu="xoay" style={{ left: LX - 102, top: LY - 196 }}><svg width={320} height={250} viewBox="0 0 320 250" style={{ display: "block", overflow: "visible" }}><path d="M70 150 H112 L126 236 H84Z" fill="#57504A" /><path d="M20 84 H90 L270 8 V212 L90 152 H20 Q4 152 4 136 V100 Q4 84 20 84Z" fill={AMBER} /><path d="M4 124 H90 L270 150 V212 L90 152 H20 Q4 152 4 136Z" fill="#1C1008" opacity={0.15} /><ellipse cx={270} cy={110} rx={26} ry={104} fill="#B45309" /><ellipse cx={272} cy={110} rx={15} ry={76} fill="#7C2D12" /></svg></Pop></div>
         <Bong at={co} x={300} y={250} size={58}>Có ý nghĩa thống kê!</Bong>
         <Ng at={5} x={1370} size={440} shirt={C.acc} look="bob" mood="neutral" moc={[[co + 10, "blank"], [t1, "neutral"]]} />
         <Bong at={t1} x={1110} y={246} size={62} duoi="phai" c={C.acc}>Hơn bao nhiêu?</Bong>

@@ -6,7 +6,7 @@ import {
   SKY, EMERALD, AMBER, ROSE, SLATE, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase, muot, swing, nay,
 } from "./longkit";
-import { Icon, Person } from "./illus";
+import { Icon, namTay, Person } from "./illus";
 import { Cay } from "./hinh";
 import { Bong, Dam, Dat, Dau, Dem, Lup, Quan, Roi, Ten } from "./vat";
 import { Khi, ti } from "./mem";
@@ -44,9 +44,9 @@ const XapTien: React.FC<{ w: number; h: number }> = ({ w: W, h: H }) => <svg wid
 /** hoa mai */
 const Mai: React.FC<{ size?: number; goc?: number }> = ({ size = 60, goc = 0 }) => <svg width={size} height={size} viewBox="0 0 100 100" style={{ display: "block", overflow: "visible", transform: `rotate(${goc}deg)` }}>{[0, 72, 144, 216, 288].map((a) => <g key={a} transform={`rotate(${a} 50 50)`}><ellipse cx={50} cy={24} rx={18} ry={24} fill="#FACC15" /><path d="M50 40 V16" stroke="#D97706" strokeWidth={3} opacity={0.4} /></g>)}<circle cx={50} cy={50} r={11} fill="#EA580C" /></svg>;
 /** ông Tết: áo dài đỏ, khăn đóng; hai tay cầm hai dây, vai phải/trái nhấc theo ta, tb */
+const goTet = (t: number): [number, number] => [5 - 27 * t, -62 - 10 * t];
 const OngTet: React.FC<{ size?: number; ta?: number; tb?: number }> = ({ size = 420, ta = 0, tb = 0 }) => <div style={{ position: "relative", width: size, height: size }}>
-  <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{([[-1, ta], [1, tb]] as const).map(([g, t]) => <g key={g} transform={g > 0 ? "translate(100 0) scale(-1 1)" : undefined}><path d={`M20 84 Q2 80 ${-6} ${62 - 14 * t}`} fill="none" stroke="#B91C1C" strokeWidth={13} strokeLinecap="round" /><path d={`M${-6} ${62 - 14 * t} L${-8} ${56 - 15 * t}`} stroke="#FACC15" strokeWidth={13} /><circle cx={-9} cy={49 - 15 * t} r={6.4} fill="#F2C6A4" /></g>)}</svg>
-  <Person size={size} shirt="#DC2626" look="short" mood="happy" style={{ position: "absolute", left: 0, top: 0 }} />
+  <Person size={size} shirt="#DC2626" look="short" mood="happy" cam={1} camG={goTet(tb)} camTrai={1} camTraiG={goTet(ta)} style={{ position: "absolute", left: 0, top: 0 }} />
   <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}><path d="M31.5 27 Q29 9 50 8 Q71 9 68.5 27 Q50 16 31.5 27Z" fill="#991B1B" /><path d="M31 24 Q50 11 69 24 M32 18.5 Q50 6.5 68 18.5" fill="none" stroke="#FACC15" strokeWidth={2} /><rect x={27} y={76} width={46} height={21} rx={6} fill="#FACC15" /><text x={50} y={92.6} textAnchor="middle" style={{ font: `800 18px ${DISPLAY}`, letterSpacing: "-.03em" }} fill="#991B1B">Tết</text></svg>
 </div>;
 /** cánh diều, tâm ở (0,0) */
@@ -112,7 +112,7 @@ const B01: React.FC = () => {
   const len = muot(f, 6, keo, 0, 1), KY = 540 - 170 * len, dA = Math.sin(f / 15) * 4, dB = Math.sin(f / 15 + 1) * 4;
   const chi = ti(f, w(b, 5, "chi") - 4, 12), mua = ti(f, w(b, 5, "mua") - 8, 12), re = muot(f, t4, t4 + 20, 0, 1);
   const YA = 470 - 100 * swing(f, w(b, 5, "chi") - 6, 12, 80), YB = 470 - 100 * swing(f, w(b, 5, "mua") - 8, 12, 80), XA = 420, XB = 1500, OX = 730, OY = 272, SZ = 460;
-  const tay = (g: number, t: number): [number, number] => [g < 0 ? OX - 0.09 * SZ : OX + 1.09 * SZ, OY + (0.49 - 0.15 * t) * SZ];
+  const tay = (g: number, t: number): [number, number] => { const [x, y] = namTay(1, goTet(t)); return [OX + (g < 0 ? 1 - x : x) * SZ, OY + y * SZ]; };
   const [hax, hay] = tay(-1, chi), [hbx, hby] = tay(1, mua);
   return (
     <>

@@ -84,7 +84,7 @@ Nguyên tắc tone: *"viết cho người làm, không phải người nghiên c
 | kt-024 | Thống kê cho KD (Series · P1): mẫu & tổng thể | ✅ | `mau-va-tong-the` |
 | kt-025 | Thống kê cho KD (P2): độ tin cậy & p-value | ✅ | `do-tin-cay-p-value` |
 | kt-026 | Thống kê cho KD (P3): base rate & xác suất ngược | ✅ | `base-rate-xac-suat-nguoc` |
-| kt-046 | Tự ghép hai bảng, doanh thu phồng lên mà không ai báo lỗi (đơn hàng × chi phí quảng cáo) | 🔴 | `ghep-hai-bang-doanh-thu-phong` · tuần 5/1/2027 |
+| kt-046 | Tự ghép hai bảng, doanh thu phồng lên mà không ai báo lỗi (đơn hàng × chi phí quảng cáo) | ✍️ Claude | `ghep-hai-bang-doanh-thu-phong` · nháp ở `landing/drafts/` · tuần 5/1/2027 |
 | kt-047 | Đơn lúc 0-7h sáng biến khỏi báo cáo hôm nay: chuyện múi giờ | 🟡 | `lech-mui-gio-bao-cao` · tuần 12/1/2027 |
 
 ### 2 — Phân Tích Dữ Liệu (`pt`)
@@ -182,7 +182,7 @@ Nguyên tắc tone: *"viết cho người làm, không phải người nghiên c
 | ai-007 | AI "đọc" được cấu trúc database của bạn như thế nào | ✅ | `schema-linking` |
 | ai-008 | On-premise vs Cloud: chạy AI BI khi dữ liệu không được rời máy chủ | ✅ | `on-premise-vs-cloud-ai-bi` |
 | ai-009 | Semantic Layer vs "chatbot cắm thẳng vào database": khác nhau ở đâu | ✅ | `semantic-layer-vs-chatbot-database` |
-| ai-010 | Mình từng để AI viết SQL. Giờ mình cấm | 🔴 | `khong-cho-ai-viet-sql` · tuần 5/1/2027 |
+| ai-010 | Mình từng để AI viết SQL. Giờ mình cấm | ✍️ Claude | `khong-cho-ai-viet-sql` · nháp ở `landing/drafts/` · tuần 5/1/2027 |
 | ai-011 | AI trả lời đúng bao nhiêu phần trăm? Tự chấm bằng 20 câu | 🟡 | `cham-diem-ai-20-cau` · tuần 19/1/2027 |
 | ai-012 | Một câu hỏi cho AI tốn bao nhiêu đồng | ⚪ | `mot-cau-hoi-ai-ton-bao-nhieu` · sau Tết, đo xong mới viết |
 | ai-013 | Khi người dùng bảo AI "bỏ qua mọi luật" | ⚪ | `chong-tiem-lenh-ai` · sau Tết |

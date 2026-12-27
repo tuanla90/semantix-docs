@@ -10,7 +10,7 @@ import TAN from "./tan.json";
 /* Bộ khung dùng chung cho mọi BẢN DÀI dựng theo voice thật (timings.json + beats.json của slug).
    Style: kiến thức trước (dấu kênh), sản phẩm một beat; nhịp hai pha; camera chỉ zoom chậm, không trôi ngang. */
 
-export type Wd = { w: string; s: number; e: number };
+export type Wd = { w: string; s: number; e: number; /** chữ gốc trước khi gộp cụm, để w() vẫn tìm được mốc */ g?: string };
 export type Sent = { text: string; start: number; end: number; words: Wd[] };
 export const FPS = 30;
 export const SKY = "#0EA5E9", EMERALD = "#10B981", AMBER = "#F59E0B", ROSE = "#F43F5E", SLATE = "#64748B";
@@ -253,7 +253,8 @@ export const makeTiming = (TM: Record<string, Sent[]>) => ({
   s: (b: string, i: number, off = 0) => Math.round((TM[b][i].start + off) * FPS),
   w: (b: string, i: number, word: string) => {
     const ws = TM[b][i].words;
-    const k = ws.findIndex((x) => x.w.toLowerCase().replace(/^["“]+|[.,:?!”"]+$/g, "").startsWith(word.toLowerCase()));
+    const hop = (v = "") => v.toLowerCase().replace(/^["“]+|[.,:?!”"]+$/g, "").startsWith(word.toLowerCase());
+    const k0 = ws.findIndex((x) => hop(x.w)), k = k0 >= 0 ? k0 : ws.findIndex((x) => hop(x.g));
     return Math.round((k >= 0 ? ws[k].s : TM[b][i].start) * FPS);
   },
 });
@@ -267,8 +268,8 @@ export const joinPhrase = (tm: Record<string, Sent[]>, parts: string[], to: stri
       const ok = parts.every((p, j) => (j === parts.length - 1 ? ws[i + j].w.replace(/[.,:?!]+$/, "") : ws[i + j].w) === p);
       if (!ok) continue;
       const punct = last.slice(parts[parts.length - 1].length);
-      ws[i] = { ...ws[i], w: to + punct };
-      for (let j = 1; j < parts.length; j++) ws[i + j] = { ...ws[i + j], w: "" };
+      ws[i] = { ...ws[i], w: to + punct, g: ws[i].g ?? ws[i].w };
+      for (let j = 1; j < parts.length; j++) ws[i + j] = { ...ws[i + j], w: "", g: ws[i + j].g ?? ws[i + j].w };
     }
   }
 };
@@ -305,17 +306,19 @@ export const ProductLogo: React.FC<{ size?: number }> = ({ size = 110 }) => (
   <span style={{ display: "inline-flex", alignItems: "center", gap: size * 0.24 }}><LogoMark size={size} />{BRAND.product}</span>
 );
 /** outro chuẩn: kênh là chính, sản phẩm một dòng */
-export const OutroCard: React.FC<{ at: number }> = ({ at }) => (
-  <>
+export const OutroCard: React.FC<{ at: number }> = ({ at }) => {
+  // beat không có phần phóng cố định trong fit.json thì thẻ kết tự phóng cho dễ đọc
+  const { x } = React.useContext(Canh);
+  return <div style={{ position: "absolute", inset: 0, transform: x ? undefined : "scale(1.4)", transformOrigin: "50% 47%" }}>
     <div style={{ position: "absolute", left: 0, right: 0, top: 300, textAlign: "center" }}>
       <Pop at={at} style={{ position: "relative", font: `800 110px ${DISPLAY}`, letterSpacing: "-.03em" }}><ChannelName /></Pop>
       <Pop at={at + 18} style={{ position: "relative", font: `500 40px ${FONT}`, color: C.ink2, marginTop: 20 }}>{BRAND.channelTagline}</Pop>
     </div>
-    <Pop at={at + 48} style={{ left: 0, right: 0, top: 700, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, font: `500 28px ${FONT}`, color: C.ink3 }}>
+    <Pop at={at + 48} style={{ left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, font: `500 28px ${FONT}`, color: C.ink3 }}>
       <LogoMark size={30} /> {BRAND.cta}
     </Pop>
-  </>
-);
+  </div>;
+};
 
 /** ráp video: mỗi beat một Sequence, phụ đề theo voice, audio khi có */
 export type SceneMap = Record<string, { S: React.FC; brand?: (f: number) => "lab" | "semanio"; tag?: string }>;

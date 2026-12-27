@@ -2,7 +2,7 @@ import React from "react";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
-import { Swap,
+import { Swap, muot,
   SKY, EMERALD, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
@@ -160,7 +160,7 @@ const B04: React.FC = () => {
       </Phase>
       <Phase from={t4} to={t7 - 2}>
         <Pop at={t4} style={{ left: 0, right: 0, top: 200, textAlign: "center", font: `600 44px ${FONT}`, color: C.ink3 }}>độ lệch chuẩn</Pop>
-        <Pop at={t4} style={{ left: 0, right: 0, top: 270, textAlign: "center", font: `800 250px/1.1 ${DISPLAY}`, letterSpacing: "-.05em", color: pha(f, w(b, 4, "nhảy"), C.ink, C.bad) }}>{Math.round(lerp(f, w(b, 4, "nhảy"), w(b, 4, "nhảy") + 20, 1, 17))} phút</Pop>
+        <Pop at={t4} style={{ left: 0, right: 0, top: 270, textAlign: "center", font: `800 250px/1.1 ${DISPLAY}`, letterSpacing: "-.05em", color: pha(f, w(b, 4, "nhảy"), C.ink, C.bad) }}><span style={{ display: "inline-block", width: 290, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{Math.round(muot(f, w(b, 4, "nhảy"), w(b, 4, "nhảy") + 36, 1, 17))}</span> phút</Pop>
         <Pop at={s(b, 6)} style={{ left: 0, right: 0, top: 640, textAlign: "center" }}><Tag size={46}>chỉ tại một đơn</Tag></Pop>
       </Phase>
       <Phase from={t7} to={t8 - 2}>

@@ -7,7 +7,7 @@ import { Swap,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
 import { Icon, Person } from "./illus";
-import { Noi } from "./LongMoHinh";
+import { Noi } from "./dochung";
 import TJ from "../../videos/de-dup-khach-hang-truoc-khi-tinh-ltv/timings.json";
 import BJ from "../../videos/de-dup-khach-hang-truoc-khi-tinh-ltv/beats.json";
 import { ti, Moc } from "./mem";

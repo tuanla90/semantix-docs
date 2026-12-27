@@ -9,7 +9,7 @@ import { Icon, Person } from "./illus";
 import { XeTai, Cay } from "./hinh";
 import { May, Bien, Bong, Cua, Dam, Dat, Dau, Di, Gio, Lac, Lup, Roi, Sach, Ten, Thung, Xu } from "./vat";
 import { Khi, ti } from "./mem";
-import { Chu, Dau0, Ng } from "./LongGoodhart";
+import { DAT0, TO, Chu, Dau0, Ng, Ro, Go, Vo, May0, ToTien, XucXac, Lich } from "./canh";
 import TJ from "../../videos/7-cau-hoi-sai-voi-ai/timings.json";
 import BJ from "../../videos/7-cau-hoi-sai-voi-ai/beats.json";
 
@@ -21,9 +21,6 @@ joinPhrase(TM, ["một", "tỷ", "tám", "trăm", "bốn", "mươi", "triệu,"]
 joinPhrase(TM, ["bốn", "trăm", "triệu"], "400 triệu");
 
 /* ---------- đồ dùng riêng của bài ---------- */
-const DAT0 = 836;
-const TO = (size: number, c: string = C.ink): React.CSSProperties => ({ font: `800 ${size}px/1.15 ${DISPLAY}`, letterSpacing: "-.035em", color: c });
-type RM = "ok" | "sad" | "blank";
 /** 7 chấm tiến độ ở đầu khung */
 const Dots: React.FC<{ cur: number }> = ({ cur }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 44, display: "flex", justifyContent: "center", gap: 14 }}>
@@ -31,21 +28,7 @@ const Dots: React.FC<{ cur: number }> = ({ cur }) => (
   </div>
 );
 const Loi: React.FC<{ n: number; at: number; ten: React.ReactNode; steps?: [number, React.ReactNode][] }> = ({ n, at, ten, steps }) => <><Dots cur={n - 1} /><Dau0 at={at} size={80} top={104} base={<><Acc c={C.bad}>Lỗi {n}:</Acc> {ten}</>} steps={steps} /></>;
-/** máy AI đổi nét mặt mềm, mọc lên ở mốc at; lac = các mốc lắc đầu */
-const Ro: React.FC<{ at: number; x: number; y?: number; size?: number; moc?: [number, RM][]; mood?: RM; c?: string; z?: number; children?: React.ReactNode }> = ({ at, x, y, size = 380, moc = [], mood = "ok", c = SLATE, z, children }) => {
-  const f = useCurrentFrame(), i = moc.filter(([a]) => f >= a).length, cu = i > 1 ? moc[i - 2][1] : mood, moi = i ? moc[i - 1][1] : mood, k = i ? ti(f, moc[i - 1][0]) : 1, g = i ? moc[i - 1][0] : 0, r = f - g, q = i ? Math.sin(r / 4) * 5 * Math.max(0, 1 - r / 44) : 0;
-  return <Pop at={at} kieu="moc" style={{ left: x, top: y ?? DAT0 - size * 0.955, width: size, height: size, zIndex: z }}><div style={{ position: "absolute", inset: 0, transform: `rotate(${q}deg)`, transformOrigin: "50% 95%" }}>{k < 1 && <div style={{ position: "absolute", inset: 0 }}><May size={size} mood={cu} c={c} /></div>}<div style={{ position: "absolute", inset: 0, opacity: k }}><May size={size} mood={moi} c={c} /></div>{children}</div></Pop>;
-};
-/** chữ gõ từng ký tự, giữ chỗ sẵn nên khung không giãn */
-const Go: React.FC<{ at: number; toi: number; children: string }> = ({ at, toi, children }) => { const f = useCurrentFrame(), n = Math.round(muot(f, at, toi, 0, children.length)); return <>{children.slice(0, n)}<span style={{ opacity: 0 }}>{children.slice(n)}</span></>; };
-/** cục giấy vo */
-const Vo: React.FC<{ size?: number }> = ({ size = 110 }) => <svg width={size} height={size} viewBox="0 0 110 110" style={{ display: "block", overflow: "visible" }}><path d="M20 34 L46 10 L78 14 L100 42 L94 80 L64 102 L28 94 L8 62Z" fill="#EDE8E0" /><path d="M78 14 L100 42 L94 80 L64 102 L70 60Z" fill="#1C1008" opacity={0.13} /><path d="M20 34 L48 44 L46 10 M48 44 L70 60 L78 14 M48 44 L28 94 M70 60 L64 102 M8 62 L48 44" stroke="#B8AFA3" strokeWidth={3.5} fill="none" strokeLinejoin="round" /></svg>;
-const May0: React.FC<{ w: number; o?: number }> = ({ w: W, o = 0.9 }) => <svg width={W} height={W * 0.5} viewBox="0 0 200 100" style={{ display: "block", overflow: "visible", opacity: o }}><path d="M30 92 Q2 90 6 64 Q10 44 34 46 Q38 16 72 16 Q98 14 108 36 Q124 22 144 32 Q160 40 160 54 Q194 52 194 74 Q192 92 168 92Z" fill="#CBD5E1" /><path d="M30 92 Q2 90 6 64 Q10 78 40 78 H166 Q188 78 194 70 Q194 92 168 92Z" fill="#94A3B8" opacity={0.5} /></svg>;
-const ToTien: React.FC<{ w?: number }> = ({ w: W = 320 }) => <svg width={W} height={W * 0.17} viewBox="0 0 320 54" style={{ display: "block", overflow: "visible" }}><path d="M16 0 H304 L320 30 H0Z" fill="#4ADE80" /><path d="M0 30 H320 V52 H0Z" fill="#15803D" /><path d="M0 36 H320 M0 44 H320" stroke="#fff" strokeWidth={2.5} opacity={0.35} /><path d="M128 0 H192 L198 30 V52 H122 V30Z" fill="#FDE68A" /><path d="M122 30 H198 V52 H122Z" fill="#D97706" opacity={0.35} /></svg>;
 const Bom: React.FC<{ size?: number; f: number }> = ({ size = 300, f }) => <svg width={size} height={size} viewBox="0 0 200 200" style={{ display: "block", overflow: "visible" }}><circle cx={92} cy={122} r={70} fill="#292524" /><path d="M150 84 A70 70 0 0 1 60 184 Q140 178 150 84Z" fill="#000" opacity={0.35} /><path d="M46 104 Q54 76 80 68" stroke="#fff" strokeWidth={11} strokeLinecap="round" fill="none" opacity={0.5} /><path d="M118 48 L148 66 L136 84 L108 66Z" fill="#57534E" /><path d="M134 58 Q150 20 180 34" stroke="#B98350" strokeWidth={9} fill="none" strokeLinecap="round" /><g transform={`translate(182 34) scale(${1 + 0.16 * Math.sin(f / 2.3)})`}>{[0, 45, 90, 135].map((a) => <path key={a} d="M-24 0 H24" transform={`rotate(${a + f * 3})`} stroke={a % 90 ? "#FBBF24" : "#F97316"} strokeWidth={8} strokeLinecap="round" />)}<circle r={10} fill="#FEF3C7" /></g></svg>;
-const XucXac: React.FC<{ size?: number; n: number; c?: string }> = ({ size = 150, n, c = C.bad }) => { const P: Record<number, [number, number][]> = { 2: [[32, 32], [88, 88]], 3: [[30, 30], [60, 60], [90, 90]], 5: [[32, 32], [88, 32], [60, 60], [32, 88], [88, 88]], 6: [[34, 28], [86, 28], [34, 60], [86, 60], [34, 92], [86, 92]] }; return <svg width={size} height={size} viewBox="0 0 120 120" style={{ display: "block", overflow: "visible" }}><rect x={4} y={4} width={112} height={112} rx={24} fill={c} /><path d="M4 84 Q60 104 116 84 V92 a24 24 0 0 1 -24 24 H28 a24 24 0 0 1 -24 -24Z" fill="#1C1008" opacity={0.17} /><path d="M20 26 Q22 16 34 15 H70" stroke="#fff" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.45} />{(P[n] ?? P[5]).map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={10.5} fill="#fff" />)}</svg>; };
-/** lịch treo tường: sang(i) = độ tô của ngày i (0..1) */
-const Lich: React.FC<{ w?: number; ten: string; c?: string; sang?: (i: number) => number; children?: React.ReactNode }> = ({ w: W = 700, ten, c = C.acc, sang = () => 0, children }) => { const o = (W - 60) / 7; return <div style={{ position: "relative", width: W, background: "#fff", borderRadius: 30, boxShadow: "0 18px 40px -18px rgba(0,0,0,.35)" }}><div style={{ height: 96, borderRadius: "30px 30px 0 0", background: c, boxShadow: "inset 0 -14px 0 rgba(28,16,8,.14)", textAlign: "center", ...TO(58, "#fff"), lineHeight: "90px" }}>{ten}</div>{[0.22, 0.78].map((k) => <div key={k} style={{ position: "absolute", left: W * k - 9, top: -22, width: 18, height: 54, borderRadius: 9, background: "#A8A29E" }} />)}<div style={{ position: "relative", height: o * 0.8 * 5 + 40 }}>{Array.from({ length: 30 }, (_, i) => <div key={i} style={{ position: "absolute", left: 34 + (i % 7) * o, top: 22 + Math.floor(i / 7) * o * 0.8, width: o - 8, height: o * 0.8 - 8, borderRadius: 12, background: `color-mix(in srgb, ${EMERALD} ${Math.round(sang(i) * 100)}%, #F1EFEC)`, display: "grid", placeItems: "center", ...TO(o * 0.38, sang(i) > 0.5 ? "#fff" : "#78716C") }}>{i + 1}</div>)}</div>{children}</div>; };
 
 /* ---------- 00. 1,84 tỷ · lệch 400 triệu · hỏi rác nhận rác ---------- */
 const B00: React.FC = () => {

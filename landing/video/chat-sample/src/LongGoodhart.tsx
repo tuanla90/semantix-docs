@@ -10,6 +10,7 @@ import { Icon, Person, Car } from "./illus";
 import { Cay, Doi, AoKhoac, QuanVat } from "./hinh";
 import { Bang, Bong, Coi, Cot, Dat, Dau, Quan, Roi, Ten, Thung, ThungRac } from "./vat";
 import { Khi, ti } from "./mem";
+import { comma, DAT0, TO, Chu, Dau0, Ng, GM, GiayMau, Rail, Dong, Tui, Mac, Qua, Khien } from "./canh";
 import TJ from "../../videos/goodhart-guardrail-metrics/timings.json";
 import BJ from "../../videos/goodhart-guardrail-metrics/beats.json";
 
@@ -25,40 +26,6 @@ const J: [string, string][] = [
 J.forEach(([p, t]) => joinPhrase(TM, p.split(" "), t));
 
 /* ---------- đồ dùng riêng của bài ---------- */
-const comma = (v: number, d = 2) => v.toFixed(d).replace(".", ",");
-const DAT0 = 836;
-const TO = (size: number, c: string = C.ink): React.CSSProperties => ({ font: `800 ${size}px/1.15 ${DISPLAY}`, letterSpacing: "-.035em", color: c });
-type Mat0 = NonNullable<React.ComponentProps<typeof Person>["mood"]>;
-/** chữ trong cảnh: x là tâm (hoặc mép trái nếu trai) */
-export const Chu: React.FC<{ at: number; x: number; y: number; w?: number; size?: number; c?: string; trai?: boolean; children: React.ReactNode }> = ({ at, x, y, w: W = 700, size = 48, c = C.ink, trai, children }) => <Pop at={at} style={{ left: trai ? x : x - W / 2, top: y, width: W, textAlign: trai ? "left" : "center", ...TO(size, c), zIndex: 4 }}>{children}</Pop>;
-/** tiêu đề đầu cảnh, đổi chữ theo mốc (steps xếp từ muộn tới sớm) */
-export const Dau0: React.FC<{ at: number; size?: number; top?: number; phai?: number; base: React.ReactNode; steps?: [number, React.ReactNode][] }> = ({ at, size = 80, top = 112, phai = 60, base, steps = [] }) => <div style={{ position: "absolute", left: 60, right: phai, top, textAlign: "center", zIndex: 6, ...TO(size) }}><Swap at={at} base={base} steps={steps} /></div>;
-/** người đổi nét mặt mềm, mọc lên ở mốc `at` */
-export const Ng: React.FC<React.ComponentProps<typeof Person> & { at: number; x: number; y?: number; moc?: [number, Mat0][]; z?: number }> = ({ at, x, y, moc = [], mood = "neutral", size = 300, z, ...p }) => {
-  const f = useCurrentFrame(), i = moc.filter(([a]) => f >= a).length, cu = i > 1 ? moc[i - 2][1] : mood, moi = i ? moc[i - 1][1] : mood, k = i ? ti(f, moc[i - 1][0]) : 1;
-  return <Pop at={at} kieu="moc" style={{ left: x, top: y ?? DAT0 - size, width: size, height: size, zIndex: z }}>{k < 1 && <Person {...p} size={size} mood={cu} style={{ position: "absolute", left: 0, top: 0 }} />}<Person {...p} size={size} mood={moi} style={{ position: "absolute", left: 0, top: 0, opacity: k }} /></Pop>;
-};
-const GM = [ROSE, SKY, AMBER, EMERALD, C.acc];
-/** giấy màu rơi; tat = khung bắt đầu thưa dần */
-export const GiayMau: React.FC<{ tu: number; tat: number; n?: number }> = ({ tu, tat, n = 46 }) => { const f = useCurrentFrame(); return f < tu ? null : <svg width={1920} height={850} style={{ position: "absolute", left: 0, top: 0, zIndex: 4, opacity: muot(f, tat, tat + 24, 1, 0) * ti(f, tu) }}>{Array.from({ length: n }, (_, i) => { const y = (((i * 173) % 760) + (f - tu) * (4 + (i % 4))) % 800, x = 120 + ((i * 367) % 1680); return <rect key={i} x={x + Math.sin((f + i * 9) / 9) * 14} y={y + 60} width={18} height={11} rx={3} fill={GM[i % 5]} opacity={Math.min(1, y / 60, (800 - y) / 60)} transform={`rotate(${(f * 7 + i * 40) % 360} ${x + 9} ${y + 65})`} />; })}</svg>; };
-/** lan can đường: thanh tôn uốn sóng trên cột thép, mọc cột rồi lắp thanh theo k 0..1 */
-const Rail: React.FC<{ w: number; k?: number; h?: number }> = ({ w: W, k = 1, h = 120 }) => {
-  const n = Math.max(2, Math.round(W / 170)), o = (W - 40) / (n - 1);
-  return <svg width={W} height={h} viewBox={`0 0 ${W} ${h}`} style={{ overflow: "visible", display: "block" }}>
-    {Array.from({ length: n }, (_, i) => { const p = Math.min(1, Math.max(0, k * (n + 1) - i)), H = (h - 6) * p; return <g key={i}><rect x={i * o + 8} y={h - H} width={24} height={H} rx={3} fill="#8A817A" /><rect x={i * o + 24} y={h - H} width={8} height={H} rx={2} fill="#1C1008" opacity={0.22} /></g>; })}
-    <g style={{ clipPath: `inset(-4px ${100 - k * 100}% -4px 0)` }}>
-      <rect y={h * 0.14} width={W} height={h * 0.42} rx={9} fill="#CBD5E1" /><rect y={h * 0.31} width={W} height={h * 0.08} fill="#7C8CA0" /><rect y={h * 0.14} width={W} height={h * 0.07} rx={4} fill="#fff" opacity={0.75} /><rect y={h * 0.48} width={W} height={h * 0.08} rx={4} fill="#1C1008" opacity={0.18} />
-      {Array.from({ length: n }, (_, i) => <circle key={i} cx={i * o + 20} cy={h * 0.25} r={5} fill="#64748B" />)}
-      {Array.from({ length: n - 1 }, (_, i) => <rect key={i} x={i * o + o / 2} y={h * 0.21} width={40} height={h * 0.1} rx={4} fill={ROSE} />)}
-    </g>
-  </svg>;
-};
-const Dong: React.FC<{ w?: number }> = ({ w: W = 130 }) => <svg width={W} height={W * 0.42} viewBox="0 0 130 54" style={{ display: "block", overflow: "visible" }}><path d="M3 20 V34 A62 18 0 0 0 127 34 V20Z" fill="#D97706" /><path d="M96 34 V49 M108 30 V45 M22 30 V45 M34 34 V49 M65 37 V52" stroke="#92400E" strokeWidth={3} opacity={0.4} /><ellipse cx={65} cy={20} rx={62} ry={18} fill="#FBBF24" /><ellipse cx={65} cy={20} rx={46} ry={12} fill="none" stroke="#D97706" strokeWidth={3} opacity={0.6} /><path d="M22 14 Q40 6 62 5" stroke="#fff" strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.6} /></svg>;
-const Tui: React.FC<{ size?: number; chu?: string }> = ({ size = 130, chu = "lãi" }) => <svg width={size} height={size} viewBox="0 0 130 130" style={{ display: "block", overflow: "visible" }}><path d="M46 30 Q65 38 84 30 L92 8 Q65 18 38 8Z" fill="#CA9A5B" /><path d="M46 30 Q65 38 84 30 Q124 62 118 108 Q116 126 98 126 H32 Q14 126 12 108 Q6 62 46 30Z" fill="#DDB27A" /><path d="M84 30 Q124 62 118 108 Q116 126 98 126 H74 Q104 84 84 30Z" fill="#1C1008" opacity={0.15} /><path d="M44 31 Q65 41 86 31" stroke="#92400E" strokeWidth={7} strokeLinecap="round" fill="none" /><path d="M27 72 Q24 92 28 108" stroke="#fff" strokeWidth={6} strokeLinecap="round" fill="none" opacity={0.4} /><text x={65} y={96} textAnchor="middle" style={{ font: `800 40px ${DISPLAY}` }} fill="#7C2D12">{chu}</text></svg>;
-/** nhãn giảm giá treo dây */
-const Mac: React.FC<{ size?: number; chu: string; c?: string }> = ({ size = 150, chu, c = C.bad }) => <svg width={size} height={size * 0.62} viewBox="0 0 150 93" style={{ display: "block", overflow: "visible" }}><path d="M4 46 L34 8 Q38 4 44 4 H138 Q146 4 146 12 V81 Q146 89 138 89 H44 Q38 89 34 85Z" fill={c} /><path d="M6 50 H146 V81 Q146 89 138 89 H44 Q38 89 34 85Z" fill="#1C1008" opacity={0.14} /><circle cx={34} cy={46} r={9} fill="#fff" /><text x={96} y={61} textAnchor="middle" style={{ font: `800 ${chu.length > 4 ? 30 : 40}px ${DISPLAY}`, letterSpacing: "-.03em" }} fill="#fff">{chu}</text></svg>;
-const Qua: React.FC<{ size?: number }> = ({ size = 130 }) => <svg width={size} height={size} viewBox="0 0 130 130" style={{ display: "block", overflow: "visible" }}><rect x={14} y={54} width={102} height={72} rx={8} fill="#EC4899" /><path d="M80 54 H108 Q116 54 116 62 V118 Q116 126 108 126 H80Z" fill="#1C1008" opacity={0.16} /><rect x={6} y={36} width={118} height={26} rx={7} fill="#F472B6" /><rect x={54} y={36} width={22} height={90} fill="#FDE68A" /><path d="M65 36 Q30 34 34 14 Q48 0 65 36 Q82 0 96 14 Q100 34 65 36Z" fill="#FBBF24" /><path d="M65 36 Q46 28 42 16 M65 36 Q84 28 88 16" stroke="#B45309" strokeWidth={4} fill="none" opacity={0.5} /></svg>;
-const Khien: React.FC<{ size?: number }> = ({ size = 200 }) => <svg width={size} height={size * 1.16} viewBox="0 0 200 232" style={{ display: "block", overflow: "visible" }}><path d="M100 6 Q140 34 190 34 Q196 160 100 226 Q4 160 10 34 Q60 34 100 6Z" fill="#B45309" /><path d="M100 24 Q136 48 176 50 Q178 150 100 206 Q22 150 24 50 Q64 48 100 24Z" fill={AMBER} /><path d="M100 24 Q136 48 176 50 Q178 150 100 206Z" fill="#1C1008" opacity={0.14} /><path d="M62 116 L92 146 L144 86" stroke="#fff" strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" fill="none" /></svg>;
 const Mien: React.FC<{ w: number }> = ({ w: W }) => <svg width={W} height={W * 0.62} viewBox="0 0 160 100" style={{ display: "block", overflow: "visible" }}><path d="M14 92 L4 26 L46 56 L80 6 L114 56 L156 26 L146 92Z" fill="#FBBF24" /><path d="M80 6 L114 56 L156 26 L146 92 H100Z" fill="#D97706" opacity={0.4} /><rect x={14} y={80} width={132} height={16} rx={5} fill="#D97706" />{[[4, 24, ROSE], [80, 6, SKY], [156, 24, EMERALD]].map(([x, y, c]) => <circle key={x} cx={x as number} cy={y as number} r={9} fill={c as string} />)}</svg>;
 
 /* ---------- 00. Về đích +30%, tiệc xong thì lãi giảm ---------- */

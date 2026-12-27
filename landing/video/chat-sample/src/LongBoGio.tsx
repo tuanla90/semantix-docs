@@ -7,7 +7,7 @@ import { Swap,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
 import { Icon, Person } from "./illus";
-import { Gio, It } from "./LongGioHang";
+import { Gio, It } from "./dochung";
 import TJ from "../../videos/gio-hang-bo-quen/timings.json";
 import BJ from "../../videos/gio-hang-bo-quen/beats.json";
 import { ti } from "./mem";

@@ -3,10 +3,10 @@ import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY } from "./kit";
 import { SKY, EMERALD, AMBER, ROSE, Pop, muot, nay, swing } from "./longkit";
 import { Person } from "./illus";
-export { May } from "./LongMoHinh";
-export { It, Gio } from "./LongGioHang";
-export { Xu } from "./LongPValue";
-export { Quan } from "./LongTrongSo";
+export { May } from "./dochung";
+export { It, Gio } from "./dochung";
+export { Xu } from "./dochung";
+export { Quan } from "./dochung";
 
 /* ĐỒ VẬT dùng chung để dựng cảnh: hình SVG đặc, viền mềm, chuyển động có sức nặng (rơi, nảy, đung đưa, lắc rồi tắt dần).
    Quy ước: `at` = frame bắt đầu; `size` = bề ngang px; không vật nào tự chạy mãi trừ khi truyền frame vào. */

@@ -7,8 +7,8 @@ import { Swap,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
 import { Icon, Person } from "./illus";
-import { Quan } from "./LongTrongSo";
-import { Xu } from "./LongPValue";
+import { Quan } from "./dochung";
+import { Xu } from "./dochung";
 import TJ from "../../videos/tuong-quan-nhan-qua/timings.json";
 import BJ from "../../videos/tuong-quan-nhan-qua/beats.json";
 

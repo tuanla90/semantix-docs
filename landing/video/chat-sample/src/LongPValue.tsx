@@ -7,7 +7,8 @@ import { Swap,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
 import { Icon, Person } from "./illus";
-import { Noi } from "./LongMoHinh";
+import { Noi } from "./dochung";
+import { Xu } from "./dochung";
 import TJ from "../../videos/do-tin-cay-p-value/timings.json";
 import BJ from "../../videos/do-tin-cay-p-value/beats.json";
 import { ti, Moc } from "./mem";
@@ -18,7 +19,6 @@ const { TM, BEATS, s, w } = loadSlug(TJ, BJ, "do-tin-cay-p-value");
 ([["không phẩy không ba", "0,03"], ["không phẩy không năm", "0,05"], ["chín mươi bảy phần trăm", "97%"], ["chín mươi chín phần trăm", "99%"], ["mười tám phẩy bốn phần trăm", "18,4%"], ["một nghìn người", "1.000 người"], ["hai trăm nghìn lượt", "200.000 lượt"]] as [string, string][]).forEach(([p, t]) => joinPhrase(TM, p.split(" "), t));
 
 const XAM_ = () => "#A8A29E";
-export const Xu: React.FC<{ size?: number; ngua?: boolean; flip?: number }> = ({ size = 120, ngua = true, flip = 0 }) => { const k = Math.cos(flip * Math.PI * 4), front = k >= 0 ? ngua : !ngua; return <svg width={size} height={size} viewBox="0 0 120 120" style={{ transform: `scaleX(${Math.max(0.08, Math.abs(k))})`, display: "block" }}><circle cx={60} cy={60} r={57} fill={front ? "#B45309" : "#78716C"} /><circle cx={60} cy={56} r={55} fill={front ? "#FBBF24" : "#D6D3D1"} /><path d="M60 1 A55 55 0 0 1 60 111 A66 66 0 0 0 60 1Z" fill="#451A03" opacity={0.14} /><circle cx={60} cy={56} r={43} fill="none" stroke={front ? "#D97706" : "#A8A29E"} strokeWidth={4} /><path d="M17 40 A46 46 0 0 1 44 13" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.7} />{front ? <path d="M60 26 L68.5 45.5 L89.5 47.3 L73.5 61 L78.5 81.6 L60 70.5 L41.5 81.6 L46.5 61 L30.5 47.3 L51.5 45.5Z" fill="#D97706" /> : <path d="M40 72 V48 L60 36 L80 48 V72Z M52 72 V58 H68 V72" fill="none" stroke="#78716C" strokeWidth={6} strokeLinejoin="round" />}</svg>; };
 const KQ = [1, 1, 1, 1, 0, 1, 1, 1, 1, 1];
 const Muoi: React.FC<{ at: number; size?: number; gap?: number; step?: number }> = ({ at, size = 130, gap = 16, step = 5 }) => { const f = useCurrentFrame(); return <div style={{ display: "flex", gap }}>{KQ.map((k, i) => { const p = lerp(f, at + i * step, at + i * step + 16, 0, 1); return <div key={i} style={{ opacity: p > 0 ? 1 : 0, transform: `translateY(${-Math.sin(p * Math.PI) * 150}px)` }}><Xu size={size} ngua={!!k} flip={1 - p} /></div>; })}</div>; };
 /** 11 người trúng trong lưới 40 x 25 */

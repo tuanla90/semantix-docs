@@ -7,7 +7,7 @@ import { Swap,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
 import { Icon, Person } from "./illus";
-import { May, Noi } from "./LongMoHinh";
+import { May, Noi } from "./dochung";
 import TJ from "../../videos/schema-linking/timings.json";
 import BJ from "../../videos/schema-linking/beats.json";
 import { ti, pha } from "./mem";

@@ -6,7 +6,7 @@ import { Swap,
   SKY, AMBER, ROSE, Phase, Pop, Acc, Tag, Mid, Note,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
-import { Quan } from "./LongTrongSo";
+import { Quan } from "./dochung";
 import TJ from "../../videos/doc-hinh-dang-phan-phoi/timings.json";
 import BJ from "../../videos/doc-hinh-dang-phan-phoi/beats.json";
 import { ti } from "./mem";

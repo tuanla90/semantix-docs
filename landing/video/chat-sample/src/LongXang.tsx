@@ -8,7 +8,7 @@ import { Swap,
 } from "./longkit";
 import { Person } from "./illus";
 import { AoKhoac, Car, Cay, Doi, QuanGap, QuanVat, TruXang, XeTai } from "./hinh";
-import { Noi } from "./LongMoHinh";
+import { Noi } from "./dochung";
 import TJ from "../../videos/du-bao-ton-kho-thuc-chien/timings.json";
 import BJ from "../../videos/du-bao-ton-kho-thuc-chien/beats.json";
 import { ti, Moc } from "./mem";

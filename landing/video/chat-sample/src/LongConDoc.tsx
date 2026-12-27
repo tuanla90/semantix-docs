@@ -7,7 +7,7 @@ import { Swap,
   loadSlug, makeLongVideo, AppWindow, OutroCard, SceneMap, joinPhrase,
 } from "./longkit";
 import { Icon } from "./illus";
-import { Quan } from "./LongTrongSo";
+import { Quan } from "./dochung";
 import TJ from "../../videos/mua-vu-tet-seasonality/timings.json";
 import BJ from "../../videos/mua-vu-tet-seasonality/beats.json";
 import { Moc } from "./mem";

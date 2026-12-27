@@ -24,7 +24,7 @@ BEATS = {
 "02":
 "Vậy sao trung bình không thấy họ? Vì nó hoà tan.\n"
 "Lấy mười người. Chín người đợi hai mươi phút. Một người đợi hai tiếng. Cộng lại chia mười, ra đúng ba mươi. Mà có ai đợi ba mươi phút đâu.\n"
-"Giống bữa có ông tỷ phú ghé quán trà đá. Tính trung bình, cả bàn đều là tỷ phú. Tới lúc trả tiền nước, vẫn là mình trả.\n"
+"Giống bữa có ông tỷ phú ghé quán trà đá. Tính trung bình, cả bàn đều là tỷ phú. Có đứa gọi sếp xin nghỉ luôn. Ổng uống xong, ổng về. Dạ sếp, em giỡn á.\n"
 "Người đợi hai tiếng, đổ vô nồi chung là tan mất. Còn cái một sao của họ, thì không tan.",
 
 "03":

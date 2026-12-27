@@ -10,13 +10,13 @@ ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 BEATS = {
 "00":
 "[thoughtful] Họp mười lăm phút, chỉ để cãi nhau về một cái nút. Người đòi màu cam. Người đòi màu xanh.\n"
-"Rồi sếp nói: cứ để cam. Tôi làm nghề mười năm, tôi biết khách thích gì.\n"
+"Rồi sếp nói: cứ để cam. Tôi làm nghề mười năm, tôi biết khách thích gì. Nói xong, dựa lưng vô ghế. Bạn thực tập thì thầm: bá khí.\n"
 "Cả phòng im. Xong.\n"
 "[confident] Nhưng khoan. Trong phòng đó, có ai thật sự biết màu nào bán tốt hơn không? Không ai cả. Kể cả sếp.",
 
 "01":
 "Tiếng Anh có một chữ rất vui cho chuyện này: HiPPO. Nghĩa là ý kiến của người lương cao nhất.\n"
-"Đọc lên thì trùng với con hà mã. To, nặng, và đã ngồi xuống thì khó ai đẩy đi.\n"
+"Đọc lên thì trùng với con hà mã. To, nặng, và đã ngồi xuống thì khó ai đẩy đi. Nhất là lúc sắp xét thưởng Tết.\n"
 "Không phải sếp dở. Mười năm trong nghề, nhiều khi đoán trúng thật.\n"
 "Cái dở là không ai kiểm được. Trúng, thì khen sếp giỏi. Trật, thì đổ cho mùa vụ, cho đối thủ. Chẳng ai học được gì.",
 
@@ -25,18 +25,18 @@ BEATS = {
 "Rồi thử. Chia khách làm hai nửa, chia ngẫu nhiên. Nửa này thấy nút cam, nửa kia thấy nút xanh. Còn lại y hệt nhau.\n"
 "Mỗi bên mười một nghìn khách. Xanh, ba phẩy một phần trăm mua. Cam, ba phẩy tám.\n"
 "Hai nửa chỉ khác nhau đúng cái nút. Nên phần chênh, là do cái nút.\n"
-"Lần này sếp đúng. Nhưng giờ thì cả phòng biết là đúng, chứ không phải tin là đúng.",
+"Lần này sếp đúng. May quá, khỏi ai phải đi báo tin. Nhưng giờ thì cả phòng biết là đúng, chứ không phải tin là đúng.",
 
 "03":
 "Có điều, không phải shop nào cũng thử được.\n"
-"Muốn thấy rõ một chênh lệch nhỏ như vậy, cần cả chục nghìn khách mỗi bên. Shop mỗi ngày mười khách, thì chờ khoảng sáu năm.\n"
+"Muốn thấy rõ một chênh lệch nhỏ như vậy, cần cả chục nghìn khách mỗi bên. Shop mỗi ngày mười khách, thì chờ khoảng sáu năm. Lúc đó web cũng thay ba lần rồi.\n"
 "Ít khách thì đừng thử màu nút. Thử cái gì khác hẳn: đổi hẳn lời chào hàng, đổi hẳn ưu đãi. Chênh lớn thì cần ít khách hơn.\n"
 "Và đừng ngó thấy một bên nhỉnh hơn sau hai ngày, là dừng. Tính trước cần bao nhiêu khách, rồi chờ cho đủ.",
 
 "04":
 "Cũng đừng đòi thử mọi thứ.\n"
 "Có những cánh cửa đi hai chiều. Tiêu đề, ảnh bìa, vị trí nút. Sai thì quay lại, mất năm phút. Cái đó, thử.\n"
-"Có những cánh cửa một chiều. Đổi tên thương hiệu. Đóng một chi nhánh. Bước qua rồi, quay lại rất đắt.\n"
+"Có những cánh cửa một chiều. Đổi tên thương hiệu. Đóng một chi nhánh. Xăm tên người yêu. Bước qua rồi, quay lại rất đắt.\n"
 "Chỗ đó mới cần mười năm kinh nghiệm của sếp. Vẫn nhìn số, nhưng người phải quyết.",
 
 "05":

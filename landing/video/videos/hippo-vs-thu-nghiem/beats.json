@@ -2,36 +2,36 @@
   {
     "id": "00",
     "audio": "audio/hippo-vs-thu-nghiem/beat-00.mp3",
-    "durationSec": 19.27,
-    "durationInFrames": 578,
+    "durationSec": 23.07,
+    "durationInFrames": 692,
     "estimated": true
   },
   {
     "id": "01",
     "audio": "audio/hippo-vs-thu-nghiem/beat-01.mp3",
-    "durationSec": 23.53,
-    "durationInFrames": 706,
+    "durationSec": 25.43,
+    "durationInFrames": 763,
     "estimated": true
   },
   {
     "id": "02",
     "audio": "audio/hippo-vs-thu-nghiem/beat-02.mp3",
-    "durationSec": 28.33,
-    "durationInFrames": 850,
+    "durationSec": 30.63,
+    "durationInFrames": 919,
     "estimated": true
   },
   {
     "id": "03",
     "audio": "audio/hippo-vs-thu-nghiem/beat-03.mp3",
-    "durationSec": 25.23,
-    "durationInFrames": 757,
+    "durationSec": 27.37,
+    "durationInFrames": 821,
     "estimated": true
   },
   {
     "id": "04",
     "audio": "audio/hippo-vs-thu-nghiem/beat-04.mp3",
-    "durationSec": 21.03,
-    "durationInFrames": 631,
+    "durationSec": 22.2,
+    "durationInFrames": 666,
     "estimated": true
   },
   {

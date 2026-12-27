@@ -9,19 +9,19 @@ ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 BEATS = {
 "00":
 "[thoughtful] Tháng này livestream của bạn lập kỷ lục. Mười tám nghìn lượt xem, gấp đôi tháng trước.\n"
-"Fanpage thêm bốn nghìn người theo dõi. Chụp màn hình khoe cả đội, ai cũng vui.\n"
-"Rồi cuối tháng kế toán gửi báo cáo. Doanh thu y hệt tháng trước, không nhúc nhích một đồng.\n"
+"Fanpage thêm bốn nghìn người theo dõi. Chụp màn hình khoe cả nhóm. Có bạn thả: cộng một nghìn aura!\n"
+"Rồi cuối tháng kế toán nhắn: dạ, doanh thu cộng không đồng. Y hệt tháng trước.\n"
 "[confident] Bạn không làm gì sai, số liệu cũng không sai. Bạn chỉ đang ăn mừng nhầm con số.",
 
 "01":
 "Loại con số đó có tên: vanity metric, chỉ số đẹp mã.\n"
-"Nhìn vào thì thấy ngầu, nhìn xong lại không biết phải làm gì khác. Tổng lượt xem, số người theo dõi, tổng lượt tải app.\n"
+"Nhìn vào thì thấy ngầu. Đem ra chợ, không đổi được bó rau. Tổng lượt xem, số người theo dõi, tổng lượt tải app.\n"
 "Ngược lại là chỉ số hành động được. Tỉ lệ chốt đơn, doanh thu trên mỗi khách, tỉ lệ khách quay lại. Con số này đổi, bạn biết ngay phải gạt cái cần nào.\n"
 "Để ý cột thứ hai: toàn là tỉ lệ, hoặc số trên mỗi khách. Không có con số tổng nào cả.",
 
 "02":
 "Nhận ra một con số đẹp mã chỉ cần ba câu hỏi.\n"
-"Một: nó có bao giờ giảm không? Tổng người theo dõi, tổng đơn từ ngày khai trương, chỉ đi lên. Con số không bao giờ báo tin xấu thì cũng chẳng bao giờ cảnh báo được gì. Nó là đồng hồ đo quãng đường, không phải đồng hồ tốc độ.\n"
+"Một: nó có bao giờ giảm không? Tổng người theo dõi, tổng đơn từ ngày khai trương, chỉ đi lên. Giống cân nặng của mình. Con số không bao giờ báo tin xấu thì cũng chẳng bao giờ cảnh báo được gì. Nó là đồng hồ đo quãng đường, không phải đồng hồ tốc độ.\n"
 "Hai: nếu ngày mai nó gấp đôi, bạn làm gì khác? Người theo dõi gấp đôi, thường là chẳng làm gì. Tỉ lệ chốt đơn gấp đôi, bạn biết ngay kịch bản bán đang chạy và nên nhân rộng.\n"
 "Ba: nó có gì để so không? Năm triệu lượt xem là nhiều hay ít? So với chi phí, với số người mua? Con số đứng một mình lúc nào cũng trông to.",
 
@@ -36,7 +36,7 @@ BEATS = {
 "Bước một, hỏi câu thần chú: số này đổi thì tôi làm gì khác? Không trả lời được thì gỡ khỏi báo cáo điều hành.\n"
 "Bước hai, đổi số tổng thành tỉ lệ. Mười tám nghìn lượt xem thành tỉ lệ người xem để lại số điện thoại, và doanh thu trên mỗi nghìn lượt xem.\n"
 "Bước ba, gắn nó với tiền hoặc một quyết định.\n"
-"Công bằng mà nói, lượt xem vẫn đo độ phủ, đó là thông tin thật. Chỉ là đừng lái công ty bằng nó. Ai gửi báo cáo toàn lượt xem với người theo dõi, cứ hỏi lại: thế còn tỉ lệ thì sao?",
+"Công bằng mà nói, lượt xem vẫn đo độ phủ, đó là thông tin thật. Chỉ là đừng lái công ty bằng nó. Ai gửi báo cáo toàn lượt xem với người theo dõi, cứ hỏi lại: thế còn tỉ lệ chốt? Thường tới đó là người ta rớt mạng.",
 
 "05":
 "[warm] Nên nhớ thế này. Chỉ số đẹp mã là tiếng vỗ tay. Chỉ số hành động được là tấm gương.\n"

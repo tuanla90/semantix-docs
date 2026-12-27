@@ -2,22 +2,22 @@
   {
     "id": "00",
     "audio": "audio/vanity-metrics/beat-00.mp3",
-    "durationSec": 20.8,
-    "durationInFrames": 624,
+    "durationSec": 21.37,
+    "durationInFrames": 641,
     "estimated": true
   },
   {
     "id": "01",
     "audio": "audio/vanity-metrics/beat-01.mp3",
-    "durationSec": 27.17,
-    "durationInFrames": 815,
+    "durationSec": 27.07,
+    "durationInFrames": 812,
     "estimated": true
   },
   {
     "id": "02",
     "audio": "audio/vanity-metrics/beat-02.mp3",
-    "durationSec": 38.2,
-    "durationInFrames": 1146,
+    "durationSec": 39.57,
+    "durationInFrames": 1187,
     "estimated": true
   },
   {
@@ -30,8 +30,8 @@
   {
     "id": "04",
     "audio": "audio/vanity-metrics/beat-04.mp3",
-    "durationSec": 35.37,
-    "durationInFrames": 1061,
+    "durationSec": 37.23,
+    "durationInFrames": 1117,
     "estimated": true
   },
   {

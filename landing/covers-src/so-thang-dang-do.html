@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+ *{margin:0;box-sizing:border-box} html,body{width:1200px;height:630px} body{font-family:'Inter',system-ui,Arial,sans-serif;--accT:#67E8F9;--acc:#22D3EE;--acc2:#0891B2;color:#fff;overflow:hidden;position:relative;background:linear-gradient(150deg,#0B1120 0%,#0F1729 55%,#0A0F1C 100%)}
+ .dots{position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--accT) 13%,transparent) 1.1px,transparent 1.1px);background-size:28px 28px;opacity:.42;z-index:1}
+ .glow{position:absolute;right:-40px;top:-80px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc2) 24%,transparent),transparent 62%);z-index:1}
+ .wrap{position:absolute;left:0;top:0;bottom:0;width:540px;padding:70px 0 70px 76px;display:flex;flex-direction:column;justify-content:center;z-index:3}
+ .kicker{display:flex;align-items:center;gap:13px;color:var(--accT);font-weight:800;font-size:19px;letter-spacing:3px;text-transform:uppercase}
+ .kicker::before{content:'';width:34px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+ h1{font-weight:900;font-size:52px;line-height:1.08;letter-spacing:-1.3px;margin:22px 0 0;max-width:440px}
+ .sub{margin-top:18px;font-size:22px;font-weight:500;color:#9AA7BD;max-width:420px;line-height:1.4}
+ .foot{position:absolute;left:76px;bottom:48px;color:#64748B;font-weight:800;font-size:17px;letter-spacing:3px;z-index:3}.foot b{color:#E2E8F0}
+ .rule{position:absolute;left:0;bottom:0;height:6px;width:100%;z-index:3;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+ .viz{position:absolute;z-index:2}
+ .chartviz{right:40px;top:72px;bottom:72px;width:600px}
+ .svgviz{right:48px;top:50%;transform:translateY(-50%);width:440px;height:440px;display:flex;align-items:center;justify-content:center}
+ .svgviz .md{width:430px;height:430px;overflow:visible}
+ .md .lnk{stroke:color-mix(in srgb,var(--accT) 42%,transparent);stroke-width:2;fill:none}
+ .md .arr{stroke:color-mix(in srgb,var(--accT) 60%,transparent);stroke-width:2.5;marker-end:none}
+ .md .ts{fill:var(--accT);font-weight:800;font-size:12px;letter-spacing:1px;font-family:Inter}
+ .md .tl{fill:#E2E8F0;font-weight:800;font-size:18px;font-family:Inter}
+ .panel{right:74px;top:50%;transform:translateY(-50%);width:236px;height:236px;border-radius:40px;position:absolute;z-index:2;background:color-mix(in srgb,var(--acc) 16%,transparent);border:1px solid color-mix(in srgb,var(--accT) 40%,transparent);display:flex;align-items:center;justify-content:center;box-shadow:0 36px 90px color-mix(in srgb,var(--acc) 26%,transparent)}
+ .panel svg{width:128px;height:128px}
+</style>
+<div class="dots"></div><div class="glow"></div>
+<div class="wrap"><div class="kicker">Phân tích dữ liệu</div><h1>Mùng 10 đã báo giảm 69%?</h1><div class="sub">Cái bẫy so tháng đang dở với tháng trọn vẹn.</div></div>
+<div class="viz chartviz"><svg viewBox="0 0 600 486" width="600" height="486">
+<line x1="10" y1="446" x2="560" y2="446" stroke="#334155" stroke-width="2"/>
+<polyline points="20,422.0 38,412.0 56,402.0 74,392.0 92,382.0 110,372.0 128,354.0 146,336.0 164,326.0 182,316.0 200,306.0 218,296.0 236,286.0 254,268.0 272,250.0 290,240.0 308,230.0 326,220.0 344,210.0 362,200.0 380,182.0 398,164.0 416,154.0 434,144.0 452,134.0 470,124.0 488,114.0 506,96.0 524,78.0 542,68.0" fill="none" stroke="#64748B" stroke-width="6" stroke-dasharray="4 13" stroke-linecap="round"/>
+<circle cx="542" cy="68.0" r="9" fill="#64748B"/>
+<text x="542" y="46.0" fill="#94A3B8" font-size="24" font-weight="800" text-anchor="end">30 ngày</text>
+<polyline points="20,430.0 38,420.0 56,410.0 74,400.0 92,382.0 110,364.0 128,354.0 146,344.0 164,334.0 182,324.0" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="182" cy="324.0" r="13" fill="#0B1120" stroke="#67E8F9" stroke-width="6"/>
+<text x="208" y="358.0" fill="#67E8F9" font-size="30" font-weight="900">10 ngày</text>
+</svg></div><div class="rule"></div><div class="foot"><b>TUẤN LA LAB</b> · BLOG</div>

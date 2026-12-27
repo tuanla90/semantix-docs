@@ -69,6 +69,23 @@ Hậu quả: nếu một năm Tết rơi vào tháng 1 và năm sau rơi vào th
 
 > Quy tắc vàng cho lịch âm: khi Tết trôi giữa hai tháng dương lịch, đừng so theo tháng. Gộp **tháng 1 + tháng 2** thành một cụm "mùa Tết" rồi mới so năm này với năm kia.
 
+### Tết 2027 tới sớm 11 ngày: cùng tháng 2 mà vẫn lệch
+
+Mùng 1 Tết 2026 là ngày 17/2. Mùng 1 Tết 2027 là ngày 6/2. Cả hai đều nằm trong tháng 2, nên nhìn qua tưởng so tháng với tháng là ổn. Nhưng khách không mua sắm vào mùng 1, họ mua trong mấy tuần *trước* đó. Đếm lùi 28 ngày từ mùng 1:
+
+| Còn bao nhiêu ngày tới Tết | Năm 2026 | Năm 2027 |
+|---|---|---|
+| 28 ngày | 20/1 | 9/1 |
+| 21 ngày | 27/1 | 16/1 |
+| 14 ngày | 3/2 | 23/1 |
+| 7 ngày | 10/2 | 30/1 |
+
+Trong 28 ngày sắm Tết đó, tháng 1/2026 chỉ có 12 ngày, còn tháng 1/2027 có tới 23 ngày. Vì vậy tháng 1/2027 của shop bánh mứt dễ "tăng trưởng" so với cùng kỳ, rồi tháng 2/2027 "sụt" thê thảm, dù sức bán không đổi.
+
+Gộp tháng 1 và tháng 2 vẫn đúng, có điều phải chờ hết tháng 2 mới có số. Muốn biết mình nhanh hay chậm ngay trong mùa, hãy so theo **số ngày còn lại tới Tết**: ngày 23/1/2027 đặt cạnh ngày 3/2/2026, vì cả hai đều còn đúng 14 ngày. Trong Google Sheets, thêm một cột lấy ngày mùng 1 trừ ngày bán, ví dụ `=DATE(2027;2;6)-A2`, rồi so hai năm theo cột đó.
+
+Còn một chỗ lệch nhỏ: mùng 1 năm 2026 là thứ Ba, năm 2027 là thứ Bảy, nên cùng "còn 14 ngày" mà một bên là ngày thường, một bên là cuối tuần. So cộng dồn cả tuần thay vì từng ngày lẻ thì đỡ bị nhiễu.
+
 Đây cũng là lý do dùng *nhiều năm* quan trọng hơn dùng hai năm: với ba, bốn năm dữ liệu, bạn thấy được Tết trôi quanh đâu, mùa thấp điểm kéo dài bao lâu, và phân biệt được "năm nay khác thường" với "mẫu vốn vẫn vậy".
 
 ## Từ đọc số đến ra quyết định: nhập hàng và nhân sự theo mùa

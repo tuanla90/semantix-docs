@@ -8,7 +8,7 @@ readTime: 9
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/rfm-segmentation.png"
-coverAlt: "Lưới phân khúc khách hàng RFM: Champions, At-Risk, Lost"
+coverAlt: "Bốn nhóm khách theo RFM: khách ruột, khách mới, sắp rời và đã mất"
 ---
 
 Một chủ shop thời trang ở Hà Nội mở báo cáo cuối quý, lọc top 50 khách chi tiêu nhiều nhất, rồi dồn toàn bộ ngân sách ưu đãi Tết cho nhóm đó: voucher VIP, quà tặng, tin nhắn chăm sóc riêng. Hợp lý, đúng không? Khách chi nhiều thì chăm kỹ.

@@ -8,6 +8,7 @@ author: "Lê Anh Tuấn"
 authorTitle: "Nhà sáng lập Semantix"
 featured: false
 cover: "/blog/covers/tu-cong-cu-den-tu-duy.png"
+coverAlt: "Đường thẳng công cụ dừng lại ở dấu tạm dừng rồi rẽ lên hướng tư duy"
 ---
 
 Xin chào các bạn, mình là Tuấn, chủ kênh YouTube `@mastergoogletools`.

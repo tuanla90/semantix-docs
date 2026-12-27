@@ -8,7 +8,7 @@ readTime: 10
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/vs-looker-studio.png"
-coverAlt: "Dashboard Looker khoá trong vòng tròn hệ sinh thái Google, đối lập với hỏi-đáp đa nguồn của Semantix"
+coverAlt: "Biểu đồ Looker Studio khoá trong một vòng tròn, bên ngoài là Sheets, Shopee và NocoBase"
 ---
 
 Bạn vừa dựng xong một dashboard (bảng số trực quan) trên **Looker Studio** (tên cũ Google Data Studio - công cụ dựng báo cáo miễn phí của Google). Mất một buổi chiều. Cắm Google Ads vào, cắm Google Analytics, kéo vài biểu đồ, đổi màu cho hợp brand, lấy link chia sẻ gửi sếp. Tất cả **0đ**. Cảm giác như vừa được tặng không một công cụ mà đối thủ phải trả vài trăm đô mỗi tháng.

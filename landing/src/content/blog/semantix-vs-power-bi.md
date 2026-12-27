@@ -8,7 +8,7 @@ readTime: 13
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/semantix-vs-power-bi.png"
-coverAlt: "Hai cột so sánh: một bên là measure DAX và license Pro theo user, một bên là câu hỏi tiếng Việt cho ra câu trả lời ngay"
+coverAlt: "Một bên là công thức DAX của Power BI, một bên là câu hỏi tiếng Việt có câu trả lời ngay"
 ---
 
 Một chủ chuỗi bán lẻ ở Hà Nội kể với tôi: anh đã dùng Microsoft 365 cho cả công ty, nên khi được tư vấn "Power BI đi kèm sẵn, gần như miễn phí", anh gật đầu ngay. Cài Power BI Desktop, kéo vài bảng, làm được một biểu đồ cột. Rồi anh muốn một con số đơn giản: **tỷ lệ tăng trưởng doanh thu so với tháng trước, lọc theo từng chi nhánh.** Kéo thả không ra. Người tư vấn bảo "cái đó phải viết DAX (Data Analysis Expressions - ngôn ngữ công thức riêng của Power BI)". Ba tháng sau, dashboard (bảng số trực quan) vẫn trống - không phải vì Power BI yếu, mà vì **không ai trong công ty viết được DAX**, và thuê ngoài thì mỗi lần đổi câu hỏi lại phải gọi điện chờ.

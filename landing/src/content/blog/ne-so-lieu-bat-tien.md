@@ -10,7 +10,7 @@ readTime: 9
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/ne-so-lieu-bat-tien.png"
-coverAlt: "Một con số bất tiện trên biểu đồ bị nhiều bàn tay xua đi và những gương mặt quay đi nơi khác"
+coverAlt: "Con số âm 23% nằm giữa, sáu người xung quanh đều bịt mắt"
 ---
 
 <div class="series-nav">

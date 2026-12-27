@@ -8,7 +8,7 @@ readTime: 9
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/tiktok-shop-mua-sale-gia-theo-gio.png"
-coverAlt: "Đường line doanh số tăng vọt theo từng giờ trong đêm sale TikTok Shop, đồng hồ chỉ khung giờ vàng"
+coverAlt: "Cột đơn hàng theo từng giờ trong đêm sale, một giờ vọt cao hẳn, bên cạnh là đồng hồ"
 ---
 
 *Lưu ý: Quân dưới đây là chân dung minh họa, dựng từ nhiều nhà bán TikTok Shop chúng tôi từng trò chuyện - không phải một khách hàng cụ thể. Các con số là ví dụ để bạn hình dung, không phải số liệu thật của bất kỳ ai.*

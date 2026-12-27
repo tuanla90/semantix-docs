@@ -1,33 +1,14 @@
-<!doctype html><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<!doctype html><meta charset="utf-8"><title>data-warehouse-sme</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&display=block" rel="stylesheet">
 <style>
- *{margin:0;box-sizing:border-box} html,body{width:1200px;height:630px} body{font-family:'Inter',system-ui,Arial,sans-serif;--accT:#C4B5FD;--acc:#8B5CF6;--acc2:#6366F1;color:#fff;overflow:hidden;position:relative;background:linear-gradient(150deg,#0B1120 0%,#0F1729 55%,#0A0F1C 100%)}
- .dots{position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--accT) 13%,transparent) 1.1px,transparent 1.1px);background-size:28px 28px;opacity:.42;z-index:1}
- .glow{position:absolute;right:-40px;top:-80px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc2) 24%,transparent),transparent 62%);z-index:1}
- .wrap{position:absolute;left:0;top:0;bottom:0;width:540px;padding:70px 0 70px 76px;display:flex;flex-direction:column;justify-content:center;z-index:3}
- .kicker{display:flex;align-items:center;gap:13px;color:var(--accT);font-weight:800;font-size:19px;letter-spacing:3px;text-transform:uppercase}
- .kicker::before{content:'';width:34px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
- h1{font-weight:900;font-size:58px;line-height:1.08;letter-spacing:-1.3px;margin:22px 0 0;max-width:440px}
- .sub{margin-top:18px;font-size:22px;font-weight:500;color:#9AA7BD;max-width:420px;line-height:1.4}
- .foot{position:absolute;left:76px;bottom:48px;color:#64748B;font-weight:800;font-size:17px;letter-spacing:3px;z-index:3}.foot b{color:#E2E8F0}
- .rule{position:absolute;left:0;bottom:0;height:6px;width:100%;z-index:3;background:linear-gradient(90deg,var(--acc),var(--acc2))}
- .viz{position:absolute;z-index:2}
- .chartviz{right:40px;top:72px;bottom:72px;width:600px}
- .svgviz{right:48px;top:50%;transform:translateY(-50%);width:440px;height:440px;display:flex;align-items:center;justify-content:center}
- .svgviz .md{width:430px;height:430px;overflow:visible}
- .md .lnk{stroke:color-mix(in srgb,var(--accT) 42%,transparent);stroke-width:2;fill:none}
- .md .arr{stroke:color-mix(in srgb,var(--accT) 60%,transparent);stroke-width:2.5;marker-end:none}
- .md .ts{fill:var(--accT);font-weight:800;font-size:12px;letter-spacing:1px;font-family:Inter}
- .md .tl{fill:#E2E8F0;font-weight:800;font-size:18px;font-family:Inter}
- .panel{right:74px;top:50%;transform:translateY(-50%);width:236px;height:236px;border-radius:40px;position:absolute;z-index:2;background:color-mix(in srgb,var(--acc) 16%,transparent);border:1px solid color-mix(in srgb,var(--accT) 40%,transparent);display:flex;align-items:center;justify-content:center;box-shadow:0 36px 90px color-mix(in srgb,var(--acc) 26%,transparent)}
- .panel svg{width:128px;height:128px}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#dbe5ff;color:#17181d;font-family:'Be Vietnam Pro',sans-serif;position:relative;overflow:hidden}
+.mark{position:absolute;left:64px;top:84px;width:52px;height:52px}
+.kicker{position:absolute;left:132px;top:84px;height:52px;display:flex;align-items:center;font-size:24px;font-weight:700;color:color-mix(in srgb,#3257e8 72%,#17181d)}
+h1{position:absolute;left:64px;top:156px;width:440px;height:390px;display:flex;align-items:center;font-weight:800;font-size:66px;line-height:1.14;letter-spacing:-.025em;text-wrap:balance}h1 i{font-style:normal;white-space:nowrap}
+.foot{position:absolute;left:64px;bottom:14px;font-size:22px;font-weight:700;color:#666a76}
+svg.art{position:absolute;left:0;top:0}svg text{font-family:'Be Vietnam Pro',sans-serif;letter-spacing:-.01em}
 </style>
-<div class="dots"></div><div class="glow"></div>
-<div class="wrap"><div class="kicker">Kiến thức nền tảng</div><h1>Data warehouse</h1><div class="sub">vì sao câu trả lời 'đúng về kỹ thuật' lại là khoản chi sai của phần lớn SME.</div></div>
-<div class="viz svgviz"><svg viewBox="0 0 440 440" class="md">
-     <g transform="translate(16,112) scale(7.6)" fill="none" stroke="var(--accT)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><path d="M6 10h12"/></g>
-     <text x="107" y="326" class="ts" text-anchor="middle">KHO LỚN?</text><circle cx="196" cy="116" r="23" style="fill:#0B1220;stroke:var(--accT);stroke-width:2.5"/><text x="196" y="126" text-anchor="middle" style="fill:var(--accT);font-weight:900;font-size:28px;font-family:Inter">?</text>
-     <path d="M228 214 L292 214" class="lnk" stroke-width="3"/><path d="M284 206 L296 214 L284 222" style="fill:none;stroke:var(--accT);stroke-width:3"/>
-     <g transform="translate(312,166) scale(4.2)" fill="none" stroke="var(--accT)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></g>
-     <text x="362" y="288" class="ts" text-anchor="middle">VỪA ĐỦ</text></svg></div><div class="rule"></div><div class="foot"><b>TUẤN LA LAB</b> · BLOG</div>
+<svg class="mark" viewBox="3 4 90 88"><path d="M28 6H68C76.6 6 83.9 10.3 86.8 16.5H45C29 16.5 19 23.5 19 34.5C19 45.5 29 52.5 45 52.5H51C60 52.5 64 55 64 57.5C64 60 60 62.5 51 62.5H22C16 62.5 11.4 65.8 6 66.5C4.8 66.7 4.1 65.8 4.9 64.6C7.3 61 8 57.7 8 53V26C8 14.954 16.954 6 28 6ZM68 86H28C19.4 86 12.1 81.7 9.2 75.5H51C67 75.5 77 68.5 77 57.5C77 46.5 67 39.5 51 39.5H45C36 39.5 32 37 32 34.5C32 32 36 29.5 45 29.5H78C83.523 29.5 88 33.977 88 39.5V76.5C88 81.2 88.7 84.5 91.1 88.1C91.9 89.3 91.2 90.2 90 90C84.6 89.3 80 86 74 86H68Z" fill="#3257e8"/></svg><div class="kicker">Kiến Thức Nền Tảng</div>
+<h1><span>Shop nhỏ có cần data warehouse?</span></h1><div class="foot">Tuấn LA Lab</div>
+<svg class="art" width="1200" height="630" viewBox="0 0 1200 630"><path d="M584 76H1100Q1144 76 1144 120V526C1144 535 1145 543 1151 550C1140 549 1132 540 1120 540H584Q540 540 540 496V120Q540 76 584 76Z" fill="#ffffff"/><g transform="translate(582 118)"><path d="M0 150L170 40L340 150V350H0Z" fill="#e6e8ee" stroke="#b3b7c2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="285" font-size="170" font-weight="800" fill="#666a76" text-anchor="middle">?</text><rect x="384" y="230" width="130" height="120" rx="14" fill="#3257e8"/><rect x="438" y="230" width="22" height="120" rx="0" fill="#d5dffc"/><circle cx="514" cy="226" r="30" fill="#0f9b7a"/><path d="M501.4 226.6L511 236.2L527.5 216.4" fill="none" stroke="#ffffff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<script>(()=>{const h=document.querySelector('h1'),s=h.firstElementChild;let z=66;while(z>40&&(s.offsetHeight>380||s.scrollWidth>440||s.offsetWidth>440))h.style.fontSize=--z+'px'})()</script>

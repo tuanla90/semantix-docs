@@ -8,7 +8,7 @@ readTime: 10
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/xay-semantic-layer-dau-tien.png"
-coverAlt: "Ba con số doanh thu khác nhau quy về một định nghĩa chung rồi ra một con số duy nhất"
+coverAlt: "Ba bậc xếp chồng để dựng Semantic Layer: định nghĩa, kiểm số, dùng chung"
 ---
 
 Phòng Sales báo doanh thu tháng vừa rồi là 4,2 tỷ. Phòng Finance bảo 3,8 tỷ. Bạn ngồi giữa, nhìn hai con số lệch nhau gần 400 triệu, và câu hỏi đầu tiên bật ra trong đầu là *"ai nhập sai?"*. Không ai nhập sai cả. Sales tính cả đơn đã chốt nhưng chưa giao; Finance chỉ tính đơn đã thu tiền và trừ đơn hoàn. Hai người, hai công thức, cùng gọi tên là "doanh thu" - và **chưa ai từng viết ra định nghĩa "doanh thu" ở một chỗ duy nhất.**

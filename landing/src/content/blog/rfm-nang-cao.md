@@ -8,7 +8,7 @@ readTime: 13
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/rfm-nang-cao.png"
-coverAlt: "Lưới RFM 5×5 đầy đủ với 11 nhóm khách và ma trận dịch chuyển"
+coverAlt: "Lưới RFM 5x5 với mũi tên cho thấy khách trượt từ nhóm tốt xuống nhóm sắp mất"
 ---
 
 Một analyst làm RFM (Recency, Frequency, Monetary - phân khúc khách theo lần mua gần nhất, tần suất mua và số tiền chi) đúng theo sách: chia khách thành năm nhóm bằng nhau (quintile - chia tệp khách thành 5 phần bằng nhau) trên cả ba chiều R, F, M, gán điểm 1-5, dựng bảng đẹp đẽ. Trình bày xong, sếp gật gù.

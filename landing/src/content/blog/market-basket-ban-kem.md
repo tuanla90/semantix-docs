@@ -8,7 +8,7 @@ readTime: 9
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/market-basket-ban-kem.png"
-coverAlt: "Giỏ hàng và các sản phẩm nối nhau bằng đường, minh hoạ phân tích Market Basket"
+coverAlt: "Ba món bún, chả, trà đá nối nhau bằng đường đậm, minh hoạ món hay được mua kèm"
 ---
 
 Một tiệm tạp hoá ở Đà Nẵng bật tính năng "gợi ý mua kèm" trên web bán hàng. Logic nghe rất hợp lý: ai mua bỉm cũng mua sữa, nên cứ thấy khách bỏ bỉm vào giỏ là đẩy popup "mua thêm sữa?". Một tháng sau, tỷ lệ bấm vào gợi ý gần bằng không. Khách khó chịu, vài người còn nhắn "tôi biết mua sữa rồi, đừng nhắc nữa".

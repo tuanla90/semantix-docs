@@ -8,7 +8,7 @@ readTime: 9
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/gio-hang-bo-quen.png"
-coverAlt: "Một giỏ hàng đầy ắp bị bỏ lại ngay trước nút thanh toán, khách quay lưng đi"
+coverAlt: "Giỏ hàng đầy ắp đứng lại trước nút Thanh toán"
 ---
 
 Hãy nghĩ về hai vị khách. Người thứ nhất lướt qua shop của bạn, xem vài cái ảnh, rồi đóng tab. Người thứ hai chọn hàng, bấm vào giỏ, gõ địa chỉ - rồi cũng biến mất ngay trước nút thanh toán. Theo bản năng, bạn sẽ tiếc người thứ hai hơn. Nhưng phần lớn shop lại đổ tiền chạy ads đi tìm thêm những người thứ nhất.

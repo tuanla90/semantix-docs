@@ -8,7 +8,7 @@ readTime: 10
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/phan-khuc-model-theo-do-day-du-lieu.png"
-coverAlt: "Một khối dữ liệu gộp tách thành các nhóm theo độ đầy, accuracy tăng dần"
+coverAlt: "Ba nhóm khách dày, vừa, mỏng theo mức đầy đủ của dữ liệu"
 ---
 
 Bạn có một danh sách 10.000 khách hàng và muốn chấm điểm "ai dễ mua lại nhất". Bạn nạp tất cả vào một **model** (mô hình - một công thức học từ dữ liệu cũ để dự đoán điều chưa biết), bấm train, và nhận về **accuracy** (độ chính xác - tỷ lệ dự đoán đúng) 74%. Không tệ. Nhưng cũng không đủ tốt để dám gọi điện cho ai.

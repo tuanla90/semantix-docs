@@ -8,7 +8,7 @@ readTime: 10
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/sai-lam-khi-phan-tich-du-lieu.png"
-coverAlt: "Một biểu đồ bị đọc sai và cái bẫy ẩn sau con số trung bình"
+coverAlt: "Biểu đồ cột bị cắt trục khiến chênh lệch nhỏ trông khó đọc đúng"
 ---
 
 Dữ liệu của bạn sạch. Truy vấn đúng. Biểu đồ vẽ chuẩn. Con số trả về không sai một ly. Và bạn vẫn ra một quyết định tệ hại.

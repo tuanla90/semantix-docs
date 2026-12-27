@@ -8,7 +8,7 @@ author: Lê Anh Tuấn
 authorTitle: ''
 featured: true
 cover: /blog/covers/llm-bia-sql.png
-coverAlt: Một khối SQL có dòng bịa được đánh dấu đỏ, đối lại lá chắn các tầng chặn ảo giác
+coverAlt: "Câu SQL gọi một cột doanh thu không tồn tại, dòng bịa được đánh dấu đỏ"
 code: ai-001
 series: ''
 seriesOrder: null

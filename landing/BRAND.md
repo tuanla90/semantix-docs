@@ -69,3 +69,12 @@ Render: `npx remotion still src/thumb.ts thumb-<slug> out/<slug>/thumb.png --bro
 **Asset:**
 - Logo 2 bản: `logo.png` (trắng/nền tím — dùng nền tối) · `logo-light.png` (tím/nền trắng — nền sáng). Bản dùng trong pill = `logo-white.png` (key tím `#783ABF` ra trong suốt → mark trắng; pill nền cùng `#783ABF` nên liền khối).
 - Presenter: ảnh greenscreen/removebg → crop về bbox (`tuan-crop.png`). Mặt rõ, sơ mi trắng + vest tối.
+
+## Bìa blog — 1200×630 (từ 12/2026, theo nhận diện Semanio)
+
+- **Khung hình** là bong bóng chat có đuôi cong giống logo Semanio. Màu phẳng, không chuyển sắc, không quầng sáng.
+- **Nền nhạt theo chuyên mục**, chữ `#17181d`, dấu logo `#3257e8`, phông Be Vietnam Pro.
+- **Mỗi bài một hình riêng** kể đúng ý của bài; không dùng lại hình của bài khác. Chữ trong hình từ 25px trở lên để đọc được ở cỡ thẻ.
+- Tiêu đề trên bìa ngắn, tối đa 4 dòng. Trang danh sách cắt mất phần trên và dưới, nên mọi thứ quan trọng nằm trong khoảng y 76–540.
+- Bài mới: thêm một dòng vào `scripts/cover-art.mjs` rồi chạy `node scripts/gen-covers.mjs <slug>`. Sửa tay `covers-src/<slug>.html` thì chạy `node scripts/render-cover.mjs <slug>`.
+- `coverAlt` trong bài phải tả đúng hình đang có.

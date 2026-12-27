@@ -10,7 +10,7 @@ readTime: 9
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/quyet-dinh-khi-thieu-du-lieu.png"
-coverAlt: "Thanh tiến độ dữ liệu dừng ở 70% bên nút Quyết định, đối lập với một vòng xoáy chờ mãi không quyết"
+coverAlt: "Thanh dữ liệu dừng ở mốc 70%, bên dưới là nút Quyết định"
 ---
 
 <div class="series-nav">

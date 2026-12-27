@@ -8,7 +8,7 @@ readTime: 9
 author: "Lê Anh Tuấn"
 featured: false
 cover: "/blog/covers/theo-doi-ton-kho-realtime.png"
-coverAlt: "Đường tồn kho giảm dần chạm vạch ngưỡng đỏ, kèm một chuông cảnh báo bật sáng"
+coverAlt: "Các chồng hàng thấp dần tới vạch ngưỡng đỏ, kèm chuông cảnh báo"
 ---
 
 *Muốn biết một mã hàng sắp hết TRƯỚC khi khách hỏi mua mà không có để bán? [Dùng thử miễn phí với Google Sheets - bật cảnh báo tồn kho đầu tiên trong dưới 15 phút.](/docs/vi/free-trial/)*

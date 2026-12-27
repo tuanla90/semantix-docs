@@ -105,18 +105,20 @@ const kieuOf = (ch: React.ReactNode, st?: React.CSSProperties): Kieu => {
   }
   return st?.font && !st.display && xs.every((c) => typeof c === "string" || typeof c === "number" || (React.isValidElement(c) && [Acc, "br", "span", "b"].includes(c.type as never))) ? "quet" : "xoay";
 };
+/** lật/xoay vào cảnh vẽ bằng phép co 2D (cos góc): phép xoay 3D có lúc làm trình duyệt vẽ sót cả cảnh trong một khung */
+const gap = (deg: number) => Math.cos((deg * Math.PI) / 180);
 export const Pop: React.FC<{ at: number; style?: React.CSSProperties; children: React.ReactNode; kieu?: Kieu; dist?: number }> = ({ at, style, children, kieu, dist }) => {
   const f = useCurrentFrame();
   if (isHeadline(style, children)) return <div style={{ position: "absolute", zIndex: 5, ...style }}><Words at={at}>{children}</Words></div>;
   const k = kieu ?? (dist !== undefined ? "roi" : kieuOf(children, style)), q = lerp(f, at, at + 10, 0, 1), base = style?.transform ?? "";
   const hien = Math.min(1, lerp(f, at - 1, at + 3, 0, 1));
   let more: React.CSSProperties;
-  if (k === "treo") more = { transform: `${base} perspective(1500px) rotateX(${(1 - swing(f, at)) * -80}deg)`, transformOrigin: "50% 0", opacity: hien };
+  if (k === "treo") more = { transform: `${base} scaleY(${gap((1 - swing(f, at)) * 80)})`, transformOrigin: "50% 0", opacity: hien };
   else if (k === "moc") { const q = swing(f, at, 10, 190), p = q > 1 ? 1 + (q - 1) * 0.35 : q; /* nảy nhẹ: vật cao không chạm tiêu đề */ more = { transform: `${base} scale(${1 + (1 - p) * 0.22}, ${Math.max(0, p)})`, transformOrigin: "50% 100%", opacity: hien }; }
   else if (k === "cuon") more = { clipPath: q < 1 ? `inset(-60px -60px ${100 - q * 100}% -60px)` : undefined, opacity: hien };
   else if (k === "quet") more = { clipPath: q < 1 ? (style?.textAlign === "center" ? `inset(-30px ${50 - q * 54}% -30px ${50 - q * 54}%)` : `inset(-30px ${100 - q * 104}% -30px -30px)`) : undefined, opacity: hien };
   else if (k === "roi") more = { transform: `${base} translateY(${-nay(f, at) * 520}px)`, opacity: hien };
-  else more = { transform: `${base} perspective(1500px) rotateY(${(1 - swing(f, at, 12, 150)) * 75}deg)`, opacity: hien };
+  else more = { transform: `${base} scaleX(${gap((1 - swing(f, at, 12, 150)) * 75)})`, opacity: hien };
   // đứng yên rồi thì bỏ hẳn phép xoay 3D: giữ lại vừa làm chữ mờ, vừa có lúc trình duyệt vẽ sót cả khối trong một hai khung
   if (f > at + 24 && (k === "treo" || k === "moc" || k === "xoay") && Math.abs(1 - swing(f, at, k === "treo" ? 9 : k === "moc" ? 10 : 12, k === "treo" ? 130 : k === "moc" ? 190 : 150)) < 0.0015) more = { transform: base || undefined, opacity: hien };
   return <div style={{ position: "absolute", ...style, ...more }}>{children}</div>;

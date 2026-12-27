@@ -1,7 +1,7 @@
 ---
-title: "Bảo vệ dữ liệu cá nhân (Nghị định 13/2023): SME thu data khách cần biết gì"
+title: "Luật Bảo vệ dữ liệu cá nhân: shop lưu số khách cần biết gì"
 code: "kt-016"
-description: "Bạn lưu số điện thoại, tên, đơn hàng của khách. Đó không phải 'data nội bộ' - đó là dữ liệu cá nhân, và đã có luật. Cần biết gì để không vướng?"
+description: "Từ 1/1/2026, Luật Bảo vệ dữ liệu cá nhân thay Nghị định 13. Shop lưu số điện thoại, tên, đơn hàng của khách cần xin phép ra sao và được miễn phần nào?"
 pubDate: 2025-04-24
 category: "Kiến Thức Nền Tảng"
 readTime: 9
@@ -13,11 +13,13 @@ coverAlt: "Hồ sơ khách hàng gồm số điện thoại và tên được kh
 
 Chín giờ tối, bạn ngồi xuất file Excel khách hàng của shop - gần 4.000 số điện thoại gom trong hai năm bán hàng. Mở Zalo, đẩy vào công cụ gửi tin nhắn hàng loạt, soạn một câu khuyến mãi Tết, bấm gửi. Vài phút sau, đơn về thật. Cũng vài phút sau, một khách nhắn lại: *"Sao shop có số tôi? Tôi đâu có đăng ký nhận tin?"*
 
-Bạn khựng lại. Số đó là khách *từng mua hàng* - bạn lưu lại là chuyện bình thường mà? Đúng là bình thường để **liên hệ giao đơn**. Nhưng dùng nó để **nhắn quảng cáo** lại là một chuyện khác. Và cái danh sách 4.000 số kia, dưới góc nhìn pháp lý, không phải "data nội bộ của shop" - nó là **dữ liệu cá nhân** *(personal data - thông tin gắn với một con người cụ thể: tên, số điện thoại, địa chỉ, email...)* của 4.000 con người, và từ giữa năm 2023 Việt Nam đã có một văn bản nói khá rõ bạn được làm gì với nó.
+Bạn khựng lại. Số đó là khách *từng mua hàng* - bạn lưu lại là chuyện bình thường mà? Đúng là bình thường để **liên hệ giao đơn**. Nhưng dùng nó để **nhắn quảng cáo** lại là một chuyện khác. Và cái danh sách 4.000 số kia, dưới góc nhìn pháp lý, không phải "data nội bộ của shop" - nó là **dữ liệu cá nhân** *(personal data - thông tin gắn với một con người cụ thể: tên, số điện thoại, địa chỉ, email...)* của 4.000 con người, và từ 1/1/2026 Việt Nam đã có hẳn một đạo luật nói khá rõ bạn được làm gì với nó.
 
 Bài này không phải tư vấn luật. Nó là bản dịch *bình dân* của một câu hỏi mà gần như chủ SME nào cũng né: **"Tôi lưu số khách, nhắn tin cho khách - có đang phạm gì không?"**
 
 *Bài viết mang tính tham khảo, không thay tư vấn pháp lý - doanh nghiệp nên hỏi luật sư khi áp dụng.*
+
+*Cập nhật tháng 12/2026: bài gốc viết theo Nghị định 13/2023. Nghị định đó đã được thay từ 1/1/2026, nên phần pháp lý bên dưới được viết lại theo luật mới.*
 
 ## "Data khách" của bạn thật ra là gì
 
@@ -25,17 +27,28 @@ Phản xạ của hầu hết chủ shop là chia data làm hai loại: "số li
 
 Đây đúng là chỗ hiểu nhầm gốc. **Bất kỳ thông tin nào nhận diện được một con người cụ thể đều là dữ liệu cá nhân** - và nó được luật bảo vệ *vì lợi ích của người đó*, không phải của bạn. Số điện thoại, họ tên, địa chỉ giao hàng, email, ngày sinh, thậm chí lịch sử mua hàng gắn với một cái tên - tất cả đều nằm trong nhóm này.
 
-**Nghị định 13/2023/NĐ-CP** *(Nghị định 13 - văn bản về bảo vệ dữ liệu cá nhân của Việt Nam, có hiệu lực từ 1/7/2023)* là khung pháp lý đặt ra các nguyên tắc cho việc một tổ chức thu thập và xử lý dữ liệu cá nhân. Nó nói về **sự đồng ý** *(consent - sự cho phép của khách, được hỏi rõ ràng trước khi bạn dùng data của họ)*, về quyền của **chủ thể dữ liệu** *(data subject - chính người mà data đó nói về, tức là khách hàng của bạn)*, và về nghĩa vụ bảo vệ data của bên đang giữ nó.
+**Luật Bảo vệ dữ liệu cá nhân** *(Luật số 91/2025/QH15, có hiệu lực từ 1/1/2026)* là khung pháp lý đặt ra các nguyên tắc cho việc một tổ chức thu thập và xử lý dữ liệu cá nhân. Đi kèm là Nghị định 356/2025/NĐ-CP hướng dẫn chi tiết, thay cho Nghị định 13/2023 mà bạn có thể từng nghe. Nó nói về **sự đồng ý** *(consent - sự cho phép của khách, được hỏi rõ ràng trước khi bạn dùng data của họ)*, về quyền của **chủ thể dữ liệu** *(data subject - chính người mà data đó nói về, tức là khách hàng của bạn)*, và về nghĩa vụ bảo vệ data của bên đang giữ nó.
 
-Lưu ý quan trọng để khỏi sợ quá mức: ở đây tôi chỉ nói **nguyên tắc chung**. Các điều khoản chi tiết, mức phạt cụ thể, trường hợp ngoại lệ - đó là việc của luật sư. Cái bạn cần nắm là *tinh thần*, để biết mình đang đứng ở đâu.
+Lưu ý quan trọng để khỏi sợ quá mức: ở đây tôi chỉ nói **nguyên tắc chung**. Áp dụng từng điều khoản vào hoàn cảnh cụ thể của shop bạn là việc của luật sư. Cái bạn cần nắm là *tinh thần*, để biết mình đang đứng ở đâu.
 
 > Quy tắc vàng: data khách không phải tài sản của bạn để dùng tuỳ ý - nó là thứ khách *cho bạn mượn* với một mục đích cụ thể.
+
+## Luật mới đổi gì với một shop nhỏ
+
+Bốn điểm đáng để ý nhất:
+
+- **Im lặng không tính là đồng ý.** Luật ghi rõ khách không trả lời thì không được coi là đã đồng ý, và khách đồng ý theo *từng mục đích*. Câu "không phản hồi tức là chấp nhận nhận tin" không dùng được.
+- **Đã xin đúng theo Nghị định 13 thì không phải xin lại.** Sự đồng ý có từ trước 1/1/2026 theo nghị định cũ vẫn dùng tiếp được. Nhưng nếu hồi đó bạn chưa từng xin, thì bây giờ cũng chưa có gì để dùng tiếp.
+- **Shop nhỏ được nhẹ phần giấy tờ.** Hộ kinh doanh và doanh nghiệp siêu nhỏ không phải lập hồ sơ đánh giá tác động, không phải chỉ định nhân sự chuyên trách bảo vệ dữ liệu. Doanh nghiệp nhỏ và doanh nghiệp khởi nghiệp được chọn làm hay chưa trong 5 năm, tính từ 1/1/2026.
+- **Mức phạt đã có con số.** Với tổ chức, vi phạm thông thường phạt tối đa 3 tỷ đồng, cá nhân thì một nửa. Mua bán dữ liệu cá nhân có thể bị phạt tới 10 lần khoản thu được. Mức 5% doanh thu mà nhiều bài báo nhắc là dành cho vi phạm khi chuyển dữ liệu ra nước ngoài.
+
+Điểm thứ ba hay bị hiểu thành "shop nhỏ được miễn luật". Phần được miễn là *hồ sơ và nhân sự*. Xin phép, dùng đúng mục đích, xoá khi khách yêu cầu thì shop nào cũng phải làm. Và phần miễn đó không áp dụng nếu bạn kinh doanh dịch vụ xử lý dữ liệu, trực tiếp xử lý dữ liệu nhạy cảm, hoặc giữ dữ liệu của số lượng lớn người. Bán hàng online có tệp khách lớn thì nên hỏi luật sư xem mình thuộc nhóm nào.
 
 ## Năm nguyên tắc, dịch ra việc phải làm
 
 Thay vì đọc văn bản luật, hãy nhìn năm nguyên tắc cốt lõi dưới dạng *việc bạn cần làm ở shop*. Đây là bảng đối chiếu để dán lên tường:
 
-| Nguyên tắc (tinh thần Nghị định 13) | Việc SME cần làm thực tế |
+| Nguyên tắc (tinh thần của luật) | Việc SME cần làm thực tế |
 |---|---|
 | **Sự đồng ý** - xin phép rõ trước khi thu/dùng | Khi lấy số để giao đơn, nói rõ nếu muốn gửi tin khuyến mãi. Có ô tick "Đồng ý nhận tin" - không tick sẵn |
 | **Mục đích** - thu đúng việc, không lạm dụng | Lấy số để giao hàng thì dùng để giao hàng. Muốn dùng cho marketing là *mục đích mới*, phải xin riêng |
@@ -130,7 +143,7 @@ Sáu gạch đầu dòng. Phần lớn là kỷ luật, không phải công ngh�
 
 ## Tóm lại
 
-| Cách nghĩ cũ (rủi ro) | Cách nghĩ đúng (theo tinh thần Nghị định 13) |
+| Cách nghĩ cũ (rủi ro) | Cách nghĩ đúng (theo tinh thần của luật) |
 |---|---|
 | "Data khách là của shop, dùng sao cũng được" | Data là của khách, shop chỉ được mượn theo mục đích |
 | "Có số rồi thì nhắn gì cũng được" | Có số ≠ được phép marketing - phải xin đồng ý riêng |
@@ -138,10 +151,10 @@ Sáu gạch đầu dòng. Phần lớn là kỷ luật, không phải công ngh�
 | "Đẩy lên công cụ ngoài cho tiện" | Hỏi trước: lưu ở đâu, ai đọc, có xoá được không |
 | Tin vào "chắc không sao đâu" | Có thói quen tối thiểu, hỏi luật sư khi cần |
 
-Câu hỏi đúng không phải "tôi có đang phạm luật không" - câu đó dẫn tới lo lắng mơ hồ rồi thôi. Câu đúng là: **"nếu chính tôi là khách, tôi có thấy ổn khi shop dùng số của mình thế này không?"** Tinh thần của Nghị định 13 gói gần trọn trong câu đó - và bạn không cần là luật sư để trả lời.
+Câu hỏi đúng không phải "tôi có đang phạm luật không" - câu đó dẫn tới lo lắng mơ hồ rồi thôi. Câu đúng là: **"nếu chính tôi là khách, tôi có thấy ổn khi shop dùng số của mình thế này không?"** Tinh thần của luật gói gần trọn trong câu đó - và bạn không cần là luật sư để trả lời.
 
 > Mental model: data khách không phải kho hàng của bạn - nó là **đồ khách gửi giữ hộ**, có hạn dùng và có chủ. Bạn giữ giùm, dùng đúng việc đã hứa, và trả lại khi khách đòi.
 
 ---
 
-*Muốn để cả shop tự xem số mà mỗi người chỉ thấy đúng phần được phép - đúng tinh thần "bảo vệ" ở trên? [Dùng thử miễn phí với Google Sheets.](/docs/vi/free-trial/) Hoặc đọc tiếp [Đưa dữ liệu cho AI có an toàn không?](/blog/data-cho-ai-an-toan/)*
+*Muốn để cả shop tự xem số mà mỗi người chỉ thấy đúng phần được phép - đúng tinh thần "bảo vệ" ở trên? Đọc tiếp [Row-Level Security](/blog/row-level-security/) hoặc [Đưa dữ liệu cho AI có an toàn không?](/blog/data-cho-ai-an-toan/)*

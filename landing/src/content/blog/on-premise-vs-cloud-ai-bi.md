@@ -50,7 +50,7 @@ Quyết định gói gọn trong ba câu hỏi:
 
 **Một, dữ liệu nhạy cỡ nào?** Doanh thu cửa hàng, lượt xem sản phẩm - cloud thoải mái. Dữ liệu cá nhân khách hàng, hồ sơ y tế, thông tin tài chính - cân nhắc on-premise. Càng đi gần "định danh một con người cụ thể", cán cân càng nghiêng về trong nhà.
 
-**Hai, ngành có bị quản chặt không?** Tài chính - ngân hàng, y tế, bảo hiểm, khu vực công ở Việt Nam đều có quy định riêng về nơi lưu trữ và xử lý dữ liệu. Trên nền đó, **Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân** đặt ra nghĩa vụ rõ ràng cho mọi tổ chức xử lý dữ liệu cá nhân của người Việt - bao gồm cả việc kiểm soát **data residency (nơi cư trú của dữ liệu - dữ liệu được lưu, xử lý ở đâu và theo quy định nào)**. Với nhiều tổ chức, on-premise là cách đơn giản nhất để chứng minh "dữ liệu chưa từng rời lãnh thổ kiểm soát của chúng tôi".
+**Hai, ngành có bị quản chặt không?** Tài chính - ngân hàng, y tế, bảo hiểm, khu vực công ở Việt Nam đều có quy định riêng về nơi lưu trữ và xử lý dữ liệu. Trên nền đó, **Luật Bảo vệ dữ liệu cá nhân (Luật 91/2025/QH15, hiệu lực từ 1/1/2026, thay Nghị định 13/2023)** đặt ra nghĩa vụ rõ ràng cho tổ chức xử lý dữ liệu cá nhân của người Việt, và có quy định riêng khi chuyển dữ liệu ra nước ngoài - nên bạn phải biết rõ **data residency (nơi cư trú của dữ liệu - dữ liệu được lưu, xử lý ở đâu và theo quy định nào)**. Với nhiều tổ chức, on-premise là cách đơn giản nhất để chứng minh "dữ liệu chưa từng rời lãnh thổ kiểm soát của chúng tôi".
 
 **Ba, đội ngũ kham nổi vận hành không?** Có sẵn phòng máy và đội IT thì on-premise là chi phí biên nhỏ. Một đội ba người không nên ôm cụm Kubernetes - cloud giải phóng họ khỏi việc không phải sở trường.
 

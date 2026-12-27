@@ -112,7 +112,7 @@ export const Pop: React.FC<{ at: number; style?: React.CSSProperties; children: 
   const hien = Math.min(1, lerp(f, at - 1, at + 3, 0, 1));
   let more: React.CSSProperties;
   if (k === "treo") more = { transform: `${base} perspective(1500px) rotateX(${(1 - swing(f, at)) * -80}deg)`, transformOrigin: "50% 0", opacity: hien };
-  else if (k === "moc") { const p = swing(f, at, 10, 190); more = { transform: `${base} scale(${1 + (1 - p) * 0.22}, ${Math.max(0, p)})`, transformOrigin: "50% 100%", opacity: hien }; }
+  else if (k === "moc") { const q = swing(f, at, 10, 190), p = q > 1 ? 1 + (q - 1) * 0.35 : q; /* nảy nhẹ: vật cao không chạm tiêu đề */ more = { transform: `${base} scale(${1 + (1 - p) * 0.22}, ${Math.max(0, p)})`, transformOrigin: "50% 100%", opacity: hien }; }
   else if (k === "cuon") more = { clipPath: q < 1 ? `inset(-60px -60px ${100 - q * 100}% -60px)` : undefined, opacity: hien };
   else if (k === "quet") more = { clipPath: q < 1 ? (style?.textAlign === "center" ? `inset(-30px ${50 - q * 54}% -30px ${50 - q * 54}%)` : `inset(-30px ${100 - q * 104}% -30px -30px)`) : undefined, opacity: hien };
   else if (k === "roi") more = { transform: `${base} translateY(${-nay(f, at) * 520}px)`, opacity: hien };

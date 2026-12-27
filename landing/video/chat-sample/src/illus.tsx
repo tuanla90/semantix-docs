@@ -43,7 +43,7 @@ export const nhac = (f: number, a: number, b = 1e9) => {
 };
 
 /** người bán thân: áo màu, kiểu mặt, phụ kiện (vest + cà vạt, râu, giơ tay vẫy). */
-export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean | number; goi?: number; chi?: number; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, goi = 0, chi = 0, walk, style }) => {
+export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean | number; goi?: number; chi?: number; cam?: number; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, goi = 0, chi = 0, cam = 0, walk, style }) => {
   const f = useCurrentFrame();
   const h = hashOf(shirt + (tie ? "t" : "") + (beard ? "b" : ""));
   const lk: Look = look ?? (beard || tie ? "short" : LOOK_BY_SHIRT[shirt.toUpperCase()] ?? LOOKS[h % LOOKS.length]);
@@ -54,9 +54,9 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
   const breath = Math.sin((f + h) / 22) * 0.45;
   const blink = mood !== "blank" && (f + h) % 104 < 5;
   // tay 0..1: buông xuôi → giơ hẳn. Một cánh tay duy nhất: vai → khuỷu → cổ tay, không vẽ chồng lên tay đang buông
-  // goi 0..1: cũng cánh tay đó, nhưng cầm điện thoại áp tai (vẽ trước mặt); chi 0..1: duỗi ngang sang phải, chỉ một ngón
-  const nghe = goi > 0.01, tro = !nghe && chi > 0.01, tay = nghe ? goi : tro ? chi : Number(raise ?? 0), len = tay > 0.01, nhip = nghe || tro ? 0 : Math.sin((f + h) / 6.4) * tay, tre = nghe || tro ? 0 : Math.sin((f + h) / 6.4 - 0.8) * tay;
-  const rad = (d: number) => (d * Math.PI) / 180, g1 = rad(74 - (nghe ? 104 : tro ? 72 : 60) * tay), g2 = rad(84 - (nghe ? 215.5 : tro ? 92 : 180) * tay + nhip * 9);
+  // goi 0..1: cũng cánh tay đó, nhưng cầm điện thoại áp tai (vẽ trước mặt); chi 0..1: duỗi ngang sang phải, chỉ một ngón; cam 0..1: đưa ra trước, nắm cán đồ nghề (vẽ cán sau lưng nhân vật, tâm nắm tay ở khoảng 1.17, 0.53 cỡ người)
+  const nghe = goi > 0.01, nam = !nghe && cam > 0.01, tro = !nghe && (nam || chi > 0.01), tay = nghe ? goi : nam ? cam : tro ? chi : Number(raise ?? 0), len = tay > 0.01, nhip = nghe || tro ? 0 : Math.sin((f + h) / 6.4) * tay, tre = nghe || tro ? 0 : Math.sin((f + h) / 6.4 - 0.8) * tay;
+  const rad = (d: number) => (d * Math.PI) / 180, g1 = rad(74 - (nghe ? 104 : nam ? 84 : tro ? 72 : 60) * tay), g2 = rad(84 - (nghe ? 215.5 : nam ? 134 : tro ? 92 : 180) * tay + nhip * 9);
   const kx = 75 + Math.cos(g1) * 23, ky = 80.2 + Math.sin(g1) * 23, cx = kx + Math.cos(g2) * 21, cy = ky + Math.sin(g2) * 21;
   const lines = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const LIP = "#8F3F37";
@@ -107,7 +107,7 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
         <path d="M1.6 -15 L-5 -18 M2 -11.6 L-6.4 -13.8 M1.6 -8.2 L-6.4 -9.6 M0.6 -5 L-4.8 -5.8" {...lines} stroke={skin} strokeWidth={3.7} />
         <path d="M-0.6 -13.8 L-4.6 -15.2 M-0.8 -10.2 L-5 -11.4 M-1 -6.7 L-4.8 -7.4" {...lines} stroke={shade} strokeWidth={0.8} />
       </> : tro ? <>
-        <path d="M-2.6 -14 L-3 -26.5" {...lines} stroke={skin} strokeWidth={4.2} />
+        {!nam && <path d="M-2.6 -14 L-3 -26.5" {...lines} stroke={skin} strokeWidth={4.2} />}
         <path d="M-5 -14 C-3.4 -16 4.6 -16 6.4 -13 C7.6 -8.8 6.4 -4 4 -2.2 C1.8 -0.8 -2 -0.8 -3.8 -2.6 C-5.6 -5 -6 -9.6 -5 -14 Z" fill={skin} />
         <path d="M1.4 -14.6 L1.2 -9.8 M4.6 -13.4 L4 -9.2" {...lines} stroke={shade} strokeWidth={1.1} /><path d="M-5 -6.6 Q-1.6 -10.6 1.6 -9" {...lines} stroke={skin} strokeWidth={4} /><path d="M-3.6 -4.6 Q-0.6 -7.6 2 -6.8" {...lines} stroke={shade} strokeWidth={1.1} />
       </> : <>

@@ -73,6 +73,12 @@ Giai đoạn đầu ưu tiên **bridge content** (vs-google-sheets, hành-trình
 - **Khẩu ngữ nói**: "nhé", "đấy", "á à", "đúng không?", xưng "bạn / anh em"; "..." cho nhịp nghỉ kịch tính.
 - Vẫn giữ: số VN chính xác, chốt bằng quyết định, không lan man.
 
+### Chêm câu đùa (chốt 27/12/2026)
+- **Vibe trà đá**: mỗi beat khoảng một câu đùa, và câu đùa phải nói đúng ý của beat. Bỏ câu đùa đi mà beat mất nghĩa là đùa đúng chỗ.
+- **Một trò nhắc 2 lần là đẹp, tối đa 3** trong cả video. Chơi chữ xong thì đi tiếp, không giải thích lại.
+- **Từ trend**: tối đa một từ mỗi video, để một nhân vật trong cảnh nói ra. Cấm dẫn kiểu "Gen Z gọi là", "trên Threads gọi là". Ai nhận ra thì cười, không nhận ra vẫn hiểu câu chuyện.
+- Không biến thành kênh meme: không chèn ảnh chế, không chạy theo trend từng tuần.
+
 ## STOP SLOP — soát trước khi chốt bài
 
 Trước khi chốt **blog / script**, chạy skill **Stop Slop** (`.claude/skills/stop-slop/`) để cắt slop cơ học:

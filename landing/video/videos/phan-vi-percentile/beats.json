@@ -2,36 +2,36 @@
   {
     "id": "00",
     "audio": "audio/phan-vi-percentile/beat-00.mp3",
-    "durationSec": 19.2,
-    "durationInFrames": 576,
+    "durationSec": 19.87,
+    "durationInFrames": 596,
     "estimated": true
   },
   {
     "id": "01",
     "audio": "audio/phan-vi-percentile/beat-01.mp3",
-    "durationSec": 27.47,
-    "durationInFrames": 824,
+    "durationSec": 33.17,
+    "durationInFrames": 995,
     "estimated": true
   },
   {
     "id": "02",
     "audio": "audio/phan-vi-percentile/beat-02.mp3",
-    "durationSec": 19.7,
-    "durationInFrames": 591,
+    "durationSec": 26.27,
+    "durationInFrames": 788,
     "estimated": true
   },
   {
     "id": "03",
     "audio": "audio/phan-vi-percentile/beat-03.mp3",
-    "durationSec": 26.37,
-    "durationInFrames": 791,
+    "durationSec": 32.47,
+    "durationInFrames": 974,
     "estimated": true
   },
   {
     "id": "04",
     "audio": "audio/phan-vi-percentile/beat-04.mp3",
-    "durationSec": 25.37,
-    "durationInFrames": 761,
+    "durationSec": 28.63,
+    "durationInFrames": 859,
     "estimated": true
   },
   {
@@ -44,8 +44,8 @@
   {
     "id": "05",
     "audio": "audio/phan-vi-percentile/beat-05.mp3",
-    "durationSec": 17.53,
-    "durationInFrames": 526,
+    "durationSec": 19.3,
+    "durationInFrames": 579,
     "estimated": true
   }
 ]

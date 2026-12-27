@@ -12,9 +12,9 @@ ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 BEATS = {
 "00":
 "[thoughtful] Đầu tháng, sếp chỉ lên màn hình: doanh thu giảm mười chín phần trăm. Vì sao?\n"
-"Cả phòng im. Rồi có người nói: dạ, chắc do thị trường.\n"
-"Sếp gật. Ghi vô biên bản. Họp xong, ai về chỗ nấy.\n"
-"[confident] Câu đó chưa chắc sai. Nhưng sáng mai vô làm, bạn sửa được cái gì?",
+"Cả phòng im. Rồi có người nói: dạ, chắc do thị trường. Ông ngồi kế ghé tai: dịch cabin nha, là em chưa coi số.\n"
+"Sếp gật. Ghi vô biên bản. Thị trường không có mặt để cãi. Họp xong, ai về chỗ nấy.\n"
+"[confident] Đổ cho thị trường, chưa chắc sai. Nhưng sáng mai vô làm, bạn sửa được cái gì?",
 
 "01":
 "Coi con số như sợi dây kéo co. Bạn chỉ thấy cái nơ ở giữa, nhích về phía thua.\n"
@@ -27,26 +27,26 @@ BEATS = {
 "Người thứ nhất, số khách. Một nghìn người, còn tám trăm. Riêng chuyện này, kéo xuống hai mươi triệu.\n"
 "Người thứ hai, giá. Mỗi món năm mươi nghìn, còn bốn mươi lăm. Kéo xuống thêm chín triệu.\n"
 "Khoan. Hai mươi với chín, là hai mươi chín. Sao shop chỉ mất mười chín?\n"
-"Vì có người kéo ngược lên. Mỗi khách mua nhiều món hơn trước. Được mười triệu.\n"
+"Vì có người kéo ngược lên. Mỗi khách mua nhiều món hơn trước. Được mười triệu. Phe này kéo muốn trẹo lưng, mà không ai khen câu nào.\n"
 "Nhìn số tổng thì không thấy tin vui này. Hoảng lên giảm giá thêm, là tiếp sức cho phe kéo xuống.",
 
 "03":
 "Mất khách nhiều nhất. Mà mất ở đâu?\n"
 "Cắt con số ra theo kênh. Quầy, bốn mươi lên bốn mươi hai. TikTok, vẫn hai mươi.\n"
 "Shopee, bốn mươi, còn mười chín. Cả cú giảm nằm gọn một chỗ.\n"
-"Nếu do thị trường, thường chỗ nào cũng xuống một ít. Đằng này một chỗ sập, hai chỗ kia vẫn đứng.\n"
+"Nếu do thị trường, thường chỗ nào cũng xuống một ít. Đằng này một chỗ sập, hai chỗ kia vẫn đứng. Thị trường gì mà ghét mỗi Shopee.\n"
 "Từ cả công ty, giờ chỉ còn một kênh phải coi.",
 
 "04":
-"Tới đây mới hỏi vì sao. Hỏi tới luôn. Vì sao khách Shopee giảm? Shop tụt hạng tìm kiếm.\n"
+"Tới đây mới hỏi vì sao. Hỏi tới luôn, như đứa cháu bốn tuổi. Vì sao khách Shopee giảm? Shop tụt hạng tìm kiếm.\n"
 "Vì sao tụt hạng? Điểm đánh giá rớt. Vì sao rớt? Giao hàng trễ.\n"
-"Vì sao trễ? Đầu tháng, mình đổi bên vận chuyển.\n"
+"Vì sao trễ? Đầu tháng, mình đổi bên vận chuyển. Cho rẻ.\n"
 "Vậy là sáng mai có việc để làm rồi.\n"
 "Mà khoan kết luận. Hai chuyện xảy ra cùng lúc, mới là manh mối thôi.\n"
 "Coi lại đơn trước và sau ngày đổi. Trễ từ đúng hôm đó, thì chắc tay hơn. Trễ từ trước rồi, thì tìm tiếp.",
 
 "05":
-"[warm] Lần tới số tụt, khoan đổ cho thị trường.\n"
+"[warm] Lần tới số tụt, khoan đổ cho thị trường. Nó gánh nhiều tội lắm rồi.\n"
 "Hỏi coi: ai đang kéo dây, và kéo ở chỗ nào?\n"
 "Thấy hữu ích thì theo dõi kênh. Mỗi tuần một khái niệm data, gỡ trong vài phút.",
 }

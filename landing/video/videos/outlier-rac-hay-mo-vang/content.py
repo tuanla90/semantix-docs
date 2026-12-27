@@ -17,18 +17,18 @@ BEATS = {
 "01":
 "Xoá đi thì dễ chịu nhất. Bảng gọn, đường trung bình mượt, slide trông chuyên nghiệp.\n"
 "Nhưng bạn vừa ra một quyết định phân tích, giữ điểm nào, bỏ điểm nào, trước khi hiểu nó là gì.\n"
-"Giống tiếng động lạ trong động cơ xe. Bạn có thể vặn to nhạc cho khỏi nghe, hoặc mở nắp ca pô ra xem. Xoá ngoại lệ mà chưa điều tra, là vặn to nhạc.\n"
+"Giống tiếng động lạ trong động cơ xe. Bạn có thể vặn to nhạc cho khỏi nghe, hoặc mở nắp ca pô ra xem. Xoá ngoại lệ mà chưa điều tra, là vặn to nhạc. Xe vẫn hư, được cái nhạc hay.\n"
 "Phần lớn dữ liệu bình thường chỉ xác nhận điều bạn đã biết. Cái lệch ra mới mang tin mới.",
 
 "02":
 "Mọi điểm ngoại lệ rơi vào một trong hai nhóm, và nhầm nhóm là nhầm tất cả.\n"
-"Nhóm một, do lỗi. Gõ thừa ba số không, đơn bị xuất trùng, đơn thử của nhân viên kỹ thuật lọt vào dữ liệu thật. Đây là rác. Sửa được thì sửa, không thì bỏ, và ghi lại lý do.\n"
+"Nhóm một, do lỗi. Gõ thừa ba số không, đơn bị xuất trùng, đơn thử của nhân viên kỹ thuật lọt vào dữ liệu thật. Tên khách: test test. Số nhà: một hai ba. Đây là rác. Sửa được thì sửa, không thì bỏ, và ghi lại lý do.\n"
 "Nhóm hai, có thật. Một khách sỉ đặt hai trăm triệu thật. Một mã hàng bỗng viral. Một tài khoản đặt rồi huỷ liên tục. Đây là tín hiệu. Giữ lại và điều tra.\n"
 "Cùng một điểm hai trăm triệu. Nhóm một thì phải bỏ, nhóm hai thì là thứ quý nhất trong cả bảng. Không quy tắc tự động nào phân biệt giúp bạn.",
 
 "03":
 "Trước khi phán xét, phải phát hiện cho khách quan. Đừng dò bằng trung bình, vì chính điểm ngoại lệ kéo trung bình lệch.\n"
-"Dùng trung vị, giá trị nằm chính giữa. Một đơn hai trăm triệu kéo trung bình vọt lên, mà trung vị gần như không nhúc nhích. Khoảng cách giữa hai con số đó là lời mách: có gì lệch ở đây.\n"
+"Dùng trung vị, giá trị nằm chính giữa. Một đơn hai trăm triệu đi ngang, trung bình nhảy dựng. Trung vị không thèm ngó. Khoảng cách giữa hai con số đó là lời mách: có gì lệch ở đây.\n"
 "Rồi lấy khoảng giữa năm mươi phần trăm dữ liệu, gọi là IQR. Điểm nào văng xa ngoài khoảng đó một rưỡi lần thì được gắn cờ.\n"
 "Gắn cờ, không phải xoá. Nó chỉ bảo: nhìn kỹ điểm này.",
 
@@ -36,7 +36,7 @@ BEATS = {
 "Khi một điểm bị gắn cờ, chạy qua bốn câu hỏi.\n"
 "Một, có khả thi không? Đơn cà phê hai trăm triệu ở quán lẻ là phi lý. Ở nhà phân phối sỉ thì bình thường.\n"
 "Hai, đối chiếu nguồn. Có hoá đơn, có khách, có lịch sử giao hàng không? Điểm thật luôn truy được về một thực thể có thật.\n"
-"Ba, hỏi người làm nghiệp vụ. Họ thường nhận ra ngay: à, đơn đó là công ty kia đặt cho sự kiện.\n"
+"Ba, hỏi người làm nghiệp vụ. Cả nhóm cãi nửa tiếng: lỗi hay gian lận? Bạn sale ló đầu vô: dạ, khách sỉ ạ.\n"
 "Bốn, nếu thật, nó dạy bạn điều gì? Và nhớ: một điểm lệch là một câu hỏi. Lệch lặp lại mỗi tháng, là một câu trả lời.",
 
 "05":

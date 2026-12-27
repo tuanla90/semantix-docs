@@ -2,8 +2,8 @@
   {
     "id": "00",
     "audio": "audio/why-analysis/beat-00.mp3",
-    "durationSec": 17.53,
-    "durationInFrames": 526,
+    "durationSec": 23.73,
+    "durationInFrames": 712,
     "estimated": true
   },
   {
@@ -16,22 +16,22 @@
   {
     "id": "02",
     "audio": "audio/why-analysis/beat-02.mp3",
-    "durationSec": 27.2,
-    "durationInFrames": 816,
+    "durationSec": 30.47,
+    "durationInFrames": 914,
     "estimated": true
   },
   {
     "id": "03",
     "audio": "audio/why-analysis/beat-03.mp3",
-    "durationSec": 21.9,
-    "durationInFrames": 657,
+    "durationSec": 23.77,
+    "durationInFrames": 713,
     "estimated": true
   },
   {
     "id": "04",
     "audio": "audio/why-analysis/beat-04.mp3",
-    "durationSec": 27.9,
-    "durationInFrames": 837,
+    "durationSec": 29.93,
+    "durationInFrames": 898,
     "estimated": true
   },
   {
@@ -44,8 +44,8 @@
   {
     "id": "05",
     "audio": "audio/why-analysis/beat-05.mp3",
-    "durationSec": 11.67,
-    "durationInFrames": 350,
+    "durationSec": 13.3,
+    "durationInFrames": 399,
     "estimated": true
   }
 ]

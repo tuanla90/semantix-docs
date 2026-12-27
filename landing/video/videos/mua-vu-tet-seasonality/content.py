@@ -11,13 +11,13 @@ ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 BEATS = {
 "00":
 "[thoughtful] Shop bánh mứt. Tháng Tết bán hai trăm sáu mươi triệu. Ham quá, tháng sau nhập y vậy.\n"
-"Bán được có sáu mươi. Ôm nguyên kho.\n"
-"Sợ rồi. Tết năm sau nhập dè dặt. Chưa tới giao thừa, kệ đã trống trơn.\n"
+"Bán được có sáu mươi. Ôm nguyên kho. Cả nhà ăn mứt tới tháng Tư.\n"
+"Sợ rồi. Tết năm sau nhập dè dặt. Chưa tới giao thừa, kệ đã trống trơn. Chủ shop nhìn kệ: ước gì trùng sinh.\n"
 "[confident] Vừa ôm hàng, vừa cháy hàng. Lỗi tại ai? Tại con dốc.",
 
 "01":
 "Bán hàng giống như đạp xe. Tháng Tết là xuống dốc. Thả tay, xe cũng chạy.\n"
-"Tháng ba là lên dốc. Đạp muốn xỉu, xe vẫn bò.\n"
+"Tháng ba là lên dốc. Đạp muốn xỉu, xe vẫn bò. Con nít chạy bộ qua mặt.\n"
 "Đi nhanh lúc xuống dốc, đâu phải chân mình khoẻ. Đi chậm lúc lên dốc, cũng đâu phải chân yếu.\n"
 "Muốn biết chân khoẻ hay yếu, phải trừ con dốc ra. Mà con dốc, thì đo được.",
 
@@ -29,15 +29,15 @@ BEATS = {
 
 "03":
 "Có hệ số rồi, làm được hai chuyện. Một, coi chân mình khoẻ không.\n"
-"Tháng ba năm nay, bán sáu mươi sáu triệu. Nghe thảm. Chia cho không phẩy sáu, ra một trăm mười.\n"
-"Năm ngoái, nền là một trăm. Vậy là đang khoẻ lên. Khỏi cắt ai hết.\n"
+"Tháng ba năm nay, bán sáu mươi sáu triệu. Nghe thảm. Tin nhắn cắt thưởng soạn xong rồi. Chia cho không phẩy sáu, ra một trăm mười.\n"
+"Năm ngoái, nền là một trăm. Vậy là đang khoẻ lên. Xoá tin nhắn đi.\n"
 "Hai, nhập hàng. Lấy nền một trăm mười, nhân hai phẩy sáu. Tháng Tết tới, cỡ hai trăm tám mươi sáu triệu.\n"
 "Qua Tết, nhân không phẩy sáu, còn sáu mươi sáu. Nhập theo đó. Đừng nhập theo tháng vừa rồi.",
 
 "04":
 "Có ba chỗ dễ vấp. Một, Tết biết chạy. Năm hai lăm, rơi hai mươi chín tháng một. Năm hai sáu, rơi mười bảy tháng hai.\n"
 "Đem hệ số tháng hai năm này, gắn qua năm kia, là trật. Nên gộp tháng một với tháng hai, thành một cụm.\n"
-"Hai, một năm chưa đủ. Lỡ năm đó hên thì sao. Lấy hai ba năm, rồi chia đều.\n"
+"Hai, một năm chưa đủ. Lỡ năm đó hên thì sao. Trúng số một lần, đâu phải là lương. Lấy hai ba năm, rồi chia đều.\n"
 "Ba, hệ số không biết chuyện mới. Bạn mở thêm quán, đổi giá, thì phải tự chỉnh.",
 
 "05":

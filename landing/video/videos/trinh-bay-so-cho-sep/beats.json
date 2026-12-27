@@ -2,15 +2,15 @@
   {
     "id": "00",
     "audio": "audio/trinh-bay-so-cho-sep/beat-00.mp3",
-    "durationSec": 22.63,
-    "durationInFrames": 679,
+    "durationSec": 25.57,
+    "durationInFrames": 767,
     "estimated": true
   },
   {
     "id": "01",
     "audio": "audio/trinh-bay-so-cho-sep/beat-01.mp3",
-    "durationSec": 20.4,
-    "durationInFrames": 612,
+    "durationSec": 23.43,
+    "durationInFrames": 703,
     "estimated": true
   },
   {
@@ -30,8 +30,8 @@
   {
     "id": "04",
     "audio": "audio/trinh-bay-so-cho-sep/beat-04.mp3",
-    "durationSec": 25.73,
-    "durationInFrames": 772,
+    "durationSec": 28.0,
+    "durationInFrames": 840,
     "estimated": true
   },
   {

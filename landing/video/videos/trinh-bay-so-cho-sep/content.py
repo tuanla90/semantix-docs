@@ -9,13 +9,13 @@ ORDER = ["00", "01", "02", "03", "04", "04b", "05"]
 BEATS = {
 "00":
 "[thoughtful] Bạn thức tới nửa đêm. Gộp số từ ba nguồn, dựng hai mươi slide, slide nào cũng có biểu đồ chỉn chu.\n"
-"Sáng họp, bạn trình một mạch hai mươi lăm phút. Sếp gật gù xem hết, rồi hỏi đúng một câu: ờ, vậy nên làm gì?\n"
+"Sáng họp, bạn trình một mạch hai mươi lăm phút. Sếp gật gù. Bạn tưởng sếp hiểu. Sếp đang đếm còn mấy slide. Xem hết, sếp hỏi đúng một câu: ờ, vậy nên làm gì?\n"
 "Phản xạ đầu tiên: chắc mình thiếu số nào, để thêm slide.\n"
 "[confident] Ngược lại. Bạn đưa sếp hai mươi mảnh ghép, rồi bắt sếp tự xếp thành tranh.",
 
 "01":
 "Có hai loại báo cáo, nhìn thì giống nhau.\n"
-"Loại thứ nhất trả lời câu: tháng qua tôi bận thế nào. Đo được gì đưa hết, càng nhiều slide càng yên tâm.\n"
+"Loại thứ nhất trả lời câu: tháng qua tôi bận thế nào. Đo được gì đưa hết, càng nhiều slide càng yên tâm. Tới slide mười bảy, có người mở điện thoại đặt cơm.\n"
 "Loại thứ hai trả lời câu: sếp cần biết gì để quyết cho đúng.\n"
 "Cách lọc rất đơn giản. Con số nào không làm thay đổi việc sếp sắp làm, thì nó không thuộc về slide đó.",
 
@@ -34,9 +34,9 @@ BEATS = {
 
 "04":
 "Để ý câu cuối. Nó có việc cụ thể, có người làm, có hạn chót.\n"
-"Còn câu: chúng ta nên cân nhắc tối ưu giá. Đó là lời chúc, không phải đề xuất.\n"
+"Còn câu: chúng ta nên cân nhắc tối ưu giá. Đó là lời chúc. Giống câu: bữa nào cà phê nha.\n"
 "Và nhớ gắn đề xuất vào thứ điều khiển được hôm nay. Doanh thu quý trước thì đã rồi. Giá combo thì sửa được ngay chiều nay.\n"
-"Mười mấy slide còn lại thì sao? Cho vào phụ lục. Ai hỏi thì mở.\n"
+"Mười mấy slide còn lại thì sao? Cho vào phụ lục. Ai hỏi thì mở. Thường thì không ai hỏi.\n"
 "Khó nhất không phải là làm thêm, mà là dám cắt.",
 
 "05":

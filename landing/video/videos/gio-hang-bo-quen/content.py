@@ -12,7 +12,7 @@ BEATS = {
 "00":
 "[thoughtful] Hai người khách vào shop online của bạn.\n"
 "Người thứ nhất lướt vài tấm hình, rồi thoát.\n"
-"Người thứ hai chọn hàng, bỏ vào giỏ, gõ cả địa chỉ. Rồi cũng biến mất, ngay trước nút thanh toán.\n"
+"Người thứ hai chọn hàng, bỏ vào giỏ, gõ cả địa chỉ. Còn ghi chú: nhà có chó dữ. Rồi cũng biến mất, ngay trước nút thanh toán.\n"
 "[confident] Bạn tiếc ai hơn? Ai cũng nói người thứ hai. Vậy sao tiền quảng cáo, toàn đổ đi tìm người thứ nhất?",
 
 "01":
@@ -25,22 +25,22 @@ BEATS = {
 "02":
 "Mỗi chỗ rớt là một bệnh khác, thuốc cũng khác.\n"
 "Rớt lúc thấy phí ship? Cho thấy phí sớm hơn, ngay ở trang sản phẩm.\n"
-"Rớt ở màn bắt đăng ký tài khoản? Cho người ta mua luôn, đăng ký sau.\n"
+"Rớt ở màn bắt đăng ký tài khoản? Mua cái ốp lưng, mà bắt khai như làm căn cước. Cho người ta mua luôn, đăng ký sau.\n"
 "Rớt ở chỗ chọn cách trả tiền? Coi lại có thiếu trả khi nhận hàng, hay quét mã không.\n"
-"Còn rớt sạch, đột ngột, ở đúng một ô? Lấy điện thoại ra bấm thử đi. Khả năng cao là cái nút hư.",
+"Còn rớt sạch, đột ngột, ở đúng một ô? Lấy điện thoại ra bấm thử đi. Khả năng cao là cái nút hư. Hư từ tuần trước.",
 
 "03":
 "Nhiều shop chọn cách nhanh hơn. Ai bỏ giỏ, gửi mã giảm mười phần trăm.\n"
 "Tuần đầu, đơn tăng thật. Vài tuần sau, người bỏ giỏ nhiều hơn trước.\n"
 "Vì khách học rất lẹ. Bỏ vào giỏ, thoát ra, chờ chút là có mã. Ai mua thẳng mới là người mua hớ.\n"
-"Bạn không cứu giỏ hàng nữa. Bạn đang dạy khách bỏ giỏ.\n"
+"Bạn không cứu giỏ hàng nữa. Bạn đang dạy khách bỏ giỏ. Có mã thì quay lại, hết mã thì chia tay. Shop than: quen nhau kiểu lò vi sóng vầy hoài sao.\n"
 "Người ta vấp phí ship, thì dẹp hòn đá đó. Đừng ném tiền vào chỗ không đau.",
 
 "04":
 "Mà không phải giỏ nào bỏ cũng là mất. Có người xài giỏ như quyển sổ ghi nhớ. Để đó, mai mốt lãnh lương quay lại.\n"
 "Mấy người này nhắc nhẹ một câu là đủ. Giỏ hàng của bạn vẫn còn đây.\n"
 "Nhắc xong, đo cho đúng. Một trăm người được nhắc, mười hai người quay lại mua.\n"
-"Khoan nhận công. Để riêng một trăm người không nhắc gì hết. Tám người cũng tự quay lại.\n"
+"Khoan nhận công. Để riêng một trăm người không nhắc gì hết. Tám người cũng tự quay lại. Bạn marketing lẳng lặng sửa slide.\n"
 "Vậy tin nhắn đó mang về bốn đơn, không phải mười hai.",
 
 "05":

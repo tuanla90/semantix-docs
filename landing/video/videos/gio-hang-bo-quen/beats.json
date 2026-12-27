@@ -2,8 +2,8 @@
   {
     "id": "00",
     "audio": "audio/gio-hang-bo-quen/beat-00.mp3",
-    "durationSec": 18.33,
-    "durationInFrames": 550,
+    "durationSec": 20.37,
+    "durationInFrames": 611,
     "estimated": true
   },
   {
@@ -16,22 +16,22 @@
   {
     "id": "02",
     "audio": "audio/gio-hang-bo-quen/beat-02.mp3",
-    "durationSec": 24.97,
-    "durationInFrames": 749,
+    "durationSec": 29.13,
+    "durationInFrames": 874,
     "estimated": true
   },
   {
     "id": "03",
     "audio": "audio/gio-hang-bo-quen/beat-03.mp3",
-    "durationSec": 24.63,
-    "durationInFrames": 739,
+    "durationSec": 30.43,
+    "durationInFrames": 913,
     "estimated": true
   },
   {
     "id": "04",
     "audio": "audio/gio-hang-bo-quen/beat-04.mp3",
-    "durationSec": 26.07,
-    "durationInFrames": 782,
+    "durationSec": 27.7,
+    "durationInFrames": 831,
     "estimated": true
   },
   {

@@ -1,4 +1,5 @@
 import React from "react";
+import { nhac } from "./illus";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import {
@@ -286,7 +287,7 @@ const Buc: React.FC<{ at: number; a: number; z: number; c: string; ten: string; 
 const B04: React.FC = () => {
   const b = "04", f = useCurrentFrame(), t1 = s(b, 1), t2 = s(b, 2), t3 = s(b, 3), t4 = s(b, 4), t5 = s(b, 5), t6 = s(b, 6), t7 = s(b, 7), t8 = s(b, 8), t9 = s(b, 9), t10 = s(b, 10), t11 = s(b, 11), n21 = w(b, 1, "21%") - 6;
   const dat = muot(f, t3, t3 + 24, 0, 1), nhay = (at: number) => muot(f, at, at + 14, 0, 1);
-  const Ngu: React.FC<{ at: number; di: number; a: number; z: number; shirt: string; look: "bob" | "glasses" | "bun"; vui: boolean }> = ({ at, di, a, z, shirt, look, vui }) => { const k = nhay(di); return <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${230 * k}px, ${-(z - a) * HV * k - Math.sin(k * Math.PI) * 60}px)` }}><Ng at={at + 4} x={13} y={DAT0 - a * HV - 196} size={200} shirt={shirt} look={look} mood="neutral" moc={[[di + 8, vui ? "happy" : "worried"], [t7, "blank"]]} raise={vui && f > di + 8 && f < t7} /></div>; };
+  const Ngu: React.FC<{ at: number; di: number; a: number; z: number; shirt: string; look: "bob" | "glasses" | "bun"; vui: boolean }> = ({ at, di, a, z, shirt, look, vui }) => { const k = nhay(di); return <div style={{ position: "absolute", left: 0, top: 0, transform: `translate(${230 * k}px, ${-(z - a) * HV * k - Math.sin(k * Math.PI) * 60}px)` }}><Ng at={at + 4} x={13} y={DAT0 - a * HV - 196} size={200} shirt={shirt} look={look} mood="neutral" moc={[[di + 8, vui ? "happy" : "worried"], [t7, "blank"]]} raise={vui ? nhac(f, di + 8, t7) : 0} /></div>; };
   const D0 = w(b, 8, "dồn") - 4, xong = D0 + 66, qua = (i: number) => muot(f, D0 + (i - 25) * 2, D0 + (i - 25) * 2 + 26, 0, 1), pt = Math.round(50 + 42 * muot(f, D0, xong, 0, 1)), mo = muot(f, w(b, 11, "tách") - 4, w(b, 11, "tách") + 20, 0, 1);
   return (
     <>

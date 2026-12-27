@@ -1,4 +1,5 @@
 import React from "react";
+import { nhac } from "./illus";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import {
@@ -27,7 +28,7 @@ const Pe: React.FC<React.ComponentProps<typeof Person> & Doi> = ({ doi, mood, st
 
 /* ---------- đồ dùng riêng của bài ---------- */
 /** người làm dashboard: luôn là một người, áo tím đeo kính */
-const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
+const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean | number } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
 /** màn hình lớn có chân đế */
 const Man: React.FC<{ x: number; y: number; w: number; h: number; children?: React.ReactNode; de?: number }> = ({ x, y, w: W, h: H, children, de = 80 }) => (
   <div style={{ position: "absolute", left: x, top: y, width: W, height: H + de }}>
@@ -341,7 +342,7 @@ const B07: React.FC = () => {
         <div style={{ position: "absolute", left: 0, top: 0, transform: `translateX(${rung}px)` }}><Man x={600} y={124} w={1210} h={650}>
           <div style={{ position: "absolute", left: 18, top: 16, display: "grid", gridTemplateColumns: "repeat(6, 178px)", gap: "10px 12px" }}>{Array.from({ length: 30 }, (_, i) => <Pop key={i} at={i < 6 ? 0 : 8 + (i - 6) * 3.4} kieu="roi" style={{ position: "relative" }}><Nut w={178} h={92} c={[SKY, EMERALD, C.acc, AMBER, ROSE, SLATE][(i * 5 + Math.floor(i / 6)) % 6]} /></Pop>)}</div>
         </Man></div>
-        <Minh at={0} x={110} y={390} size={460} mood="happy" doi={[[kd, "worried"]]} raise={f < kd} />
+        <Minh at={0} x={110} y={390} size={460} mood="happy" doi={[[kd, "worried"]]} raise={nhac(f, -99, kd)} />
         {f < kd && <div style={{ opacity: muot(f, kd - 9, kd - 1, 1, 0) }}><Bong at={w(b, 0, "nhồi")} x={150} y={190} size={54} c={C.acc}>Thêm nút nữa!</Bong></div>}
         <Dau at={kd} x={770} y={310} size={170} goc={-7}>Khoan đã</Dau>
       </Phase>

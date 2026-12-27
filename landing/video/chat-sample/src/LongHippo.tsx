@@ -1,4 +1,5 @@
 import React from "react";
+import { nhac } from "./illus";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
@@ -49,7 +50,7 @@ const B00: React.FC = () => {
   const b = "00";
   const f = useCurrentFrame();
   const t3 = s(b, 3), t7 = s(b, 7), hush = f >= s(b, 5);
-  const Team = <>{([[ROSE, "long", 250], [SKY, "glasses", 640], [EMERALD, "curly", 1030]] as [string, "long", number][]).map(([c, l, x], i) => <Pop key={c} at={i * 4} style={{ left: x, top: 420 }}><Person size={300} shirt={c} look={l} mood={hush ? "blank" : "neutral"} raise={!hush && f < t3 && i !== 1} /></Pop>)}</>;
+  const Team = <>{([[ROSE, "long", 250], [SKY, "glasses", 640], [EMERALD, "curly", 1030]] as [string, "long", number][]).map(([c, l, x], i) => <Pop key={c} at={i * 4} style={{ left: x, top: 420 }}><Person size={300} shirt={c} look={l} mood={hush ? "blank" : "neutral"} raise={!hush && i !== 1 ? nhac(f, -99, t3) : 0} /></Pop>)}</>;
   return (
     <>
       <Phase from={0} to={t7 - 2}>

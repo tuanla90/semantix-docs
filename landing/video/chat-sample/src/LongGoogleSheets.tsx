@@ -29,7 +29,7 @@ const Pe: React.FC<React.ComponentProps<typeof Person> & Doi> = ({ doi, mood, st
 /* ---------- đồ dùng riêng của bài ---------- */
 /** "bạn": người ngồi làm báo cáo, luôn là một người */
 const Ban2: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP } & Doi> = (p) => <Ng {...p} size={p.size ?? 400} shirt={SKY} look="bob" />;
-const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
+const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean | number } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
 /** tờ bảng tính chung chung, không logo; o = nội dung ô */
 const To: React.FC<{ w: number; h: number; ten?: React.ReactNode; hang?: number; cot?: number; o?: (i: number) => React.ReactNode; c?: string; size?: number }> = ({ w: W, h: H, ten, hang = 5, cot = 3, o, c = SHEET, size = 40 }) => (
   <div style={{ width: W, height: H, background: "#fff", borderRadius: 16, overflow: "hidden", boxShadow: "0 16px 34px -16px rgba(0,0,0,.45)", display: "flex", flexDirection: "column" }}>

@@ -1,4 +1,5 @@
 import React from "react";
+import { nhac } from "./illus";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, UserBubble } from "./kit";
 import { lerp } from "./ScenesV3";
@@ -104,7 +105,7 @@ const B00: React.FC = () => {
         {tien > 0 && <div style={{ position: "absolute", left: 1000, top: 232, width: 820, textAlign: "center", zIndex: 4, ...TO(110, C.ink), fontVariantNumeric: "tabular-nums", opacity: ti(f, w(b, 1, "hai")) * muot(f, t2 - 8, t2, 1, 0), color: "#047857" }}>{tien * 10} triệu</div>}
         <Khi tu={w(b, 3, "sáu")} den={t4}><div style={{ position: "absolute", left: 760, top: 270, width: 300, textAlign: "center", ...TO(120, C.bad), fontVariantNumeric: "tabular-nums" }}>{ban * 10}</div></Khi>
         {/* chủ shop leo lên đống hàng ế */}
-        <div style={{ position: "absolute", left: 0, top: 0, zIndex: leo > 0.3 ? 2 : 4, transform: `translate(${leo * 890}px, ${-leo * 206 - Math.sin(leo * Math.PI) * 40}px)` }}><Ng at={3} x={390} size={350} shirt={ROSE} look="bun" mood="neutral" moc={[[t1 + 10, "happy"], [w(b, 3, "có"), "worried"]]} raise={f > t1 + 10 && f < t2} /></div>
+        <div style={{ position: "absolute", left: 0, top: 0, zIndex: leo > 0.3 ? 2 : 4, transform: `translate(${leo * 890}px, ${-leo * 206 - Math.sin(leo * Math.PI) * 40}px)` }}><Ng at={3} x={390} size={350} shirt={ROSE} look="bun" mood="neutral" moc={[[t1 + 10, "happy"], [w(b, 3, "có"), "worried"]]} raise={nhac(f, t1 + 10, t2)} /></div>
         <Dau at={w(b, 4, "nguyên")} x={1130} y={620} size={96} goc={-6}>Ế 200 TRIỆU</Dau>
         <Note top={862}>tình huống & số minh hoạ · mỗi thùng, mỗi cọc tiền là 10 triệu</Note>
       </Phase>
@@ -252,7 +253,7 @@ const B03: React.FC = () => {
         <Dat y={DAT0} />
         <Dau0 at={t5} size={84} base={<>Năm ngoái, nền là <Acc>100</Acc></>} steps={[[t7, <><Acc c="#047857">Khỏi cắt</Acc> ai hết</>], [t6, <>Năm nay 110: <Acc c="#047857">khoẻ lên!</Acc></>]]} />
         {([[100, "năm ngoái", "#A8A29E", t5, 120], [110, "năm nay", C.acc, t6, 450]] as [number, string, string, number, number][]).map(([v, t, c, at, x], i) => <React.Fragment key={t}><Pop at={at} kieu="moc" style={{ left: x, top: DAT0 - v * 3 }}><div style={{ width: 300, height: v * 3, background: c, borderRadius: "20px 20px 0 0", boxShadow: "inset -40px 0 0 rgba(28,16,8,.12), inset 0 12px 0 rgba(255,255,255,.25)" }} /></Pop><Chu at={at + 6} x={x + 145} y={DAT0 - 250} w={300} size={130} c="#fff">{v}</Chu><Chu at={at + 8} x={x + 145} y={DAT0 - 90} w={300} size={50} c="#fff">{t}</Chu><Ng at={at + 5} x={x + 15} y={DAT0 - v * 3 - 262} size={264} shirt={i ? ROSE : "#A3A3A3"} look="bun" mood={i ? "happy" : "neutral"} raise={!!i} /></React.Fragment>)}
-        {([["short", SKY], ["long", EMERALD], ["glasses", AMBER]] as const).map(([l, c], i) => <Ng key={l} at={t5 + 3 + i * 3} x={810 + i * 205} size={300} shirt={c} look={l} mood="worried" moc={[[t6 + 14 + i * 3, "happy"]]} raise={f > t7 + 14 && i === 1} />)}
+        {([["short", SKY], ["long", EMERALD], ["glasses", AMBER]] as const).map(([l, c], i) => <Ng key={l} at={t5 + 3 + i * 3} x={810 + i * 205} size={300} shirt={c} look={l} mood="worried" moc={[[t6 + 14 + i * 3, "happy"]]} raise={i === 1 ? nhac(f, t7 + 14) : 0} />)}
         <Pop at={t5 + 6} kieu="moc" style={{ left: 1520, top: DAT0 - 312 }}><ThungRac size={270} mo={muot(f, t7 - 6, t7 + 6, 0, 1) - muot(f, t7 + 26, t7 + 34, 0, 1)} /></Pop>
         {f >= t5 + 8 && keo < 1 && <div style={{ position: "absolute", left: 0, top: 0, zIndex: 5, opacity: ti(f, t5 + 8) * Math.min(1, (1 - keo) * 6), transform: `translate(${1040 + 520 * keo}px, ${264 + Math.sin(f / 8) * 8 * (1 - keo) + 300 * keo * keo - Math.sin(keo * Math.PI) * 30}px) rotate(${180 + keo * 170}deg) scale(${1 - 0.3 * keo})` }}><Icon name="scissors" size={230} color={C.bad} /></div>}
         <Note top={862}>nền = doanh thu ÷ hệ số · số minh hoạ, cột vẽ đúng tỷ lệ</Note>

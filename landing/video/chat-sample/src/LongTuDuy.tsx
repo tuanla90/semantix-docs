@@ -34,7 +34,7 @@ const Mid: React.FC<{ at: number; top: number; children: React.ReactNode; size?:
 
 /* ---------- đồ dùng riêng của bài ---------- */
 /** người kể chuyện: luôn là một người, áo tím đeo kính */
-const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
+const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean | number } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
 const chu = (size: number, color: string = C.ink): React.CSSProperties => ({ font: `800 ${size}px/1.06 ${DISPLAY}`, letterSpacing: "-.04em", color });
 /** số thứ tự lý do, đứng góc trái */
 const LyDo: React.FC<{ n: number; children: React.ReactNode; c?: string }> = ({ n, children, c = C.ink }) => <Pop at={0} style={{ left: 110, top: 112, display: "flex", alignItems: "center", gap: 24, whiteSpace: "nowrap", zIndex: 6 }}><div style={{ width: 104, height: 104, borderRadius: 99, background: C.acc, display: "grid", placeItems: "center", boxShadow: "inset 0 -9px 0 rgba(28,16,8,.18)", ...chu(70, "#fff") }}>{n}</div><div style={chu(76, c)}>{children}</div></Pop>;

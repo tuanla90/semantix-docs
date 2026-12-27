@@ -24,7 +24,7 @@ export const PeopleGallery: React.FC = () => (
   <AbsoluteFill style={{ background: C.bg, padding: "30px 60px" }}>
     {[0, 1, 2].map((r) => (
       <div key={r} style={{ display: "flex", gap: 26, marginBottom: 22 }}>
-        {LOOKS.map((l, i) => <Person key={l} size={260} look={l} shirt={SHIRTS[i]} mood={r === 0 ? "neutral" : MOODS[(i + r) % 5]} raise={r === 2 && i % 2 === 0} />)}
+        {LOOKS.map((l, i) => <Person key={l} size={260} look={l} shirt={SHIRTS[i]} mood={r === 0 ? "neutral" : MOODS[(i + r) % 5]} raise={r === 1 ? [0, 0.2, 0.4, 0.6, 0.8, 1][i] : r === 2} />)}
       </div>
     ))}
     <div style={{ display: "flex", gap: 30, alignItems: "flex-end" }}>

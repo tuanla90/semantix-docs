@@ -1,4 +1,5 @@
 import React from "react";
+import { nhac } from "./illus";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card } from "./kit";
 import {
@@ -38,7 +39,7 @@ const B00: React.FC = () => {
     <>
       <Phase from={0} to={t3 - 2}>
         <Dat y={DAT0} />
-        <Ng at={0} x={110} size={480} shirt={SKY} look="bob" mood="neutral" moc={[[so + 8, "happy"]]} raise={f > t2 + 10} />
+        <Ng at={0} x={110} size={480} shirt={SKY} look="bob" mood="neutral" moc={[[so + 8, "happy"]]} raise={nhac(f, t2 + 10)} />
         <Ro at={3} x={1360} size={470} moc={[]} />
         <Bong at={4} x={420} y={170} size={64}><Go at={8} toi={w(b, 0, "nhiêu") + 6}>Doanh thu tháng này bao nhiêu?</Go></Bong>
         <Pop at={so} kieu="xoay" style={{ left: 700, top: 440, zIndex: 5 }}><div style={{ transform: `translate(${-520 * ve}px, ${128 * ve}px) scale(${1 - 0.52 * ve})`, transformOrigin: "50% 50%", width: 620, height: 270, boxSizing: "border-box", background: "#fff", border: `10px solid ${EMERALD}`, borderRadius: 44, display: "grid", placeItems: "center", ...TO(170, "#047857"), boxShadow: "0 20px 44px -20px rgba(0,0,0,.35)" }}>1,84 tỷ</div></Pop>
@@ -248,7 +249,7 @@ const B03: React.FC = () => {
         <Dots cur={6} /><Dau0 at={t12} size={80} top={104} base={<><Acc c="#047857">3 sản phẩm</Acc> nào sụt mạnh nhất?</>} steps={[[t13, <>Câu hỏi tốt dẫn tới <Acc c="#047857">một hành động</Acc></>], [w(b, 12, "vì") - 6, <>…và <Acc>vì sao?</Acc></>]]} />
         {([[430, 200, "serum", C.acc], [360, 210, "lipstick", ROSE], [300, 190, "cup", AMBER]] as [number, number, "serum" | "lipstick" | "cup", string][]).map(([h0, h1, ic, c], i) => { const x = 140 + i * 400, a0 = w(b, 12, "sản") + i * 6, a1 = w(b, 12, "sụt") + i * 7, k = muot(f, a1, a1 + 22, 0, 1); return <React.Fragment key={ic}><div style={{ position: "absolute", left: x, top: DAT0 - h0, width: 300, height: h0, borderRadius: "18px 18px 0 0", background: "#E7E2DC", transform: `scaleY(${Math.max(0, swing(f, a0, 11, 110))})`, transformOrigin: "50% 100%" }} /><div style={{ position: "absolute", left: x, top: DAT0 - h0, width: 300, height: h0, borderRadius: "18px 18px 0 0", background: c, clipPath: `inset(${(h0 - h1) * k}px 0 0 0 round 18px 18px 0 0)`, transform: `scaleY(${Math.max(0, swing(f, a0, 11, 110))})`, transformOrigin: "50% 100%" }} /><Pop at={a0 + 4} kieu="moc" style={{ left: x + 75, top: DAT0 - 162 }}><Icon name={ic} size={150} color={i === 0 ? "#C4B5FD" : i === 1 ? "#FECDD3" : "#FDE68A"} /></Pop><Ten at={a1 + 6} d={`M${x + 150} ${DAT0 - h0 + 16} V${DAT0 - h1 - 14}`} c={C.bad} net={14} /></React.Fragment>; })}
         <Di a={w(b, 12, "vì") - 6} b={w(b, 12, "vì") + 16} x0={1300} y0={230} x1={150} y1={DAT0 - 440} an cong={60} z={5}><Lup size={350} /></Di>
-        <Ng at={t12 + 4} x={1390} size={430} shirt={SKY} look="bob" mood="neutral" moc={[[t13, "happy"]]} raise={f > t13} />
+        <Ng at={t12 + 4} x={1390} size={430} shirt={SKY} look="bob" mood="neutral" moc={[[t13, "happy"]]} raise={nhac(f, t13)} />
         <Pop at={t13 + 4} kieu="roi" style={{ left: 1290, top: 560, zIndex: 6 }}><Icon name="wrench" size={220} /></Pop>
         <Note top={862}>cột minh hoạ · nền xám: tháng trước, màu: tháng này</Note>
       </Phase>

@@ -59,7 +59,7 @@ const Star: React.FC<{ at: number; cx?: number; cy?: number; on?: number[]; comp
 
 /* ---------- đồ dùng riêng của bài ---------- */
 /** người kể chuyện: luôn là một người, áo tím đeo kính */
-const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
+const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean | number } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
 /** dấu hỏi bật lên rồi lơ lửng nhẹ */
 const Hoi: React.FC<{ at: number; x: number; y: number; size?: number; c?: string }> = ({ at, x, y, size = 130, c = AMBER }) => { const f = useCurrentFrame(), k = swing(f, at, 9, 170); return f < at ? null : <div style={{ position: "absolute", left: x, top: y, font: `800 ${size}px/1 ${DISPLAY}`, color: c, transform: `translateY(${Math.sin((f - at) / 13) * 7}px) scale(${Math.max(0, k)}) rotate(${(1 - k) * -40}deg)`, transformOrigin: "50% 100%", zIndex: 4 }}>?</div>; };
 /** đồng hồ treo tường, kim đặt theo giờ */

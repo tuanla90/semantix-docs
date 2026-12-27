@@ -36,8 +36,14 @@ const TONE: Record<Look, { skin: string; shade: string; hair: string; hi: string
   curly: { skin: "#E3AE86", shade: "#C98F67", hair: "#2A211E", hi: "#463833" },
 };
 
+/** nhấc tay ở khung a, hạ ở khung b (bỏ trống b = giơ luôn): dùng cho raise={nhac(f, a, b)}, tay lên xuống mượt thay vì bật/tắt */
+export const nhac = (f: number, a: number, b = 1e9) => {
+  const k = (x: number) => { const p = Math.min(1, Math.max(0, x)); return p * p * (3 - 2 * p); };
+  return k((f - a) / 12) * (1 - k((f - b) / 12));
+};
+
 /** người bán thân: áo màu, kiểu mặt, phụ kiện (vest + cà vạt, râu, giơ tay vẫy). */
-export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, walk, style }) => {
+export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean | number; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, walk, style }) => {
   const f = useCurrentFrame();
   const h = hashOf(shirt + (tie ? "t" : "") + (beard ? "b" : ""));
   const lk: Look = look ?? (beard || tie ? "short" : LOOK_BY_SHIRT[shirt.toUpperCase()] ?? LOOKS[h % LOOKS.length]);
@@ -47,7 +53,10 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
   const bob = walk !== undefined ? Math.sin(walk * 0.5) * 2 : 0;
   const breath = Math.sin((f + h) / 22) * 0.45;
   const blink = mood !== "blank" && (f + h) % 104 < 5;
-  const wave = raise ? Math.sin((f + h) / 7) * 7 : 0;
+  // tay 0..1: buông xuôi → giơ hẳn. Một cánh tay duy nhất: vai → khuỷu → cổ tay, không vẽ chồng lên tay đang buông
+  const tay = Number(raise ?? 0), len = tay > 0.01, nhip = Math.sin((f + h) / 6.4) * tay, tre = Math.sin((f + h) / 6.4 - 0.8) * tay;
+  const rad = (d: number) => (d * Math.PI) / 180, g1 = rad(74 - 60 * tay), g2 = rad(84 - 180 * tay + nhip * 9);
+  const kx = 75 + Math.cos(g1) * 23, ky = 80.2 + Math.sin(g1) * 23, cx = kx + Math.cos(g2) * 21, cy = ky + Math.sin(g2) * 21;
   const lines = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const LIP = "#8F3F37";
 
@@ -90,19 +99,30 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
     <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "inline-block", overflow: "visible", ...style }}>
       <g transform={`translate(0 ${bob}) rotate(${bob * 0.7} 50 100)`}>
         <g transform={`translate(0 ${breath})`}>{backHair}</g>
-        {/* cánh tay giơ: tay áo tới khuỷu, cẳng tay và bàn tay vẫy quanh khuỷu */}
-        {raise && <>
-          <g transform={`rotate(${wave} 95 66)`}>
-            <path d="M95 66 L88.6 45" {...lines} stroke={skin} strokeWidth={7.6} />
-            <path d="M85.2 39 L83.2 31.6 M87.8 37.6 L87.2 29.4 M90.4 37.8 L91.2 30.4 M84.6 43.6 L80 40" {...lines} stroke={skin} strokeWidth={3} />
-            <ellipse cx={87.6} cy={41} rx={5} ry={5.4} fill={skin} />
-            <path d="M95 67 L92 57.4" {...lines} strokeLinecap="butt" stroke={shirt} strokeWidth={11.6} />
+        {len ? <>
+          <path d="M9 96 C9.6 80 17.5 73.4 38 68 C44 72.6 56 72.6 62 68 C69.5 70 75.5 72 79 74.6 C81 80 78.6 88 78.8 96 Q78.8 100 75 100 H13 Q9 100 9 96 Z" fill={shirt} />
+          <g clipPath="url(#tayClip)">
+            <clipPath id="tayClip"><rect x={-60} y={-80} width={280} height={180} /></clipPath>
+            <g transform={`translate(${cx} ${cy}) rotate(${(g2 * 180) / Math.PI + 90 + tre * 9})`}>
+              <path d="M0 3 V-5" {...lines} strokeLinecap="butt" stroke={shade} strokeWidth={7.2} />
+              <path d="M-4.2 -14 L-6.4 -22.4 M-0.9 -15 L-1.5 -24.8 M2.6 -14.6 L3.6 -23.8 M5.4 -12.6 L8 -19.6" {...lines} stroke={skin} strokeWidth={3.7} />
+              <path d="M-4.6 -7.4 L-10 -12.4" {...lines} stroke={skin} strokeWidth={4} />
+              <path d="M-6 -14 C-4 -16 4.8 -16 7.2 -13.6 C7.8 -8.8 6.6 -4 4 -2.2 C1.8 -0.8 -2 -0.8 -3.8 -2.6 C-6 -5 -6.8 -9.6 -6 -14 Z" fill={skin} />
+              <path d="M-3.4 -7 C-1.4 -8.8 1.4 -9 3.8 -8.2" {...lines} stroke={shade} strokeWidth={1.2} />
+            </g>
+            <path d={`M75 80.2 L${kx} ${ky}`} {...lines} stroke={shirt} strokeWidth={13.8} />
+            <path d={`M${kx} ${ky} L${cx} ${cy}`} {...lines} strokeLinecap="butt" stroke={shirt} strokeWidth={12.8} />
+            <circle cx={kx} cy={ky} r={6.9} fill={shirt} />
+            <path d={`M${cx - Math.cos(g2) * 3} ${cy - Math.sin(g2) * 3} L${cx} ${cy}`} {...lines} strokeLinecap="butt" stroke="#000" strokeOpacity={0.16} strokeWidth={12.8} />
           </g>
-          <path d="M80 84 L95 67" {...lines} stroke={shirt} strokeWidth={13} />
+          <path d="M24.2 98.6 C23.8 92.6 24.2 88.6 26.4 84.6" {...lines} stroke="#000" strokeOpacity={0.2} strokeWidth={1.8} />
+          <path d="M75.8 98.6 C76.2 92.6 75.8 88.6 73.6 84.6" {...lines} stroke="#000" strokeOpacity={0.2 * Math.max(0, 1 - tay * 2.5)} strokeWidth={1.8} />
+          <path d="M79.4 87.4 C77.4 87.2 75.4 86.2 74.2 84.4" {...lines} stroke="#000" strokeOpacity={0.2 * tay} strokeWidth={1.8} />
+        </> : <>
+          <path d={BODY} fill={shirt} />
+          <path d="M24.2 98.6 C23.8 92.6 24.2 88.6 26.4 84.6 M75.8 98.6 C76.2 92.6 75.8 88.6 73.6 84.6" {...lines} stroke="#000" strokeOpacity={0.2} strokeWidth={1.8} />
+          <path d="M62 68 C82.5 73.4 90.4 80 91 96 Q91 100 87 100 H78 C80 88 74 76 60 69.6 Z" fill="#000" opacity={0.08} />
         </>}
-        <path d={BODY} fill={shirt} />
-        <path d="M24.2 98.6 C23.8 92.6 24.2 88.6 26.4 84.6 M75.8 98.6 C76.2 92.6 75.8 88.6 73.6 84.6" {...lines} stroke="#000" strokeOpacity={0.2} strokeWidth={1.8} />
-        <path d="M62 68 C82.5 73.4 90.4 80 91 96 Q91 100 87 100 H78 C80 88 74 76 60 69.6 Z" fill="#000" opacity={0.08} />
         {tie ? <>
           <path d="M39 67.6 L50 100 L61 67.6 L50 73 Z" fill="#fff" />
           <path d="M47.4 74.6 h5.2 l-1 3.6 l2.4 13 L50 97 l-4 -5.8 l2.4 -13 Z" fill={C.acc} />

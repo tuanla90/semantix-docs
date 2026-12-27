@@ -32,7 +32,7 @@ const Pe: React.FC<React.ComponentProps<typeof Person> & Doi> = ({ doi, mood, st
 
 /* ---------- đồ dùng riêng của bài ---------- */
 /** người kể chuyện: luôn là một người, áo tím đeo kính */
-const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
+const Minh: React.FC<{ at: number; x: number; y: number; size?: number; mood?: MoodP; raise?: boolean | number } & Doi> = (p) => <Ng {...p} size={p.size ?? 420} shirt={C.acc} look="glasses" />;
 /** màn hình lớn có chân đế */
 const Man: React.FC<{ x: number; y: number; w: number; h: number; children?: React.ReactNode; de?: number }> = ({ x, y, w: W, h: H, children, de = 80 }) => (
   <div style={{ position: "absolute", left: x, top: y, width: W, height: H + de }}>

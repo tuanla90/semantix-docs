@@ -1,4 +1,5 @@
 import React from "react";
+import { nhac } from "./illus";
 import { useCurrentFrame } from "remotion";
 import { C, FONT, DISPLAY, Card, UserBubble } from "./kit";
 import {
@@ -41,7 +42,7 @@ const B00: React.FC = () => {
         <Pop at={w(b, 0, "chỉ")} kieu="roi" style={{ left: 1220, top: 236 }}><svg width={600} height={568} style={{ display: "block", overflow: "visible" }}><rect x={6} y={60} width={26} height={508} rx={6} fill="#57504A" /><rect x={568} y={60} width={26} height={508} rx={6} fill="#57504A" /><rect x={22} y={60} width={10} height={508} fill="#1C1008" opacity={0.25} /><rect x={584} y={60} width={10} height={508} fill="#1C1008" opacity={0.25} /><rect x={0} y={0} width={600} height={176} rx={22} fill={C.acc} /><rect x={0} y={132} width={600} height={44} rx={22} fill="#1C1008" opacity={0.16} />{Array.from({ length: 20 }, (_, i) => <rect key={i} x={12 + (i % 20) * 29} y={i % 2 ? 176 : 191} width={29} height={15} fill="#292524" />)}</svg><div style={{ position: "absolute", left: 0, top: 16, width: 600, textAlign: "center", ...TO(118, "#fff") }}>+30%</div></Pop>
         {/* dải băng đích đứt đôi */}
         <Pop at={w(b, 0, "chỉ") + 6} style={{ left: 0, top: 0 }} kieu="quet"><svg width={1920} height={850} style={{ overflow: "visible" }}><path d={`M1240 640 Q${1240 + 130 * dut} ${640 + 180 * dut} ${1510 - 250 * dut} ${640 + 150 * dut}`} stroke={ROSE} strokeWidth={16} fill="none" strokeLinecap="round" /><path d={`M1802 640 Q${1802 - 80 * dut} ${640 + 180 * dut} ${1510 + 250 * dut} ${640 + 150 * dut}`} stroke={ROSE} strokeWidth={16} fill="none" strokeLinecap="round" /></svg></Pop>
-        {([[SLATE, "short"], [ROSE, "bun"], [EMERALD, "long"], [SKY, "glasses"]] as const).map(([c, l], i) => <div key={i} style={{ position: "absolute", left: 0, top: 0, transform: `translate(${di0}px, ${-Math.abs(Math.sin((nhip + i * 5) / 4.4)) * 16 * Math.min(1, (dich + 10 - f) / 10 > 0 ? 1 : 0) * muot(f, 20, 30, 0, 1) * muot(f, dich - 8, dich, 1, 0)}px)` }}><Ng at={4 + i * 4} x={90 + i * 196} y={DAT0 - 300} size={280} shirt={c} look={l} mood="neutral" moc={[[dich, "happy"]]} raise={f > t2 && i % 2 === 1} /></div>)}
+        {([[SLATE, "short"], [ROSE, "bun"], [EMERALD, "long"], [SKY, "glasses"]] as const).map(([c, l], i) => <div key={i} style={{ position: "absolute", left: 0, top: 0, transform: `translate(${di0}px, ${-Math.abs(Math.sin((nhip + i * 5) / 4.4)) * 16 * Math.min(1, (dich + 10 - f) / 10 > 0 ? 1 : 0) * muot(f, 20, 30, 0, 1) * muot(f, dich - 8, dich, 1, 0)}px)` }}><Ng at={4 + i * 4} x={90 + i * 196} y={DAT0 - 300} size={280} shirt={c} look={l} mood="neutral" moc={[[dich, "happy"]]} raise={i % 2 === 1 ? nhac(f, t2) : 0} /></div>)}
         <div style={{ position: "absolute", left: 0, top: 0, transform: `translateX(${di0}px)`, opacity: ti(f, w(b, 0, "ba") - 4) }}><div style={{ position: "absolute", left: 210, top: 330, width: 520, textAlign: "center", ...TO(170, C.ok), fontVariantNumeric: "tabular-nums" }}>+{Math.round(30 * di)}%</div></div>
         <Dau0 at={0} size={88} base={<>Chỉ tiêu: <Acc>doanh số +30%</Acc></>} steps={[[t2 - 4, <>Về đích, <Acc c="#047857">mở tiệc!</Acc></>]]} />
         <Ng at={t2} x={1420} y={DAT0 - 340} size={320} shirt="#44403C" tie mood="happy" raise />
@@ -316,7 +317,7 @@ const B04: React.FC = () => {
       <Phase from={t7}>
         <Dat y={DAT0} />
         <Dau0 at={t7} size={96} base={<>Con số <Acc c="#B45309">kém đẹp hơn</Acc>…</>} steps={[[w(b, 7, "lại"), <>…lại là con số <Acc c="#047857">khoẻ hơn</Acc></>]]} />
-        <Ng at={t7} x={230} size={520} shirt={SKY} look="glasses" mood="sick" /><Ng at={t7 + 6} x={1160} size={520} shirt={SKY} look="glasses" mood="neutral" moc={[[w(b, 7, "lại") + 4, "happy"]]} raise={f > w(b, 7, "khoẻ")} />
+        <Ng at={t7} x={230} size={520} shirt={SKY} look="glasses" mood="sick" /><Ng at={t7 + 6} x={1160} size={520} shirt={SKY} look="glasses" mood="neutral" moc={[[w(b, 7, "lại") + 4, "happy"]]} raise={nhac(f, w(b, 7, "khoẻ"))} />
         <Pop at={t7 + 6} kieu="xoay" style={{ left: 300, top: 640, width: 380, zIndex: 3 }}><div style={{ background: "#fff", border: "8px solid #FBBF24", borderRadius: 26, textAlign: "center", ...TO(130, "#B45309") }}>+30%</div></Pop>
         <Pop at={t7 + 12} kieu="xoay" style={{ left: 1230, top: 640, width: 380, zIndex: 3 }}><div style={{ background: "#fff", border: `8px solid ${EMERALD}`, borderRadius: 26, textAlign: "center", ...TO(130, "#047857") }}>+24%</div></Pop>
         <Pop at={w(b, 7, "khoẻ")} kieu="xoay" style={{ left: 880, top: 380 }}><div style={{ transform: `scale(${1 + 0.06 * Math.max(0, Math.sin(f / 4.5))})` }}><Icon name="heart" size={250} /></div></Pop>

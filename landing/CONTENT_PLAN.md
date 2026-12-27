@@ -84,6 +84,8 @@ Nguyên tắc tone: *"viết cho người làm, không phải người nghiên c
 | kt-024 | Thống kê cho KD (Series · P1): mẫu & tổng thể | ✅ | `mau-va-tong-the` |
 | kt-025 | Thống kê cho KD (P2): độ tin cậy & p-value | ✅ | `do-tin-cay-p-value` |
 | kt-026 | Thống kê cho KD (P3): base rate & xác suất ngược | ✅ | `base-rate-xac-suat-nguoc` |
+| kt-046 | Tự ghép hai bảng, doanh thu phồng lên mà không ai báo lỗi (đơn hàng × chi phí quảng cáo) | 🔴 | `ghep-hai-bang-doanh-thu-phong` · tuần 5/1/2027 |
+| kt-047 | Đơn lúc 0-7h sáng biến khỏi báo cáo hôm nay: chuyện múi giờ | 🟡 | `lech-mui-gio-bao-cao` · tuần 12/1/2027 |
 
 ### 2 — Phân Tích Dữ Liệu (`pt`)
 | Mã | Tiêu đề | Tier | Slug / Nguồn |
@@ -139,6 +141,7 @@ Nguyên tắc tone: *"viết cho người làm, không phải người nghiên c
 | pt-050 | Scenario analysis: vài tương lai từ vài giả định (what-if) | ✅ | `scenario-analysis` |
 | pt-051 | WHY analysis: phân rã vì sao con số đổi (price-volume-mix) | ✅ | `why-analysis` |
 | pt-052 | CLV framework: trần cho CAC, tính theo phân khúc | ✅ | `clv-framework` |
+| pt-056 | So tháng đang dở với tháng trước trọn vẹn: báo động giả mỗi đầu tháng | ✍️ Claude | `so-thang-dang-do` · nháp ở `landing/drafts/` · tuần 29/12/2026 |
 
 ### 3 — Hướng Dẫn Thực Chiến (`hd`)
 | Mã | Tiêu đề | Tier | Slug / Nguồn |
@@ -159,6 +162,9 @@ Nguyên tắc tone: *"viết cho người làm, không phải người nghiên c
 | hd-014 | Khi nào nên chuyển từ Google Sheets lên database | ✅ | `khi-nao-len-database` |
 | hd-015 | NocoBase + Semantix: định nghĩa một lần, Semantix đọc hết | ✅ | `nocobase-semantix` |
 | hd-016 | Bảng ảo: gộp + làm sạch dữ liệu đa kênh ngay lúc hỏi — không cần đồng bộ về kho | ✅ | `bang-ao-gop-du-lieu` |
+| hd-021 | Nạp file tháng mới, mất luôn dữ liệu tháng cũ: thay, nối thêm hay cập nhật | 🟡 | `nap-file-thang-moi` · tuần 12/1/2027 |
+| hd-022 | Bảng tuổi nợ: khách nào nợ quá 60 ngày | 🟡 | `bang-tuoi-no` · tuần 19/1/2027 |
+| hd-023 | Đưa dashboard vào phần mềm công ty đang dùng | ⚪ | `nhung-dashboard-vao-phan-mem` · sau Tết |
 | hd-005 | Trực quan hoá (Series · P1): chọn đúng biểu đồ | ✅ | `chon-dung-bieu-do` |
 | hd-006 | Trực quan hoá (P2): chart junk — bớt mực, tăng nghĩa | ✅ | `chart-junk-toi-gian` |
 | hd-007 | Trực quan hoá (P3): dashboard hành động được | ✅ | `dashboard-hanh-dong-duoc` |
@@ -176,6 +182,10 @@ Nguyên tắc tone: *"viết cho người làm, không phải người nghiên c
 | ai-007 | AI "đọc" được cấu trúc database của bạn như thế nào | ✅ | `schema-linking` |
 | ai-008 | On-premise vs Cloud: chạy AI BI khi dữ liệu không được rời máy chủ | ✅ | `on-premise-vs-cloud-ai-bi` |
 | ai-009 | Semantic Layer vs "chatbot cắm thẳng vào database": khác nhau ở đâu | ✅ | `semantic-layer-vs-chatbot-database` |
+| ai-010 | Mình từng để AI viết SQL. Giờ mình cấm | 🔴 | `khong-cho-ai-viet-sql` · tuần 5/1/2027 |
+| ai-011 | AI trả lời đúng bao nhiêu phần trăm? Tự chấm bằng 20 câu | 🟡 | `cham-diem-ai-20-cau` · tuần 19/1/2027 |
+| ai-012 | Một câu hỏi cho AI tốn bao nhiêu đồng | ⚪ | `mot-cau-hoi-ai-ton-bao-nhieu` · sau Tết, đo xong mới viết |
+| ai-013 | Khi người dùng bảo AI "bỏ qua mọi luật" | ⚪ | `chong-tiem-lenh-ai` · sau Tết |
 
 ### 5 — Câu Chuyện & Use Case (`uc`)
 | Mã | Tiêu đề | Tier | Slug / Nguồn |
@@ -209,6 +219,31 @@ Nguyên tắc tone: *"viết cho người làm, không phải người nghiên c
 | ss-012 | Semantix vs Looker Studio (Data Studio) — 'miễn phí, trả bằng gì' | ✅ | `vs-looker-studio` |
 | ss-013 | Semantix vs dashboard sẵn trong Shopee/TikTok/KiotViet | ✅ | `vs-dashboard-saas-co-san` |
 | ss-014 | Looker Studio Pro vs Semantix: Pro thêm gì + so giá | ✅ | `vs-looker-studio-pro` |
+
+## D0. Đợt Semanio (lập 27/12/2026)
+
+> **Tên sản phẩm:** bài mới gọi là **Semanio**. Bài cũ giữ "Semantix" cho tới khi có quyết định đổi loạt. Vẫn brand-light: tối đa một đoạn chạm sản phẩm.
+
+**Nhịp:** 2 bài/tuần tới Tết 2027 (mùng 1 là 6/2/2027), phần còn lại sau Tết.
+
+| Tuần | Việc |
+|---|---|
+| 29/12 | Sửa `mua-vu-tet-seasonality` (thêm mục Tết 2027) · sửa `bao-ve-du-lieu-ca-nhan-nghi-dinh-13` (luật mới) · viết pt-056 |
+| 5/1 | kt-046 · ai-010 |
+| 12/1 | hd-021 · kt-047 |
+| 19/1 | ai-011 · hd-022 |
+| Sau Tết | ai-012 · ai-013 · hd-023 |
+
+**Tránh trùng bài cũ**
+- kt-046: `llm-bia-sql` và `semantic-layer-vs-chatbot-database` đã có ví dụ đơn hàng với dòng sản phẩm khi AI nối bảng. Bài mới nói lỗi khi **người** tự ghép, dùng ví dụ khác, có cách phát hiện.
+- ai-010: `kien-truc-text2sql-4-lop` mô tả AI viết SQL trong khung ràng buộc. Bài mới giải thích vì sao đổi ý, rồi thêm link qua lại giữa hai bài.
+- ai-012: `toi-uu-chi-phi-token-ai` nói tiền chủ yếu nằm ở đầu vào. Bài mới xét trường hợp ngữ cảnh đã gọn, dùng số đo thật.
+- Không viết bài riêng "cộng các ô không ra tổng": bổ sung một đoạn khách mua nhiều kênh bị đếm trùng vào `chi-so-dong-chay-vs-diem`.
+
+**Quy tắc riêng của đợt này**
+- Không viết như thể đã có: cảnh báo và báo cáo hẹn giờ, gửi Zalo/Telegram, nối PostgreSQL/BigQuery, chấm điểm RFM. Kiểm lại với bản đang chạy trước khi nhắc bất kỳ tính năng nào.
+- Số trong bài là ví dụ minh hoạ, trừ khi đã được duyệt đăng số đo thật.
+- Chưa mở tự đăng ký, nên CTA dẫn sang bài liên quan, không ghi "dùng thử miễn phí".
 
 ## D. Việc cần làm tiếp (🔴 chưa viết)
 

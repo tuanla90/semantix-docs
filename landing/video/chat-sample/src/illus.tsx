@@ -43,7 +43,7 @@ export const nhac = (f: number, a: number, b = 1e9) => {
 };
 
 /** người bán thân: áo màu, kiểu mặt, phụ kiện (vest + cà vạt, râu, giơ tay vẫy). */
-export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean | number; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, walk, style }) => {
+export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look?: Look; tie?: boolean; beard?: boolean; raise?: boolean | number; goi?: number; walk?: number; style?: React.CSSProperties }> = ({ size = 120, shirt = C.acc, mood = "neutral", look, tie, beard, raise, goi = 0, walk, style }) => {
   const f = useCurrentFrame();
   const h = hashOf(shirt + (tie ? "t" : "") + (beard ? "b" : ""));
   const lk: Look = look ?? (beard || tie ? "short" : LOOK_BY_SHIRT[shirt.toUpperCase()] ?? LOOKS[h % LOOKS.length]);
@@ -54,8 +54,9 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
   const breath = Math.sin((f + h) / 22) * 0.45;
   const blink = mood !== "blank" && (f + h) % 104 < 5;
   // tay 0..1: buông xuôi → giơ hẳn. Một cánh tay duy nhất: vai → khuỷu → cổ tay, không vẽ chồng lên tay đang buông
-  const tay = Number(raise ?? 0), len = tay > 0.01, nhip = Math.sin((f + h) / 6.4) * tay, tre = Math.sin((f + h) / 6.4 - 0.8) * tay;
-  const rad = (d: number) => (d * Math.PI) / 180, g1 = rad(74 - 60 * tay), g2 = rad(84 - 180 * tay + nhip * 9);
+  // goi 0..1: cũng cánh tay đó, nhưng cầm điện thoại áp tai (vẽ trước mặt)
+  const nghe = goi > 0.01, tay = nghe ? goi : Number(raise ?? 0), len = tay > 0.01, nhip = nghe ? 0 : Math.sin((f + h) / 6.4) * tay, tre = nghe ? 0 : Math.sin((f + h) / 6.4 - 0.8) * tay;
+  const rad = (d: number) => (d * Math.PI) / 180, g1 = rad(74 - (nghe ? 104 : 60) * tay), g2 = rad(84 - (nghe ? 215.5 : 180) * tay + nhip * 9);
   const kx = 75 + Math.cos(g1) * 23, ky = 80.2 + Math.sin(g1) * 23, cx = kx + Math.cos(g2) * 21, cy = ky + Math.sin(g2) * 21;
   const lines = { fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   const LIP = "#8F3F37";
@@ -95,26 +96,36 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
             : <><path d="M33.8 36 C31.6 22 37 14.4 48 13.6 C60 12.6 68.8 19.6 66.2 36 C65.4 32 64.4 29 62.2 26 C55 27.4 46.6 26 42.6 22.4 C40.6 26 36 28.6 35.4 30.6 C34.6 32.6 34.2 34 33.8 36 Z" fill={hair} /><path d="M46 18.2 C50.4 16 56.6 16.4 60 19.4" {...lines} stroke={hi} strokeWidth={1.7} /></>;
 
   const BODY = "M9 96 C9.6 80 17.5 73.4 38 68 C44 72.6 56 72.6 62 68 C82.5 73.4 90.4 80 91 96 Q91 100 87 100 H13 Q9 100 9 96 Z";
+  const canhTay = (
+      <g clipPath="url(#tayClip)">
+        <clipPath id="tayClip"><rect x={-60} y={-80} width={280} height={180} /></clipPath>
+        <g transform={`translate(${cx} ${cy}) rotate(${(g2 * 180) / Math.PI + 90 + tre * 9 + (nghe ? 22 * tay : 0)})`}>
+          <path d="M0 3 V-5" {...lines} strokeLinecap="butt" stroke={shade} strokeWidth={7.2} />
+          {nghe ? <>
+        <path d="M-1 -14 C1 -16.4 5.6 -15.6 7 -12.6 C7.8 -8 6.4 -3.6 4 -2 C1.8 -0.8 -2 -0.8 -3.6 -2.6 C-4.8 -6 -3.4 -11.6 -1 -14 Z" fill={skin} />
+        <g transform="translate(-5 -13.4) rotate(32)"><rect x={-5.2} y={-13.4} width={10.4} height={26.8} rx={3} fill="#1F2937" /><rect x={-5.2} y={-13.4} width={4} height={26.8} rx={2} fill="#6B7280" /></g>
+        <path d="M1.6 -15 L-5 -18 M2 -11.6 L-6.4 -13.8 M1.6 -8.2 L-6.4 -9.6 M0.6 -5 L-4.8 -5.8" {...lines} stroke={skin} strokeWidth={3.7} />
+        <path d="M-0.6 -13.8 L-4.6 -15.2 M-0.8 -10.2 L-5 -11.4 M-1 -6.7 L-4.8 -7.4" {...lines} stroke={shade} strokeWidth={0.8} />
+      </> : <>
+        <path d="M-4.2 -14 L-6.4 -22.4 M-0.9 -15 L-1.5 -24.8 M2.6 -14.6 L3.6 -23.8 M5.4 -12.6 L8 -19.6" {...lines} stroke={skin} strokeWidth={3.7} />
+          <path d="M-4.6 -7.4 L-10 -12.4" {...lines} stroke={skin} strokeWidth={4} />
+        <path d="M-6 -14 C-4 -16 4.8 -16 7.2 -13.6 C7.8 -8.8 6.6 -4 4 -2.2 C1.8 -0.8 -2 -0.8 -3.8 -2.6 C-6 -5 -6.8 -9.6 -6 -14 Z" fill={skin} />
+        <path d="M-3.4 -7 C-1.4 -8.8 1.4 -9 3.8 -8.2" {...lines} stroke={shade} strokeWidth={1.2} />
+      </>}
+        </g>
+        <path d={`M75 80.2 L${kx} ${ky}`} {...lines} stroke={shirt} strokeWidth={13.8} />
+        <path d={`M${kx} ${ky} L${cx} ${cy}`} {...lines} strokeLinecap="butt" stroke={shirt} strokeWidth={12.8} />
+        <circle cx={kx} cy={ky} r={6.9} fill={shirt} />
+        <path d={`M${cx - Math.cos(g2) * 3} ${cy - Math.sin(g2) * 3} L${cx} ${cy}`} {...lines} strokeLinecap="butt" stroke="#000" strokeOpacity={0.16} strokeWidth={12.8} />
+      </g>
+  );
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} style={{ display: "inline-block", overflow: "visible", ...style }}>
       <g transform={`translate(0 ${bob}) rotate(${bob * 0.7} 50 100)`}>
         <g transform={`translate(0 ${breath})`}>{backHair}</g>
         {len ? <>
           <path d="M9 96 C9.6 80 17.5 73.4 38 68 C44 72.6 56 72.6 62 68 C69.5 70 75.5 72 79 74.6 C81 80 78.6 88 78.8 96 Q78.8 100 75 100 H13 Q9 100 9 96 Z" fill={shirt} />
-          <g clipPath="url(#tayClip)">
-            <clipPath id="tayClip"><rect x={-60} y={-80} width={280} height={180} /></clipPath>
-            <g transform={`translate(${cx} ${cy}) rotate(${(g2 * 180) / Math.PI + 90 + tre * 9})`}>
-              <path d="M0 3 V-5" {...lines} strokeLinecap="butt" stroke={shade} strokeWidth={7.2} />
-              <path d="M-4.2 -14 L-6.4 -22.4 M-0.9 -15 L-1.5 -24.8 M2.6 -14.6 L3.6 -23.8 M5.4 -12.6 L8 -19.6" {...lines} stroke={skin} strokeWidth={3.7} />
-              <path d="M-4.6 -7.4 L-10 -12.4" {...lines} stroke={skin} strokeWidth={4} />
-              <path d="M-6 -14 C-4 -16 4.8 -16 7.2 -13.6 C7.8 -8.8 6.6 -4 4 -2.2 C1.8 -0.8 -2 -0.8 -3.8 -2.6 C-6 -5 -6.8 -9.6 -6 -14 Z" fill={skin} />
-              <path d="M-3.4 -7 C-1.4 -8.8 1.4 -9 3.8 -8.2" {...lines} stroke={shade} strokeWidth={1.2} />
-            </g>
-            <path d={`M75 80.2 L${kx} ${ky}`} {...lines} stroke={shirt} strokeWidth={13.8} />
-            <path d={`M${kx} ${ky} L${cx} ${cy}`} {...lines} strokeLinecap="butt" stroke={shirt} strokeWidth={12.8} />
-            <circle cx={kx} cy={ky} r={6.9} fill={shirt} />
-            <path d={`M${cx - Math.cos(g2) * 3} ${cy - Math.sin(g2) * 3} L${cx} ${cy}`} {...lines} strokeLinecap="butt" stroke="#000" strokeOpacity={0.16} strokeWidth={12.8} />
-          </g>
+          {!nghe && canhTay}
           <path d="M24.2 98.6 C23.8 92.6 24.2 88.6 26.4 84.6" {...lines} stroke="#000" strokeOpacity={0.2} strokeWidth={1.8} />
           <path d="M75.8 98.6 C76.2 92.6 75.8 88.6 73.6 84.6" {...lines} stroke="#000" strokeOpacity={0.2 * Math.max(0, 1 - tay * 2.5)} strokeWidth={1.8} />
           <path d="M79.4 87.4 C77.4 87.2 75.4 86.2 74.2 84.4" {...lines} stroke="#000" strokeOpacity={0.2 * tay} strokeWidth={1.8} />
@@ -146,6 +157,7 @@ export const Person: React.FC<{ size?: number; shirt?: string; mood?: Mood; look
           {lk === "glasses" && <><rect x={37.6} y={33.8} width={10.8} height={8.8} rx={3.8} fill="#fff" fillOpacity={0.18} stroke={INK} strokeWidth={1.4} /><rect x={51.6} y={33.8} width={10.8} height={8.8} rx={3.8} fill="#fff" fillOpacity={0.18} stroke={INK} strokeWidth={1.4} /><path d="M48.4 37 q1.6 -1.2 3.2 0 M37.6 36.8 L34 36 M62.4 36.8 L66 36" {...lines} stroke={INK} strokeWidth={1.3} /></>}
           {(mood === "sick" || mood === "worried") && <path d={`M69.6 ${22 + ((f + h) % 60) / 20} q3.6 5 0 7.4 q-3.6 -2.4 0 -7.4 Z`} fill="#38BDF8" />}
         </g>
+        {nghe && canhTay}
       </g>
     </svg>
   );

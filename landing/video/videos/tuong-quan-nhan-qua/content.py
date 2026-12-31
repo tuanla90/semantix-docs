@@ -11,7 +11,8 @@ BEATS = {
 "00":
 "[thoughtful] Quán trà sữa có cái app. Khách có app, mỗi tháng mua sáu ly. Khách không app, hai ly.\n"
 "Gấp ba. Vậy cứ dụ mọi người cài app, là bán gấp ba chứ gì?\n"
-"Quán tặng quà cho một nghìn khách, để họ cài. Tháng sau, đám khách mới cài vẫn mua hai ly.\n"
+"Quán tặng quà cho một nghìn khách, để họ cài. Khách cài, lấy quà, rồi xoá app. Đứng ngay quầy xoá luôn.\n"
+"Tháng sau, đám khách mới cài vẫn mua hai ly.\n"
 "[confident] Ủa. Con số đâu có sai. Vậy sai ở đâu?",
 
 "01":
@@ -22,7 +23,7 @@ BEATS = {
 
 "02":
 "Thấy hai số đi cùng nhau, thử nghĩ ba đường khác đã.\n"
-"Một, hên. Dò đủ nhiều cặp số, thể nào cũng có cặp khớp nhau.\n"
+"Một, hên. Dò đủ nhiều cặp số, thể nào cũng có cặp khớp nhau. Tôi rửa xe là trời mưa. Đâu phải tôi điều khiển thời tiết.\n"
 "Hai, ngược chiều. Đâu phải cài app rồi mới ghiền. Ghiền rồi, người ta mới chịu cài app.\n"
 "Ba, có kẻ thứ ba. Hè tới, kem bán chạy, mà người đuối nước cũng tăng. Kem đâu có dìm ai. Tại trời nóng.",
 
@@ -41,7 +42,7 @@ BEATS = {
 "Cách này không chắc bằng tung đồng xu. Nhưng đỡ bị lừa. Còn con số gấp ba, vẫn xài được. Nó chỉ cho bạn khách ruột đang ở đâu.",
 
 "05":
-"[warm] Lần tới thấy hai đường đi lên cùng nhau, khoan vỗ tay. Hỏi: ai đang giật dây?\n"
+"[warm] Lần tới thấy hai đường đi lên cùng nhau, khoan vỗ tay. Hỏi: ai đang giật dây? Còn trời mưa, thì cứ đổ cho tôi.\n"
 "Thấy hữu ích thì theo dõi kênh. Mỗi tuần một khái niệm data, gỡ trong vài phút.",
 }
 
